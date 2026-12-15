@@ -1,0 +1,52 @@
+name: Irem isolated browser QA
+on:
+  push:
+    branches: [irem-render-qa-20261215]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Inspect exact preview and Elcon locally
+        run: |
+          python - <<'PY'
+          import os, json, threading, http.server, socketserver
+          from playwright.sync_api import sync_playwright
+          class Quiet(http.server.SimpleHTTPRequestHandler):
+              def log_message(self,*args): pass
+          srv=socketserver.TCPServer(('127.0.0.1',0),Quiet)
+          threading.Thread(target=srv.serve_forever,daemon=True).start()
+          os.makedirs('qa-screenshots',exist_ok=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1440,1000),(390,844)]:
+                  for file in ['irem.html','elcon.html']:
+                      page=browser.new_page(viewport={'width':width,'height':height})
+                      page.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:') else r.abort())
+                      page.goto(f'http://127.0.0.1:{srv.server_address[1]}/{file}',wait_until='load')
+                      result=page.evaluate("""async () => {
+                          const imgs=[...document.querySelectorAll('article img')];
+                          await Promise.all(imgs.map(async i=>{i.loading='eager';try{await i.decode()}catch(e){}}));
+                          const rect=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x,w:r.width,h:r.height}};
+                          return {title:document.title,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,figures:imgs.length,broken:imgs.filter(i=>!i.naturalWidth).map(i=>i.getAttribute('src')),dimensions:imgs.filter(i=>i.hasAttribute('width')&&i.hasAttribute('height')&&(Number(i.getAttribute('width'))!==i.naturalWidth||Number(i.getAttribute('height'))!==i.naturalHeight)).map(i=>i.getAttribute('src')),article:rect('article'),hero:rect('.hero'),sidebar:rect('.sidebar'),profile:rect('.company-identity'),labels:[...document.querySelectorAll('.snapshot-label')].map(e=>e.textContent),missingAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1)))).map(a=>a.hash)};
+                      }""")
+                      print(file,width,json.dumps(result),flush=True)
+                      page.screenshot(path=f'qa-screenshots/{file}-{width}.png')
+                      if file=='irem.html':
+                          assert result['figures']==33 and not result['broken'] and not result['dimensions'] and not result['missingAnchors'] and result['scrollWidth']<=width
+                      page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: irem-elcon-render
+          path: qa-screenshots/
+          retention-days: 3
