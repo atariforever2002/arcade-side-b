@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{if(matchMedia('(max-width:850px)').matches){const d=document.querySelector('.sidebar details');if(d)d.open=false;}});
