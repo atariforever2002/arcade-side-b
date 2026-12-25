@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Hoei Sangyo | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="From Space Stranger to Jump Bug: the overlooked Japanese manufacturer, its arcade machines, export licensing and the transition to Coreland Technology.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/hoei.html">
+<meta property="og:title" content="Hoei Sangyo | Arcade Side B">
+<meta property="og:description" content="From Space Stranger to Jump Bug: the overlooked Japanese manufacturer, its arcade machines, export licensing and the transition to Coreland Technology.">
+<meta property="og:url" content="https://arcadesideb.com/hoei.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Hoei Sangyo",
+  "description": "From Space Stranger to Jump Bug: the overlooked Japanese manufacturer, its arcade machines, export licensing and the transition to Coreland Technology.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://arcadesideb.com/hoei.html"
+  },
+  "isPartOf": {
+    "@id": "https://arcadesideb.com/#website"
+  },
+  "image": [
+    "https://arcadesideb.com/assets/hoei/stranger-1979.jpg"
+  ],
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25"
+}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Hoei Sangyo</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Hoei Sangyo</h1>
+<p class="deck">From Space Stranger to Jump Bug: the overlooked Japanese manufacturer, its arcade machines, export licensing and the transition to Coreland Technology.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#a-company-that-is-easy-to-misread">A company that is easy to misread</a><a href="#founding-april-1977-before-the-video-game-explosion">Founding: April 1977, before the video-game explosion</a><a href="#1977-1979-learning-the-market-through-derivatives">1977–1979: learning the market through derivatives</a><a href="#vanish-super-breaker-and-the-block-game-market">Vanish, Super Breaker and the block-game market</a><a href="#space-stranger-and-the-post-space-invaders-rush">Space Stranger and the post-Space Invaders rush</a><a href="#meteor-super-meteor">Meteor / Super Meteor</a><a href="#the-penalty-game-and-what-an-operator-paid">The penalty game, and what an operator paid</a><a href="#1980-the-key-year-in-the-hoei-catalog">1980: the key year in the Hoei catalog</a><a href="#space-battle">Space Battle</a><a href="#final-ranger">Final Ranger</a><a href="#future-flash">Future Flash</a><a href="#money-wars">Money Wars</a><a href="#the-derivative-catalog-was-part-of-the-business-not-noise-to-delete">The derivative catalog was part of the business, not noise to delete</a><a href="#space-bird">Space Bird</a><a href="#galaxy-hoei-galaxy-and-fantastic-spacians">Galaxy, Hoei Galaxy and Fantastic Spacians</a><a href="#mayday">Mayday</a><a href="#stellar-ranger">Stellar Ranger</a><a href="#sea-invasion">Sea Invasion</a><a href="#other-associated-games-and-packages">Other associated games and packages</a><a href="#jump-bug-the-clearest-window-into-how-hoei-worked">Jump Bug: the clearest window into how Hoei worked</a><a href="#a-distinct-original-game-family">A distinct original game family</a><a href="#from-japanese-show-floor-to-american-cabinet">From Japanese show floor to American cabinet</a><a href="#hoei-and-outside-talent">Hoei and outside talent</a><a href="#international-reach-without-international-fame">International reach without international fame</a><a href="#the-legal-shadow-of-the-clone-era">The legal shadow of the clone era</a><a href="#from-hoei-to-coreland-technology">From Hoei to Coreland Technology</a><a href="#what-hoei-became">What Hoei became</a><a href="#complete-catalog-and-the-limits-of-the-count">Complete catalog and the limits of the count</a><a href="#cabinets-conversions-and-why-surviving-hardware-matters">Cabinets, conversions, and why surviving hardware matters</a><a href="#final-interpretation">Final interpretation</a><a href="#sources">Sources and archival references</a></nav><div class="sidebar-note">Four distinct game families; 28 catalog entries including derivatives, variants and unresolved leads.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Hoei Sangyo company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Hoei Sangyo Co., Ltd. / 豊栄産業株式会社</div><div class="wordmark">Hoei<span>Tokyo, Japan</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">April 1977</span><span class="snapshot-note">Established in Nakano; Matsuda named in 1978 directory.</span></div><div class="snapshot-cell"><span class="snapshot-label">End</span><span class="snapshot-value">1982 (renamed)</span><span class="snapshot-note">Trade notice: effective April 20; later corporate chronology: June. Continued as Coreland Technology.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">4 distinct arcade-video families</span><span class="snapshot-note">Space Battle, Final Ranger, Money Wars and Jump Bug. Broader catalog includes licensed products, derivatives and uncertain entries.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Manufacture + licensing / commission</span><span class="snapshot-note">Game machines, hardware adaptations, international sales, software commissions and regional licensing.</span></div></div></section><div class="public-note">The four-family figure is the current narrow count, not the company’s entire commercial catalog or a claim of four in-house software credits. Final Ranger and Money Wars still have unresolved development details. Evidence and uncertainty are distinguished throughout.</div><h2 id="a-company-that-is-easy-to-misread">A company that is easy to misread</h2><p>In September 1979, two adjoining advertisements in the Japanese trade magazine <em>Game Machine</em> presented very different sides of one company. One populated the page with science-fiction monsters and a photograph of a low table cabinet, selling a space-invasion game. The other pictured an egg bearing a human likeness, using the old Columbus's egg story to express an ambition to turn simple ideas into clever amusement machines. Both carried the same intertwined Hoei monogram and Tanashi address. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/company-logo.jpg" alt="Original Hoei Corp. intertwined monogram from the September 1979 Space Stranger advertisement (detail)." width="140" height="117" loading="lazy"></button><figcaption>Original Hoei Corp. intertwined monogram from the September 1979 Space Stranger advertisement (detail). <a class="src-tag" href="#source-17">[17]</a></figcaption></figure><p>The contrast captures something important about Hoei Sangyo. This was a manufacturer during the boom in adaptations of successful arcade designs, but also a company that invested in products sufficiently distinctive that it could sell its work to larger manufacturers. Its five-year life under the Hoei name is one of the most revealing small-company histories of Japanese video games.</p><p>The familiar list of titles—Vanish, Super Breaker, Space Stranger, Super Meteor, Space Battle, Final Ranger, Future Flash, Money Wars, Jump Bug, Mayday, Stellar Ranger and Sea Invasion—joins together very different kinds of activity. Some are games built around the designs of existing hits. Some reflect licensing agreements or shared hardware. Some survive mainly as names in the trade press. One, Jump Bug, has a notably clear licensing trail connecting a relatively small Japanese concern to Sega and Rock-Ola.</p><p>The distinction between a company's products and its original games matters here. A manufacturer could commission a game from another studio, alter or reuse a board design, assemble a licensed product, or introduce a variant under its own name. Each was a real commercial activity, but the activities did not necessarily make each name a separate software invention. Four distinct game families are currently counted for Hoei: Space Battle, Final Ranger, Money Wars, and Jump Bug. Final Ranger and Money Wars have differing levels of evidence for their exact design and authorship; all four are documented products, not a list of four games known to have been programmed entirely in-house.</p><p>What follows is a history of a company from its first surviving directory entry to its change of name in 1982. It uses company advertisements, dated trade records, a legal investigation, surviving cabinets and instruction cards, and technical preservation evidence. The physical machines are as important as the dates: they show how a title could change its commercial identity between a Japanese table and a North American upright.</p><h2 id="founding-april-1977-before-the-video-game-explosion">Founding: April 1977, before the video-game explosion</h2><p>Later corporate-history material traces the predecessor of Banpresto back to Hoei Sangyo in April 1977. The surviving chronology describes the new company as a manufacturer and seller of commercial video-game machines and gives its initial address as 3-2-4 Nakano, Nakano-ku, Tokyo. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/egg-1979.jpg" alt="Hoei’s “amusement egg” corporate advertisement, an unusual appeal to creative engineering rather than a single cabinet. Game Machine, September 1, 1979." width="1621" height="780" loading="lazy"></button><figcaption>Hoei’s “amusement egg” corporate advertisement, an unusual appeal to creative engineering rather than a single cabinet. Game Machine, September 1, 1979. <a class="src-tag" href="#source-17">[17]</a></figcaption></figure><p>That address is not merely a late retrospective claim. A 1978 amusement-machine directory lists 豊栄産業株式会社 at exactly 3-2-4 Nakano and names Yasushi Matsuda. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> The period directory is important because it anchors Hoei in the amusement trade before later retellings could simplify the company’s early years.</p><p>Many secondary histories give the exact founding date as April 30, 1977. It is plausible and may well be correct, but this research does not elevate the day to the same level of certainty as the month. April 1977 is the securely documented month; the precise incorporation day still needs corroboration.</p><p>The timing is significant. Hoei appeared just before the Japanese video-game market changed dramatically. In 1977 coin-operated video games were established but had not yet been transformed by Taito’s Space Invaders. The following two years would create enormous demand for video-game cabinets, boards, conversions, and imitations. New and relatively small companies could enter the market without needing the scale or international brand recognition of Sega, Taito, Namco, or Nintendo.</p><p>Hoei’s earliest known catalog fits that environment. Rather than beginning with a celebrated designer-driven original, the company appears in the record with games whose concepts and structures sat close to established hits. That is not unusual for the period. The arcade market was moving faster than the legal, licensing, and creative norms that would later become more familiar. Hardware architectures were copied. ROMs were altered. Cabinets were generic. Export versions changed names. Operators cared intensely about what would earn money on location, not about preserving a neat chain of authorship for historians four decades later.</p><p>The company also moved physically. The 1978 directory places it in Nakano. By its own September 1979 advertisements, Hoei was already at 1-12-1 Minami-cho, Tanashi, Tokyo. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> By the November 1980 issue of <em>Game Machine</em>, Hoei Sangyo Corp. appears at 1-12-1 Minami, Tanashi-shi, Tokyo 188, with telephone number (0424) 67-2111. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> When <em>Game Machine</em> announced the 1982 change to Coreland Technology, it gave the address as 6-2-18 Honcho, Tanashi, Tokyo 188 and said the address was unchanged at the time of the name change. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p><p>Those addresses are useful not because an arcade-company history needs to become a real-estate chronology, but because they establish continuity. Hoei was not merely a brand name printed on stray bootleg boards. It was a functioning Japanese amusement company with a traceable presence in trade directories and contemporary manufacturer listings.</p><p>The March 1979 product announcement also gives the company’s Tanashi head office, identifies Matsuda as president, and records the same 67-2111 telephone number. Taken together with the dated 1978 Nakano entry, these documents narrow the relocation to the interval between the directory and March 1979 rather than 1980. They also give a more concrete commercial identity than retrospective company lists alone. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><p>The 1979 monogram depicted two intertwined letters inside an oval-like form above the English name HOEI CORP. The same device appears beside the Japanese corporate name in advertisements for different machines and in the separate institutional promotion. The repetition matters: this is not an artist’s interpretation of a game logo, but genuine period company branding. When the firm advertised for overseas readers in 1980 it used another emblem, a pair of mirrored wing forms flanked by the names of its international and manufacturing arms. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>At the time, the word “manufacturer” could encompass a range of work: engineering a new board, producing an existing licensed product, making cabinetry and harnesses, or integrating a game into a salable machine. The surviving directory establishes the entity and addresses, but not its employee count or the share of each process performed at the premises. Those finer details still await factory records or firsthand accounts.</p><h2 id="1977-1979-learning-the-market-through-derivatives">1977–1979: learning the market through derivatives</h2><p>The 1982 <em>Game Machine</em> retrospective supplies one of the most useful surviving spines for Hoei’s early catalog. It lists Hoei/Coreland products chronologically and begins with <strong>Vanish</strong> in November 1977, followed by <strong>Super Breaker</strong> in March 1978, <strong>Mi-Com Block 4</strong> in September 1978, <strong>Space Stranger</strong> in November 1978, and a cluster of follow-ups during 1979. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/stranger-1979.jpg" alt="Hoei’s September 1979 advertisement for Space Stranger and Super Space Stranger: science-fiction artwork beside a table cabinet. Game Machine, no. 126, pp. 4–5 (PDF spread 3)." width="1653" height="788" loading="lazy"></button><figcaption>Hoei’s September 1979 advertisement for Space Stranger and Super Space Stranger: science-fiction artwork beside a table cabinet. Game Machine, no. 126, pp. 4–5 (PDF spread 3). <a class="src-tag" href="#source-17">[17]</a></figcaption></figure><p>That list should not be read as a list of distinct inventions.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/stranger-report.jpg" alt="Contemporary Super Space Stranger product announcement: table cabinet, penalty rule and separate table/upright prices. Game Machine, March 15, 1979, printed p. 12." width="470" height="1061" loading="lazy"></button><figcaption>Contemporary Super Space Stranger product announcement: table cabinet, penalty rule and separate table/upright prices. Game Machine, March 15, 1979, printed p. 12. <a class="src-tag" href="#source-18">[18]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/esco-lineup.jpg" alt="Esco Trading’s March 1979 advertisement includes the upright Space Stranger at lower right, alongside machines from other manufacturers. Game Machine, March 15, 1979, PDF spread 9." width="1142" height="1750" loading="lazy"></button><figcaption>Esco Trading’s March 1979 advertisement includes the upright Space Stranger at lower right, alongside machines from other manufacturers. Game Machine, March 15, 1979, PDF spread 9. <a class="src-tag" href="#source-19">[19]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/super-meteor-ad.jpg" alt="Original Super Meteor promotion, with a central patterned asteroid and small spacecraft; Hoei’s earlier intertwined monogram is visible at lower right. Game Machine, December 15, 1979, printed p. 22." width="1596" height="788" loading="lazy"></button><figcaption>Original Super Meteor promotion, with a central patterned asteroid and small spacecraft; Hoei’s earlier intertwined monogram is visible at lower right. Game Machine, December 15, 1979, printed p. 22. <a class="src-tag" href="#source-20">[20]</a></figcaption></figure><h3 id="vanish-super-breaker-and-the-block-game-market">Vanish, Super Breaker and the block-game market</h3><p>Hoei’s early releases sit squarely in the years when Breakout-style games and other simple board designs circulated widely through the amusement trade. Super Breaker in particular belongs to that broad block-breaking lineage. This is part of Hoei’s catalog, but not a distinct new game family.</p><p>The same principle is applied to Mi-Com Block 4. A name on a period company chronology is sufficient to establish that the product belongs in the Hoei story; it is not, by itself, evidence that the game created a new design lineage.</p><p>This is one of the reasons the final strict count is much lower than the raw product list. A product name on a commercial list is evidence of market activity, not automatically a distinct software invention.</p><h3 id="space-stranger-and-the-post-space-invaders-rush">Space Stranger and the post-Space Invaders rush</h3><p>The late-1978 arrival of Space Stranger places Hoei directly in the enormous commercial wake of Space Invaders. The title remained important enough that it was still listed among Hoei’s products in the November 1980 Japanese video-game manufacturer directory. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>Hoei followed it with <strong>Super Space Stranger</strong> and <strong>Super Space Stranger Mark II</strong>. The period retrospective dates Super Space Stranger to March 1979 and Mark II to 1979, without a legible month. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>These names are useful evidence of a business strategy: build a product family around a market-proven concept, update or package it, and keep it commercially alive while the market is hot. They are not treated as three independent original families for counting purposes.</p><p>The same logic applies to <strong>Super Twin</strong>, which the retrospective places in 1979. The surviving description connects it to a package arrangement involving Sega’s Head On and Hoei’s Super Space Stranger. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> A combination machine may be commercially significant, and it may even have required meaningful engineering work, but combining existing games does not create a new software family in the narrow original-family count.</p><h3 id="meteor-super-meteor">Meteor / Super Meteor</h3><p>Hoei’s Meteor/Super Meteor material belongs to another familiar branch of the era: the Asteroids market. The previously documented Asteroids-related lineage supports classifying this as a derivative rather than a new game family.</p><p>This is precisely the kind of case where the phrase “clone company” can become too crude. If a company is manufacturing under license, copying without license, adapting a board, and also commissioning original software in different projects, those relationships should not be flattened into one moral label. The useful historical task is to identify the relationship title by title.</p><p>The broader pattern is unmistakable, though. By the end of 1979 Hoei had accumulated practical experience with the things that mattered in the commercial arcade business: cabinet production, board sourcing or adaptation, quick response to hit concepts, trade-show presence, distribution, and the ability to move a title into different commercial channels.</p><p>That experience set up the more interesting 1980 period.</p><h3 id="the-penalty-game-and-what-an-operator-paid">The penalty game, and what an operator paid</h3><p>A March 15, 1979 product announcement supplies a detail that the usual “Space Invaders clone” label misses. The report described Super Space Stranger as a revised invader game using a joystick and a firing control. The player had to fend off approaching alien attackers while avoiding damage to friendly defenses. If the player hit their own fortress, the score was reduced by 50 points. The game could be configured for three or four lives; it had adjustable credit pricing and replay-point thresholds of 3,000, 4,000 or 5,000. The product report’s accompanying table-cabinet photograph establishes the physical form, and the announcement expressly lists both table and upright versions with the same game content. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><p>The two cabinet versions were priced at 460,000 yen for the table and 540,000 yen for the upright. The 80,000-yen gap is concrete evidence of the different capital cost for the operator. It also explains why the table was not merely a smaller-looking novelty: it was its own economic proposition. A café, restaurant or snack bar could put a table game into floor space where the cabinet served as a piece of furniture. In a purpose-built game center, an upright could make the graphics and title more conspicuous to people walking past. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><p>Esco Trading's advertisement in the same March 15 issue pictured other manufacturers' games alongside Hoei's Space Stranger upright and a Super Space Stranger table. The range of products confirms that a dealer's page cannot be used as a single company's development catalog. The named Esco distributor and the individual manufacturer labels serve different purposes. For a historian, that difference is particularly helpful when the machine itself has not survived. The advertisement gives a visual comparator for both cabinet presentations without claiming that Hoei made all six unrelated machines on the page. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><p>By September Hoei was advertising the Super Space Stranger table directly to the amusement trade, with dramatic artwork and the firm’s distinctive monogram. The text focused on defending a fortress and avoiding the attackers, rather than identifying the people who programmed the game. By December another advertisement featured Super Meteor, using the same company mark and Tanashi contact details. Its stylized ships and giant patterned meteor were a different take on space combat from the invader formations. The caption promoted the machine's three-dimensional impression and flexible movement, but the drawing is artwork, not a captured game screen. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p><p>The two appearances of the logo, on unrelated product advertisements separated by several months, establish a consistent visual identity for the 1979 company. This is also evidence that the Super Meteor name and the distinctive old spelling Meteo refer to a commercial line Hoei itself promoted. The retrospective places the introduction in October; the dated December advertisement independently shows that it had entered the company's advertising by the end of the year. The surviving advertisement is not, by itself, proof of a licensing contract or of all the hardware in every cabinet. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p><h2 id="1980-the-key-year-in-the-hoei-catalog">1980: the key year in the Hoei catalog</h2><p>The 18th Amusement Machine Show provided an unusually concentrated view of Hoei's current offerings. On October 15, 1980, Hoei took out a large English-language advertisement identifying Future Flash, Final Ranger and Space Battle as featured machines. The stylized individual game logos occupy the right side of the advertisement; the lower band gives separate addresses for Hoei International and Hoei manufacturing. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/1980-ad.jpg" alt="Hoei International and Hoei manufacturing jointly advertised Future Flash, Final Ranger and Space Battle before the 18th Amusement Machine Show. Game Machine, October 15, 1980, PDF spread 10." width="1644" height="802" loading="lazy"></button><figcaption>Hoei International and Hoei manufacturing jointly advertised Future Flash, Final Ranger and Space Battle before the 18th Amusement Machine Show. Game Machine, October 15, 1980, PDF spread 10. <a class="src-tag" href="#source-21">[21]</a></figcaption></figure><p>The manufacturing office was at 1-12-1 Minami-cho, Tanashi. The international organization was at Azabu Heights, room 709, 5-15 Roppongi 1-chome in Minato-ku, Tokyo. Each was printed with a different telephone and telex number. This is not proof of exact legal ownership or separate incorporation, but it does show two commercial functions being presented together. The manufacturing address matches Hoei's earlier product advertisements and contemporary manufacturer listings. The Roppongi address supplies a specific overseas-facing office that helps explain why the following year's Jump Bug licensing report names Hoei International. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/1980-booth.jpg" alt="Hoei’s booth at the 18th Amusement Machine Show. The caption identifies all four new products: Space Battle, Final Ranger, Future Flash and Money Wars. Game Machine, November 1, 1980, p. 20." width="535" height="713" loading="lazy"></button><figcaption>Hoei’s booth at the 18th Amusement Machine Show. The caption identifies all four new products: Space Battle, Final Ranger, Future Flash and Money Wars. Game Machine, November 1, 1980, p. 20. <a class="src-tag" href="#source-1">[1]</a></figcaption></figure><p>In its promotional text Hoei presented itself as responsive to operators' demands and dedicated to engineering new amusements. The assertion of creativity came from the manufacturer itself, not an independent technical evaluation. The individual descriptions are more useful: the advertisement highlighted Future Flash's two-screen visual device, Final Ranger's targeting and cross-fire, and Space Battle's defense of a fortress against enemy craft. We can establish what Hoei was selling without taking every marketing claim literally. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>The November 1 issue gives a photograph of visitors at Hoei's actual exhibition stand. The adjacent caption names four new video games: Space Battle, Final Ranger, Future Flash and Money Wars. The first three were described as space-combat titles; Money Wars was identified as a game involving the transport of money. A separate English-language directory in the same issue lists those four plus Meteo and Space Stranger under HOEI SANGYO CORP. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>A retrospective published two years later also puts all four introductions in October 1980. This convergence of pre-show advertising, show reportage, contemporary manufacturer directory and retrospective is considerably stronger than a modern database date. The four titles have a secure commercial place even though not every software revision and cabinet has survived.</p><h3 id="space-battle">Space Battle</h3><p>Space Battle illustrates the difference between the name of a game and the identity of a surviving board. The Oct. 15 advertisement gives a short defensive premise, the November exhibit lists it by name, and a surviving English-language sales flyer is cataloged under Hoei. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p><p>MAME's technical record adds a particularly important distinction. It has two Hoei Space Battle revisions grouped together, separately from the unrelated bootleg games with the same English title. The Hoei board is derived from Galaxian hardware, but has expanded graphics storage, a different memory map and a dedicated speech expansion. The researchers who documented the board identify two extra noise circuits, space for six graphics ROMs, more program storage and an altered working-memory configuration. The goal was not simply to put a new title on the original Galaxian board. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>The speech daughterboard uses an Intel 8039 microcontroller and an SP0250 speech device. It is unusual to find this level of sound provision in the surviving record of such an obscure game. The implementation is still marked as imperfectly emulated, so the surviving MAME version should not be presented as a faithful recording of every sound heard in a 1980 arcade. The technical record notes that the two dumped program sets differ internally, including checksums and some subroutine handling, but behave alike in gameplay. A test-code destination remains undumped. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>One overlapping EPROM is identified as originating from Super Space Stranger Mark II, a game whose main hardware differs. The code does not simply prove that Space Battle is another version of that old title; the MAME notes suggest the reused contents may have served as a crude protection measure. Both the programmer's exact intent and the full factory revision history remain unknown. What can be safely said is that this is a distinct game-board configuration, supported by period advertising and surviving hardware, not just a duplicate title string.</p><p>The basic objective was to defend a space fortress from hostile ships. The surviving technical input map inherits a left-right movement and firing arrangement from Galaxian, with operator switches for easy or difficult settings and separately adjustable coin inputs. The presence of these options is independently useful to someone restoring a cabinet. Exact tactics and scores beyond what the game itself or its original instructions establish are left open. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>These findings make the current count of Space Battle as a distinct Hoei family considerably better supported than it was by a title list alone. Galaxian-based hardware does not, without code or gameplay evidence of an earlier identical product, make this the same software as Galaxian.</p><h3 id="final-ranger">Final Ranger</h3><p>Final Ranger is documented in a contemporary Hoei show advertisement, a surviving dedicated sales flyer and the 1980 directory; the Japanese retrospective dates it to October. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/final-ranger-cabinet.jpg" alt="Final Ranger table-style cabinet, as preserved in the International Arcade Museum / KLOV record." width="530" height="460" loading="lazy"></button><figcaption>Final Ranger table-style cabinet, as preserved in the International Arcade Museum / KLOV record. <a class="src-tag" href="#source-24">[24]</a></figcaption></figure><p>Its presentation is a first-person space-combat game in which the player aims a reticle at enemy UFOs. The company promoted the cross-fire effect rather than ordinary side-to-side gun movement, and later preservation descriptions confirm reticle aiming. A surviving table cabinet photograph shows the left-hand directional control and a prominent circular firing control on the right, together with a compact black monitor surround. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p><p>The cabinet is valuable for another reason: it is outwardly a conventional compact Japanese table, even though the game uses a viewpoint quite different from the familiar invader screens. The furniture-like enclosure and the way the game plays are independent decisions. It is possible that the machine's distinctive controls or visual presentation helped it stand apart in a competitive location, but without operator earnings records that cannot be measured.</p><p>No primary document so far establishes the identities of its coders or an earlier game of which it was merely a retitled copy. Final Ranger remains a distinct documented Hoei commercial title with a relatively strong, though not absolute, basis for its place in the original-family count.</p><h3 id="future-flash">Future Flash</h3><p>Future Flash was shown in the same period and featured in the English advertisement as a dual-screen visual experience. According to Hoei’s description the layered display was intended to give a sense of depth to space combat. A surviving cabinet photograph and dedicated sales-flyer record establish a separately marketed physical product, but the exact optical construction of the original display is best established from surviving service evidence rather than from the advertising superlative. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/future-flash-cabinet.jpg" alt="Future Flash cabinet, with woodgrain shell and distinct front control arrangement. International Arcade Museum / KLOV." width="470" height="498" loading="lazy"></button><figcaption>Future Flash cabinet, with woodgrain shell and distinct front control arrangement. International Arcade Museum / KLOV. <a class="src-tag" href="#source-25">[25]</a></figcaption></figure><p>The game is closely linked to Laser Base, the title under which related material appeared in the export market with Amstar. Its game design belongs in the Missile Command orbit. The company could sell a variation on a commercially successful premise while giving it a conspicuously different cabinet or display experience. Neither the family classification nor the term “derivative” means the machine was devoid of engineering effort. It simply keeps a familiar software concept from being counted again as an independent new family without stronger evidence.</p><p>The table-style survivor, photographed from above, has its controls on the forward face and a large dark rectangular screen opening on top. This differs visibly from Final Ranger's layout, even though the two were promoted together. A complete side-by-side manual comparison would help establish which parts were shared and which were specific to each title.</p><h3 id="money-wars">Money Wars</h3><p>Money Wars is the most obscure of the four titles. The November 1980 manufacturer listing proves that it was a current Hoei product; the photograph and associated Japanese exhibition report characterize it as a money-transport game; the 1982 retrospective dates it to October 1980. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>This is a significant addition to the surviving description: we know the basic theme was carrying money, not simply that the title existed. It sets Money Wars apart from the three space-combat games beside it at the 18th show. What the short report does not tell us is the player's precise controls, the level progression, the scoring system or the appearance of its dedicated cabinet. No screenshot or independently identified board is known from the present archive.</p><p>A later Commodore home game with the same name is associated with HAL Laboratory. A coincident title is not evidence that HAL authored the 1980 arcade title, or that the home game was a port. The commercial arcade title is included at medium confidence as a distinct family because no earlier specific game has been established as its source. Its status remains open to an original instruction card, program dump or direct developer attribution. It is one of the highest-value future leads in the Hoei catalog.</p><p>The 1980 quartet is therefore not simply four names on a list. It combines a space-defense shooter with a surviving unusual hardware configuration, a reticle game, a visually distinctive Missile Command-related game and a money-carrying game whose physical form remains underdocumented. All four had contemporary commercial exposure, but their present-day survival is strikingly uneven.</p><h2 id="the-derivative-catalog-was-part-of-the-business-not-noise-to-delete">The derivative catalog was part of the business, not noise to delete</h2><p>It would be easy to write the history around the four +1 games and push everything else into a footnote. That would produce a cleaner story and a worse history.</p><p>Hoei’s derivative material shows how the company operated. The names and physical games are not lesser historical objects simply because they are not original software.</p><h3 id="space-bird">Space Bird</h3><p>Space Bird survives in preservation records with distinctive cabinet material and game instructions. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> Its gameplay and lineage tie it to the Space Firebird branch of the early shooter market. It remains in the full catalog but contributes +0 to the strict count.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/space-bird-cabinet.jpg" alt="A surviving Space Bird cocktail cabinet. International Arcade Museum / KLOV; provenance: Space Bird entry." width="563" height="502" loading="lazy"></button><figcaption>A surviving Space Bird cocktail cabinet. International Arcade Museum / KLOV; provenance: Space Bird entry. <a class="src-tag" href="#source-11">[11]</a></figcaption></figure><p>The English instruction card preserves unusually specific gameplay information. The player moves the ship with a lever, fires in volleys, and can use a separate warp button once per ship to dash upward while avoiding enemy fire. Clearing the attacking birds earns a screen bonus, and the card identifies different enemy classes and hit requirements. It lists the phoenix at four hits and 100 points, the falcon at two hits and 50, and the thrush at one hit and 30. The warp is consequently a limited defensive resource, not a button to spend casually as soon as a wave starts. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> The surviving cabinet material is valuable because it reminds us that a “derivative” was still a real commercial object. Someone manufactured or converted a cabinet, printed an instruction card, installed controls, sold the machine, and expected an operator to earn money with it. Historical significance and software originality are different measurements.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/space-bird-card.jpg" alt="Space Bird instruction card, with controls, firing and dash instructions and score values. International Arcade Museum / KLOV." width="1200" height="1600" loading="lazy"></button><figcaption>Space Bird instruction card, with controls, firing and dash instructions and score values. International Arcade Museum / KLOV. <a class="src-tag" href="#source-11">[11]</a></figcaption></figure><h3 id="galaxy-hoei-galaxy-and-fantastic-spacians">Galaxy, Hoei Galaxy and Fantastic Spacians</h3><p>The Galaxian branch is particularly useful because legal evidence survives.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/legal-1981.jpg" alt="USITC Investigation 337-TA-87, opinion p. 11: the finding concerning the Hoei Galaxy cabinet name and U.S. distributors." width="966" height="381" loading="lazy"></button><figcaption>USITC Investigation 337-TA-87, opinion p. 11: the finding concerning the Hoei Galaxy cabinet name and U.S. distributors. <a class="src-tag" href="#source-7">[7]</a></figcaption></figure><p>A U.S. International Trade Commission proceeding identifies <strong>Hoei Galaxy</strong> as a Hoei-manufactured product in the context of Galaxian-related infringement and distribution. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> In the actual Commission opinion on page 11, Hoei is identified as manufacturer and the U.S. distribution as involving Stan Rousso and Miyabi, doing business as Compu-Game. The cabinet bore Galaxy and the attract mode used Galaxians. The opinion found common-law trademark infringement because of the similarity to Midway’s licensed game. This is a direct, contemporaneous description of how the game was labeled, who made it and how it traveled. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><p>It also makes the classification straightforward: Hoei Galaxy and related Hoei Galaxian-family products belong in the derivative bucket. They document Hoei’s commercial reach and the legal environment of the period, but they do not create separate +1 families.</p><h3 id="mayday">Mayday</h3><p>Mayday is another case where technical evidence matters more than a title screen.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/mayday-cabinet.jpg" alt="Mayday upright with dedicated colorful artwork. International Arcade Museum / KLOV." width="304" height="595" loading="lazy"></button><figcaption>Mayday upright with dedicated colorful artwork. International Arcade Museum / KLOV. <a class="src-tag" href="#source-8">[8]</a></figcaption></figure><p>Museum of the Game’s preserved record identifies Mayday as a Hoei product and describes it as a copy of Defender, with a slightly altered Defender board set. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> Its control arrangement and some gameplay details differ, but the underlying relationship is too close to treat it as an independent original family.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/mayday-screen.jpg" alt="Mayday display and bezel photograph. International Arcade Museum / KLOV." width="322" height="249" loading="lazy"></button><figcaption>Mayday display and bezel photograph. International Arcade Museum / KLOV. <a class="src-tag" href="#source-8">[8]</a></figcaption></figure><p>So Mayday is <strong>strongly confirmed Hoei, strongly excluded from the strict original count</strong>.</p><p>That is a useful outcome. “Excluded” here does not mean “unimportant” or “dubious.” It means the historical relationship is clear enough that the count should not be inflated.</p><h3 id="stellar-ranger">Stellar Ranger</h3><p>Stellar Ranger, also rendered Steraranger in the game itself, is similarly resolved. Preservation evidence identifies it as a Moon Cresta clone. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/stellar-ranger.jpg" alt="Stellar Ranger upright cabinet, with its own marquee and control panel. International Arcade Museum / KLOV." width="926" height="1750" loading="lazy"></button><figcaption>Stellar Ranger upright cabinet, with its own marquee and control panel. International Arcade Museum / KLOV. <a class="src-tag" href="#source-9">[9]</a></figcaption></figure><p>It therefore remains a Hoei-associated 1981 product but scores +0.</p><h3 id="sea-invasion">Sea Invasion</h3><p>Sea Invasion is a Scramble-family derivative. Its exact year is less tidy. Modern preservation sources give conflicting dates—1981 in MAME-derived metadata and 1982 on the Museum of the Game page. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/sea-invasion-cp.jpg" alt="Sea Invasion control panel, table cabinet. International Arcade Museum / KLOV." width="640" height="480" loading="lazy"></button><figcaption>Sea Invasion control panel, table cabinet. International Arcade Museum / KLOV. <a class="src-tag" href="#source-10">[10]</a></figcaption></figure><p>This is a good example of why classification and dating should not be forced into the same confidence level. We can be highly confident about the derivative family while remaining only moderately confident about which year should be printed without qualification.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/sea-invasion-screen.jpg" alt="Sea Invasion illuminated score display inside a surviving cabinet. International Arcade Museum / KLOV." width="1280" height="960" loading="lazy"></button><figcaption>Sea Invasion illuminated score display inside a surviving cabinet. International Arcade Museum / KLOV. <a class="src-tag" href="#source-10">[10]</a></figcaption></figure><p>Sea Invasion is consequently dated <strong>1981/1982</strong> here. The preserved MAME definition identifies it as Scramble-related and notes unresolved protection and imperfect video/color support, so the photographed original cabinet is particularly important. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> Its visible score table shows progressively more valuable targets, while the separate control-panel photograph records the joystick and twin fire controls. Preservation of these details is useful even when running emulation remains incomplete.</p><h3 id="other-associated-games-and-packages">Other associated games and packages</h3><p>The broader catalog includes additional derivative, package and license-associated entries:</p><ul><li><strong>Gonbei</strong> belongs to the Yosaku-to-Gonpei/Donpei lineage rather than constituting a separate Hoei original.</li><li><strong>Super Cross</strong> is important to Hoei’s development history but is treated under the previously documented role split involving GM Shoji and does not add a strict original Hoei family.</li><li><strong>Marine Wars / Galaxy Wars</strong> is treated as one related derivative family, not two.</li><li><strong>Star Castle / Nucleus Cannon</strong> is treated as one family, not separate originals.</li><li><strong>Devil Circus / Balloon Circus</strong> belongs to the Exidy Circus lineage.</li><li><strong>Time Alien</strong> belongs to the Heiankyo Alien lineage.</li><li><strong>Super Twin</strong> is a package/composite rather than a new family.</li></ul><p>These are commercially meaningful associations; their exact authorship and relationships should remain distinct in the catalog.</p><h2 id="jump-bug-the-clearest-window-into-how-hoei-worked">Jump Bug: the clearest window into how Hoei worked</h2><p>If one game deserves to sit at the center of Hoei’s story, it is Jump Bug.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/1981-booth.jpg" alt="Hoei’s booth at the 19th Amusement Machine Show. The contemporary caption describes Jump Bug and its course. Game Machine, November 1, 1981, p. 11 (PDF spread 6)." width="559" height="660" loading="lazy"></button><figcaption>Hoei’s booth at the 19th Amusement Machine Show. The contemporary caption describes Jump Bug and its course. Game Machine, November 1, 1981, p. 11 (PDF spread 6). <a class="src-tag" href="#source-22">[22]</a></figcaption></figure><p>That is not because Jump Bug was necessarily Hoei’s biggest financial success. The available evidence does not support a confident sales ranking. It matters because the surviving documentation exposes the business relationship behind the game more clearly than most Hoei titles.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/licensing.jpg" alt="The December 15, 1981 announcement naming Sega and Rock-Ola as territorial Jump Bug manufacturers. Game Machine, no. 179, printed p. 30." width="342" height="651" loading="lazy"></button><figcaption>The December 15, 1981 announcement naming Sega and Rock-Ola as territorial Jump Bug manufacturers. Game Machine, no. 179, printed p. 30. <a class="src-tag" href="#source-2">[2]</a></figcaption></figure><p>The December 15, 1981 issue of <em>Game Machine</em> ran the headline <strong>“Hoei Grants ‘Jump Bug’ —Rock-Ola for U.S.A. and Sega for Other Areas—.”</strong> The report states that Hoei International granted Sega Enterprises and Rock-Ola Manufacturing rights for “its video game ‘Jump Bug.’” Sega received rights to manufacture and sell the game in areas outside the United States, while Rock-Ola received U.S. manufacturing rights. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p><p>The contemporary wording distinguishes Hoei’s ownership or control of the product from Sega and Rock-Ola’s manufacturing activity.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/jump-bug-manual.jpg" alt="Original Rock-Ola Jump Bug service manual, describing operator and cabinet information for its licensed version." width="1352" height="1750" loading="lazy"></button><figcaption>Original Rock-Ola Jump Bug service manual, describing operator and cabinet information for its licensed version. <a class="src-tag" href="#source-26">[26]</a></figcaption></figure><p>Later accounts identify <strong>Alpha Denshi</strong> as the development partner. The name appears alongside Hoei in the modern credit register; MobyGames lists planner Kawamura and programmer Eiji Fukatsu as retrospective, uncredited personnel attributions, not credits visible on the arcade machine. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> That makes Jump Bug an ideal example of why “developer” cannot always be represented by one company name.</p><p>A historically responsible credit is something like:</p><blockquote><strong>Hoei product / commissioned project; developed with Alpha Denshi; licensed for manufacture and sale to Sega and Rock-Ola.</strong></blockquote><p>That description preserves everybody’s role.</p><p>It also changes the way we interpret Hoei’s size. A small arcade company did not need a large internal programming department to put an original product into the international market. It needed access to development talent, hardware, capital, manufacturing relationships, and distribution.</p><p>Jump Bug demonstrates that Hoei could assemble that network.</p><h3 id="a-distinct-original-game-family">A distinct original game family</h3><p>Unlike the clear clone families, Jump Bug is not being collapsed into an earlier game. Its constantly bouncing vehicle, scrolling stages, shooting, collecting, varied terrain, and unusual movement structure form a recognizable design identity.</p><p>The title also spread internationally under licensed manufacture rather than merely showing up as an anonymous board copy. Rock-Ola’s North American version and Sega’s rights elsewhere are part of the documented business chain. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>Jump Bug is a <strong>high-confidence distinct Hoei product and original family</strong>, with the development credit shared rather than treated as in-house coding.</p><p>That is the distinction we want Arcade Side B to preserve. It is possible for Hoei to “own” a game commercially without being the company whose programmers wrote every byte.</p><h3 id="from-japanese-show-floor-to-american-cabinet">From Japanese show floor to American cabinet</h3><p>The November 1, 1981 show report is a contemporaneous glimpse of Jump Bug prior to the later licensing announcement. In its exhibition photograph Hoei’s booth sits between the Yu-Ei and Bally Japan displays. A visitor at the front is playing or examining a cabinet while several others are gathered nearby. The accompanying caption explains how the eight-direction lever moves an automobile through environments including rooftops, sea, mountains and space, collecting rewards before a final aerial contest. A poker-style table gaming product was also on display. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p><p>The American market was not simply an afterthought: the December notice says the machine was exhibited at the Japanese AM show and at AMOA. It predicts Sega's Japanese introduction for the beginning of December. The November Japanese trade-show appearance, the 1982 retrospective's October placement, the December sales introduction and the Rock-Ola distribution announcement are compatible when understood as different milestones rather than contradictory launch dates. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p><p>For the player, the immediate hook is the car's bouncing movement. It moves through scrolling terrain while shooting enemies, collecting money bags and earning rewards from cloud jumps. Its eight-way stick allows the player to influence position and jump trajectory; the single action button fires. The route changes from city to pyramids and ocean rather than presenting an endless repetition of one screen. The challenge is to judge where the bounces will take the car and avoid enemies without missing scoring opportunities. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><p>A practical tip is to look ahead to the next landing rather than stare at the car itself. The changing elevations create different routes and opportunities for bonuses. In an airborne game with a moving landscape, the next obstacle matters at least as much as the enemy directly in front. This is a gameplay observation, not a claim that an obscure contemporary strategy guide prescribed it.</p><p>The MAME board definitions provide independent technical detail. The preserved set is credited to Hoei under a Rock-Ola license and supports both upright and cocktail switch configurations with an eight-way stick and one button. The operator settings permit different lives, coinage and easy/hard selection. These are emulation mappings of surviving circuitry and program data; they should not override a factory service manual if one documents a different production revision. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>The Rock-Ola manual is an especially important physical document. Its illustrated cover carries Rock-Ola and Jump Bug branding. It exists as part of the U.S. company's own service and parts program, rather than merely a Hoei board offered to an American distributor. Its model designation in Rock-Ola's raster series, G-203, sits between Fantasy and Pioneer Balloon. This physical product sequence shows how very different Japanese game designs entered a common American sales and service ecosystem. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p><p>Other versions complicate the survival record. The MAME source lists several unlicensed board versions, including examples associated with Spanish cabinet operators and a Cirsa-branded Galaxian board with a Novatronic expansion. Some have incomplete or missing sound or graphics dumps. These demonstrate a game's later international circulation, but a bootleg board's markings do not automatically transfer legal or original development responsibility to its associated company. The commercial split documented by Hoei in 1981 remains the strongest source for the authorized territorial relationship. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>The continuing appeal of the game outlasted the company name. Later release records list a 1982 Arcadia 2001 home conversion with Coreland/Alpha Denshi involvement and a 1996 PC-98 release. The arcade product is still the subject here; the home entries are useful afterlife evidence, not additional original arcade families. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><h2 id="hoei-and-outside-talent">Hoei and outside talent</h2><p>Hoei’s broader history makes more sense if we stop imagining early arcade companies as modern self-contained game studios.</p><p>The evidence points toward a networked production model. Companies could supply cabinets, finance projects, contract programmers, adapt boards, obtain licenses, grant manufacturing rights, or distribute a title without performing every stage themselves.</p><p>Jump Bug is the strongest documented example because Alpha Denshi’s role is identifiable. But it should be used as an example, not as permission to invent outsourced developers for every other Hoei release.</p><p>The distinction is especially important for Money Wars and Final Ranger. Both are period-confirmed Hoei products. Neither currently has a developer-personnel trail strong enough to assign named programmers or an outside studio with confidence.</p><p>The temptation to fill empty credit fields is one of the biggest hazards in arcade history research. Modern databases encourage complete rows: developer, publisher, release date, genre. Real historical evidence is often incomplete.</p><p>A blank field with a reason is better than a neat but fictional credit.</p><p>The roles can be summarized as follows:</p><ul><li>“Hoei product” does not automatically mean “coded in-house.”</li><li>“Licensed by Hoei” does not automatically mean “created by Hoei.”</li><li>“Distributed by Sega” does not automatically mean “developed by Sega.”</li><li>“Manufactured by Rock-Ola” does not erase Hoei’s ownership role.</li><li>A later home conversion sharing a title does not automatically prove arcade authorship.</li></ul><p>This distributed production model was a normal part of the golden-era amusement trade.</p><h2 id="international-reach-without-international-fame">International reach without international fame</h2><p>Hoei was never a household arcade brand in the way Sega, Namco, Atari, Williams, Taito, or Nintendo became. Yet its products crossed borders.</p><p>Jump Bug is the strongest documented example. Hoei granted Sega manufacturing and sales rights outside the United States and Rock-Ola U.S. manufacturing rights. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p><p>Future Flash’s relationship with Laser Base illustrates another route: a product or design could enter another market under a different commercial identity.</p><p>Hoei Galaxy’s presence in U.S. legal proceedings demonstrates that Hoei-built or Hoei-associated material reached the American market through the contentious clone economy as well. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><p>This is worth emphasizing because arcade history is often written from cabinet marquees visible in one country. A company can disappear from public memory if its products are sold under licensee names, converted into generic cabinets, or remembered by the distributor rather than the originating firm.</p><p>Hoei’s obscurity is therefore partly structural. Its name was not always the name the player saw.</p><h2 id="the-legal-shadow-of-the-clone-era">The legal shadow of the clone era</h2><p>The late-1970s and early-1980s arcade market was full of games that would now be described as clones, unauthorized derivatives, licensed adaptations, or conversions. The distinctions were not always obvious to operators, and they are not always obvious in surviving records.</p><p>Hoei’s legal footprint provides an unusual reminder that these were not merely aesthetic similarities noticed by modern fans.</p><p>The U.S. International Trade Commission’s Galaxian-related proceeding brings Hoei-manufactured material into a formal legal record. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> That evidence gives the Galaxy branch a level of confidence that many obscure clone identifications lack.</p><p>Mayday’s Defender relationship survives through technical preservation evidence rather than the same kind of legal documentation, but the result is similar for catalog purposes: the game belongs in Hoei’s commercial history and outside its strict original-family count. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>The legal record needs to be read in the context of its own specific findings. Copyright and game-law doctrine were evolving, international enforcement varied, and licensing arrangements could be invisible in surviving cabinet art. Some products clearly were licensed; others were challenged; some relationships remain unknown.</p><p>The historically useful conclusion is narrower: Hoei operated in a market where copying and adaptation were central business realities, and those realities shaped its catalog.</p><p>That also makes the later Jump Bug arrangement especially notable. There, the surviving record shows Hoei acting not as a shadowy copier but as the company granting manufacturing rights to established firms. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p><p>The contrast is part of Hoei’s development as a business.</p><p>In the Commission’s factual background, Namco's game is identified as the original creation and Midway as the license holder. The investigated imports were both finished audiovisual machines and kits. The Commission dealt with several respondents and several different legal theories. That matters because the finding of trademark infringement in the Hoei example is more specific than saying that all products imported from Japan were unlawful. It also distinguishes the cabinet label from the game’s attract-screen wording. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><p>The opinion's published pages allow us to identify the names on both sides of the commercial chain without bootleg-shop folklore. In particular, the record of the Hoei Galaxy machine is far stronger than a recollection that a cabinet might have been imported from the company. It is evidence of actual manufacture and distribution in the U.S. market. The decision's trademark, designation-of-origin and copyright findings concern defined parties and products; they are not a judgment on every game in the Hoei catalog.</p><p>The published record also preserves the litigation chronology. The administrative law judge recommended findings against Hoei and a number of other respondents; the Commission held a public hearing on March 16, 1981, sought further legal briefing in May, and received fifteen amicus briefs on the copyright issue. Among the industry and technology interests represented in the latter were Sega/Gremlin, Williams, Atari, IBM and Intel. In June the Commission determined that an exclusion order was appropriate for the designated imports and chose a 54 percent bond on the import value during Presidential review. These were specific findings under the U.S. import statute, not a blanket worldwide prohibition on games resembling Galaxian. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><p>There is an essential evidentiary caveat on printed page 14. The Commission stated that none of the named respondents had presented evidence in the administrative fact-finding phase: its conclusions on copyright ownership rested on the record supplied by the complainant and investigative attorney. It expressly declined to speculate about the outcome of a fully contested proceeding. The resulting opinion remains a valuable original record of the identified machine and distributors, but the distinction between an adjudicated finding and independent documentary corroboration should not disappear when summarizing it. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><p>The copyright discussion also distinguishes the material displayed while a player is actually playing from the audiovisual attract sequence displayed while a game is waiting for a credit. Midway held separate registrations for the two modes. This helps explain why the appearance of a single title and the screen behavior of a cabinet mattered separately to the investigators. For collectors examining surviving machines, attract-screen images, program data, side artwork, and manufacturer markings are therefore complementary types of evidence rather than interchangeable proofs of an original design. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><p>This is why the transition from Galaxy to Jump Bug is so interesting. One title appears in a U.S. infringement decision, while the other appears in a contemporary announcement in which Hoei granted manufacturing rights to two established firms. The legal and authorized distribution trails are measurable aspects of the company's business, not opposing caricatures of its character.</p><h2 id="from-hoei-to-coreland-technology">From Hoei to Coreland Technology</h2><p>The Hoei story does not end with a bankruptcy or disappearance.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/rename.jpg" alt="Contemporary notice of the April 20 name change to Coreland Technology. Game Machine, July 1, 1982, printed p. 26." width="426" height="332" loading="lazy"></button><figcaption>Contemporary notice of the April 20 name change to Coreland Technology. Game Machine, July 1, 1982, printed p. 26. <a class="src-tag" href="#source-3">[3]</a></figcaption></figure><p>On July 1, 1982, <em>Game Machine</em> reported: <strong>“Hoei Corp Renamed to ‘Coreland Technology’.”</strong> The notice says that, as of April 20, Hoei Corporation of Tokyo changed its name to Coreland Technology Incorporation. It gives the address as 6-2-18 Honcho, Tanashi, Tokyo 188 and explicitly says the address was unchanged. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p><p>That is contemporary evidence for continuity.</p><p>Later corporate-history chronologies record the rename in <strong>June 1982</strong>. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> The difference may reflect legal registration, reporting, or the way later company histories grouped corporate events. Without the underlying Japanese registry filing, the best historical treatment is to keep both dates visible:</p><ul><li><strong>April 20, 1982:</strong> contemporary trade report says the change was effective.</li><li><strong>June 1982:</strong> later company-history chronology records the rename.</li></ul><p>The 1982 event was a corporate rename, not closure.</p><p>The company continued under the Coreland Technology name. That successor would become more visible through contract work and later corporate changes, eventually becoming part of the lineage that led to Banpresto.</p><p>The subsequent Coreland years form their own chapter in arcade history. The important point is continuity: the people, business relationships, and corporate shell did not vanish when the Hoei name disappeared.</p><p>The 1982 <em>Game Machine</em> retrospective reinforces that connection by treating Hoei and Coreland in one manufacturer chronology and carrying the list forward into Coreland-era products such as Oushou and Pengo. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>That retrospective is valuable because it was published close to the transition. It is not a distant twenty-first-century reconstruction trying to infer whether two similarly named companies were related. The trade press itself understood Coreland as the renamed Hoei.</p><h2 id="what-hoei-became">What Hoei became</h2><p>Hoei’s historical importance becomes easier to see in hindsight because the company did not simply disappear.</p><p>The 1982 change to Coreland Technology created a bridge into a better-known phase of Japanese game development. The period retrospective itself links the Hoei and Coreland chronologies and carries the company forward into post-rename releases. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>Later corporate history continues that line into Banpresto. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p><p>The later Banpresto years represent a different phase in the corporate lineage.</p><p>The useful conclusion is that Hoei’s five-year nameplate covered a formative stage. The company learned the amusement business in the clone-heavy late 1970s, marketed products of its own, participated in international licensing, commissioned outside development, and then continued under a new corporate identity.</p><p>Jump Bug sits almost perfectly at the hinge. It is recognizable as a distinctive game, internationally licensed, and made through a company-to-company development relationship. That is a much more mature business arrangement than simply turning out another Space Invaders variation.</p><h2 id="complete-catalog-and-the-limits-of-the-count">Complete catalog and the limits of the count</h2><p>The following register combines entries from the 1982 chronological retrospective, period trade advertisements and preserved cabinet or software records. The dates are product milestones, not necessarily exact shipping dates. Licensed products, variants, and uncertain attributions are retained as part of the business history rather than added to the four distinct game families. The contemporary retrospective explicitly calls Vanish an upright block game, Super Breaker and Mi-Com Block 4 table block games, and Space Stranger an upright invader game. It places Jump Bug in October 1981 and the Coreland titles Oshou and Pengo in August and October 1982. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/hoei/chronology.jpg" alt="The 1982 trade chronology for Coreland/Hoei: dates, names and licensed/table-game descriptions. Game Machine, November 29, 1982, printed p. 21." width="309" height="896" loading="lazy"></button><figcaption>The 1982 trade chronology for Coreland/Hoei: dates, names and licensed/table-game descriptions. Game Machine, November 29, 1982, printed p. 21. <a class="src-tag" href="#source-4">[4]</a></figcaption></figure><p>Marine Wars illustrates one limitation of that valuable table: it has a year but no legible month, and its place in the sequence is not a license to invent an exact date. A later first-hand preservation account describes a surviving Marine Wars board in connection with the invader-derived games of the time. <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a> The printed reference also dates Super Twin only to 1979 without a visible month; the game package included Sega's licensed Head On and Super Space Stranger. The earlier detailed chronology's approximate months remain possible, but the table below distinguishes what the contemporary retrospective actually prints.</p><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Title / family</th><th scope="col">Date</th><th scope="col">Classification</th><th scope="col">Evidence and relationship</th></tr></thead><tbody><tr><td>Vanish</td><td>Nov 1977</td><td>Block game / derivative</td><td>Contemporary chronology identifies an upright block game. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></td></tr><tr><td>Super Breaker</td><td>Mar 1978</td><td>Breakout-related</td><td>Contemporary chronology identifies table version. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></td></tr><tr><td>Mi-Com Block 4</td><td>Sep 1978</td><td>Block-game derivative</td><td>Table game, no separate original-family evidence. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></td></tr><tr><td>Space Stranger</td><td>Nov 1978</td><td>Invader-family derivative</td><td>Upright recorded in chronology; 1979 distributor advertisement and company listing. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Marine Wars / Galaxy Wars-related</td><td>1978; month uncertain</td><td>Related derivative</td><td>Marine Wars is listed as a table title; later survivor account supports identification, exact relationship should remain qualified. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></td></tr><tr><td>Super Space Stranger</td><td>Mar 1979</td><td>Invader-family variant</td><td>Penalty game; contemporary table and upright pricing and ad documented. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></td></tr><tr><td>Super Space Stranger Mark II</td><td>1979; month uncertain</td><td>Invader-family variant</td><td>Retrospective records table format. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></td></tr><tr><td>Super Twin</td><td>1979; month uncertain</td><td>Combination package</td><td>Sega-licensed Head On and Super Space Stranger combined in a table. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></td></tr><tr><td>Super Meteor / Meteo</td><td>Oct 1979</td><td>Asteroids-related derivative</td><td>December company ad; still listed in Nov 1980. Exact contract not recovered. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Space Battle</td><td>Oct 1980</td><td>Distinct family (+1)</td><td>Trade-show announcement and unique surviving Hoei board configuration. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></td></tr><tr><td>Final Ranger</td><td>Oct 1980</td><td>Distinct family (+1)</td><td>Reticle shooter; period company flyer, cabinet and listing; developers unknown. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Future Flash / Laser Base</td><td>Oct 1980</td><td>Missile Command-related family</td><td>Dual-screen design advertised; separate cabinet, flyer and export relation. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Money Wars</td><td>Oct 1980</td><td>Distinct family (+1, medium confidence)</td><td>Trade-show report describes money transport; exact gameplay and developer unresolved. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></td></tr><tr><td>Space Bird</td><td>1980</td><td>Space Firebird-related</td><td>Surviving table and instruction card. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></td></tr><tr><td>Galaxy / Hoei Galaxy / Fantastic Spacians</td><td>1979–81</td><td>Galaxian-related</td><td>USITC names Hoei as manufacturer; MAME has separate hack identification for Fantastic Spacians. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></td></tr><tr><td>Devil Circus / Balloon Circus</td><td>c. 1980–81</td><td>Circus relation; association qualified</td><td>Earlier catalog places these in the Exidy Circus lineage; specific factory records remain a target.</td></tr><tr><td>Time Alien</td><td>c. 1980–81</td><td>Heiankyo Alien-related; association qualified</td><td>Earlier research associates this with the Heiankyo Alien lineage; original sales/production documentation remains a target.</td></tr><tr><td>Gonbei</td><td>c. 1980–81</td><td>Yosaku-related; qualified</td><td>Earlier catalog links the redrawn Yosaku–Gonpei/Donpei lineage; not a separate confirmed original.</td></tr><tr><td>Super Cross</td><td>Sep 1981</td><td>Development-origin / externally marketed</td><td>Earlier catalog distinguishes Hoei development-origin evidence and GM Shoji commercial involvement; role distinction retained pending additional primary evidence.</td></tr><tr><td>Jump Bug</td><td>Oct–Dec 1981</td><td>Distinct family (+1)</td><td>Hoei product, Alpha Denshi development partner; Sega and Rock-Ola licenses. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></td></tr><tr><td>Mayday!!</td><td>1981</td><td>Defender-related</td><td>Distinct cabinet and graphics; altered Defender board lineage. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></td></tr><tr><td>Stellar Ranger / Steraranger</td><td>1981</td><td>Moon Cresta-related</td><td>Cabinet and preservation record indicate related game. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></td></tr><tr><td>Sea Invasion</td><td>1981 or 1982</td><td>Scramble-related</td><td>Cabinet photos; technical source dates 1981, collector record 1982. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></td></tr><tr><td>Star Castle / Nucleus Cannon</td><td>c. 1981</td><td>Related derivative; association qualified</td><td>Prior catalog retains related names as a single family; stronger Hoei-specific primary proof remains sought.</td></tr><tr><td>Sting 39</td><td>c. 1981</td><td>Medal/amusement; qualified</td><td>Previously recorded amusement product, not included as an original video-game family.</td></tr><tr><td>Compu-Poker</td><td>Nov 1981</td><td>Table gaming device</td><td>Chronology explicitly describes a table gaming device; show photo provides context. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></td></tr><tr><td>Fort Cosmos</td><td>Unknown</td><td>Unresolved lead</td><td>No sufficiently strong Hoei-specific primary attribution; excluded.</td></tr><tr><td>Super Train</td><td>Unknown</td><td>Unresolved lead</td><td>A manual/title lead remains insufficient to establish Hoei's role; excluded.</td></tr></tbody></table></div><h2 id="cabinets-conversions-and-why-surviving-hardware-matters">Cabinets, conversions, and why surviving hardware matters</h2><p>A surprising amount of Hoei’s personality survives in cabinets rather than documents.</p><p>The known Final Ranger and Future Flash cabinets are compact, woodgrain-heavy machines that look very different from the large illustrated American uprights that dominate popular arcade nostalgia. Sea Invasion survives with instruction material and control-panel photography. Space Bird survives in a cocktail-style cabinet. Jump Bug’s Rock-Ola presentation makes the international licensing chain physically visible.</p><p>These objects matter because arcade software never existed in a vacuum.</p><p>Operators bought machines, boards, conversion kits, and revenue possibilities. A title could succeed as a board without preserving an iconic dedicated cabinet. A game could cross a national border and acquire a new cabinet, marquee, manufacturer plate, or distributor identity while retaining essentially the same software.</p><p>That physical instability is one reason obscure companies disappear from history. A console cartridge keeps its publisher label attached to the object. An arcade board can spend forty years in three different cabinets.</p><p>Hoei’s catalog also comes from an era when cocktail and table cabinets were especially important in Japan. Period manufacturer material routinely presented games in forms that do not match the later American mental image of the arcade upright.</p><p>Cabinet photographs are consequently evidence in their own right, especially when a dated factory description identifies the controls or form.</p><p>The contrast between these original factory ads, photographed booths, surviving instruction cards, full cabinets and CRT screens helps reconstruct the variety of machines the operator could actually buy.</p><h2 id="final-interpretation">Final interpretation</h2><p>Hoei Sangyo need not be romanticized into a lost auteur studio, nor dismissed as a company that simply copied other people’s games. The record makes both descriptions too simple. Its first surviving products arose directly from the block-game and invader boom. Period advertisements show its own visual identity and its interest in responsive engineering. A product review establishes a scoring twist and actual cabinet prices. Its 1980 show reports and export advertisement document four specific machines alongside an international sales arm, not just an anonymous manufacturer name. The following year Hoei's best-known original game became the subject of a precise territorial licensing agreement.</p><p>The four distinct game families presently supportable—Space Battle, Final Ranger, Money Wars and Jump Bug—are the conservative original-family count, while the larger commercial register includes derivatives, packages, medal products and uncertain associations. The most revealing addition of the new technical evidence concerns Space Battle's distinct program sets and unusual speech hardware. Money Wars remains the weakly preserved but period-confirmed title. None of those qualifications diminishes the historical importance of the company.</p><p>The name change in 1982 did not erase Hoei. It marked the continuity of a business that survived the frantic early years of commercial video games and went forward as Coreland Technology. The trail leading into Banpresto belongs to the next chapter, but its foundations were already evident in these small, woodgrain cabinets, engineering experiments and licensing arrangements.</p><p>Open questions include the exact incorporation day, complete factory cabinet and sales records, developer names for Money Wars and Final Ranger, whether surviving boards carry the firm's original monogram, and the exact licensing documentation for Super Meteor and other derivatives. The two titles Fort Cosmos and Super Train remain leads rather than established products. A dated cabinet plate or period price sheet could still materially change the picture. A title can be missing for decades without being lost forever.</p><h2 id="sources">Sources and archival references</h2><p id="source-1"><strong>1. Game Machine No. 153 (1 Nov 1980), Japanese Video Games Manufacturers directory; photographed Hoei booth and four new games, printed p. 20</strong> <a href="https://onitama.tv/gamemachine/pdf/19801101p.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-2"><strong>2. Game Machine No. 179 (15 Dec 1981), “Hoei Grants ‘Jump Bug’”</strong> <a href="https://onitama.tv/gamemachine/pdf/19811215p.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-3"><strong>3. Game Machine (1 Jul 1982), “Hoei Corp Renamed to ‘Coreland Technology’”</strong> <a href="https://onitama.tv/gamemachine/pdf/19820701p.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-4"><strong>4. Game Machine (29 Nov 1982), ten-year Japanese video-game manufacturer retrospective</strong> <a href="https://onitama.tv/gamemachine/pdf/19821129p.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-5"><strong>5. Directory of Amusement Machines 1978, company listing</strong> <a href="https://elibrary.arcade-museum.com/magazines/j-dam/Directory-Amusement-Machines--1978/Directory-Amusement-Machines--1978-143.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-6"><strong>6. Banpresto company-history chronology as preserved by MobyGames</strong> <a href="https://www.mobygames.com/company/2029/banpresto-co-ltd/history/" target="_blank" rel="noopener">View source</a></p><p id="source-7"><strong>7. U.S. International Trade Commission Publication 1160 / Investigation 337-TA-87</strong> <a href="https://www.usitc.gov/publications/337/pub1160.pdf#page=21" target="_blank" rel="noopener">View source</a></p><p id="source-8"><strong>8. Museum of the Game — Mayday!!</strong> <a href="https://www.arcade-museum.com/Videogame/mayday" target="_blank" rel="noopener">View source</a></p><p id="source-9"><strong>9. Museum of the Game — Stellar Ranger</strong> <a href="https://www.arcade-museum.com/Videogame/stellar-ranger" target="_blank" rel="noopener">View source</a></p><p id="source-10"><strong>10. Museum of the Game — Sea Invasion</strong> <a href="https://www.arcade-museum.com/Videogame/sea-invasion" target="_blank" rel="noopener">View source</a></p><p id="source-11"><strong>11. Museum of the Game — Space Bird</strong> <a href="https://www.arcade-museum.com/Videogame/space-bird" target="_blank" rel="noopener">View source</a></p><p id="source-12"><strong>12. Museum of the Game — Jump Bug</strong> <a href="https://www.arcade-museum.com/Videogame/jump-bug" target="_blank" rel="noopener">View source</a></p><p id="source-13"><strong>13. The Arcade Flyer Archive — Final Ranger</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2202" target="_blank" rel="noopener">View source</a></p><p id="source-14"><strong>14. The Arcade Flyer Archive — Future Flash</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2203" target="_blank" rel="noopener">View source</a></p><p id="source-15"><strong>15. Museum of the Game — Acceptable Use Policies</strong> <a href="https://www.arcade-museum.com/acceptable-use-copyright-trademarks" target="_blank" rel="noopener">View source</a></p><p id="source-16"><strong>16. MobyGames — Final Ranger</strong> <a href="https://www.mobygames.com/game/233963/final-ranger/" target="_blank" rel="noopener">View source</a></p><p id="source-17"><strong>17. Game Machine no. 126, September 1, 1979, pp. 4–5: Hoei Space Stranger and corporate advertisements</strong> <a href="https://onitama.tv/gamemachine/pdf/19790901p.pdf#page=3" target="_blank" rel="noopener">View source</a></p><p id="source-18"><strong>18. Game Machine no. 115, March 15, 1979, printed p. 12: Super Space Stranger announcement and pricing</strong> <a href="https://onitama.tv/gamemachine/pdf/19790315p.pdf#page=7" target="_blank" rel="noopener">View source</a></p><p id="source-19"><strong>19. Game Machine no. 115, March 15, 1979, pp. 16–17: Esco Trading advertisement</strong> <a href="https://onitama.tv/gamemachine/pdf/19790315p.pdf#page=9" target="_blank" rel="noopener">View source</a></p><p id="source-20"><strong>20. Game Machine no. 133, December 15, 1979, printed p. 22: Hoei Super Meteor advertisement</strong> <a href="https://onitama.tv/gamemachine/pdf/19791215p.pdf#page=12" target="_blank" rel="noopener">View source</a></p><p id="source-21"><strong>21. Game Machine, October 15, 1980, PDF spread 10: Hoei International / manufacturing advertisement</strong> <a href="https://onitama.tv/gamemachine/pdf/19801015p.pdf#page=10" target="_blank" rel="noopener">View source</a></p><p id="source-22"><strong>22. Game Machine no. 176, November 1, 1981, PDF spread 6: 19th Amusement Machine Show and Jump Bug report</strong> <a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf#page=6" target="_blank" rel="noopener">View source</a></p><p id="source-23"><strong>23. MAME source: galaxian.cpp; Space Battle, Jump Bug, Sea Invasion and Fantastic Spacians machine definitions, input maps and hardware</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/galaxian.cpp" target="_blank" rel="noopener">View source</a></p><p id="source-24"><strong>24. Museum of the Game: Final Ranger, cabinet photograph</strong> <a href="https://www.arcade-museum.com/Videogame/final-ranger" target="_blank" rel="noopener">View source</a></p><p id="source-25"><strong>25. Museum of the Game: Future Flash, cabinet photograph</strong> <a href="https://www.arcade-museum.com/Videogame/future-flash" target="_blank" rel="noopener">View source</a></p><p id="source-26"><strong>26. Rock-Ola Jump Bug service manual and parts catalog</strong> <a href="https://www.arcade-museum.com/manuals-videogames/J/Jump-Bug-Manual.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-27"><strong>27. MobyGames: Jump Bug credits, game description and releases</strong> <a href="https://www.mobygames.com/game/80869/jump-bug/" target="_blank" rel="noopener">View source</a></p><p id="source-28"><strong>28. The Arcade Flyer Archive: Hoei Space Battle, 1980 sales flyer</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2204" target="_blank" rel="noopener">View source</a></p><p id="source-29"><strong>29. The Arcade Flyer Archive: Hoei Talk of the Town, Game of the Century, 1981 multi-product advertisement</strong> <a href="https://flyers.arcade-museum.com/videogames/show/4404" target="_blank" rel="noopener">View source</a></p><p id="source-30"><strong>30. Onitama / Onion Software: first-hand preservation account of Space Intruder and Marine Wars and historical context</strong> <a href="https://www.onionsoft.net/wp/archives/2042" target="_blank" rel="noopener">View source</a></p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Hoei Sangyo · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
