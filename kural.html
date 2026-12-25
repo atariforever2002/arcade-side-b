@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Kural / Craul Denshi | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The Saitama board manufacturer behind Crush Roller, the complex credits of Flower, and the regional arcades that followed.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/kural.html">
+<meta property="og:title" content="Kural / Craul Denshi | Arcade Side B">
+<meta property="og:description" content="The Saitama board manufacturer behind Crush Roller, the complex credits of Flower, and the regional arcades that followed.">
+<meta property="og:url" content="https://arcadesideb.com/kural.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kural / Craul Denshi",
+  "description": "The Saitama board manufacturer behind Crush Roller, the complex credits of Flower, and the regional arcades that followed.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://arcadesideb.com/kural.html"
+  },
+  "isPartOf": {
+    "@id": "https://arcadesideb.com/#website"
+  },
+  "image": [
+    "https://arcadesideb.com/assets/kural/exidy-flyer.jpg"
+  ],
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25"
+}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Kural / Craul Denshi</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Kural / Craul Denshi</h1>
+<p class="deck">The Saitama board manufacturer behind Crush Roller, the complex credits of Flower, and the regional arcades that followed.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#the-company-behind-the-credit-line">The company behind the credit line</a><a href="#before-the-arcade-boards-an-origin-remembered-later">Before the arcade boards: an origin remembered later</a><a href="#crush-roller-a-role-split-with-an-international-reach">Crush Roller: a role split with an international reach</a><a href="#a-japanese-board-sale-not-just-a-cabinet">A Japanese board sale, not just a cabinet</a><a href="#playing-crush-roller">Playing Crush Roller</a><a href="#a-network-of-licensees">A network of licensees</a><a href="#cabinet-dimensions-and-the-irish-upright">Cabinet dimensions and the Irish upright</a><a href="#how-the-roles-fit-together">How the roles fit together</a><a href="#associated-products-and-regional-credits">Associated products and regional credits</a><a href="#what-the-broader-titles-add-and-what-they-do-not">What the broader titles add—and what they do not</a><a href="#reading-the-surviving-dora-chan-and-korosuke-software">Reading the surviving Dora-chan and Korosuke software</a><a href="#two-early-leads-that-remain-outside-the-roster">Two early leads that remain outside the roster</a><a href="#talbot-a-relationship-in-transition">Talbot: a relationship in transition</a><a href="#flower-and-the-problem-of-who-made-it">Flower and the problem of “who made it?”</a><a href="#flower-as-an-arcade-game">Flower as an arcade game</a><a href="#the-board-the-labels-and-the-copyright-screen">The board, the labels and the copyright screen</a><a href="#a-company-still-making-boards-in-1993">A company still making boards in 1993</a><a href="#from-boards-to-arcades">From boards to arcades</a><a href="#what-survives-of-the-arcades">What survives of the arcades</a><a href="#one-company-name-two-daytona-addresses">One company name, two Daytona addresses</a><a href="#the-ariga-connection">The Ariga connection</a><a href="#a-modern-company-and-a-chain-still-to-prove">A modern company, and a chain still to prove</a><a href="#what-the-record-lets-us-say">What the record lets us say</a><a href="#arcade-output-and-associated-products">Arcade output and associated products</a><a href="#sources">Sources and archival references</a></nav><div class="sidebar-note">Two direct product relationships; four strongly associated titles, plus licensed manufacture and other contextual leads.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Kural / Craul Denshi company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Kural Electronics Ltd. / 有限会社クラール電子</div><div class="wordmark">Kural<span>Saitama, Japan</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">1981 (verified activity)</span><span class="snapshot-note">Asaka, Saitama. Original November 1981 trade report names Iwao Ariga.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">1993–2001 (documented later activity)</span><span class="snapshot-note">Licensed board production in 1993; later records associate the firm with regional game centers.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">2 direct / 4 associated</span><span class="snapshot-note">Crush Roller and Flower; Dora-chan and Korosuke Roller broaden the product record.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Board manufacture, licensing and arcade operations</span><span class="snapshot-note">The exact origin date and legal chain into the modern Niiza corporation remain unresolved.</span></div></div></section><div class="public-note">The catalog distinguishes documented roles from broader associations. Four named titles do not equate to four proven original in-house designs. No standalone authentic Kural logo has yet been identified.</div><h2 id="the-company-behind-the-credit-line">The company behind the credit line</h2><p>The familiar way to tell early arcade history is to follow the title: a game is designed, a board is built, and a company name appears on a flyer or cabinet. Kural / Craul Denshi makes that tidy sequence less useful. Its most important role may not have been inventing a long list of games under its own banner. The evidence instead points to a business operating in the spaces between engineering, manufacturing, licensing, distribution, and arcade operation.</p><p>That distinction matters. When <em>Crush Roller</em> is casually described as a Kural game, the phrase can imply that Kural designed and programmed it. A contemporary Japanese trade report draws a clearer line: Alpha Denshi developed the game; Kural manufactured it. The same report then follows the product through a web of commercial relationships extending well beyond Japan. Kural’s story is not diminished by that division of labor. It becomes more interesting. The company helped turn another firm’s design into hardware that could be produced, licensed, and sold across several markets. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>Kural is therefore an Arcade Side B company in a precise sense. It appears most clearly when we look beside the marquee: at who made the boards, who arranged the commercial route, who held or licensed rights, and who later operated the rooms where people played. Those roles are often treated as supporting details. Here, they are the story.</p><h2 id="before-the-arcade-boards-an-origin-remembered-later">Before the arcade boards: an origin remembered later</h2><p>The earliest company story currently available comes from a retrospective interview with Takashi Hatono, a game creator who worked at Alpha Denshi from 1986 to 2001. Hatono recalled that Kural had been a subcontractor to Nissan Denshi. In his account, Nissan Denshi’s business failure cut off that work, and arcade games offered Kural another line of business. He also said Alpha president Kazuo Arai had been a Nissan Denshi employee, and that Kural approached Arai about going independent. Hatono was explicit that he did not know the details of how that approach happened. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p><p>There is independent support for one part of that recollection. U.S. patent records from the 1970s list Kazuo Arai as an inventor on work assigned to Nissan Denshi. That does not establish every step of Alpha Denshi’s founding story, but it supports the connection between Arai and the electronics company. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p><p>The timing of Nissan Denshi’s alleged failure remains less clear. A U.S. regulatory equipment-authorization record still carries the Nissan Denshi name in 1983. That record does not settle the company’s legal or economic condition in Japan, and it cannot disprove a failure in one business line. It does mean the retrospective phrase “went bankrupt” should not be turned into a precise corporate-death date or used to claim that Nissan Denshi had legally disappeared before Kural’s arcade activity began. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>The careful version is also the useful one: Hatono’s account offers a plausible origin for Kural’s move into game-board work, while the exact date, the nature of Nissan Denshi’s failure, and the legal sequence between the companies remain open. This is a remembered business history, not yet a documented corporate chronology.</p><h2 id="crush-roller-a-role-split-with-an-international-reach">Crush Roller: a role split with an international reach</h2><p>By 1981, Kural’s arcade activity is documented contemporaneously. The November 1 issue of <em>Game Machine</em> reported on the commercial arrangement for <em>Crush Roller</em>. It identified Alpha Denshi as the developer and Kural as the manufacturer, then described Japanese and overseas routes for the game. The Japanese commercial relationship ran through Esco Trading. Overseas, the article named Williams for North and South America, where the game appeared as <em>Make Trax</em>; Exidy for the United Kingdom and Ireland; Salmon S.A. France for France; and AVG in West Germany through Forte Electronics, where the title was <em>Pac and Paint</em>. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>This makes Kural more than a name attached to a board. It puts the company inside a licensing and manufacturing network that adapted one product to different territories and commercial partners. The arrangement also cautions against treating every regional title as a separate Kural game. <em>Make Trax</em> and <em>Pac and Paint</em> belong to the international history of <em>Crush Roller</em>, not to a larger count of distinct Kural-originated designs.</p><p>The original Japanese announcement in the same issue gives us the president's name unambiguously: 有賀巌, Iwao Ariga. A fresh examination of the scan at higher resolution makes the line readable. The February 1982 industry directory provides a complementary anchor: KURAL LTD. at 2-15-19 Hizaore, Asaka-shi, Saitama Prefecture; telephone (0484) 64-7222; president “I. Ariga”; and <em>Crush Roller</em> listed as its product. These independent contemporary records place the same man at the company during the production of its best documented game. The printed directory ends in 7222, not the 7722 encountered in some modern transcriptions. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p><p>The February 1982 survey reviewing the preceding year adds a measure of market presence. <em>Game Machine</em> places <em>Crush Roller</em>’s release in August 1981 and ranks it ninth in its operator “Best Three” survey for that year. This is evidence that operators recognized the game; it is not a unit-sales figure, a production total, or a claim that it was the ninth best-selling game in Japan. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p><h3 id="a-japanese-board-sale-not-just-a-cabinet">A Japanese board sale, not just a cabinet</h3><p>The Japanese announcement in the November 1, 1981 issue is also unusually specific about the product's price and gameplay. Under a headline about painting the roads, its photographs show a low table cabinet and a separate picture of the maze. The accompanying text gives the list price for the board alone as ¥95,000. That distinction matters to anyone trying to establish the original cabinet configurations: although the table is pictured, the copy specifically describes board-only sales. It does not establish a complete cabinet list price. Many surviving examples in different territories could have been assembled by local licensees or operators. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/crush-period-report.jpg" alt="Game Machine, November 1, 1981, p. 24 (excerpt): the original Japanese report, naming Kural and Iwao Ariga and showing a table cabinet and screen. © Amusement Press (アミューズメント通信社)." width="829" height="758" loading="lazy"></button><figcaption>Game Machine, November 1, 1981, p. 24 (excerpt): the original Japanese report, naming Kural and Iwao Ariga and showing a table cabinet and screen. © Amusement Press (アミューズメント通信社). <a class="src-tag" href="#source-1">[1]</a></figcaption></figure><p>The photographs place the game squarely in the Japanese table-cabinet market of the period, when the ability to install a new board in an existing machine was economically attractive. The board price is a contemporary nominal price, not an inflation-adjusted collector value. Compare it with the company's 1986 <em>Flower</em> board price, ¥98,000: both announcements price the electronics independently of any complete upright or table product. In both cases, the distinction between board and cabinet is part of the commercial history. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><h3 id="playing-crush-roller">Playing Crush Roller</h3><p>The player guides a paintbrush around a rectangular maze using a four-way joystick. There is no ordinary fire button: the immediate aim is to travel down all the passages and leave them painted. Two creatures, called Ojaman in the Japanese trade description, pursue the brush. The fixed rollers at particular intersections provide the means of fighting back: line up a pursuer with a roller and move in the appropriate direction so that the roller crushes it. The paintbrush is vulnerable while travelling the rest of the maze. Unlike a pellet maze, a painted road is liable to be spoiled; animals and other intruders leave footprints or tire tracks that must be covered again. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/crush-gameplay.jpg" alt="Crush Roller gameplay from surviving software: painted roads, pursuing Ojaman and maze intersections." width="224" height="288" loading="lazy"></button><figcaption>Crush Roller gameplay from surviving software: painted roads, pursuing Ojaman and maze intersections. <a class="src-tag" href="#source-38">[38]</a></figcaption></figure><p>This difference is what makes the game more than a reworking of <em>Pac-Man</em>. The player is trying to complete a persistent visual state, rather than simply collect a finite series of objects. Newly spoiled stretches force route changes. The announcement specifies a ten-point value for repainting affected passages and describes the higher speed of later patterns. It also describes an extra brush at ten thousand points and an operator-adjustable number of starting lives. In surviving software, the operator can choose three, four, five or six lives. A handy practical approach is to leave a route open to one of the rollers rather than racing blindly into a dead end. That is useful especially when a pursuer is close behind; trying to repaint every spoiled passage immediately can cost a life. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/crush-marquee.jpg" alt="Crush Roller marquee artwork preserved by Arcade Italia." width="1200" height="369" loading="lazy"></button><figcaption>Crush Roller marquee artwork preserved by Arcade Italia. <a class="src-tag" href="#source-38">[38]</a></figcaption></figure><p>The original advertisements emphasize the novelty of the maze and paintbrush rather than depicting every screen state. The screenshots preserve how legible the paint is against the background, and the bright border and narrow intersections. In the English-speaking market the title <em>Make Trax</em> describes the same central action, even though the local distributor could present it in different colors and cabinet art.</p><h3 id="a-network-of-licensees">A network of licensees</h3><p>The contemporary English-language report is particularly helpful in disentangling Samuno Trading from Kural. Alpha Denshi and Kural jointly signed an arrangement giving Esco Trading exclusive domestic sales rights; both Kural and Esco were to sell the arcade PCB. Samuno Trading then handled overseas licenses for three firms: Williams in the Americas, Exidy in Britain and Ireland, and Salmon in France. The German agreement went through Tokyo-based Forte Electronics to AVG, which received a manufacturing license and would sell the game as <em>Pac and Paint</em>. Far from simply exporting an identical finished machine, the arrangement permitted local manufacturing in named territories. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/crush-english-report.jpg" alt="Game Machine, November 1, 1981 (English report excerpt): development, manufacture and licensing relationships. © Amusement Press (アミューズメント通信社)." width="852" height="826" loading="lazy"></button><figcaption>Game Machine, November 1, 1981 (English report excerpt): development, manufacture and licensing relationships. © Amusement Press (アミューズメント通信社). <a class="src-tag" href="#source-1">[1]</a></figcaption></figure><p>The surviving English-language Samno flyer makes that international connection visible. Its separate Samno Trading mark does not mean that it is the logo of Kural Electronics. Samno is a commercial participant named in the trade report under the spelling Samuno. The artwork shows how the simple brush-and-roller concept could be explained to a distributor without relying on the Japanese title. A French-language flyer with Karateco / Stambouli branding provides further evidence of the game's circulation in a different sales environment; that flyer does not itself establish a contract between Karateco and Salmon. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/crush-title.png" alt="Surviving Crush Roller software title screen, bearing the 1981 Kural Samno Electric Ltd. credit." width="224" height="288" loading="lazy"></button><figcaption>Surviving Crush Roller software title screen, bearing the 1981 Kural Samno Electric Ltd. credit. <a class="src-tag" href="#source-38">[38]</a></figcaption></figure><p>Period trade coverage and game software therefore preserve two slightly different layers of naming. The Japanese company is identified as クラール電子, contemporary English text uses Kural Electronics Ltd., and surviving title screens combine Kural with names connected to particular releases. These credits can be transcribed directly, but they do not demonstrate that every compound was a separate legally incorporated company. They are commercial identities inside the life of the game, rather than substitutes for corporate filings.</p><p>The preservation driver currently distinguishes five numbered Crush Roller software sets with differing copyright names: Kural Samno Electric, Kural Esco Electric, Kural Electric in two sets, and Kural TWT in another. It also records two American Make Trax sets with Williams identified as licensee. This is a very useful record of variation in software survival. Neither five sets nor two American revisions should be mistaken for five or seven independent Kural game designs. Likewise, unofficial boards and retitled derivatives need separate treatment. MAME identifies examples called <em>Magic Brush</em> and <em>Paint Roller</em> as bootlegs, and the 1984 <em>Painter</em> set as a hack, not as separate designs credited to Kural. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/crush-pcb.jpg" alt="Photograph of a preserved Crush Roller circuit board; exact production revision not independently authenticated." width="1200" height="720" loading="lazy"></button><figcaption>Photograph of a preserved Crush Roller circuit board; exact production revision not independently authenticated. <a class="src-tag" href="#source-38">[38]</a></figcaption></figure><p>A collector looking at an unidentified PCB should consequently treat printed part numbers, labels, program title screens and any cabinet art as complementary evidence. A title screen may identify a license or local release, whereas the physical board and original commercial literature establish another part of its history. A replacement cabinet or a conversion does not automatically erase the provenance of a genuine board, but matching appearance alone cannot identify its license.</p><h3 id="cabinet-dimensions-and-the-irish-upright">Cabinet dimensions and the Irish upright</h3><p>Samno's original English-language flyer is an unusually good source for cabinet collectors. In addition to explaining six changing patterns, it supplies external dimensions for two sizes of machine, with adjustable heights. Its 14-inch version is listed as 860 mm wide, 560 mm deep and 640 mm high (approximately 33.9 × 22.0 × 25.2 inches). The 20-inch version is 910 mm wide, 660 mm deep and 690 mm high (35.8 × 26.0 × 27.2 inches). The flyer also specifies 50 kg (110 lb), without assigning separate weights to the two versions. These are overall dimensions and not manufacturing drawings. They are particularly useful when comparing Japanese table cabinet photos with the low silhouette in the original Game Machine report, but they do not establish control-panel geometry or the interior construction of any surviving example. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/samno-flyer.jpg" alt="Samno Trading’s original Crush Roller sales sheet, with its logo, six-pattern description and 14-inch / 20-inch cabinet dimensions." width="1280" height="1792" loading="lazy"></button><figcaption>Samno Trading’s original Crush Roller sales sheet, with its logo, six-pattern description and 14-inch / 20-inch cabinet dimensions. <a class="src-tag" href="#source-28">[28]</a></figcaption></figure><p>The flyer itself gives Samno Trading's office as 2-14-4 Mita, Minato-ku, Tokyo, with a telephone number ending 3645. It advertises a commercial version of the product rather than a Kural corporate directory entry; that separate name and address reinforce why the trading logo should be identified as Samno's. Its artwork deliberately enlarges the maze and characters rather than showing a precise cabinet shape. The period text confirms two rollers and the six patterns. It also emphasizes different characters and effects as the game progresses, useful corroboration for the Japanese description. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/exidy-flyer.jpg" alt="Original Exidy Ireland sales flyer, © 1981: upright cabinet, gameplay and optional escape hole." width="850" height="1125" loading="lazy"></button><figcaption>Original Exidy Ireland sales flyer, © 1981: upright cabinet, gameplay and optional escape hole. <a class="src-tag" href="#source-38">[38]</a></figcaption></figure><p>The Exidy Ireland flyer offers an almost opposite visual approach: a tall upright cabinet with a large monitor recess, illuminated marquee, full-width front coin door and woodgrain-style side surface, pictured next to the screen. The advertisement identifies a location at Unit 8, Gortlandroe Industrial Estate, Nenagh, County Tipperary, as well as Exidy's Sunnyvale headquarters and the planned London sales office. The address makes the territory arrangement documented in the Japanese industry article concrete: Exidy's Irish branch was promoting the game itself rather than merely being mentioned in a license agreement. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p><p>It describes several intruders that spoil the player's paint, including a kitten, mouse, bird, runaway tire, wildcat and invisible man. Repainting these marks yields bonuses, and complete towns lead to further patterns. An especially interesting feature is an operator option described as an escape hole, appearing in different places on the map and available only to the player. This is excellent period evidence for a feature that can be difficult to interpret when an unfamiliar software version shows a hole in the maze. However, the flyer does not identify which currently preserved ROM revisions enable the option. It is best regarded as a documented marketing feature of the Exidy release rather than a universal rule shared by all Crush Roller boards. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/french-flyer.jpg" alt="French-language Crush Roller promotional flyer with Karateco / Stambouli branding; the flyer alone does not establish the full legal relationship." width="766" height="1080" loading="lazy"></button><figcaption>French-language Crush Roller promotional flyer with Karateco / Stambouli branding; the flyer alone does not establish the full legal relationship. <a class="src-tag" href="#source-29">[29]</a></figcaption></figure><p>The two full flyers show genuinely different ways of selling the same game. Samno supplies overall measurements of table machines and the maze as the principal selling image, while Exidy supplies an upright image, locally relevant contact information and a more detailed description of the escape option. Neither is a generic modern reconstruction. Both are directly useful in distinguishing regional artwork and cabinet forms.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/crush-upright.jpg" alt="Upright Crush Roller cabinet image preserved in Arcade Italia; regional configuration rather than a universal Kural cabinet design." width="222" height="297" loading="lazy"></button><figcaption>Upright Crush Roller cabinet image preserved in Arcade Italia; regional configuration rather than a universal Kural cabinet design. <a class="src-tag" href="#source-38">[38]</a></figcaption></figure><h3 id="how-the-roles-fit-together">How the roles fit together</h3><p><strong>Development:</strong> Alpha Denshi. <strong>Manufacture:</strong> Kural. <strong>Domestic sale:</strong> Kural and Esco. <strong>Territorial licenses:</strong> Williams, Exidy, Salmon and AVG through Forte. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>The chain is an unusually concrete glimpse of how an early Japanese arcade game could travel. A small domestic manufacturing relationship could connect a design to operators and distributors in multiple countries. Kural’s contribution is visible not because it takes sole credit, but because the trade record preserves the boundaries between the companies involved.</p><h2 id="associated-products-and-regional-credits">Associated products and regional credits</h2><p>The surviving evidence does not support a sprawling list of Kural-developed games. The documented catalog contains two direct entries and four strongly associated products in the broader roster. Those are research categories, not a claim that all four carry the same kind of credit.</p><p>The two most directly documented commercial products are <em>Crush Roller</em> (manufacture) and <em>Flower</em> (the shared development attribution and independently documented licensing relationship). Two additional preserved games, <em>Dora-chan</em> and <em>Korosuke Roller</em>, also carry Craul or Kural on their title screens. They bring the strongly associated roster to four named products, but not four separately proven original designs. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><h3 id="what-the-broader-titles-add-and-what-they-do-not">What the broader titles add—and what they do not</h3><p><em>Dora-chan</em> is an important early clue because it carries the Craul romanization in its preservation history and is associated with the Alpha/Kural orbit. It gives the company a possible 1980 foothold, one year before the clean contemporary <em>Crush Roller</em> evidence. But that earlier date and the exact role assigned to Kural are less secure. The game’s presence in modern preservation records lets us keep it in view; it does not turn the date into a period-confirmed release or the association into a contemporary manufacturing credit.</p><p>The distinction is especially important because <em>Dora-chan</em> has accumulated stories that make the game sound more fully documented than it is. The reported LOVE ATTACK marking on hardware is a lead, not proof of a reskin. The often repeated lawsuit, recall, or destruction account has not been verified. A vivid story repeated across later sources can still be a weak historical claim. Here, the safer record is narrower: the title is preserved, associated with the early Alpha/Kural environment, and still short of a settled period production history.</p><p><em>Korosuke Roller</em> is easier to place commercially than to credit creatively. A specialist board inventory groups it under クラール電子 with <em>Crush Roller</em> and <em>Flower</em>, strengthening the case that Kural was recognized as part of its product line. That source is modern trade evidence. It does not tell us who laid out the board, wrote the code, or handled first release. Including it in the broader association gives readers the shape of Kural’s small orbit without claiming that every title has the same documentary footing.</p><p>This is why the page carries two catalog figures. The narrow count records products where the evidence directly ties Kural to a substantive output role: <em>Crush Roller</em> manufacture and the layered <em>Flower</em> attribution. The broader count records titles strongly tied to the Kural/Craul product orbit but with thinner title-specific role evidence. Neither count is intended to measure game quality, sales volume, or total number of boards Kural may have made.</p><h3 id="reading-the-surviving-dora-chan-and-korosuke-software">Reading the surviving Dora-chan and Korosuke software</h3><p>The recovered <em>Dora-chan</em> title screen has a plainly legible credit, CRAUL DENSHI 1980. That is stronger evidence of a product-level Craul association than a later catalog entry alone; it gives us a date shown by the surviving program, not a confirmed contemporary announcement date. The MAME preservation driver models a Z80 processor, joystick inputs for both player positions and a single action button. A gameplay screenshot illustrates its colorful character-based action, showing a score above the field, visible dots and a declining timer at the bottom. The goal is to collect the dots and avoid the animals before the clock runs out; later accounts describe two different play screens. The likeness on the title and bonus screens resembles the well-known Doraemon character, but a license has not been established. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> The driver currently marks the sound as unemulated, so a silent modern emulator recording is not evidence that the original arcade game was silent. Until original instructions or a period review can be found, its rules, sound and commercialization are less securely known than the thoroughly described <em>Crush Roller</em>. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/dorachan-title.png" alt="Preserved Dora-chan title screen: the original program displays CRAUL DENSHI 1980." width="240" height="240" loading="lazy"></button><figcaption>Preserved Dora-chan title screen: the original program displays CRAUL DENSHI 1980. <a class="src-tag" href="#source-25">[25]</a></figcaption></figure><p><em>Korosuke Roller</em> goes a step further with a 1981 KURAL ELECTRIC LTD title-screen credit. Modern preservation groups it within the Crush Roller family, with a question about how to characterize the sequel relationship. Its maze, movement and imagery can be compared with the earlier set, but the title and visual changes need not imply an independently designed platform. In addition to four-direction movement, the Korosuke input definition adds an action button absent from the Make Trax mapping. Japanese secondary gameplay accounts describe this as an emergency warp, giving the player a way out of a dangerous position. That gameplay detail is consistent with the separately mapped control, although a period instruction sheet remains the best way to corroborate the exact rule. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> A modern Japanese stock list confirms that it was associated with Kural's products, although no matching period advertisement has yet been recovered. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/dorachan-ingame.png" alt="Dora-chan gameplay screenshot, including the score and countdown timer." width="240" height="256" loading="lazy"></button><figcaption>Dora-chan gameplay screenshot, including the score and countdown timer. <a class="src-tag" href="#source-25">[25]</a></figcaption></figure><p>These two title screens are worth seeing together. They provide historical evidence of the alternate Latin spellings rather than relying on a modern transliteration of the corporate name. In particular, the 1980 CRAUL credit does not contradict the 1981 KURAL credit: the sources show the spellings used in the game software itself. Neither spelling is a reason to invent another company.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/korosuke-title.png" alt="Korosuke Roller title screen, bearing the KURAL ELECTRIC LTD 1981 credit." width="224" height="288" loading="lazy"></button><figcaption>Korosuke Roller title screen, bearing the KURAL ELECTRIC LTD 1981 credit. <a class="src-tag" href="#source-26">[26]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/korosuke-ingame.png" alt="Korosuke Roller gameplay: alternate character art and painted maze visible in preserved software." width="224" height="288" loading="lazy"></button><figcaption>Korosuke Roller gameplay: alternate character art and painted maze visible in preserved software. <a class="src-tag" href="#source-26">[26]</a></figcaption></figure><h3 id="two-early-leads-that-remain-outside-the-roster">Two early leads that remain outside the roster</h3><p><em>Love Attack</em> and <em>Dorami-chan</em> are worth recording because they repeatedly appear near Alpha Denshi in specialist histories. They are not counted as Kural products. <em>Love Attack</em> has a player/developer recollection and reported surviving instruction and connector sheets, but those materials have not been inspected here and the commercial-release status remains unclear. <em>Dorami-chan</em> is listed in modern databases as an Alpha-associated 1982 game, but no surviving board, manual, flyer, ROM, or contemporary trade notice has been secured. Neither source trail shows Kural involvement.</p><p>The early product story is therefore not a list in which every title has been assigned a creator. It is a map of what can be responsibly said: <em>Crush Roller</em> is clear about Alpha and Kural’s different jobs; <em>Flower</em> is clear that both companies are associated but incomplete about their internal division of labor; <em>Dora-chan</em> and <em>Korosuke Roller</em> are meaningful product associations; and the adjacent titles remain leads rather than countable Kural output.</p><h2 id="talbot-a-relationship-in-transition">Talbot: a relationship in transition</h2><p>Hatono’s retrospective places Kural’s sales involvement around Alpha Denshi’s games from <em>Crush Roller</em> through approximately <em>Talbot</em>. He also recalled that Alpha later shifted toward Sega because Sega had greater sales reach. This is valuable testimony about a changing business relationship, but it is not a title credit. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p><p>For <em>Talbot</em> itself, contemporary sources identify Alpha Denshi as the public-facing company. <em>Game Machine</em> reported Alpha’s release of the game in late August 1982, and later 1982 advertising for <em>Talbot</em> and <em>Talbot Part II</em> appeared under Alpha Denshi’s company identity. A bounded review has not located a period Kural-specific manufacture, release, sale, or advertising credit. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The most responsible reading is that Kural may still have been involved in the broader commercial relationship while Alpha was moving toward a more independent route. <em>Talbot</em> marks that transition in Hatono’s account; it does not increase the Kural title count. A Kural-specific period source would be needed to identify its precise role in the release.</p><h2 id="flower-and-the-problem-of-who-made-it">Flower and the problem of “who made it?”</h2><p>The different <em>Flower</em> credits show why a company history needs more than a single “developer” column. The Sega history’s development-source field names Kural and Alpha Denshi together. The contemporary Japanese trade report calls Alpha Denshi the developer. The American <em>Play Meter</em> report calls the kit licensed from Clarue of Japan. The ROM and board preservation record carries Clarue identifiers. A modern dealer’s company-grouped inventory also places <em>Flower</em> under Kural. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>Those sources answer different questions. The Sega history records a joint development-source attribution. <em>Game Machine</em> gives the contemporary public-facing developer. The kit notice identifies a licensing source. Labels document an identity present on preserved hardware. The dealer inventory shows how a later specialist market groups the product. Taken together, they make the Kural / Clarue relationship hard to dismiss; they still do not tell us whether Kural supplied engineering, financed or commissioned work, handled manufacturing, held rights, or performed some combination of roles on <em>Flower</em>.</p><p>“Alpha Denshi developed <em>Flower</em>, with Kural / Clarue credited alongside it in Sega’s later development-source history and strongly tied to the game’s licensing and board identity” is less tidy than a one-company credit. It is also more faithful to what the sources actually establish.</p><p>The romanizations need similar care. クラール is most naturally rendered Kural in this context, and the <em>Flower</em> materials use “Clarue.” The evidence supports treating Clarue and Kural as closely connected product / rights identities. It does not establish that “Clarue” was a separate formal English legal name equivalent to a particular registered corporate spelling. We retain the historical spellings as source names rather than silently normalizing them.</p><h3 id="flower-as-an-arcade-game">Flower as an arcade game</h3><p>The Japanese launch announcement appeared in <em>Game Machine</em> on June 1, 1986 alongside a different Sega product, <em>Astro Flash</em>. The lower portion of the article is the Flower coverage, with its own small screenshot. The text names Alpha Denshi as the developer and says Sega obtained exclusive sales rights. It specifies an eight-direction lever and two fire buttons, and gives the board price as ¥98,000; a later 1986 listing repeats that price. It is particularly important not to confuse the adjacent Astro Flash cabinet photo with a Flower machine. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-japanese-report.jpg" alt="Game Machine, June 1, 1986, p. 17 (cropped Flower photograph and lower text): Japanese release and board-price evidence. The other cabinet on the uncropped page is Astro Flash, not Flower. © Amusement Press (アミューズメント通信社)." width="863" height="564" loading="lazy"></button><figcaption>Game Machine, June 1, 1986, p. 17 (cropped Flower photograph and lower text): Japanese release and board-price evidence. The other cabinet on the uncropped page is Astro Flash, not Flower. © Amusement Press (アミューズメント通信社). <a class="src-tag" href="#source-7">[7]</a></figcaption></figure><p>Flower is a scrolling space shooter with a horizontal screen presentation. The play area and a dedicated information column sit alongside each other, giving some of the space normally used for gameplay to such information as the player's score and weapons. The player's ship flies through successive areas, firing at formations that include enemies arranged around a flower-like central shape. The Japanese report describes speed, missile and cutter equipment, enabling the ship to deal with different threats, and an encounter in which an escape must be made within a limited time. The title is thus not just decorative: the playfield's conspicuous flower formations and the acquisition of equipment are part of its identity. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-us-kit.jpg" alt="Play Meter, October 15, 1986, printed p. 115: two columns of the original Flower kit report placed side by side; unrelated products omitted." width="554" height="700" loading="lazy"></button><figcaption>Play Meter, October 15, 1986, printed p. 115: two columns of the original Flower kit report placed side by side; unrelated products omitted. <a class="src-tag" href="#source-8">[8]</a></figcaption></figure><p>American operators got a conversion kit through Komax. The October 15, 1986 issue of <em>Play Meter</em>, printed page 115, contains a detailed product announcement. The magazine describes five sections and mentions cosmic scenery, meteors and a weapon-power comet, a flytrap, a three-headed robot and a planetary fortress. These details are more revealing than simply calling it a generic shooter. The published account describes an escape route within the last fortress as well. That makes an interesting tip for prospective players: watch for the escape route rather than assuming that defeating the final obstacle alone ends the sequence. The two-button control description comes from the period article, not from remapped keyboard input. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p><p>The conversion-kit description specifies a horizontally mounted monitor, joystick and buttons, a universal wiring harness, game electronics, header and overlay. It speaks to the operator who already had a cabinet rather than requiring a complete new factory machine. This is a separate commercial presentation from Sega's Japanese board announcement. It also identifies the origin of the American licensing relationship explicitly: named as Clarue of Japan. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-us-gameplay.jpg" alt="Flower (US), preserved gameplay with the weapon-information column and score." width="272" height="224" loading="lazy"></button><figcaption>Flower (US), preserved gameplay with the weapon-information column and score. <a class="src-tag" href="#source-31">[31]</a></figcaption></figure><p>The preserved board data tells a more technical story. MAME documents three Z80-family CPUs and an 18.432 MHz crystal, with program ROMs on the connector board and graphics ROMs on the lower board. The notes identify separate laser, missile and cutter inputs for a three-button configuration. This is a useful discrepancy: the original Japanese and American press accounts speak of two fire buttons, whereas the surviving technical mapping has three named inputs. Both facts can be presented without pretending the third button was installed on every conversion. The precise assignment of cutter control on each physical cabinet would need a matching original manual or control panel. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><p>Operators could adjust difficulty, energy consumption, starting lives, shot range and whether weapons were kept after destruction according to the preservation driver's switch definitions. The unusual energy setting helps distinguish Flower's progression from a simple lives-and-score shooter. These are documented preservation settings; individual converted machines need not have been configured alike. MAME's driver also notes remaining uncertainties about processor timing and visual priorities. A modern software run therefore gives a valuable representation of the screen and title credits but is not an unquestionable reproduction of every original timing behavior. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-jp-gameplay.jpg" alt="Japanese Flower gameplay screenshot from surviving software." width="288" height="224" loading="lazy"></button><figcaption>Japanese Flower gameplay screenshot from surviving software. <a class="src-tag" href="#source-33">[33]</a></figcaption></figure><h3 id="the-board-the-labels-and-the-copyright-screen">The board, the labels and the copyright screen</h3><p>The recovered American board photograph is especially important. One actual label on the board stack reads Flower © 1986 CLARUE; the separate serial tag carries the same name. This independently illustrates the physical evidence described in the preservation driver, whose graphics-ROM data also includes Clarue copyright text. On the surviving US title screen, Komax takes the copyright credit, while the Japanese version shows SEGA and ALPHA. The screens show who was presented to players; the stickers are evidence of the identity attached to surviving electronics. Viewed together these provide a clearer account of how one game could have several credits depending on whether someone was reading a board label, a trade ad, or a title screen. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-flyer.jpg" alt="Komax’s original American Flower power conversion-kit flyer; artwork and branding from the regional license." width="850" height="1112" loading="lazy"></button><figcaption>Komax’s original American Flower power conversion-kit flyer; artwork and branding from the regional license. <a class="src-tag" href="#source-31">[31]</a></figcaption></figure><p>The American Flower power flyer illustrates how Komax marketed the shooter to operators with colorful imagery and its distinct title treatment. It should not be relabeled as an Alpha Denshi factory advertisement. The Sega version, by contrast, shows the Japanese market identity on the title screen. The eventual relationship between the two versions is not a reason to give them separate original-game counts.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-us-pcb.jpg" alt="Photograph of a surviving Flower board stack showing the Clarue copyright label and separate Clarue serial tag." width="678" height="535" loading="lazy"></button><figcaption>Photograph of a surviving Flower board stack showing the Clarue copyright label and separate Clarue serial tag. <a class="src-tag" href="#source-31">[31]</a></figcaption></figure><p>The new photographs and period reports do not resolve the central question of which engineering work Kural's employees personally carried out. They do make the licensing and manufacturing identity much more concrete. This careful distinction is especially valuable with early Japanese firms that often operated behind the scenes: a board copyright, distribution contract, and development credit need not name the same firm.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-us-title.png" alt="American Flower title screen, crediting Komax in 1986." width="272" height="224" loading="lazy"></button><figcaption>American Flower title screen, crediting Komax in 1986. <a class="src-tag" href="#source-31">[31]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-jp-title.png" alt="Japanese Flower title screen, with the 1986 Sega / Alpha copyright." width="288" height="224" loading="lazy"></button><figcaption>Japanese Flower title screen, with the 1986 Sega / Alpha copyright. <a class="src-tag" href="#source-33">[33]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-jp-pcb.jpg" alt="Further Flower board photograph associated with the Japanese preservation record (exact revision not independently authenticated)." width="700" height="576" loading="lazy"></button><figcaption>Further Flower board photograph associated with the Japanese preservation record (exact revision not independently authenticated). <a class="src-tag" href="#source-33">[33]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/flower-marquee.jpg" alt="Flower marquee artwork from the Komax release preserved in Arcade Italia." width="1200" height="291" loading="lazy"></button><figcaption>Flower marquee artwork from the Komax release preserved in Arcade Italia. <a class="src-tag" href="#source-31">[31]</a></figcaption></figure><h2 id="a-company-still-making-boards-in-1993">A company still making boards in 1993</h2><p>The next firm point in Kural’s manufacturing story comes from a September 1993 advertisement in <em>Coin Op. Journal</em>. Miki Shoji’s notice says that it held the copyright and manufacturing / sales rights for <em>Royal Mahjong</em>, warns against unauthorized production, and then makes a specific exception: boards made by Kural Denshi were manufactured and sold under license from Miki Shoji. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/royal-mahjong-notice.jpg" alt="Coin Op. Journal, September 1993, p. 263 (notice excerpt): Miki Shoji’s rights notice identifies authorized Kural Denshi board manufacture and sale." width="1142" height="158" loading="lazy"></button><figcaption>Coin Op. Journal, September 1993, p. 263 (notice excerpt): Miki Shoji’s rights notice identifies authorized Kural Denshi board manufacture and sale. <a class="src-tag" href="#source-13">[13]</a></figcaption></figure><p>That one line changes the shape of the chronology. Without it, the visible record jumps from <em>Flower</em> in 1986 to Kural’s arcade-operation activity in 1996. The advertisement documents licensed board manufacture and sale in 1993, narrowing the gap and showing that Kural remained active in arcade hardware at least into that year.</p><p>It does not make <em>Royal Mahjong</em> a Kural-developed game. Miki Shoji is the rights holder named in the ad; Kural is the licensed board manufacturer and seller. That distinction is exactly the one the catalog uses to keep a manufacturing credit from becoming an inflated development count.</p><h2 id="from-boards-to-arcades">From boards to arcades</h2><p>Kural’s later identity is not inferred from a company name on a game board alone. By 1996, period trade evidence ties the company, a named individual, and an operating venue together. A December 1996 award listing identifies (有)クラール電子, Game Daytona III, Iwao Ariga (有賀巌), and an address in Kawaguchi, Saitama. A 1997 <em>Game Machine</em> record places 有限会社クラール電子 and 有賀巌 in the context of Saitama’s arcade-operator association. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><p>The operator story then grows beyond one location. In a named interview, veteran player and commentator ふり～だ described his family’s involvement in arcade operation: his father had operated Game Daytona Shiki, and he identified Daytona, Godzilla in Asaka, and KING in Shiki as part of a Kural chain around the Tobu Tojo Line. This is retrospective oral history, but it comes from someone with a direct family connection to the business rather than an anonymous recollection. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><p>Other records help locate the venues. Historical venue listings preserve GAME KURAL in Nishi-Mizuhodai and Game Spot KING in the Shiki / Niiza area; contemporaneous community discussion also places Godzilla Asaka and KING in the local arcade scene. These records corroborate venue existence. The named interview supplies the crucial chain attribution for Daytona Shiki, Godzilla Asaka, and KING Shiki. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><p>There is a separate venue called GAME KURAL in Mizuho-dai. Its existence is documented, but the name alone does not prove that the venue belonged to Kural Denshi. Hibarigaoka’s “Game Center Kural” is also well supported as a venue through a period-video index, player recollections, and a later community list. Here too, corporate ownership has not been demonstrated. The difference between a venue called Kural and a venue legally operated by Kural Denshi must remain visible.</p><h3 id="what-survives-of-the-arcades">What survives of the arcades</h3><p>The later venue story is a reminder that a company could remain within the game industry without appearing on a steady stream of new title screens. The original board business and the operator business were different links in the same trade: one built or supplied the machinery; the other put it in public rooms, collected the income, serviced it and responded to changing player demand. In Kural's case the historical record does not prove the date at which the company began operating its own locations, nor show when it ended its manufacturing work. The 1993 manufacturing evidence and 1996 operator record are positive anchors, not dates of a documented organizational conversion. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/daytona-iii.jpg" alt="Daytona III photographed in 2023. Later venue history; not evidence of Kural ownership on that date." width="900" height="1200" loading="lazy"></button><figcaption>Daytona III photographed in 2023. Later venue history; not evidence of Kural ownership on that date. <a class="src-tag" href="#source-34">[34]</a></figcaption></figure><p>The later photographs of Daytona Shiki and Daytona III give these places a visual history. Shiki's name survived under later operation, and photographs from the revival era document the community effort to retain a game center rather than evidence of Kural's presence in 2015. Similarly, the Kawaguchi Daytona III photographs from 2023 record the premises and their arcade atmosphere decades after the original award listing. They help identify the venue, but are not photographs of an arcade known to be operated by Kural on that date. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a><a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/daytona-iii-interior.jpg" alt="Later interior photograph of Daytona III in 2023, showing the arcade environment rather than ownership evidence." width="1200" height="900" loading="lazy"></button><figcaption>Later interior photograph of Daytona III in 2023, showing the arcade environment rather than ownership evidence. <a class="src-tag" href="#source-34">[34]</a></figcaption></figure><p>Both locations belonged to a world of Japanese neighborhood game centers whose identities could be more durable than their corporate owners. A building, a name, game cabinets and player memories can survive a company change; conversely a company can carry on under the same legal name after moving or changing its primary business. That is why the tournament archive's Niiza address, the Kawaguchi award listing, and the later interviews are presented as separate pieces of evidence rather than folded into a single Daytona location.</p><h3 id="one-company-name-two-daytona-addresses">One company name, two Daytona addresses</h3><p>The old tournament database entry “クラール電子 デイトナ” has sometimes risked being confused with Daytona III in Kawaguchi. The record has now been resolved to the Shiki-area Daytona at Niiza-shi Tohoku 2-37-10, Takano Building. It explicitly names the limited-company form, (有)クラール電子. This is distinct from Daytona III at the 1996 Kawaguchi address. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/daytona-shiki-revival.jpg" alt="Daytona Shiki revival signage from 2015 Famitsu coverage; not a Kural-era photograph." width="640" height="480" loading="lazy"></button><figcaption>Daytona Shiki revival signage from 2015 Famitsu coverage; not a Kural-era photograph. <a class="src-tag" href="#source-35">[35]</a></figcaption></figure><p>The distinction matters because the Shiki Daytona’s later history does not run in a straight line from Kural to its eventual closure and revival. A 2015 <em>Famitsu</em> interview says that then-owner Takano had himself taken over the arcade from a previous owner after the earlier operation ran into difficulty. The transfer date and identity of that prior owner are not established in the article. It gives us a boundary: Kural’s earlier operation should not be projected automatically through the 2015 closure or into the revival project. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p><p>For Daytona III, later listings show the Kawaguchi venue continuing at the same address into 2009, and a 2023 retrospective covers its eventual closure. Those sources trace the venue’s life, not continuous ownership by Kural. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><h2 id="the-ariga-connection">The Ariga connection</h2><p>The personnel thread is one of the strongest bridges between Kural’s manufacturing and operating eras. The Japanese November 1981 announcement explicitly names Iwao Ariga as president; the contemporary February 1982 directory abbreviates his name as I. Ariga. In the 1996 award listing and 1997 operator association coverage the same full name, 有賀巌, appears in connection with Kural. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kural/ariga-name.jpg" alt="Enlarged detail from the November 1981 Japanese trade report. The president is named 有賀巌 (Iwao Ariga). © Amusement Press (アミューズメント通信社)." width="400" height="660" loading="lazy"></button><figcaption>Enlarged detail from the November 1981 Japanese trade report. The president is named 有賀巌 (Iwao Ariga). © Amusement Press (アミューズメント通信社). <a class="src-tag" href="#source-1">[1]</a></figcaption></figure><p>A period company directory is an especially valuable companion to the product announcement. Rather than just a brand name, we have a company's street address, listed executive, telephone number and actual game. A decade and a half later the name occurs in records about the running of public arcades. This is persuasive evidence about the continuity of the business and personnel, even as the line of business broadened from manufacturing to operating. It does not replace the commercial-register documents needed to follow its exact legal identity.</p><h2 id="a-modern-company-and-a-chain-still-to-prove">A modern company, and a chain still to prove</h2><p>An active company using the exact Japanese name 有限会社クラール電子 is recorded in Niiza, Saitama, under corporate number 5030002058632. The existence of that modern record is significant, but the corporate-number assignment era is not an incorporation date. The official legal rule supplies a useful chronological floor: when Japan’s Companies Act took effect on May 1, 2006, new companies could no longer be formed as yūgen-gaisha. Existing limited companies could continue as special limited companies while keeping 有限会社 in their names. A company still styled 有限会社クラール電子 must therefore have existed by that date. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p><p>Japan Pension Service records also contain the exact limited-company name in historical employer lists for both Saitama and Tokyo. They corroborate historical use of the name, but their own limits matter: they do not provide a dated address or representative that would link the Asaka-era business to the later Niiza company. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>That leaves a compelling but incomplete chain. We have an Asaka manufacturer in 1981–82; Kural-licensed board manufacture in 1993; a Kural arcade operator and Iwao Ariga in 1996–97; a Kural Daytona in 2001; the legal pre-May 2006 floor for a surviving exact-name limited company; and an active modern exact-name corporation in Niiza. The same-company continuity is very strongly supported by the accumulated names, roles, and dates. Formal legal identity from the Asaka company to the Niiza company remains unproved without the old Japanese commercial-register records.</p><p>The missing link may require a current certificate plus older closed-register entries, especially if the head office crossed registry jurisdictions before 2012. The legal guidance notes that earlier moves could generate a different company-registration number and that old records may be necessary to follow the chain. This is a specific archival task, not a reason to pretend the rest of the history is unknowable. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p><h2 id="what-the-record-lets-us-say">What the record lets us say</h2><p>Kural moved through more than one arcade role. Hatono’s retrospective places it in electronics subcontracting before its arcade pivot. The 1981 trade record makes the board relationship concrete: Alpha Denshi developed <em>Crush Roller</em>; Kural manufactured it and helped carry it through commercial licensing. The November 1981 announcement names Iwao Ariga and the 1982 directory locates Kural in Asaka. Later, the company remains visible through <em>Flower</em>’s mixed attribution and Clarue identity, then through a 1993 license to manufacture <em>Royal Mahjong</em> boards. In the mid-1990s, the same name and Iwao Ariga appear in operator records; a named insider-family account expands that into a small network of arcades along the Tobu Tojo Line.</p><p>The company’s full legal continuity is not yet closed. Some venues that carried Kural’s name cannot yet be tied to the corporation. Graphic Research’s possible role in <em>Flower</em> remains unproved. Hatono’s “Talbot” recollection is broader business context, not a title credit. Those boundaries are not defects in the account; they keep a substantial story from being built on claims the documents cannot carry.</p><p>Kural does not need to be recast as a lost giant developer to deserve attention. The surviving record shows a company that helped manufacture and move games, continued making licensed arcade boards after its best-known early titles, and later operated places where players met. Arcade history becomes more complete when those companies are brought back into view.</p><h2 id="arcade-output-and-associated-products">Arcade output and associated products</h2><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Title / family</th><th scope="col">Date</th><th scope="col">Classification</th><th scope="col">Evidence and relationship</th></tr></thead><tbody><tr><td>Dora-chan</td><td>1980 title-screen date</td><td>Associated product</td><td>Preserved CRAUL DENSHI title credit; period release and exact manufacturing role not confirmed. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>Crush Roller</td><td>1981</td><td>Direct manufacture; development by Alpha Denshi</td><td>August release in the following year survey; board price ¥95,000; domestic sale and original territorial licenses documented. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></td></tr><tr><td>Make Trax</td><td>1981</td><td>Williams regional license</td><td>North and South America; same Crush Roller family, not an additional original. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></td></tr><tr><td>Crush Roller (Exidy / Salmon)</td><td>1981</td><td>Regional licenses</td><td>UK and Ireland, France, respectively. Original Exidy Ireland flyer confirms marketing and optional escape hole. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></td></tr><tr><td>Pac and Paint</td><td>1981</td><td>AVG regional license</td><td>West German manufacture via Forte Electronics, same family. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Korosuke Roller</td><td>1981 title-screen date</td><td>Associated derivative</td><td>KURAL ELECTRIC LTD credit; shared software lineage with Crush Roller, extra input button. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></td></tr><tr><td>Flower (Japan / US)</td><td>1986</td><td>Direct development-source association / licensing</td><td>Alpha Denshi contemporary development credit, Kural joint attribution in Sega history, Sega and Komax regional identity; Clarue licensing and board markings. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></td></tr><tr><td>Royal Mahjong</td><td>1993</td><td>Licensed manufacture only</td><td>Miki Shoji explicitly authorized Kural to make and sell boards. Not counted as Kural development. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></td></tr><tr><td>Talbot / Talbot Part II</td><td>1982</td><td>Context only</td><td>Retrospective relationship through Talbot; Alpha Denshi period release and advertising, no direct Kural title credit. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Love Attack / Dorami-chan</td><td>Unconfirmed</td><td>Leads, excluded</td><td>Insufficient period evidence for a Kural role, not counted. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></td></tr></tbody></table></div><h2 id="sources">Sources and archival references</h2><p id="source-1"><strong>1. Game Machine, No. 176, November 1, 1981: Japanese product report, printed p. 24, and English licensing report, PDF spread 18.</strong> <a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf#page=13" target="_blank" rel="noopener">Japanese report</a> · <a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf#page=18" target="_blank" rel="noopener">English report</a></p><p id="source-2"><strong>2. Takashi Hatono interview, “アルファ電子の生みの親『クラール電子』,” BEEP, September 14, 2026. Retrospective account of Nissan Denshi, Kural, Arai, and the transition through Talbot. Hatono joined Alpha Denshi in 1986, so this is informed company-history testimony rather than firsthand observation of the founding period.</strong> <a href="https://www.beep-shop.com/column_entry/90891/" target="_blank" rel="noopener">Article</a></p><p id="source-3"><strong>3. U.S. Patent 3,971,985 (filed 1975; granted 1976) and U.S. Patent 4,090,134 (filed 1976; granted 1978), both listing Kazuo Arai and Nissan Denshi as assignee.</strong> <a href="https://patents.justia.com/patent/3971985" target="_blank" rel="noopener">Patent 3,971,985</a> · <a href="https://patents.justia.com/patent/4090134" target="_blank" rel="noopener">Patent 4,090,134</a></p><p id="source-4"><strong>4. FCC equipment-authorization record for Nissan Denshi Co. Ltd., model 9DMCD-84, application dated December 9, 1982 and authorization dated March 23, 1983. Used only to bound the retrospective bankruptcy chronology.</strong> <a href="https://fccid.io/BGL9DMCD-84" target="_blank" rel="noopener">Record</a></p><p id="source-5"><strong>5. Game Machine, No. 182, February 15, 1982. Industry directory and 1981 operator survey/year-end material.</strong> <a href="https://onitama.tv/gamemachine/pdf/19820215p.pdf" target="_blank" rel="noopener">Issue PDF</a></p><p id="source-6"><strong>6. Sega Arcade History, printed p. 83, Flower entry (May 1986); privately preserved reference scan; not reproduced here.</strong> </p><p id="source-7"><strong>7. Game Machine, No. 285, June 1, 1986, Flower coverage naming Alpha Denshi as developer.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860601p.pdf" target="_blank" rel="noopener">Issue PDF</a></p><p id="source-8"><strong>8. Play Meter, October 15, 1986, printed p. 115 (scan 111): Flower conversion kit and Clarue licensing.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-10-15/PlayMeter-1986-10-15-111.pdf" target="_blank" rel="noopener">Page PDF</a></p><p id="source-9"><strong>9. Game Database Research Index, “Graphic Research.” The accessible listing is a research lead, not a title-specific period citation for Flower.</strong> <a href="https://gdri.smspower.org/wiki/index.php/Graphic_Research" target="_blank" rel="noopener">Entry</a></p><p id="source-10"><strong>10. MAME, Dora-chan driver and preserved attribution trail.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/dorachan.cpp" target="_blank" rel="noopener">MAME source</a></p><p id="source-11"><strong>11. Takai Shokai / Amusement Press, retro-board stock list. Under クラール電子 it groups 1981 Crush Roller, 1981 Korosuke Roller, and 1986 Flower. This is modern specialist trade corroboration.</strong> <a href="https://www.ampress.co.jp/takaishokai/stocklist.htm" target="_blank" rel="noopener">Stock list</a></p><p id="source-12"><strong>12. Game Machine, No. 196, September 15, 1982; No. 198, October 15, 1982; and No. 203, December 15, 1982. Contemporary Alpha Denshi release reporting and advertising for Talbot / Talbot Part II.</strong> <a href="https://onitama.tv/gamemachine/pdf/19820915p.pdf" target="_blank" rel="noopener">No. 196</a> · <a href="https://onitama.tv/gamemachine/pdf/19821015p.pdf" target="_blank" rel="noopener">No. 198</a> · <a href="https://onitama.tv/gamemachine/pdf/19821215p.pdf" target="_blank" rel="noopener">No. 203</a></p><p id="source-13"><strong>13. Coin Op. Journal, September 1993, Vol. 18, No. 9, p. 263. Miki Shoji notice for Royal Mahjong and explicit Kural Denshi licensed-manufacture exception.</strong> <a href="https://elibrary.arcade-museum.com/coin-op-journal/1993-September-18-9/263" target="_blank" rel="noopener">Page transcription / scan</a></p><p id="source-14"><strong>14. Coin Op. Journal / AOU award record, December 1996, as documented in prior project research. Original exact page locator not recovered in this pass.</strong> </p><p id="source-15"><strong>15. Game Machine, September 1, 1997, Saitama amusement-facility operators’ association coverage.</strong> <a href="https://onitama.tv/gamemachine/pdf/19970901p.pdf" target="_blank" rel="noopener">Issue PDF</a></p><p id="source-16"><strong>16. ふり～だ interview, GAMERS ZONE, February 4, 2020. Named retrospective testimony about the family’s arcade business and Kural’s Daytona Shiki / Godzilla Asaka / KING Shiki chain.</strong> <a href="https://gamerszone.jp/post/2353/" target="_blank" rel="noopener">Interview</a></p><p id="source-17"><strong>17. “埼玉ゲーセン事情,” historical venue list. User-edited secondary directory useful for venue existence and addresses, not ownership proof.</strong> <a href="https://w.atwiki.jp/saitama_gesen/pages/4.html" target="_blank" rel="noopener">List</a></p><p id="source-18"><strong>18. Contemporaneous 2001 Saitama arcade-community thread archive referencing Godzilla Asaka and KING Shiki; used for venue activity, not corporate ownership.</strong> <a href="https://kako.5ch.io/test/read.cgi/arc/1001523873" target="_blank" rel="noopener">Thread archive</a></p><p id="source-19"><strong>19. 2001 tournament database record “（有）クラール電子 デイトナ,” resolved to the Shiki-area/Niiza Tohoku 2-37-10, Takano Building venue. The legacy search endpoint is not stable enough to provide a durable query URL.</strong> <a href="https://cgi.www5a.biglobe.ne.jp/~kei_i/taikai/search.cgi" target="_blank" rel="noopener">Database home</a></p><p id="source-20"><strong>20. “Game Daytona Shiki Revival Project,” Famitsu, April 14, 2015. Interview says then-owner Takano had taken over the arcade from a previous owner; transfer date unresolved.</strong> <a href="https://www.famitsu.com/news/201504/14076649.html" target="_blank" rel="noopener">Article</a></p><p id="source-21"><strong>21. Daytona III later venue records: 2009 location listing and a 2023 closure retrospective. These track venue continuity, not Kural ownership.</strong> <a href="https://w.atwiki.jp/gvsgnext2/pages/90.html" target="_blank" rel="noopener">2009 listing</a> · <a href="https://bayon-game.com/?p=49625" target="_blank" rel="noopener">2023 retrospective</a></p><p id="source-22"><strong>22. Ministry of Justice guidance on special limited companies under the Companies Act; plus active gBizINFO record, corporate number 5030002058632.</strong> <a href="https://www.moj.go.jp/MINJI/minji92.html" target="_blank" rel="noopener">MOJ guidance</a> · <a href="https://info.gbiz.go.jp/" target="_blank" rel="noopener">gBizINFO</a></p><p id="source-23"><strong>23. Japan Pension Service historical unmatched-record employer lists, with the exact name 有限会社クラール電子 in Saitama and Tokyo. Historical name corroboration only; no date/address bridge.</strong> <a href="https://www.nenkin.go.jp/service/nenkinkiroku/torikumi/mitougou/saitama.files/JigyousyoIchiran_1108_201209.pdf" target="_blank" rel="noopener">Saitama PDF</a> · <a href="https://www.nenkin.go.jp/service/nenkinkiroku/torikumi/mitougou/tokyo.files/JigyousyoIchiran_2108_201209.pdf" target="_blank" rel="noopener">Tokyo PDF</a></p><p id="source-24"><strong>24. Legal Affairs Bureau guidance on current, historical, and closed corporate registration certificates and pre-2012 jurisdiction-change records.</strong> <a href="https://houmukyoku.moj.go.jp/homu/static/shougyou.html" target="_blank" rel="noopener">Registration FAQ</a> · <a href="https://www.moj.go.jp/MINJI/minji05_00610.html" target="_blank" rel="noopener">MOJ company-number/history guidance</a></p><p id="source-25"><strong>25. Arcade Italia preservation record: Dora-chan, title and gameplay images.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=dorachan" target="_blank" rel="noopener">View source</a></p><p id="source-26"><strong>26. Arcade Italia preservation record: Korosuke Roller, title and gameplay images.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=korosuke" target="_blank" rel="noopener">View source</a></p><p id="source-27"><strong>27. MAME Pac-Man-family source: Crush Roller, Make Trax, Korosuke Roller and associated sets.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/pacman/pacman.cpp" target="_blank" rel="noopener">View source</a></p><p id="source-28"><strong>28. Samno Trading Ltd., original English sales flyer for Crush Roller, 1981. Period artwork via the Arcade Flyer Archive; recovered image via IMDb media.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/240" target="_blank" rel="noopener">View source</a></p><p id="source-29"><strong>29. Crush Roller French-language period promotional flyer, Karateco / Stambouli imprint; archived at Dotterbed.</strong> <a href="https://dotterbed.com/game-details/crush-roller" target="_blank" rel="noopener">View source</a></p><p id="source-30"><strong>30. Game Machine, September 1, 1986, product retrospective listing.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860901p.pdf#page=10" target="_blank" rel="noopener">View source</a></p><p id="source-31"><strong>31. Arcade Italia, Flower (US): Komax promotional flyer, preserved game, cabinet and board images.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=flower" target="_blank" rel="noopener">View source</a></p><p id="source-32"><strong>32. MAME Flower preservation source: board notes, license credits, graphics ROM and input mapping.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/flower.cpp" target="_blank" rel="noopener">View source</a></p><p id="source-33"><strong>33. Arcade Italia, Flower (Japan): preserved software and board images.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=flowerj" target="_blank" rel="noopener">View source</a></p><p id="source-34"><strong>34. Daytona III, 2023 photographic venue retrospective (later operator; not contemporaneous with Kural ownership).</strong> <a href="https://www.inu-inu-yeti.com/entry/daytona3/01" target="_blank" rel="noopener">View source</a></p><p id="source-35"><strong>35. Daytona Shiki revival report and photography, September 2015; Famitsu.</strong> <a href="https://www.famitsu.com/news/201509/16088700.html" target="_blank" rel="noopener">View source</a></p><p id="source-36"><strong>36. Japanese game catalog community account, Crush Roller and Korosuke Roller; qualified retrospective gameplay.</strong> <a href="https://w.atwiki.jp/gcmatome/pages/8777.html" target="_blank" rel="noopener">View source</a></p><p id="source-37"><strong>37. MobyGames, Dorachan: retrospective basic game rules and preservation metadata.</strong> <a href="https://www.mobygames.com/game/150440/dorachan/" target="_blank" rel="noopener">View source</a></p><p id="source-38"><strong>38. Exidy Ireland, Crush Roller original 1981 flyer reproduced in Arcade Italia record.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=crush" target="_blank" rel="noopener">View source</a></p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Kural / Craul Denshi · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
