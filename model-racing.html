@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Model Racing | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="From Italian electronic pinball and racing machines to Dribbling, an arcade manufacturer whose original designs travelled around the world.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/model-racing.html">
+<meta property="og:title" content="Model Racing | Arcade Side B">
+<meta property="og:description" content="From Italian electronic pinball and racing machines to Dribbling, an arcade manufacturer whose original designs travelled around the world.">
+<meta property="og:url" content="https://arcadesideb.com/model-racing.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Model Racing", "description": "From Italian electronic pinball and racing machines to Dribbling, an arcade manufacturer whose original designs travelled around the world.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/model-racing.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/model-racing/dribbling-front.jpg"], "datePublished": "2026-12-25", "dateModified": "2026-12-25"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Model Racing</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Model Racing</h1>
+<p class="deck">From Italian electronic pinball and racing machines to Dribbling, an arcade manufacturer whose original designs travelled around the world.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#from-montemarciano-to-the-international-arcade-floor">From Montemarciano to the international arcade floor</a><a href="#electronic-pinball-ufo-satellite-tv-and-super-flipper">Electronic pinball: UFO, Satellite TV and Super Flipper</a><a href="#flying-shark-and-the-ingenuity-of-discrete-logic">Flying Shark and the ingenuity of discrete logic</a><a href="#the-engineer-as-manufacturer-an-emerging-italian-workforce">The engineer as manufacturer: an emerging Italian workforce</a><a href="#trade-shows-export-relationships-and-racing-before-the-cpu">Trade shows, export relationships and racing before the CPU</a><a href="#road-champion-and-super-road-champions">Road Champion and Super Road Champions</a><a href="#shooting-galleries-clay-targets-and-dynamite-joe">Shooting galleries, clay targets and Dynamite Joe</a><a href="#an-expanding-video-catalog-original-work-and-derivative-boards">An expanding video catalog: original work and derivative boards</a><a href="#recovering-the-games-that-never-reached-arcades">Recovering the games that never reached arcades</a><a href="#dribbling-football-as-shared-arcade-hardware">Dribbling: football as shared arcade hardware</a><a href="#the-international-breakthrough-and-the-japanese-release">The international breakthrough and the Japanese release</a><a href="#three-very-different-markets-for-the-same-game">Three very different markets for the same game</a><a href="#a-company-in-crisis">A company in crisis</a><a href="#catalog-documented-products-hardware-families-and-unresolved-relationships">Catalog: documented products, hardware families and unresolved relationships</a><a href="#what-remains-to-be-found">What remains to be found</a><a href="#sources-and-archival-references">Sources and archival references</a></nav><div class="sidebar-note">Italian development, projection and video games, trade-show exports, dedicated cabinets and licensed products.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Model Racing company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Model Racing S.a.s. / Model Racing S.p.A.</div><div class="wordmark">Model Racing<span>Montemarciano (Ancona), Italy</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">By the mid-1970s</span><span class="snapshot-note">Earlier amusement activity; precise incorporation date not established.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">1983 bankruptcy recorded</span><span class="snapshot-note">Italian government gazette records March 18, 1983; subsequent wage support.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">Original designs and related variants</span><span class="snapshot-note">Catalog distinguishes original titles, mechanical amusements, derivatives and prototypes.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Manufacturing, engineering, export and licensing</span><span class="snapshot-note">Company materials, patent, show reports, surviving machines and board records.</span></div></div></section><div class="public-note">This history distinguishes original engineering, non-video amusements, export licensing, board derivatives and preserved but unmarketed prototypes.</div><h2 id="from-montemarciano-to-the-international-arcade-floor">From Montemarciano to the international arcade floor</h2><p>A football game in which each participant grips two handles instead of standing in front of an ordinary joystick panel is an unlikely place to begin the story of an Italian amusement manufacturer. Yet Dribbling reached operators far beyond Italy, and its cabinet remains one of the most recognizable products of Model Racing. It was the culmination of a surprisingly varied decade of engineering: electronic pinball, cockpit racing machines, gun games, discrete-logic displays, microprocessor boards, overseas distribution agreements and sports equipment that deliberately departed from normal arcade controls. The surviving documentation makes it possible to follow not just the games but the people, manufacturing practices and commercial decisions behind them.</p><p>Model Racing operated from Montemarciano in the province of Ancona, on Italy's Adriatic side. The 1980 international directory gives Via Brecciato as its street address; a later European patent uses Via Brecciate 27. The slightly different spelling is retained as it appears in the documents, rather than quietly correcting one to match the other. A 1986 Italian government notice also names establishments in Rome and Solara (identified with Milan in the notice). Together the records establish more than a small workshop with an Italian mailing address, although they do not establish what each facility made or when it opened. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><p>The company's exact formation date remains an open question. Early historical accounts describe projection and electromechanical attractions before the video work of the mid-seventies. The evidence for the early video era becomes much stronger in 1975, when the American amusement business Chicago Dynamic Industries was already obtaining a completed electronic game from Model Racing. By the late seventies the firm appeared regularly in European trade-show reporting, and in 1981 Japanese trade coverage described a Model Racing football game as an important Taito release. These are independently dated snapshots, useful anchors for a corporate story whose beginning has yet to be recovered from incorporation records. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/ate-1975.jpg" alt="A period show photograph reproduced in Keith Smith's investigation of European arcade imports. The participants include Model Racing representatives Lanfranco Chinea and A. G. Pellei, alongside members of the Simon family of U.S. Billiards. It documents relationships on the exhibition circuit, not a verified launch photograph of every game later associated with the stand." width="1099" height="944" loading="lazy"></button><figcaption>A period show photograph reproduced in Keith Smith's investigation of European arcade imports. The participants include Model Racing representatives Lanfranco Chinea and A. G. Pellei, alongside members of the Simon family of U.S. Billiards. It documents relationships on the exhibition circuit, not a verified launch photograph of every game later associated with the stand. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure><p>Model Racing belonged to an industry in which the separation between amusement operator, distributor, designer and machine builder was far from clear-cut. A firm might exhibit a game designed by someone else, license one of its own machines to a foreign manufacturer, or supply boards that another business incorporated into its cabinets. Individual distributors often put their own names on advertising. A well-documented international transaction can therefore tell us more than the manufacturer field in a modern game database. This history identifies the nature of the relationship wherever the source allows it and leaves unknown licenses and authorship clearly marked.</p><p>The earliest secure connection with an American manufacturer is not a video game at all. In a May 28, 1975 deposition reproduced by researcher Keith Smith, Chicago Coin engineering executive Jerry Koci recalled an amusement called Trapshoot that the Italian firm had devised. He described a royalty arrangement a year and a half to two years before his testimony. That places their business relationship approximately in 1973–74, although it does not establish the date of the original Italian launch. It also means the later electronic pinball agreement was not an isolated transaction between two companies meeting for the first time. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>Koci's testimony is particularly valuable because it was given in the period, rather than reconstructed from cabinet collecting decades later. Smith's article transcribes relevant portions and discusses an ambiguous exhibition date from an Italian retrospective. The underlying deposition itself was not independently recovered for this article. The reproduced account nevertheless gives an unusually direct glimpse of a distributor relationship: Michael Barr, working through the American company's Wiesbaden office, conveyed information about the Italian game, and Avron Gensberg travelled to Italy. A completed machine was obtained rather than commissioned from scratch. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><h2 id="electronic-pinball-ufo-satellite-tv-and-super-flipper">Electronic pinball: UFO, Satellite TV and Super Flipper</h2><p>At the start of the commercial video game era, pinball was a natural reference point for a business already selling electromechanical machines. A conventional pinball table has a complicated playfield: switches, coils, relays or electronics, bumpers, flippers, lights, a ball return and scoring mechanisms. Dirt, wear and alignment can cause problems. Substituting a television picture for the mechanical action promised a different maintenance burden without asking an operator or player to abandon a familiar amusement altogether. Model Racing's early electronic pinball work exploited precisely that opportunity.</p><p>The first-hand account of engineer Giorgio Peroni published by Arcade Story in July 2026 reaches back to 1974. Peroni recalled representatives of Model Racing approaching him with a leaflet for a Pong-style game. He was working in electronics and experimenting with the production of a moving luminous spot on a television display. In his account, a royalty agreement provided the economic basis for the collaboration, and work moved toward an electronic pinball game. The original experimentation involved a black-and-white valve television, rather than the kind of componentized video-game board a later collector might expect. These are the designer's recollections, set down many years afterward, and complement the contemporary American testimony rather than replacing it. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/super-flipper-survivor.jpg" alt="A surviving Super Flipper machine photographed for Arcade Story's history of early Italian video games. The silhouette retains the long horizontal playing surface and raised backbox familiar from pinball, but the actual game surface is a television image." width="768" height="1024" loading="lazy"></button><figcaption>A surviving Super Flipper machine photographed for Arcade Story's history of early Italian video games. The silhouette retains the long horizontal playing surface and raised backbox familiar from pinball, but the actual game surface is a television image. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure><p>A clever aspect of the electronic game was the physical experience it preserved. A player encountered controls in a familiar position and a cabinet shaped for a standing pinball player. Electronic graphics could show targets and the movement of a ball, without a steel ball repeatedly colliding with physical assemblies. That does not mean the experience was identical to mechanical pinball. The designer remembered that players became very proficient, extending a single paid game to the point that an operator's earnings suffered. Peroni recalled a change that introduced a substantially wider virtual drain at a threshold, a small but revealing adjustment to the economics of coin-operated play. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/ufo.jpg" alt="Model Racing's illustrated UFO sales sheet uses a science-fiction identity for an electronic pinball amusement. The photographed cabinet and screen show how pinball conventions migrated into a television-based game. The flyer archive assigns a later date; the design's earlier history is also documented independently." width="850" height="1213" loading="lazy"></button><figcaption>Model Racing's illustrated UFO sales sheet uses a science-fiction identity for an electronic pinball amusement. The photographed cabinet and screen show how pinball conventions migrated into a television-based game. The flyer archive assigns a later date; the design's earlier history is also documented independently. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure><p>The name UFO appears in Italian historical accounts and surviving sales material. A closely related machine is known as Satellite TV, and another identity, Super Flipper, appears in a documented American commercial arrangement. A pinball specialist's surviving object entry treats Satellite TV as a related or reissued title. These relationships are persuasive enough to discuss the group together, but the surviving record does not determine whether every unit used identical electronics, whether all versions shared exactly the same rules, or the chronological order of every name in Italy. A modern date attached to a scanned flyer is often a cataloger's estimate, not a date printed by the manufacturer. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/super-flipper-ad.jpg" alt="The Chicago Coin Super Flipper advertisement promotes an all-solid-state game with pinball-style actions and a television display. The commercial American presentation is different from Model Racing's UFO artwork, a useful illustration of how a licensed product could acquire a different visual identity." width="850" height="1100" loading="lazy"></button><figcaption>The Chicago Coin Super Flipper advertisement promotes an all-solid-state game with pinball-style actions and a television display. The commercial American presentation is different from Model Racing's UFO artwork, a useful illustration of how a licensed product could acquire a different visual identity. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure><p>Smith's Koci transcription gives the American side of the transaction more exact timing. The witness stated that manufacture of Super Flipper began that day, May 28, 1975. Model Racing had supplied the completed game and had already become the Italian distributor for Chicago Dynamic Industries roughly a month or a month and a half earlier. The deal thus worked in both directions: the Italian company gained access to American products and the American company acquired an Italian-developed game. Koci believed it might have been the first video game Model Racing had made. The claim is carefully attributed rather than treated as a proven absolute. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>This places Model Racing among the unusually early European designers that were making original electronic amusements, not merely importing established Japanese or American game programs. It is also an instructive caution about assigning one worldwide release year to a title. The 1975 date is well supported for the American Super Flipper production episode; an Italian prototype, a separately branded commercial version, a reissue, or a privately retained demonstration machine might have a different date. The actual UFO flyer is a marketing object, not a substitute for a production register.</p><p>It is possible to appreciate these machines without imposing today's definition of a video game upon every object in Model Racing's catalog. The central question is how the game works. A cabinet shaped like a pinball machine may contain a video display; a racing cockpit may simulate motion using projected artwork; a shooting gallery may use physical targets and sound recordings. The company manufactured attractions across these boundaries and later adopted microprocessors as a practical tool, rather than abruptly becoming a software house.</p><h2 id="flying-shark-and-the-ingenuity-of-discrete-logic">Flying Shark and the ingenuity of discrete logic</h2><p>The name Flying Shark can lead a collector toward a much later Toaplan vertically scrolling shooter. Model Racing's machine is an entirely different attraction, a 1970s Italian aerial game. Arcade Story's account places its original design toward the end of 1975, when Peroni drew upon components left from the UFO project. The marketed machine is associated with 1977. Both a genuine flyer and a surviving cabinet provide physical evidence beyond a database entry. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/flying-shark.jpg" alt="The original Flying Shark flyer sets two opposing aircraft against an aerial-combat theme. Its period title and Model Racing branding distinguish the machine from the unrelated 1987 Toaplan shooter that later used the same English title." width="850" height="1148" loading="lazy"></button><figcaption>The original Flying Shark flyer sets two opposing aircraft against an aerial-combat theme. Its period title and Model Racing branding distinguish the machine from the unrelated 1987 Toaplan shooter that later used the same English title. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/flying-shark-survivor.jpg" alt="Arcade Story's surviving 1977 Model Racing Flying Shark cabinet shows the purpose-built housing and separate display area, while the preservation account identifies its unusual score display and logic hardware. This is a photograph of a real machine, not a modern reconstruction." width="768" height="1024" loading="lazy"></button><figcaption>Arcade Story's surviving 1977 Model Racing Flying Shark cabinet shows the purpose-built housing and separate display area, while the preservation account identifies its unusual score display and logic hardware. This is a photograph of a real machine, not a modern reconstruction. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure><p>The game was created with discrete logic, combining electronic circuits to implement the moving objects, collision and scoring behaviour rather than storing an entire game program for a general-purpose CPU. The aircraft display was tied closely to physical timing. Peroni's account recalls that a restoration undertaken by Domenico Cervini ran into a particularly subtle problem: replacement chips that were nominally appropriate switched more quickly than the earlier parts. The wings of the onscreen aircraft then appeared displaced. According to the designer, a timing difference in the original chips had actually been part of the way the display was made. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><p>This is the kind of detail that a purely software-based preservation approach can miss. Two chips belonging to the same logic family or performing the same Boolean function may differ in propagation delay. When a vintage circuit accidentally or deliberately depends on that delay, replacing a component can affect the picture even though the logic remains ostensibly correct. An original board, its crystal oscillators, waveforms, component markings and restoration observations can all help establish how a machine was intended to look. The account of Flying Shark is therefore unusually valuable not only as company history but as a reminder of how the preservation problem changes with the hardware generation.</p><p>The scoring system illustrates another transitional element, the use of Nixie-type numeric displays. Rather than placing every number and indicator inside the image, the cabinet can combine video play with separate readouts. The glass envelopes and illuminated digits belong to a tradition that predates the fully integrated score display of later game programs. One advantage was that the video circuit could concentrate on the interactive elements rather than generating letters or numerals in a conventional character display. The individual design elements are best understood through the actual surviving machine and first-hand account. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><p>Flying Shark also gives Model Racing a place in a broader history of technical experimentation. A business built around amusement cabinets needed neither a standardized game platform nor a large programming staff to produce creative games. Crossover knowledge from television, industrial electronics and earlier coin-operated equipment could be enough to make a commercially viable design. It was also a kind of expertise that was difficult to transfer between products when there was little documentation and parts supply changed.</p><h2 id="the-engineer-as-manufacturer-an-emerging-italian-workforce">The engineer as manufacturer: an emerging Italian workforce</h2><p>The interviews collected in Italy reveal a particularly interesting aspect of the firm: its work brought people with different electronics backgrounds into amusement design. In a December 2025 interview published in Commodoriani, Alessandro Carnevali described having worked with production testing at Farfisa before joining Model Racing in 1976. Giorgio Peroni was also associated with the company. Their later involvement with Electronic Games Systems (EGS) shows how experience gained in one manufacturer helped seed another part of Italy's game industry. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>Farfisa was associated with electronic instruments and related electronics, while an arcade factory needed expertise in reliable production, component testing and circuitry that could operate for long periods in a public venue. These skills cross apparent industry boundaries. A game invented on a bench has to be turned into a serviceable machine: a power supply that survives operation, connections that a technician understands, a cabinet that protects equipment, controls able to withstand repeated abuse, and a repeatable manufacturing process. A prototype and a reliable commercial unit are very different achievements.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/retrocampus-1.jpg" alt="A photograph from RetroCampus's 2017 Model Racing retrospective, bringing surviving hardware and people connected with the early Italian games industry together. It preserves a modern documentation moment rather than pretending to be a photograph from the seventies." width="1024" height="768" loading="lazy"></button><figcaption>A photograph from RetroCampus's 2017 Model Racing retrospective, bringing surviving hardware and people connected with the early Italian games industry together. It preserves a modern documentation moment rather than pretending to be a photograph from the seventies. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/retrocampus-4.jpg" alt="A second photograph from the same RetroCampus oral-history project. The historical electronics are part of the evidence discussed by the participants; the photograph is valuable for the physical objects and the preservation effort, not a claim that this was the original manufacturing line." width="800" height="445" loading="lazy"></button><figcaption>A second photograph from the same RetroCampus oral-history project. The historical electronics are part of the evidence discussed by the participants; the photograph is valuable for the physical objects and the preservation effort, not a claim that this was the original manufacturing line. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></figcaption></figure><p>The retrospective includes testimony about Model Racing's origins, its transition from earlier mechanical amusements and the subsequent prominence of Dribbling. Carnevali's interview discusses later engineering activities and a name-entry keyboard associated with an EGS game, Crazy Balls. That recollection is interesting as a sign of the continuity of technical ideas across companies. It is not evidence that Crazy Balls belongs in Model Racing's catalog, and the retrospective anecdote is not sufficient to award the game a world-first distinction. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>The exact team credits for individual Model Racing products are still incomplete. A named inventor can be identified from the Dribbling patent, and the designer of the preserved late-seventies prototypes is identified in technical preservation records. Peroni's own account helps identify the origin of the early electronic machines. Other personal credits circulating in collector discussions merit further research, particularly when they are unsupported by a period document, a surviving board or a directly attributable interview. The company name alone should not erase the contributions of individuals, but equally an uncorroborated memory cannot supply a definitive credit roll.</p><h2 id="trade-shows-export-relationships-and-racing-before-the-cpu">Trade shows, export relationships and racing before the CPU</h2><p>Model Racing's place in the European amusement trade is documented in the American publication Cash Box. The January 10, 1976 issue advertised the London amusement trade exhibition and included Model Racing in the exhibitor list at stand V25–27. An early 1977 issue again listed the company, this time specifically identifying it with the S.a.s. legal designation. A period photo and those listings together demonstrate sustained trade-show presence, not simply an isolated appearance recalled half a century later. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/cashbox-1976.jpg" alt="Cash Box, January 10, 1976, London trade-show exhibitor directory. The selectively highlighted Model Racing entry assigns stands V25–27, confirming the company was listed alongside international amusement suppliers. The original page is retained in the archive." width="360" height="246" loading="lazy"></button><figcaption>Cash Box, January 10, 1976, London trade-show exhibitor directory. The selectively highlighted Model Racing entry assigns stands V25–27, confirming the company was listed alongside international amusement suppliers. The original page is retained in the archive. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/cashbox-1977.jpg" alt="A year later, Cash Box identifies the exhibitor as Model Racing SAS. That legal form also appears in the later Italian government record; it should not be silently equated with every later S.p.A. imprint." width="375" height="228" loading="lazy"></button><figcaption>A year later, Cash Box identifies the exhibitor as Model Racing SAS. That legal form also appears in the later Italian government record; it should not be silently equated with every later S.p.A. imprint. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure><p>The December 1977 Play Meter report from Rome's sixth ENADA exhibition is especially useful because it names individual products. The reporter singled out Daredevil, described a popular existing driving machine called 400 Miles, and identified an electromechanical basketball amusement, Basket, as a promising export. Many catalog listings date Daredevil later. Whatever date a particular flyer acquired, the period report shows that the name and the product were being shown by 1977. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/enada-1977.jpg" alt="In the December 1977 Play Meter report from Italy, the correspondent assesses machines displayed at the sixth ENADA fair. Model Racing's new Daredevil, the still-produced 400 Miles and its Basket amusement all appear in the body of the story. The rest of the page preserves the context of the Italian trade." width="1814" height="2330" loading="lazy"></button><figcaption>In the December 1977 Play Meter report from Italy, the correspondent assesses machines displayed at the sixth ENADA fair. Model Racing's new Daredevil, the still-produced 400 Miles and its Basket amusement all appear in the body of the story. The rest of the page preserves the context of the Italian trade. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></figcaption></figure><p>The company had clearly not abandoned non-video attractions when television games began to sell. 400 Miles uses a driving environment with a seated player, a steering wheel, a cockpit enclosure and the impression of a road. The Strong's finding aid lists the marketing material with a 1976 archival date, consistent with the 1977 report's description of ongoing production. The surviving flyer is compelling because it combines mechanics, advertising and distribution on one page. A Taito America distributor imprint demonstrates that Model Racing's product was promoted in the American market. An actual American production run, or a precise number of exported units, has not been documented here. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/400-miles.jpg" alt="A red-and-white 400 Miles cockpit illustrated on an authentic Model Racing sales sheet. Advertising describes distance-based extended play, passing competitors, crashes, sound effects and a last-lap fanfare. The Taito America distributor imprint at the foot of the sheet establishes an American-market commercial connection." width="850" height="1133" loading="lazy"></button><figcaption>A red-and-white 400 Miles cockpit illustrated on an authentic Model Racing sales sheet. Advertising describes distance-based extended play, passing competitors, crashes, sound effects and a last-lap fanfare. The Taito America distributor imprint at the foot of the sheet establishes an American-market commercial connection. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></figcaption></figure><p>The written sales claims suggest a lap- and distance-driven competition. The player was rewarded for maintaining a lead in front of competitors; an extension followed completion of the advertised distance, and a sound marked the final lap. A specialist game listing describes a rotating-artwork presentation and four-speed gear selection. The latter description is secondary evidence and the precise internal arrangement has not been established by an inspected surviving 400 Miles board or projection mechanism. What the actual flyer does establish is the cockpit form and the emphasis on passing, excitement and extended play. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><p>This was a substantial physical attraction. The manufacturer lists two separate shipping packages: one 185 centimetres high, 95 wide and 86 deep, the other 73 high, 76 wide and 140 deep. Those numbers are explicitly carton measurements, not the assembled shape. Net weight is 169 kilograms and gross weight 220 kilograms. Such information matters when restoring or moving machines: a cockpit assembled from several sections may require access space, reinforced flooring or disassembly, and the outer box dimensions should not be confused with the woodwork dimensions of a reproduction. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>Daredevil retained the preoccupation with transportation but placed the player behind motorcycle handlebars. The period report gives its reception at ENADA in 1977, while the available Model Racing sales flyer illustrates a narrower upright machine. The image is not a drawing of a modern reconstruction. Its bright panel artwork, handlebars and screen make an evocative record of the original amusement. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/daredevil.jpg" alt="The Daredevil upright presents motocross racing through motorcycle-style handlebars. The flyer explains acceleration, passing, a distance-based extra play and several special milestones; it also supplies measurements for the dedicated cabinet. The title is independently documented in the 1977 ENADA report." width="850" height="1132" loading="lazy"></button><figcaption>The Daredevil upright presents motocross racing through motorcycle-style handlebars. The flyer explains acceleration, passing, a distance-based extra play and several special milestones; it also supplies measurements for the dedicated cabinet. The title is independently documented in the 1977 ENADA report. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></figcaption></figure><p>Daredevil's flyer calls for acceleration by twisting the right handlebar grip and passing an opposing rider. At 400 kilometres it promises extended play, with an audible signal associated with the final lap. The later milestones at 700 and over 800 kilometres are intended to reward the persistent player; the latter is advertised with a TT championship distinction. The unit of distance is part of the game's fictional scoring language, not a claim that a player drives a realistic route that many kilometres long. A reproduction control panel would have to account for the twist-grip action as well as the visual styling.</p><p>Cabinet dimensions are given as 1,780 mm high, 640 mm wide and 760 mm deep. The flyer lists a net weight of 105 kg and a gross weight of 115 kg. The height, width and depth describe a much more conventionally shaped game than the two-package 400 Miles cockpit. The machines could occupy different types of operator location even though both concerned racing. Larger units draw attention where there is room; narrower upright equipment accommodates aisles and mixed rows of cabinets. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p><p>Basket is rather less well documented visually at present. Its appearance in the same 1977 trade report matters because it broadens our idea of the factory's products. The description points to an electromechanical attraction, not proof of an undiscovered basketball program. The report's optimism about exporting the game is useful, but without a flyer, shipment document or known example, the scale of that export activity must remain unknown. It is included in the catalog with exactly that qualification. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><h2 id="road-champion-and-super-road-champions">Road Champion and Super Road Champions</h2><p>The chronology of the Road Champion name is a good case study in international credits. Peroni recalled that Model Racing developed a design called Road Champion and sold it to Taito. Contemporary Japanese material from 1977 identifies a Road Champion marketed by Taito. Other historical listings tie the game to the Taito/Williams distribution trail. Those records are not necessarily contradictory: a development arrangement can underlie an overseas marketing credit. But the actual agreement has not been recovered and the title is not credited exclusively to Model Racing here on the strength of a late retrospective alone. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/taito-road.jpg" alt="A Road Champion flyer reproduced in Arcade Story's interview-based investigation. Taito marketing is visible on the flyer. Giorgio Peroni recalled a design sold to Taito, but the international development and manufacture credits require additional period evidence." width="727" height="1024" loading="lazy"></button><figcaption>A Road Champion flyer reproduced in Arcade Story's interview-based investigation. Taito marketing is visible on the flyer. Giorgio Peroni recalled a design sold to Taito, but the international development and manufacture credits require additional period evidence. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></figcaption></figure><p>The unquestionably Model Racing-branded Super Road Champions is a related but distinct documented object. The Italian flyer emphasizes competitive driving, including configurations for one or two players. Unlike a cabinet with one steering wheel and an alternating second player, the photographed cabinet presents both players with steering controls in the same housing. The unusual wide format and central display form a distinctive piece of arcade furniture. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/road-champions-front.jpg" alt="Super Road Champions, Italian Model Racing flyer front. The Formula One-inspired illustration and two wheels mounted side by side present competition in the same dedicated cabinet. An authentic company logo appears in the period artwork." width="850" height="1205" loading="lazy"></button><figcaption>Super Road Champions, Italian Model Racing flyer front. The Formula One-inspired illustration and two wheels mounted side by side present competition in the same dedicated cabinet. An authentic company logo appears in the period artwork. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></figcaption></figure><p>The game attempts to convey more than forward motion. The Italian specification describes skidding in curves, different road conditions, gear changes and braking. Completing the required distance can extend play at 400 kilometres and again at 800. The two motor sounds, a crash effect and a celebratory fanfare are all part of the advertised audio experience. Its configuration options include course width, the number of bends and cars, and adjustable play time. In an arcade of the late seventies, such settings helped an operator shape difficulty and credit duration without changing the cabinet or replacing the game. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/road-champions-back.jpg" alt="On the reverse of the Super Road Champions flyer, Model Racing gives operating rules, selectable course conditions and original cabinet and packing dimensions. This side is especially useful to a collector who would like to reconstruct the overall envelope of the distinctive two-wheel game." width="850" height="1202" loading="lazy"></button><figcaption>On the reverse of the Super Road Champions flyer, Model Racing gives operating rules, selectable course conditions and original cabinet and packing dimensions. This side is especially useful to a collector who would like to reconstruct the overall envelope of the distinctive two-wheel game. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></figcaption></figure><p>The factory dimensions are 88 cm wide, 75 cm deep and 170 cm high, with a machine weight of 138 kg; the shipping package is 95 × 83 × 173 cm with a gross weight of 153 kg. Nothing in the flyer specifies panel thickness, the exact profile of the sides, or the support structure for the wheels. These overall numbers are a reliable starting point for a collector's layout study, not a set of factory woodwork drawings. Even with undistorted photographs, a safe reproduction would still need measurements of the wheel mounting, monitor viewing angle and internal clearances. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><p>Surviving board documentation provides some of the technical evidence needed to approach the game's electronics. Citylan records a group of individual board assemblies, including CS219A for road generation, CS221A for sound and CS225 for score functions. The list also contains CS220, CS222A and the CS224 power supply. An oscillator of 3.9936 MHz, a digital noise generator MM5837, the N50241 tone-generation component and analog amplification parts are recorded. This is a hardware architecture in which separate functions can be traced in individual circuitry rather than simply by reading a program stored in ROM. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>The MAME source identifies the Model Racing machine as a TTL-family preservation entry under the short name srdchamp. It is not currently a complete, working emulation: missing character-generation data and the lack of implemented sound are among the limitations. The arcade title is documented and hardware research exists, but the status is materially different from a game that a visitor can confidently play in MAME today. A surviving board set, service drawing or original character generator could be valuable new evidence. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><h2 id="shooting-galleries-clay-targets-and-dynamite-joe">Shooting galleries, clay targets and Dynamite Joe</h2><p>Model Racing also explored a category in which much of the appeal came from the physical interaction between player and machine: shooting galleries. Clay Buster is advertised with moving targets and a dedicated gun. A sequence of targets in the display invites the player to make accurate, timed shots rather than simply sweep a cursor around the screen. The Model Racing flyer is preserved in two sides, and the reverse provides particularly helpful visual details of the target sequence and the separate scores. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/claybuster-front.jpg" alt="The Clay Buster flyer makes the target range unmistakable: a gun-equipped player station and a cabinet devoted to airborne targets rather than a standard joystick experience. The manufacturer logo is part of the printed sales art." width="850" height="1194" loading="lazy"></button><figcaption>The Clay Buster flyer makes the target range unmistakable: a gun-equipped player station and a cabinet devoted to airborne targets rather than a standard joystick experience. The manufacturer logo is part of the printed sales art. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/claybuster-back.jpg" alt="The reverse gives a clearer view of the blue-sky backdrop, target sequence and score presentation. It describes the advantage of hitting both airborne clays and preserves a distinctively styled title and Model Racing mark at the bottom." width="850" height="1196" loading="lazy"></button><figcaption>The reverse gives a clearer view of the blue-sky backdrop, target sequence and score presentation. It describes the advantage of hitting both airborne clays and preserves a distinctively styled title and Model Racing mark at the bottom. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure><p>The factory presentation depicts both the current score and a high score. A hit on both targets provides the player a higher reward, encouraging precision rather than an indiscriminate volley. The illustrated sky and range establish some of the premise even without a working machine. Surviving software in the black-and-white 8080 family is identified in MAME as claybust. The preservation record notes the absence of a normal title screen, one reason photographs of the original cabinet and flyers are especially important when identifying a bare board. There is no sound emulation in that entry. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>The flyer archive dates this marketing material to 1978, while other modern reference listings sometimes assign 1976 to Clay Buster. Neither date is printed unambiguously on the available sheet. It is prudent to distinguish archival dating from a verified launch report, particularly for a manufacturer whose shooting amusements span the transition from projection and dedicated hardware to microprocessor-based video games. Subsequent related software identified as Gun Champ is generally placed around 1980 in technical indexes. A surviving program without an explicit title screen or exactly corresponding cabinet can support family identification without proving a separate marketed model for every dump. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p><p>Super Shot provides a technologically different documented shooting-game design. Preserved software and the MAME driver identify a Signetics INS8060 SC/MP II microprocessor system. The emulation source derives its CPU rate from an 11.289 MHz crystal divided by eight, approximately 1.411 MHz. A portrait-oriented 248 by 256 visible display is configured at 50 Hz. The game concerns optical shooting at objects such as balloons, glasses and light bulbs, and the software preservation remains without sound. This system is significant as an example of a Model Racing product employing an architecture that was unusually far from the later Z80-centered arcade landscape. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p><p>The presence of a screen and the technique used for measuring shots are important distinctions between video and other kinds of amusement. The player's gun provides a particular physical interaction, and the electronics translate that act into game events. A later conventional video emulator might account for program, raster and input timing while still failing to reproduce the exact aiming sensation or sound. Cabinet pictures and manuals are therefore part of documenting the game, not incidental decoration.</p><p>Dynamite Joe belongs to another branch of the company's activity. Its actual brochure is more informative than treating the name as just another line in a list of video games. The attraction has a shooting-gallery presentation with target action and special effects. The illustrated arrangement includes two concentric bullseyes, four moving targets and four repeating fixed targets, as well as recorded effects associated with target hits. The brochure's physical construction details and cabinet photography reveal a substantial amusement. There is currently no recovered program or hardware description demonstrating that it was a digital video game, so the catalog classification remains a shooting amusement rather than a verified video title. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dynamite-joe-front.jpg" alt="Dynamite Joe's original illustrated cover leans heavily on the Wild West shooting-gallery theme. The explosive logo and colorful artwork are the original manufacturer's design, not modern artwork based on the game." width="1132" height="850" loading="lazy"></button><figcaption>Dynamite Joe's original illustrated cover leans heavily on the Wild West shooting-gallery theme. The explosive logo and colorful artwork are the original manufacturer's design, not modern artwork based on the game. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dynamite-joe-inside.jpg" alt="The inner sales-brochure illustration reveals the layout of the gallery and the variety of target actions. It is particularly helpful for understanding why the attraction should not be counted as an ordinary video-game software release." width="1132" height="850" loading="lazy"></button><figcaption>The inner sales-brochure illustration reveals the layout of the gallery and the variety of target actions. It is particularly helpful for understanding why the attraction should not be counted as an ordinary video-game software release. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dynamite-joe-back.jpg" alt="The remaining brochure panel gives electrical and packing information with original photographs and Model Racing branding. It identifies the heavy two-part cabinet, an example of the company's continuing experience producing substantial physical amusements." width="1132" height="850" loading="lazy"></button><figcaption>The remaining brochure panel gives electrical and packing information with original photographs and Model Racing branding. It identifies the heavy two-part cabinet, an example of the company's continuing experience producing substantial physical amusements. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></figcaption></figure><p>The advertised effects include falling or moving objects and recordings evocative of cans and glass being hit. A red light provides visual confirmation. The shipping and handling specification identifies two sections, with a total net weight of 180 kg and gross weight of 213 kg. These are the manufacturer's combined weights; they do not tell us the material of every cabinet member. This model's paperwork is nevertheless a reminder that an arcade machine can be an intricate physical installation, not simply a monitor and controls mounted around a PCB. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>The shooting catalog still contains holes. No definitive matching Model Racing-branded flyer has yet been recovered for each preserved gun-game program, and screenshots from a partially emulated board need to be labeled as such. Conversely, a physical attraction advertised with targets and electronic audio cannot automatically be counted as a video game just because the same business manufactured video equipment. The difference matters both to collectors identifying machines and historians estimating a manufacturer's actual digital output.</p><h2 id="an-expanding-video-catalog-original-work-and-derivative-boards">An expanding video catalog: original work and derivative boards</h2><p>By the end of the seventies, several other documented Model Racing titles demonstrate the move toward program-based electronics. Sub Hunter, dated 1979 in technical preservation, is not the better-known game of a similar name from another maker. The MAME source describes a system using a Signetics 2650 CPU and three 2636 programmable video interfaces. Its architecture has a 3.579545 MHz source divided by two for the CPU, with four 2708 program ROMs represented in the preserved board. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p><p>The source code sets out a PAL-oriented approximate display configuration, including a doubled horizontal width used in emulating aspects of the picture. It is an important example of the difference between documented hardware and a definitive working game. The driver marks the machine not working and without sound. That means a program dump and a technically documented system survive, but not necessarily a simulation that recreates its original play or presentation. The title should not be recommended as an easily playable game on the strength of appearing in a long list of supported system names. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p><p>Radar Cross, unlike Sub Hunter, has a fine surviving sales sheet. The flyer shows an upright and a table configuration, with a screen full of color-coded maze geometry. As with Rally-X, the general concept concerns movement through the maze, evasion and the depletion of resources, making route selection part of the challenge. The preserved Rally-X-family short name rallyxmr is attributed to a Model Racing variation. The close visual and conceptual association is worth recording; the exact relationship of the software to the specific Radar Cross-marked cabinet in the original flyer cannot be established without stronger matching evidence. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/radar-cross-front.jpg" alt="Model Racing's Radar Cross brochure emphasizes its vivid maze and radar imagery. The title is more than a MAME credit: it is printed on genuine sales material showing a cabinet intended for operators." width="850" height="1193" loading="lazy"></button><figcaption>Model Racing's Radar Cross brochure emphasizes its vivid maze and radar imagery. The title is more than a MAME credit: it is printed on genuine sales material showing a cabinet intended for operators. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/radar-cross-back.jpg" alt="The reverse presents the upright and cocktail versions with separate factory dimensions, weights and packing specifications. It is a particularly useful source for distinguishing the cabinet styles sold under the same title." width="850" height="1193" loading="lazy"></button><figcaption>The reverse presents the upright and cocktail versions with separate factory dimensions, weights and packing specifications. It is a particularly useful source for distinguishing the cabinet styles sold under the same title. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></figcaption></figure><p>The table specification allows a height range of 65–80 cm, width 56 cm and depth 86 cm, with net weight 45 kg. Its packed dimensions are 74 × 60 × 90 cm and gross weight 50 kg. The upright is 165 cm high, 59 cm wide and 72 cm deep, net weight 90 kg, packed at 168 × 62 × 74 cm and 98 kg gross. A table game is not merely a smaller upright: the player's relationship to the display, the cabinet lid, service access and the height adjustment all have to accommodate seated play. The factory's distinction is worth preserving, especially given collector interest in unusual cabinet shapes. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><p>The broader technical game census associates Model Racing with existing titles including Blue Shark, Space Invaders, Space Chaser, Ozma Wars, Lunar Rescue, Crazy Climber, Pac-Man, Scramble and Coccinelle. Some entries have multiple revisions or sets. The latter title belongs to the Lady Bug-related hardware family, and the MAME source records a Model Racing CS299 PCB, with title identification and differences associated with the preserved program. That is a traceable physical-production clue, not proof that every program family listed under the manufacturer field was originally designed by the company. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p><p>International distribution of video games during this period was far more complicated than the appearance of title and maker fields in later databases. A licensed regional version could reproduce the original basic game, display a different title and use a locally produced board. An unauthorized copy could do much the same. A conversion could replace part of an existing cabinet installation. Without contracts, trade notices, serial plates or sufficiently specific production documentation, a regional attribution alone is not evidence of an authorized relationship. This article does not automatically label every Model Racing-associated board either a licensed product or an unauthorized copy. The distinction is preserved where the source specifically documents it.</p><p>One particularly informative line in the preservation record concerns an original Taito Space Invaders PCB modified to run different software. A Model Racing association with that board is evidence of a surviving technical configuration rather than a blanket claim about the status of all the company's Space Invaders machines. The evidence available for Dribbling's Japanese arrangement, by contrast, is explicit about exclusive territory rights. The two kinds of documentation should not be treated as interchangeable. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/cashbox-1980.jpg" alt="Cash Box's 1980 international trade directory gives Model Racing's Montemarciano address. Only its actual listing is highlighted; surrounding entries have not been treated as affiliated businesses." width="450" height="360" loading="lazy"></button><figcaption>Cash Box's 1980 international trade directory gives Model Racing's Montemarciano address. Only its actual listing is highlighted; surrounding entries have not been treated as affiliated businesses. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></figcaption></figure><h2 id="recovering-the-games-that-never-reached-arcades">Recovering the games that never reached arcades</h2><p>Two very different titles, Cane and Orbite, entered the preservation record in an unusual way. Rather than turning up as intact commercial game cabinets, they survive through source material from former game development. MAME's 0.216 announcement identifies both as unreleased prototypes from Model Racing's late-seventies work. The associated driver identifies Adolfo Melilli as their designer, and describes the recovery of original disks by Alessandro Bolgia and Lorenzo Fongaro, with Piero Andreini undertaking the disk recovery and Jean Paul Piccato contributing to the reconstruction. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><p>The path from a floppy disk to playable preservation is not always straightforward. Original source files can rely upon a particular assembler, a working development system or hardware assumptions that have to be established independently. When the original prototype board is missing or its circuitry has not been inspected, some parts of a recreation inevitably rest upon an interpretation of the source. Recovering an assembly-language project is also different from obtaining the final binary that an operator would have installed in a commercial machine. Both are historically valuable, but a catalog should mark the distinction.</p><p>The reconstruction of Cane carries imperfect sound emulation, and Orbite is marked without sound. Their presence in MAME adds an extraordinary glimpse into the engineering choices at Model Racing, but does not demonstrate commercial releases or tell us whether finished cabinets were ever manufactured. The date, nomenclature and stage of development must be stated with those limits in mind. If additional handwritten drawings or staff memories emerge, they might establish something that an emulator driver alone cannot: what a designer intended as opposed to what currently runs. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><p>The prototypes also complicate today's attempts to count the company's games. An index might include two dumps of one title, a regional version with different text, an unreleased project and an associated bootleg as separate rows. Counting every row as a separate original product would artificially enlarge the company catalog. Simply excluding everything that isn't a documented original design would lose evidence of how extensively its equipment was used and modified. The catalog later in this article identifies design families and distinct documentary objects, with the role of each clearly described.</p><h2 id="dribbling-football-as-shared-arcade-hardware">Dribbling: football as shared arcade hardware</h2><p>Model Racing's greatest international success in the surviving record is Dribbling. It tackles association football through an arrangement that makes the cabinet itself essential to the design. Its original presentation brings opponents to a shared field viewed from above. The company developed a control scheme in which each player can manipulate two groups of the on-screen team, instead of having one joystick and one or two buttons control a single character. This is the feature that makes the cabinet so unusual when encountered among traditional upright games.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dribbling-front.jpg" alt="Original English-language Dribbling brochure cover, preserved in the Arcade Side B hardware archive. The presentation places a full pitch at the center of a compact sports cabinet; the side-mounted handles are an integral part of the game rather than a generic joystick panel." width="850" height="1255" loading="lazy"></button><figcaption>Original English-language Dribbling brochure cover, preserved in the Arcade Side B hardware archive. The presentation places a full pitch at the center of a compact sports cabinet; the side-mounted handles are an integral part of the game rather than a generic joystick panel. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></figcaption></figure><p>The field is relatively compact, and the objective is familiar: move the ball into the opposing goal while defending one's own. The challenge lies in coordinating the front and back groups, protecting a passing lane and positioning the goalkeeper. Each team has seven figures. The manual assigns two controls to the player, the front handle moving the forward three and the rear handle handling the defense and goalkeeper; the goalkeeper's movement is limited to its defensive axis. This division makes playing well less like chasing a ball with an individual sprite and more like manipulating a coordinated team. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dribbling-inside.jpg" alt="The brochure's interior artwork and photographs explain the distinctive football installation and the players' relationship to the four control handles. Rather than two independent upright stations, the participants share the same central field." width="850" height="1272" loading="lazy"></button><figcaption>The brochure's interior artwork and photographs explain the distinctive football installation and the players' relationship to the four control handles. Rather than two independent upright stations, the participants share the same central field. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></figcaption></figure><p>Possession is timed, an important rule that keeps a match moving. The operator manual gives an ordinary possession interval of 3.5 seconds and a goalkeeper possession window of 1.5 seconds. Those limits require the player to make an attacking or clearing decision promptly. Directional control and the kick action work together; the button on the end of a handle is not merely a conventional separately mounted fire button. The manual also describes selection of team colors, the restart positions and the different procedures for goals, corners and penalties. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><p>A beginner benefits from approaching the game as a two-handed sport. Instead of allowing both attacking and defensive groups to wander toward the same part of the field, keep one group where it can block the opponent or receive a subsequent pass. When the ball reaches your player, the short retention period makes it advantageous to have the direction already chosen. These are practical observations based on the control scheme and documented rules, not a purported set of guaranteed winning strategies or bonus secrets. The match duration can vary with operator settings, so a score from one cabinet configuration is not necessarily directly comparable with another.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dribbling-play.jpg" alt="The second internal Dribbling flyer panel illustrates the football screen, cabinet presentation and rules. It is an original sales document; the photographs and printed pitch provide a better indication of the intended experience than a game title alone." width="850" height="1249" loading="lazy"></button><figcaption>The second internal Dribbling flyer panel illustrates the football screen, cabinet presentation and rules. It is an original sales document; the photographs and printed pitch provide a better indication of the intended experience than a game title alone. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></figcaption></figure><p>The basic premise could have been implemented with ordinary controls, which would have made a conversion kit less expensive. Instead, Dribbling's distinctive knobs are a significant part of the product. Lanfranco Chinea is named as inventor on European Patent Office publication EP0071690A1. The applicant is Model Racing S.p.A., at Via Brecciate 27, Montemarciano. The filing date is August 10, 1981; the application was published February 16, 1983. These records are documentary evidence of attempted protection for the invention. They are not evidence of a successful patent grant; the published application record indicates withdrawal. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/patent-cover.jpg" alt="The original European patent application cover identifies Lanfranco Chinea, Model Racing S.p.A. and the August 10, 1981 filing date. The little field diagram visually connects the application to the distinctive football-game design." width="1774" height="2400" loading="lazy"></button><figcaption>The original European patent application cover identifies Lanfranco Chinea, Model Racing S.p.A. and the August 10, 1981 filing date. The little field diagram visually connects the application to the distinctive football-game design. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></figcaption></figure><p>The application describes the mechanical arrangement of the control knobs, the movement of the handle in multiple directions and the axial pressure action that triggers an electric switch for a kick. Each lever can produce movement in eight directions through switches. The diagrams include front and side views of the cabinet, the arrangement of the pitch and figure movement. The objective is not just to claim the idea of a football video game, but to document the specific combination of movement control and kick action in the physical interface. This information is particularly helpful to a collector confronted with a strange, damaged joystick mechanism.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/patent-drawing.jpg" alt="Original patent drawing sheet 2/3, showing the cabinet in perspective and front elevations, the top-view football field and examples of player and ball movement. The adjustable cabinet support and side control position make this more informative than a generic sport-game schematic." width="1774" height="2400" loading="lazy"></button><figcaption>Original patent drawing sheet 2/3, showing the cabinet in perspective and front elevations, the top-view football field and examples of player and ball movement. The adjustable cabinet support and side control position make this more informative than a generic sport-game schematic. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></figcaption></figure><p>The original service manual goes further, giving parts diagrams and wiring. The control mechanical assembly, identified with Model Racing drawing reference 440501, illustrates a shaft, switches and the associated hardware in an exploded view. Matching such parts in a modern conversion is a different matter from choosing a normal panel joystick of similar size. If the travel, switching geometry and push mechanism are changed, the interaction with the game will change too. Preservation of the controls themselves deserves the same attention as the program.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/manual-controls.jpg" alt="The exploded controller assembly in the factory's English service manual. The drawing records a distinctive handle and switch mechanism rather than a conventional arcade joystick. Its original part drawing number offers a useful reference for repair and identification." width="2376" height="1836" loading="lazy"></button><figcaption>The exploded controller assembly in the factory's English service manual. The drawing records a distinctive handle and switch mechanism rather than a conventional arcade joystick. Its original part drawing number offers a useful reference for repair and identification. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></figcaption></figure><p>The manual identifies the main board CS284, four CS283 control interface assemblies and CS277 credit-control circuitry, together with the MTC900 monitor in its wiring drawing. Adjustment controls include sound trimmers and the game-duration setting; normal instructions specify a 110- or 150-second selection. The credit-board settings and cabinet configuration belong in the service documentation. Different regional machines introduced different intervals and arrangements, so an Italian manual should not be substituted uncritically for a Spanish cabinet specification.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/manual-wiring.jpg" alt="Factory Dribbling wiring diagram from the operator manual, tying the player controls, credit control, electronics and display together. The diagram preserves original assembly names and helps document the relationship of the cabinet hardware to the football program." width="2400" height="1553" loading="lazy"></button><figcaption>Factory Dribbling wiring diagram from the operator manual, tying the player controls, credit control, electronics and display together. The diagram preserves original assembly names and helps document the relationship of the cabinet hardware to the football program. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></figcaption></figure><p>Citylan documents the original PCB family using a 20 MHz master oscillator, a Z80-family processor, two 8255 peripheral interface devices, seven TMS2532 program/graphics ROM devices and PROMs, small static RAM devices and eight 4116 DRAM chips. The current MAME driver derives the Z80 clock from the 20 MHz master divided by four, or 5 MHz. Raster timing is represented as 320 by 262 total with a 256 by 216 visible field and a calculated refresh around 59.64 Hz. This is a documented implementation value, not an independent oscilloscope measurement of every surviving board. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p><p>Modern MAME also incorporates an analog sound circuit simulation for the Dribbling family. Older preservation versions may lack some effects; later source work models the sound hardware associated with the crowd, kicks and referee's whistle. In a sports game, these effects are important communication cues as well as atmosphere. A correctly managed simulation is more meaningful to a player than a perfect photograph of a cabinet paired with silent software. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p><h2 id="the-international-breakthrough-and-the-japanese-release">The international breakthrough and the Japanese release</h2><p>The strongest newly recovered evidence of the company's international licensing concerns Japan. Game Machine issue 178, dated December 1, 1981, reported Taito's new-equipment exhibitions. The report discusses Qix and other machines, with a Dribbling photograph among the displayed products. It explicitly identifies the Italian company as the developer and describes arrangements for domestic exclusivity, with a December introduction planned. This period document predates the usual shorthand identification of Dribbling as a 1982 product. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/gm-show.jpg" alt="Game Machine no. 178, December 1, 1981, reports Taito's new-product events. The upper section refers to the broader exhibition; the photograph and accompanying text further down identify the Dribbling sports machine. This is evidence of its Japanese presentation before the commonly cited 1982 year." width="1171" height="2400" loading="lazy"></button><figcaption>Game Machine no. 178, December 1, 1981, reports Taito's new-product events. The upper section refers to the broader exhibition; the photograph and accompanying text further down identify the Dribbling sports machine. This is evidence of its Japanese presentation before the commonly cited 1982 year. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></figcaption></figure><p>Even more conclusive is a formal Taito announcement elsewhere in the same issue. The company stated that it had obtained exclusive rights for Dribbling in Japan from Model Racing and warned against unauthorized manufacture, copying, supply and use. That is a much firmer licensing source than an emulator database's company attribution. The notice establishes the agreement's territory and the identity of its parties. It does not, on its own, establish that Taito manufactured every cabinet locally or that Model Racing surrendered worldwide rights. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/gm-exclusive.jpg" alt="Taito's formal Japanese-language rights notice, Game Machine no. 178, printed p. 4. The notice expressly concerns the Dribbling game and the agreement with Model Racing. Its presence in a contemporary trade newspaper documents an actual territorial arrangement." width="1190" height="525" loading="lazy"></button><figcaption>Taito's formal Japanese-language rights notice, Game Machine no. 178, printed p. 4. The notice expressly concerns the Dribbling game and the agreement with Model Racing. Its presence in a contemporary trade newspaper documents an actual territorial arrangement. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></figcaption></figure><p>The combined January 1/15, 1982 Game Machine issue subsequently reported that Dribbling and two Gottlieb pinball machines had been introduced in December. For Dribbling it gives a retail trade price of ¥790,000 and a 20-inch color monitor, identifying the equipment as a Model Racing product for which Taito had the exclusive Japanese sales arrangement. The accompanying Gottlieb Volcano and Black Hole machines are separate American pinball products and are not Model Racing titles. The contemporary article therefore supports a December 1981 Japanese launch, following the earlier filing and November demonstrations. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/gm-launch.jpg" alt="Game Machine no. 180, January 1/15, 1982, printed p. 19. The Japanese product report records a December introduction, describes the 20-inch display and gives a price of 790,000 yen for Dribbling. Gottlieb's two pinball products appear in the neighboring context, not as Model Racing games." width="600" height="1600" loading="lazy"></button><figcaption>Game Machine no. 180, January 1/15, 1982, printed p. 19. The Japanese product report records a December introduction, describes the 20-inch display and gives a price of 790,000 yen for Dribbling. Gottlieb's two pinball products appear in the neighboring context, not as Model Racing games. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></figcaption></figure><p>The period British trade publication Leisure Play also covered Dribbling in December 1981, treating it as a notably impressive product of the Italian fair. The report names Model Racing and describes the wider international interest, including arrangements involving Olympia and Taito. British wording about manufacturing or overseas rights is useful as a report of the announced agreements, but the explicit Japanese notice provides the more precise evidence of domestic exclusivity. The Japanese trade report also calls the machine Italian-made. There is no need to infer a Japanese factory production run not documented by the available source. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/leisure-play.jpg" alt="Leisure Play, December 1981, printed p. 27, covers ENADA's tenth-year celebration and the response to Dribbling. The report names Model Racing and discusses overseas arrangements; the page contains unrelated trade news as well." width="1744" height="2400" loading="lazy"></button><figcaption>Leisure Play, December 1981, printed p. 27, covers ENADA's tenth-year celebration and the response to Dribbling. The report names Model Racing and discusses overseas arrangements; the page contains unrelated trade news as well. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></figcaption></figure><p>The timing helps put the game's marketing strategy in perspective. Italy hosted the 1980 European Championship, and football was already a major spectator interest long before the 1982 FIFA World Cup. The 1981 patent and trade events show that Model Racing's game was more than a response to Italy winning the World Cup in the summer of 1982. The event gave international advertisers an obvious opportunity to promote a sporting game whose basic design was already developed and being marketed. This distinction between invention and the subsequent marketing moment is well documented. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p><h2 id="three-very-different-markets-for-the-same-game">Three very different markets for the same game</h2><p>Model Racing's English-language Dribbling brochure records an unusual cabinet choice. It offered a standing game approximately 70 cm wide, 74.2 cm long and 96 cm high, and a seated/table arrangement with stools approximately 70 cm wide, 178 cm long and 81 cm high, listed at 105 kg. The cabinet packing package is 73 × 98 × 95 cm, net 107 kg and gross 128 kg; the stool package is 31 × 59 × 45 cm, net 6.5 kg and gross 8 kg. Differences between the assembled configuration weights and shipping lines are presented as printed rather than harmonized. The 20-inch color monitor and advertised power input of 180–240 V, 50/60 Hz, 100 W provide additional factory specification. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dribbling-back.jpg" alt="Reverse of the original English Model Racing brochure. The cabinet sizes, monitor size, electrical rating and separate shipping specifications are printed alongside photographs of the machine and seating. These are actual catalog measurements, not estimates inferred from a photograph." width="850" height="1252" loading="lazy"></button><figcaption>Reverse of the original English Model Racing brochure. The cabinet sizes, monitor size, electrical rating and separate shipping specifications are printed alongside photographs of the machine and seating. These are actual catalog measurements, not estimates inferred from a photograph. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></figcaption></figure><p>A striking design aspect is how low the standing version is compared with a conventional 170 cm upright. Dribbling places the field near the level of a table, where the players can both see the pitch with an appropriate viewing angle and operate the side-mounted handles. The independent table presentation stretches much further when the seats are included. A collector trying to build or restore one needs to know which configuration the factory measurements describe. Merely taking dimensions from a typical upright cabinet would lose the essential layout that makes this game different.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dribbling-zaccaria.jpg" alt="Italian Dribbling sales material bearing a Zaccaria imprint. Its diagrams and specifications identify the same distinctive sports-cabinet family while the printed commercial name illustrates another participant in its Italian marketing. The flyer alone does not establish separate game development." width="850" height="1231" loading="lazy"></button><figcaption>Italian Dribbling sales material bearing a Zaccaria imprint. Its diagrams and specifications identify the same distinctive sports-cabinet family while the printed commercial name illustrates another participant in its Italian marketing. The flyer alone does not establish separate game development. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></figcaption></figure><p>An Italian sales flyer with Zaccaria branding documents another company involved in marketing the product. The recognizable Zaccaria name points to the network of amusement firms that could make a game accessible to operators, but does not automatically establish which workshop produced a particular cabinet bearing that imprint. The factory and licensing roles can only be assigned more definitively when an agreement, manufacturing label or trade report identifies them. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dribbling-german.jpg" alt="Authentic German-market artwork for Dribbling, carrying a distinctly different color and promotional presentation from the Italian/English brochure. The AVG sales campaign used the football excitement of the 1982 season to make the machine attractive for local operators." width="850" height="1200" loading="lazy"></button><figcaption>Authentic German-market artwork for Dribbling, carrying a distinctly different color and promotional presentation from the Italian/English brochure. The AVG sales campaign used the football excitement of the 1982 season to make the machine attractive for local operators. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/dribbling-german-back.jpg" alt="The German flyer reverse provides another period view of the seated cabinet arrangement and the unusual two-handed controls, demonstrating how a familiar sport could be marketed across different national amusement trades." width="850" height="1205" loading="lazy"></button><figcaption>The German flyer reverse provides another period view of the seated cabinet arrangement and the unusual two-handed controls, demonstrating how a familiar sport could be marketed across different national amusement trades. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></figcaption></figure><p>A German AVG flyer connects the soccer game with the contemporary World Cup promotion. Its illustration and language are clearly adapted for the intended audience. Such regional advertising is an important historical source even when the underlying video game is similar. A collector encountering a German-language cabinet might identify manufacturing information by studying the exact plate or service label, not the distributor wording on a flyer. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p><p>The preserved program family includes variants associated with Model Racing, Olympia, Automave in Spain and Videomac in Brazil. The official MAME driver provides the currently preserved program identities. It is useful to read these together with the independent advertising and product records. Some were likely adapted for the market where they were sold, while the exact explanations for the differences must be established by the associated manuals and circuit boards, not merely inferred from the clone tree. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p><p>Spain provides particularly interesting cabinet evidence. Documents preserved by Spanish arcade-history researchers describe the Automave variants Asiento, Peana and Pared: seated, pedestal and wall-mounted forms. The reported approval references include A/00/000010 (September 1981), A/00/000079 and A/00/000083 (December 1981). These details are based on specialist transcriptions of authorization records, rather than independently recovered government originals. The Spanish service specification describes its own assembled form and timing choices. That makes the Spanish manufacturer a subject worthy of an independent history, rather than reducing it to a footnote in an Italian article. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p><p>The same physical design also raises a very practical preservation issue. A collector may be able to load the surviving football program and use generic joystick inputs, yet never encounter the original combination of two handles and button actions from a single side of the table. A restored cabinet, accurately adapted controller or explicit mechanical reproduction can preserve that other half of the design. In this case, the patent and factory documentation help distinguish the idea of playing Dribbling from the full experience of the machine that Model Racing sold. </p><h2 id="a-company-in-crisis">A company in crisis</h2><p>One of the most important documents for the company is not an arcade flyer but an official Italian government publication. The November 4, 1986 issue of Gazzetta Ufficiale includes decrees of the Ministry of Labour and Social Welfare regarding extraordinary wage integration. Entries 61 through 66 concern Model Racing S.a.s., Montemarciano, and identify establishments in Rome and Solara (Milano as printed). The repeated notices explicitly give the bankruptcy date as March 18, 1983, and refer to a corporate crisis determination by CIPI dated December 22, 1982. This turns a general impression that the company disappeared during the early-eighties contraction into a dated historical event. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/gazette.jpg" alt="Gazzetta Ufficiale no. 256, November 4, 1986, printed p. 22. The highlighted opening lines of entries 61–65 identify Model Racing S.a.s. and its March 18, 1983 bankruptcy. The separate wage-support intervals remain readable beneath each entry. An untouched copy of the original page is retained." width="825" height="1248" loading="lazy"></button><figcaption>Gazzetta Ufficiale no. 256, November 4, 1986, printed p. 22. The highlighted opening lines of entries 61–65 identify Model Racing S.a.s. and its March 18, 1983 bankruptcy. The separate wage-support intervals remain readable beneath each entry. An untouched copy of the original page is retained. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure><p>Five of the entries cover successive periods beginning March 18, 1983 and continuing in six-month steps through September 18, 1985. The following entry extends support from September 19 to December 15, 1985. They are not five bankruptcies or five separate companies. They document the manner in which a labor-related measure was recorded in discrete periods following the crisis. The legal bankruptcy date is substantially more precise than an estimate based upon the last known commercial flyer. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/model-racing/gazette-cont.jpg" alt="The final Model Racing wage-support entry, printed p. 23, extends the documented interval to December 15, 1985. Although published in 1986, it explicitly refers to the 1983 bankruptcy and the earlier corporate-crisis determination." width="831" height="225" loading="lazy"></button><figcaption>The final Model Racing wage-support entry, printed p. 23, extends the documented interval to December 15, 1985. Although published in 1986, it explicitly refers to the 1983 bankruptcy and the earlier corporate-crisis determination. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure><p>The records do not state that every machine or production activity ended on the day of bankruptcy, nor do they establish the subsequent corporate or asset disposition. Bankruptcy proceedings, completion of existing obligations, inventory sales and the transfer of intellectual property can have very different histories. Other events in the same year should not automatically be presented as a cause of the bankruptcy. In particular, the fact that the European patent application was published in February 1983, a month before the bankruptcy date, does not establish that the application or Dribbling itself caused the financial crisis. It demonstrates the close overlap of the firm's final documented original product and the crisis of the business.</p><p>There is also an important legal-name distinction. The 1977 exhibitor list and the gazette use Model Racing S.a.s. The Dribbling application and factory documentation use the S.p.A. form. Although the shared name, location and commercial products strongly connect the records, the exact relationship between legal entities, any conversion between forms and the formal dates of that conversion have not been established here. A business historian should retain both names, not merge them into a fictional single incorporation record. The original Italian registry otherwise remains an important target for further research. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><p>The ending of the company should not obscure the reach of its engineering. A machine such as Dribbling could continue to be marketed, licensed, repaired and played outside the original manufacturer's lifetime. Its distinctive mechanical interface was still worth preserving decades later. Others, like Flying Shark, survive only in fragile technical and collector records. The obscure short names Cane and Orbite can now reveal something about the development environment even though they never entered commercial operation. The corporate bankruptcy is a crucial event, not the final chapter of those objects' histories.</p><h2 id="catalog-documented-products-hardware-families-and-unresolved-relationships">Catalog: documented products, hardware families and unresolved relationships</h2><p>The following catalog deliberately combines several kinds of records without pretending that each is a released original video game. A flyer can document a dedicated cabinet; a trade review can document a title at a particular event; a board can establish a hardware configuration; an emulator record can identify preserved program variants. The entries are grouped accordingly. Dates are dates of evidence or reasonably supported commercial periods, not universally precise day-of-release claims.</p><div class="table-scroll"><table><thead><tr><th>Evidence date or period</th><th>Documented title / family</th><th>Role and qualification</th></tr></thead><tbody><tr><td>c. 1973–74</td><td>Trapshoot</td><td>Non-video amusement; Model Racing design licensed to Chicago Dynamic Industries in Koci's later-deposition account <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>c. 1974–75</td><td>Duck Shooting</td><td>Show-booth historical lead; not a verified software title <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>1975</td><td>UFO / Satellite TV / Super Flipper</td><td>Electronic pinball family; Model Racing design, Chicago Coin US version documented; naming/reissue chronology unresolved <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></td></tr><tr><td>1976 archival date; 1977 report</td><td>400 Miles</td><td>Physical/projection driving amusement, Taito America distributor imprint; not a confirmed CPU-based video game <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></td></tr><tr><td>Late 1975 recollection; 1977 flyer</td><td>Flying Shark</td><td>Original discrete-logic aerial game; cabinet survivor and period flyer <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></td></tr><tr><td>1977</td><td>Road Champion</td><td>Peroni recalled a sale to Taito; independent Taito marketing, precise development credit unresolved <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></td></tr><tr><td>1977 (trade report)</td><td>Daredevil</td><td>Motocross driving game; later flyer documents cabinet and rules <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></td></tr><tr><td>1977</td><td>Basket</td><td>Electromechanical attraction, reported at ENADA; fuller cabinet documentation still sought <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></td></tr><tr><td>1978 flyer</td><td>Super Road Champions</td><td>Separate Model Racing-branded two-player driving machine; preservation incomplete <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></td></tr><tr><td>1978 flyer</td><td>Clay Buster</td><td>Optical target shooter; surviving board software family <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></td></tr><tr><td>1979</td><td>Super Shot</td><td>Optical shooting game; SC/MP processor; incomplete audio preservation <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></td></tr><tr><td>1979 brochure</td><td>Dynamite Joe</td><td>Target/shooting amusement with physical effects; not verified digital video <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>1979</td><td>Sub Hunter</td><td>Signetics 2650 video title; incomplete preservation, distinct from other same-name games <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></td></tr><tr><td>1980</td><td>Gun Champ</td><td>Related gun-game software family; variants not automatically separate products <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></td></tr><tr><td>1980–81</td><td>Rally-X / Radar Cross</td><td>Model Racing-attributed Rally-X set; genuine Radar Cross flyer; exact program correspondence unresolved <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></td></tr><tr><td>c. 1979–82</td><td>Blue Shark</td><td>Preserved Model Racing-associated derivative sets; original source game separate <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></td></tr><tr><td>c. 1980–82</td><td>Space Invaders / Space Chaser / Lunar Rescue / Ozma Wars</td><td>Model Racing-associated board and software variants of existing games; license status not inferred from attribution <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></td></tr><tr><td>c. 1980–82</td><td>Crazy Climber / Scramble / Pac-Man</td><td>Model Racing-associated preserved variants; not original development claims <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></td></tr><tr><td>c. 1981</td><td>Coccinelle</td><td>Lady Bug-derived PCB and title identification; exact commercial distribution still needs records <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></td></tr><tr><td>Late 1970s</td><td>Cane</td><td>Unreleased prototype; recovered source files; not commercial launch <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></td></tr><tr><td>Late 1970s</td><td>Orbite</td><td>Unreleased prototype; recovered source files; not commercial launch <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></td></tr><tr><td>1981–82</td><td>Dribbling</td><td>Original Model Racing sport game; European patent filing, Taito Japanese territory and Model Racing flyer <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></td></tr><tr><td>1981–82</td><td>Dribbling, Automave / Olympia / Videomac</td><td>Distinct associated license/territory and preserved sets; cabinet revisions not automatically distinct games <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a> <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></td></tr><tr><td>1982</td><td>Dribbling, Zaccaria / AVG</td><td>Italian and German product marketing, not independently proof of separate development <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></td></tr></tbody></table></div><p>One important implication is that the total number of entries in a modern emulator manufacturer's index should not be used as Model Racing's game count. The ArcadeItalia database includes several dozen indexed program entries under this maker association, with multiple related sets. The catalog above consolidates these into product or software families, while including physical attractions that are not necessarily represented in MAME at all. It is thus longer in one sense and narrower in another than an emulator's list of unique set names. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p><p>Items documented primarily through a period report, such as Basket, remain open to additional visual evidence. Others already have genuine art and broad technical particulars but no definitive surviving play experience. This is why the original Italian cabinet flyers matter so much. A machine with a missing program can still be identified from its advertising or mechanical drawing. Conversely, a nameless board and a surviving program can sometimes be paired with an existing flyer through careful inspection of fonts, control types and component arrangements.</p><p>The company offers a particularly compelling cross-section of the technological transitions of arcade history. Its physical amusements established a manufacturing tradition; discrete logic created moving electronic objects; microprocessor-based machines used unusual architectures; its football design was protected through a patent application and exported across international distribution networks. Real surviving cabinets, original photographs and technical records permit the investigation to move beyond a list of commercial names. Model Racing's distinctive appeal lies in how many different things an arcade game could be, and how closely a game's shape was tied to the components and engineering that gave it life.</p><h2 id="what-remains-to-be-found">What remains to be found</h2><p>Additional photographs of 400 Miles and Daredevil would be especially helpful, particularly detailed views of their steering and drive-control mechanisms, cabinet plates and access doors. The original documentation establishes their forms and relative shipping sizes, but does not supply panel templates. Surviving Super Road Champions circuitry, especially the missing character-generation component, could help resolve a specific technical preservation problem. Photos of actual Model Racing gun games bearing original plates could connect the surviving software to marketed names. For Flying Shark, documentation of its display circuitry and original components might illuminate the timing behaviour identified in the restoration account. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>The company records also leave meaningful questions. A copy of the original Italian corporate registration and any transition between the S.a.s. and S.p.A. designations could provide context for the legal names. A dated contract or more comprehensive trade documentation could resolve the attribution of Road Champion and the original Italian electronic pinball titles. Trade material beyond the single official bankruptcy notice might explain the factory sites and what became of the production equipment. These are productive avenues for research because actual documentary gaps have been identified, rather than a vague hope that another generalized article will provide all the answers. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><p>For now, the authentic images and documents tell a surprisingly rich story. An original UFO flyer, pinball-shaped video cabinet, early aerial game, bulky seated driver, twin-wheel racing machine, distinctive shooters and the compact football table make it impossible to dismiss Model Racing as merely a manufacturer of clone boards. Its original technical ideas, international trading arrangements and record of unusual cabinets justify a separate company history. And in the case of Dribbling, the survival of the commercial art, technical manual, contemporaneous overseas records and actual patent turns what might have been a single nostalgic arcade listing into the record of a genuinely distinctive piece of European engineering.</p><h2 id="sources-and-archival-references">Sources and archival references</h2><p id="source-1"><strong>1. Keith Smith, The First European Imports???, 2014; extracts from Jerry Koci deposition, May 28, 1975</strong> <a href="https://allincolorforaquarter.blogspot.com/2014/10/the-first-european-imports.html" target="_blank" rel="noopener">Source</a>.</p><p id="source-2"><strong>2. Arcade Story, L'alba del videogioco italiano, July 2026; discussion with designer Giorgio Peroni</strong> <a href="https://www.arcadestory.it/blog/lalba-del-videogioco-italiano/" target="_blank" rel="noopener">Source</a>.</p><p id="source-3"><strong>3. RetroCampus, Model Racing retrospective, September 10, 2017; interview and photographs</strong> <a href="https://retrocampus.com/2017/09/10/model-racing-la-storia-del-videogioco-in-italia/" target="_blank" rel="noopener">Source</a>.</p><p id="source-4"><strong>4. Commodoriani no. 22, December 2025, p. 12; Alessandro Carnevali interview</strong> <a href="https://commodore.inc/content/media/2025/12/COMMODORIANI-N.22.pdf#page=12" target="_blank" rel="noopener">Source</a>.</p><p id="source-5"><strong>5. Cash Box, January 10, 1976, ATE exhibition stand listing</strong> <a href="https://retrocdn.net/images/a/a0/CashBox_US_1976-01-10.pdf#page=28" target="_blank" rel="noopener">Source</a>.</p><p id="source-6"><strong>6. Cash Box, January 22, 1977, ATE exhibitor list</strong> <a href="https://retrocdn.net/images/7/7c/CashBox_US_1977-01-22.pdf#page=58" target="_blank" rel="noopener">Source</a>.</p><p id="source-7"><strong>7. Cash Box, July 5, 1980, international directory</strong> <a href="https://retrocdn.net/images/b/b8/CashBox_US_1980-07-05.pdf#page=194" target="_blank" rel="noopener">Source</a>.</p><p id="source-8"><strong>8. Play Meter, December 1977, printed p. 75, Italian ENADA trade fair report</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1977-12/PlayMeter-1977-12-071.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-9"><strong>9. Gazzetta Ufficiale della Repubblica Italiana no. 256, November 4, 1986, pp. 22–23, entries 61–66</strong> <a href="https://www.gazzettaufficiale.it/do/atto/serie_generale/caricaPdf?art.codiceRedazionale=086A8220&amp;art.dataPubblicazioneGazzetta=1986-11-04&amp;art.num=1&amp;art.tiposerie=SG&amp;cdimg=086A822000000010110001&amp;dgu=1986-11-04" target="_blank" rel="noopener">Source</a>.</p><p id="source-10"><strong>10. TAFA, UFO original flyer; archive-assigned date</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2390" target="_blank" rel="noopener">Source</a>.</p><p id="source-11"><strong>11. Flipcommons, Satellite TV / Model Racing object reference</strong> <a href="https://flipcommons.org/titles/satellite-tv" target="_blank" rel="noopener">Source</a>.</p><p id="source-12"><strong>12. TAFA, Flying Shark (Model Racing) original flyer</strong> <a href="https://flyers.arcade-museum.com/videogames/show/380" target="_blank" rel="noopener">Source</a>.</p><p id="source-13"><strong>13. Arcade Story, surviving Flying Shark cabinet, identification and restoration</strong> <a href="https://www.arcadestory.it/shop/arcade/rari-e-da-collezione/flying-shark-1977-model-racing/" target="_blank" rel="noopener">Source</a>.</p><p id="source-14"><strong>14. TAFA, 400 Miles original Model Racing flyer with Taito America imprint</strong> <a href="https://flyers.arcade-museum.com/arcades/show/7742" target="_blank" rel="noopener">Source</a>.</p><p id="source-15"><strong>15. The Strong National Museum of Play, Larry Bieza coin-op collection finding aid, 400 Miles entry</strong> <a href="https://www.museumofplay.org/app/uploads/2021/09/Finding-Aid-to-the-Larry-Bieza-coin-op-and-amusements-history-collection_082321.pdf#page=10" target="_blank" rel="noopener">Source</a>.</p><p id="source-16"><strong>16. LaunchBox Games Database, 400 Miles machine description</strong> <a href="https://gamesdb.launchbox-app.com/games/details/35989-400-miles" target="_blank" rel="noopener">Source</a>.</p><p id="source-17"><strong>17. TAFA, Daredevil original flyer with measurements and point/extended-play rules</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3201" target="_blank" rel="noopener">Source</a>.</p><p id="source-18"><strong>18. TAFA, Super Road Champions original Italian flyer, front and reverse</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2389" target="_blank" rel="noopener">Source</a>.</p><p id="source-19"><strong>19. Game Machine, July 1, 1977, Taito exhibition of Road Champion</strong> <a href="https://onitama.tv/gamemachine/pdf/19770701p.pdf#page=2" target="_blank" rel="noopener">Source</a>.</p><p id="source-20"><strong>20. MAME source, Taito TTL driver, Super Road Champions</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/taitottl.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-21"><strong>21. Citylan PCB census, Super Road Champions</strong> <a href="https://citylan.it/index.php/Super_Road_Champions" target="_blank" rel="noopener">Source</a>.</p><p id="source-22"><strong>22. TAFA, Clay Buster original two-sided flyer</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3200" target="_blank" rel="noopener">Source</a>.</p><p id="source-23"><strong>23. MAME source, 8080 black-and-white family, Model Racing variants; Cane and Orbite notes</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/midw8080/8080bw.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-24"><strong>24. MAME source, Model Racing Super Shot</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/modelracing/sshot.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-25"><strong>25. TAFA, Dynamite Joe original multi-panel brochure</strong> <a href="https://flyers.arcade-museum.com/arcades/show/8272" target="_blank" rel="noopener">Source</a>.</p><p id="source-26"><strong>26. MAME source, Model Racing Sub Hunter</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/modelracing/subhuntr.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-27"><strong>27. TAFA, Radar Cross original brochure, cabinet and specifications</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3668" target="_blank" rel="noopener">Source</a>.</p><p id="source-28"><strong>28. MAME source, Rally-X family and Model Racing set</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/namco/rallyx.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-29"><strong>29. ArcadeItalia, Model Racing indexed MAME sets, role and clone cross-reference</strong> <a href="https://adb.arcadeitalia.net/lista_mame.php?arcade_only=0&amp;current_version=0&amp;lang=en&amp;manufacturer=Model+Racing" target="_blank" rel="noopener">Source</a>.</p><p id="source-30"><strong>30. MAMEdev, MAME 0.216, Cane and Orbite preservation announcement</strong> <a href="https://www.mamedev.org/?p=476" target="_blank" rel="noopener">Source</a>.</p><p id="source-31"><strong>31. MAME source, Universal Lady Bug family, Coccinelle PCB and title-screen notes</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/universal/ladybug.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-32"><strong>32. European Patent Office publication EP0071690A1, filed August 10, 1981, published February 16, 1983</strong> <a href="https://patents.google.com/patent/EP0071690A1/en" target="_blank" rel="noopener">Source</a>.</p><p id="source-33"><strong>33. Model Racing, Dribbling English service and operator manual, 11 PDF leaves</strong> <a href="https://www.arcade-museum.com/manuals-videogames/D/Dribbling.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-34"><strong>34. Citylan, Dribbling PCB set 1</strong> <a href="https://www.citylan.it/index.php/Dribbling_(set_1)" target="_blank" rel="noopener">Source</a>.</p><p id="source-35"><strong>35. MAME source, Dribbling hardware and title variants</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/modelracing/dribling.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-36"><strong>36. MAME source, Dribbling analog sound simulation</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/modelracing/nl_dribling.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-37"><strong>37. Game Machine no. 178, December 1, 1981, printed p. 3, Taito exhibition report</strong> <a href="https://onitama.tv/gamemachine/pdf/19811201p.pdf#page=2" target="_blank" rel="noopener">Source</a>.</p><p id="source-38"><strong>38. Game Machine no. 178, December 1, 1981, printed p. 4, Taito exclusive-rights notice</strong> <a href="https://onitama.tv/gamemachine/pdf/19811201p.pdf#page=3" target="_blank" rel="noopener">Source</a>.</p><p id="source-39"><strong>39. Game Machine no. 180, January 1/15, 1982, printed p. 19, December launch and price</strong> <a href="https://onitama.tv/gamemachine/pdf/19820101p.pdf#page=10" target="_blank" rel="noopener">Source</a>.</p><p id="source-40"><strong>40. Leisure Play, December 1981, printed p. 27, ENADA exhibition and international Dribbling report</strong> <a href="https://elibrary.arcade-museum.com/magazines/uk-lp/leisure-play--1981-12--2-12/leisure-play--1981-12--2-12-029.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-41"><strong>41. TAFA, Dribbling original English-language Model Racing brochure</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2388" target="_blank" rel="noopener">Source</a>.</p><p id="source-42"><strong>42. TAFA, Dribbling Italian flyer with Zaccaria imprint</strong> <a href="https://flyers.arcade-museum.com/videogames/show/6142" target="_blank" rel="noopener">Source</a>.</p><p id="source-43"><strong>43. TAFA, Dribbling German-market AVG flyer</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3667" target="_blank" rel="noopener">Source</a>.</p><p id="source-44"><strong>44. Recreativas.org, Spanish Dribbling documentation and cabinet forms</strong> <a href="https://www.recreativas.org/" target="_blank" rel="noopener">Source</a>.</p><p id="source-45"><strong>45. Arcade Side B, Dribbling overview and authentic brochure context</strong> <a href="https://arcadesideb.com/strange-hardware.html" target="_blank" rel="noopener">Source</a>.</p><div class="public-note"><strong>Have something we are missing?</strong> Genuine Model Racing flyers, manuals, cabinet measurements and period operator information are especially helpful. <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20Model%20Racing%20Contribution">Contribute evidence</a>.</div></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Model Racing · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>

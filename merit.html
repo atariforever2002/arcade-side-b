@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Merit Industries | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="From electronic card games and Pit Boss to the Megatouch touchscreen, a Pennsylvania company transformed countertop entertainment.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/merit.html">
+<meta property="og:title" content="Merit Industries | Arcade Side B">
+<meta property="og:description" content="From electronic card games and Pit Boss to the Megatouch touchscreen, a Pennsylvania company transformed countertop entertainment.">
+<meta property="og:url" content="https://arcadesideb.com/merit.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Merit Industries", "description": "From electronic card games and Pit Boss to the Megatouch touchscreen, a Pennsylvania company transformed countertop entertainment.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/merit.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/merit/trivia-whiz-1985-front.jpg"], "datePublished": "2026-12-25", "dateModified": "2026-12-25"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Merit Industries</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Merit Industries</h1>
+<p class="deck">From electronic card games and Pit Boss to the Megatouch touchscreen, a Pennsylvania company transformed countertop entertainment.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#a-countertop-company-in-an-upright-world">A countertop company in an upright world</a><a href="#the-games-of-merit">The Games of Merit</a><a href="#pit-boss-and-the-counter-as-a-games-location">Pit Boss and the counter as a games location</a><a href="#trivia-whiz-and-the-value-of-the-question">Trivia Whiz and the value of the question</a><a href="#super-pit-boss-and-a-lineage-of-board-systems">Super Pit Boss, and a lineage of board systems</a><a href="#electronic-darts-pub-time-and-the-wall-mounted-scorpion">Electronic darts, Pub Time and the wall-mounted Scorpion</a><a href="#genie-a-different-kind-of-interchangeable-cabinet">Genie: a different kind of interchangeable cabinet</a><a href="#from-buttons-to-a-finger-on-the-glass">From buttons to a finger on the glass</a><a href="#megatouch-xl-the-cd-rom-transition">Megatouch XL: the CD-ROM transition</a><a href="#maxx-force-and-ion">MAXX, FORCE and ION</a><a href="#linked-games-tournaments-and-new-business-tools">Linked games, tournaments and new business tools</a><a href="#the-late-cabinet-family-aurora-elite-edge-fusion-and-entertainer">The late cabinet family: Aurora, Elite Edge, Fusion and Entertainer</a><a href="#ownership-changes-and-the-last-generation">Ownership changes and the last generation</a><a href="#a-documented-software-catalog">A documented software catalog</a><a href="#early-product-and-platform-inventory">Early product and platform inventory</a><a href="#xl-to-ion-software-inventory-by-catalog-grouping">XL to ION software inventory, by catalog grouping</a><a href="#survival-and-the-open-record">Survival and the open record</a><a href="#sources-and-archival-references">Sources and archival references</a></nav><div class="sidebar-note">Dedicated amusement products, electronic darts, video-game systems, and more than two hundred documented software catalog entries (including versions and repeats).</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Merit Industries company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Merit Industries, Inc. / Merit Entertainment</div><div class="wordmark">Merit Industries<span>Cheltenham and Bensalem, Pennsylvania, United States</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">1977</span><span class="snapshot-note">Founder’s account in Play Meter, September 1985; independently supported by 20th-anniversary marketing.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">January 2014 (production wind-down)</span><span class="snapshot-note">Remaining operator support continued during wind-down; AMI jukebox business separate.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">Dedicated games, darts and multigame platforms</span><span class="snapshot-note">Catalog entries include versions and licensed games; no unsupported unique-title total.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Design, manufacturing, software and operator services</span><span class="snapshot-note">Coin-operated street and countertop entertainment, later networked services.</span></div></div></section><div class="public-note">The product and software lists distinguish dedicated cabinets, video-game families, platform editions, and network or localized variants. Original hardware, software dates and commercial release dates are not interchangeable.</div><h2 id="a-countertop-company-in-an-upright-world">A countertop company in an upright world</h2><p>A Merit machine was rarely the largest object in an amusement location. The early woodgrain Pit Boss rested on a counter, rather than occupying the space of a racing cabinet or a pinball table. A Trivia Whiz could sit on the bar next to a drink. A much later Megatouch Aurora was a rounded flat-panel computer with a lighted halo and joystick. Those machines differ profoundly in what lies behind the display, but every one was built around an answer to the same commercial question: how can a location offer a game to customers who have not necessarily come there to play games?</p><p>That question helps explain why the company survived changes in technology that brought many early video-game manufacturers to an end. Merit Industries arrived after Pong and its imitators had established electronic entertainment as a commercial business, at a moment when the growing video-game market was drawing new competition. It elected to serve what its founder described as the adult or street-operator market. The term street operator in contemporary American trade publications meant a route operator who put equipment into bars, restaurants, laundries and other individual establishments, as distinct from a dedicated arcade. A game with a familiar card layout, little need for an explanation, a modest footprint and readily available replacement parts could be more valuable in such a business than a fashionable action title. That was a particular choice about a market, not a failure to understand the possibilities of arcade games. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><p>Merit was based in southeastern Pennsylvania. Its founding date is generally given as 1977, and its twentieth-anniversary advertising used that year. A contemporary founder interview published in September 1985 is the most useful starting point: Peter Feuer traced the enterprise to his own background in computer engineering and remote-control wall games, and described the unusual first commissions that supported the early operation. The business address printed on an early Sweet Shawnee listing was 630 Woodland Avenue, Cheltenham. By early 1984 it moved to a 45,000-square-foot plant in Bensalem. The company subsequently advertised from 2525 State Road, Bensalem, Pennsylvania 19020. Exact incorporation particulars have not been independently established by a state filing, so 1977 should be understood as a well-supported commencement date rather than an asserted courthouse date. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/merit-1985-logo.png" alt="Merit’s red double-arch mark and white stacked wordmark, taken directly from its 1985 Trivia Whiz sales flyer. The printed registered-mark symbol is visible beside the emblem." width="211" height="204" loading="lazy"></button><figcaption>Merit’s red double-arch mark and white stacked wordmark, taken directly from its 1985 Trivia Whiz sales flyer. The printed registered-mark symbol is visible beside the emblem. Merit Industries, Trivia Whiz flyer, 1985; original crop. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>Feuer’s later recollections were not all about machines. Before Merit had a recognizable amusements line, he recalled a curious contract for a chain of hair-cutting shops. A child’s hair clippings could be put into a device that released a small toy, giving the young customer an incentive to endure a haircut. The anecdote is wonderfully specific, but no original advertisement or physical machine has yet surfaced to establish the model, its dates, its manufacturer markings or how many were made. It is best read as the founder's account of an early job. It is also revealing of an engineering business finding work in modest specialty devices before committing to the amusements market. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>The same interview makes clear how little Feuer wanted to compete head-on with the big video companies. Replacing a game every few months was expensive for a small business. Merit instead sought longer earning lives and a foothold with operators whose customers were not necessarily visiting a games room. A trade advertisement selling a product on its ease of service, adjustment and flexible hardware was thus as important to the company as an appealing screen. The early brochure’s claim that a microprocessor could test itself was especially practical in this environment. A route operator might own only a few of any particular model; keeping each one usable was essential.</p><p>The founder remained closely associated with the firm for two decades. Feuer was named as president in contemporary trade coverage in 1985 and again in May 1995. Mort Ansky, who joined as national sales manager in 1981 and became a vice president in 1984, was instrumental in building its distribution organization; by 1987 he was identified by the trade press as part of the company's experienced sales management. Ansky's recollections of Feuer appeared again when the founder died in 2017. These are people whose influence on the arcade industry is more readily found in trade pages and route-office records than in video-game credits. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><h2 id="the-games-of-merit">The Games of Merit</h2><p>The early Games of Merit brochure is important because it shows that the company was building electronic games before its identity became inseparable from video monitors. The bright orange cover describes a family of solid-state, microprocessor-controlled amusement machines, operator diagnostics, adjustment facilities, optional ticket and token dispensers, and access for servicing. The surviving panels contain enough detail to distinguish products that might otherwise be flattened into a generic list of arcade games. They also demonstrate the ambition of a manufacturer seeking a consistent platform rather than a series of unrelated mechanisms. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/games-of-merit.jpg" alt="An original Games of Merit brochure cover advertises solid-state circuitry, self-test diagnostics and operator-adjustable settings. The striped early Merit wordmark differs from the later double-arch emblem. Undated original sales material." width="1188" height="1536" loading="lazy"></button><figcaption>An original Games of Merit brochure cover advertises solid-state circuitry, self-test diagnostics and operator-adjustable settings. The striped early Merit wordmark differs from the later double-arch emblem. Undated original sales material. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>Jacks or Better presented a five-card draw poker layout with playing-card graphics printed on the cabinet’s glass, instead of asking the player to recognize a set of arcade symbols. Players selected cards to hold during a draw decision, with visual and audible feedback; the operator could set the point scoring and select options appropriate for the location. The documented panel describes optional token or ticket dispensers. An early brochure panel is not evidence that the cabinet used a raster CRT. Indeed, the printed card arrangement and bright indicator-like presentation point to a quite different approach from the monitor-based machines that followed. A collector confronting a cabinet identified only as Jacks or Better would need the control panel, internal electronics and nameplate to determine which Merit product or generation it is. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/jacks-or-better.jpg" alt="Jacks or Better's brochure panel shows the tall electronic cabinet, distinctive printed playing-card layout and hold/draw controls. The visible artwork and published feature list document the pre-touchscreen design; the exact display electronics still require a service-manual or board examination." width="1188" height="1536" loading="lazy"></button><figcaption>Jacks or Better's brochure panel shows the tall electronic cabinet, distinctive printed playing-card layout and hold/draw controls. The visible artwork and published feature list document the pre-touchscreen design; the exact display electronics still require a service-manual or board examination. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>The Crystal Ball provides a useful contrast. Its elaborate prediction-themed glass surrounds a three-digit display. A player stops changing electronic numbers and matches the result against the machine’s prediction arrangement. Light effects and chimes reinforce those moments; a bonus feature and service/adjustment options gave the operator additional ways to configure the experience. Merit offered token and ticket dispensers as options in this family, not as proof that every cabinet delivered a prize in every jurisdiction. Here the novelty came from the presentation of a numerical game, the changing display and the player's control of the stopping action rather than a traditional character moving across a screen. Crystal Ball and Jacks or Better are separate named products even though they share part of the company's early electronics and cabinet philosophy. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/crystal-ball.jpg" alt="The Crystal Ball panel depicts a fortune-teller design, an electronic numeric display and a bank of controls along the top of its cabinet. The flyer emphasizes player-controlled stopping, chimes and a bonus feature." width="1188" height="1536" loading="lazy"></button><figcaption>The Crystal Ball panel depicts a fortune-teller design, an electronic numeric display and a bank of controls along the top of its cabinet. The flyer emphasizes player-controlled stopping, chimes and a bonus feature. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>Sweet Shawnee became part of the early video-card line. A February 1981 classified advertisement listed the Cheltenham address and described solid-state operation, scoring controls and self-test facilities. A 1981 trade-show listing placed Draw Poker, Jacks or Better, Sweet Shawnee versions I and II and Racetrack together in Merit's exhibit. That combination makes it possible to trace more of the company's early products to period documents than to the abbreviated retrospective lists that commonly accompany later Megatouch machines. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p><p>The undated Sweet Shawnee II flyer shows a deep conventional upright with a rectangular display, several illuminated selection buttons and an attractive colorful central panel. Its published dimensions, 56 inches high by 30 wide by 18 deep, and its 175-pound stated weight are valuable for anyone who encounters one of the pieces of surviving hardware. The flyer describes a hold-and-draw function, adjustable credit weight and electronic self-testing. It advertises a spelling-bonus arrangement that counts upward as the player completes a word from the preset symbols, reaching a 21-point bonus when fully lit. The game is advertised for amusement replays, a particularly important distinction in a market where nearly identical-looking machines could be sold, configured or used in very different ways. These are claims of the original seller, not a blanket description of the legal uses of every example. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/sweet-shawnee-ii-flyer.jpg" alt="Sweet Shawnee II's cabinet and printed specifications include the upright's narrow 18-inch depth, illuminated coin entry, hold-and-draw feature, and the spelling-bonus panel. The sales leaflet explicitly describes amusement-only replays." width="1196" height="1536" loading="lazy"></button><figcaption>Sweet Shawnee II's cabinet and printed specifications include the upright's narrow 18-inch depth, illuminated coin entry, hold-and-draw feature, and the spelling-bonus panel. The sales leaflet explicitly describes amusement-only replays. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a> <a class="src-tag" href="#source-66" aria-label="Source 66">[66]</a></figcaption></figure><p>The early product range was not identical to that of a manufacturer specializing in four- or eight-way joystick games. The line was nevertheless arcade technology: coin handling, counters, physical controls, printed artwork, electrical service access and a solid-state control or video system housed in commercial equipment. That makes it historically important to distinguish early dedicated products from later poker variations presented inside the same countertop menu. The surviving family history contains changes in product names, and not every advertisement establishes a first-sale date. The 1981 exhibit establishes that particular group by October; its wording is not proof that each title was released in that month. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><h2 id="pit-boss-and-the-counter-as-a-games-location">Pit Boss and the counter as a games location</h2><p>Around 1983 Merit marketed the Pit Boss countertop system. The October 1, 1983 issue of Play Meter contains a listing, and the subsequent November report shows that the product was already attracting industry attention. The flyer is unusually clear about both its intended environment and its play. It shows a crowded bar, people watching a game on a counter, a familiar arrangement of pushbuttons and several game screens. The machine could be placed in a comparatively small space, and did not need to compete for room with a full-size video cabinet. Its advertised price arrangement allowed a location to configure a number of hands per coin. The player could choose among draw poker, blackjack, dice and the card game Acey-Deucey. Rather than pay for separate cabinets, an operator could offer these games on a single piece of equipment. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/pit-boss-flyer.jpg" alt="Original Pit Boss promotion, depicting the counter-mounted machine in a bar and four sample game screens. The illustrated woodgrain cabinet has a small color monitor and dedicated pushbuttons rather than a touchscreen." width="1155" height="1536" loading="lazy"></button><figcaption>Original Pit Boss promotion, depicting the counter-mounted machine in a bar and four sample game screens. The illustrated woodgrain cabinet has a small color monitor and dedicated pushbuttons rather than a touchscreen. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a> <a class="src-tag" href="#source-67" aria-label="Source 67">[67]</a></figcaption></figure><p>An early 13-inch countertop cabinet identified by its owner as a 1983 Pit Boss has survived in photographs. It is another reminder that a compact machine need not be a simple appliance. The wooden sides project forward around the screen. The monitor and surrounding panel sit above the bank of selection buttons, with the coin mechanism to one side. Carrying handles make sense for a route operator; the cabinet is compact enough to move between locations, though no certainty about its weight is possible from the pictures. Its orange side panels contrast with the wooden trim, giving it the appearance of bar equipment at least as much as coin-operated furniture. The front door hinge and the rear service compartment allowed the operator or technician to reach the interior without dismantling the entire housing. <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/pit-boss-front-operating.jpg" alt="Surviving woodgrain Pit Boss countertop, identified by the owner as a 1983 machine. A working CRT, five white selection buttons and the separate coin-control area show how the player approached the design. Original photograph supplied by a collector; exact software revision unconfirmed." width="690" height="454" loading="lazy"></button><figcaption>Surviving woodgrain Pit Boss countertop, identified by the owner as a 1983 machine. A working CRT, five white selection buttons and the separate coin-control area show how the player approached the design. Original photograph supplied by a collector; exact software revision unconfirmed. Collector-supplied original photograph; source collector/listing unconfirmed. <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/pit-boss-three-quarter-side.jpg" alt="Oblique view of the same Pit Boss, showing the projecting woodgrain monitor surround, sloped operating panel, orange appliance-like panels and carrying hardware. A practical form for a route location." width="690" height="454" loading="lazy"></button><figcaption>Oblique view of the same Pit Boss, showing the projecting woodgrain monitor surround, sloped operating panel, orange appliance-like panels and carrying hardware. A practical form for a route location. Collector-supplied original photograph; source collector/listing unconfirmed. <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/pit-boss-front-open-CRT-and-cashbox.jpg" alt="Front opened for service, exposing the CRT, interior mounting arrangement and separate coin/cash compartments. This is a surviving example, not a factory wiring diagram or confirmation of the exact circuit-board revision." width="690" height="454" loading="lazy"></button><figcaption>Front opened for service, exposing the CRT, interior mounting arrangement and separate coin/cash compartments. This is a surviving example, not a factory wiring diagram or confirmation of the exact circuit-board revision. Collector-supplied original photograph; source collector/listing unconfirmed. <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/pit-boss-rear-service-compartment.jpg" alt="Rear service compartment open on the same cabinet. The monitor assembly and internal electrical hardware are accessible through a dedicated panel, illustrating the attention to route service embodied in the cabinet." width="690" height="454" loading="lazy"></button><figcaption>Rear service compartment open on the same cabinet. The monitor assembly and internal electrical hardware are accessible through a dedicated panel, illustrating the attention to route service embodied in the cabinet. Collector-supplied original photograph; source collector/listing unconfirmed. <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/pit-boss-hinged-front-coin-mechanism.jpg" alt="Looking inside the hinged face of the surviving Pit Boss reveals the coin mechanism and latch beside the monitor opening. A separate service perspective on the same orange-sided cabinet." width="690" height="454" loading="lazy"></button><figcaption>Looking inside the hinged face of the surviving Pit Boss reveals the coin mechanism and latch beside the monitor opening. A separate service perspective on the same orange-sided cabinet. Collector-supplied original photograph; source collector/listing unconfirmed. <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></figcaption></figure><p>The screen in the photographs supplies a detail that is easy to miss. Its menu contains Joker Poker, Blackjack, Foto Finish and The Dice Game; the original advertising named Draw Poker, Acey-Deucey, Blackjack and Dice Game. The screen could represent a later program, a different market configuration or a conversion. It is not possible to determine which solely from the cabinet’s appearance. Dating the exterior and dating the program and board inside it are separate tasks, especially for a manufacturer that later became known for updating existing hardware. A surviving machine like this is therefore both a physical artifact and a small puzzle about the upgrades that took place during its earning life.</p><p>The setup documentation identifies the CRT-200 board and M4A2 program EPROMs, and describes quarter- and half-dollar play settings as well as the screen-flipping arrangement used for a cocktail cabinet. This was a video-game platform in the technical sense, not merely a mechanical card device, and one whose operator adjustments were documented in a service manual. The preserved MAME implementation provides a complementary view of the early Merit families. It describes a Z80 processor environment, 8255 input/output interfaces, a timing and display system using a 6845-type controller, addressable memory and the program ROMs which changed the behavior of machines built on similar hardware. A common driver implementation is helpful for restoration and emulation, but it does not turn every game listed under it into the same board assembly. Exact ROM sets, cabinet wiring and component revisions matter. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>The tabletop and upright variants are equally revealing for the collector. A cocktail cabinet needs opposing player access and sometimes a rotated display. A countertop model normally faces one player even if it supports alternating players. Later dedicated touchscreen cabinets dispense with many of the button controls and therefore use a different panel and control scheme. Merit's period literature and service instructions describe different presentations for related games. A name on a program chips label can help, but it must be read together with the cabinet, internal markings and operating instructions.</p><p>The legal history around Pit Boss is a more difficult part of the story. A November 1983 trade report discussed conversions of amusement-only Pit Boss machines into a product identified as Player's Choice. It reported allegations made by distribution participants and noted the cancellation of planned advertising. It did not establish the outcome of all contractual disputes or prove that every Pit Boss cabinet was converted. In a February 1984 decision, published the following March in the New Jersey alcoholic beverage control bulletin, the state agency granted a conditional exception for specified Pit Boss and Jr. machines with reporting and on-premises documentation requirements. The approved-equipment list records Pit Boss and Junior in February 1984, Pit Boss II in June 1988, and Super Pit Boss in June 1989. Those are approval dates, not dates of invention or first release. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>Newspaper ads, sales literature, regulatory decisions and preservation records thus answer different questions. The advertisement says what a manufacturer wanted an operator to buy. The regulatory record documents how a named machine could be treated in a particular place at a particular time. The surviving program in an emulator establishes technical evidence of its behavior. Conflating those records would produce a simpler story, but it would obscure the commercial world Merit actually inhabited. </p><h2 id="trivia-whiz-and-the-value-of-the-question">Trivia Whiz and the value of the question</h2><p>The arrival of Trivia Whiz marked an important expansion of the early card-and-countertop business. Video trivia had already begun to interest route operators during the first half of the 1980s. A contemporary survey by Mike Shaw in August 1986 named Exidy’s Fax, introduced in the summer of 1983, and Status’s Triv-Quiz from late 1984 as precedents. Merit's entry was neither an isolated invention nor a simple copy of those precedents. The surviving 1985 literature and later trade guide date establish activity that year, and a December 15, 1985 listing names Trivia Whiz II. A later recollection dates Trivia Whiz to the early 1980s, which is too imprecise to override these sources. Museum and retrospective dates differ; 1985 is the strongest current working date for the original series. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/trivia-whiz-1985-front.jpg" alt="The 1985 Trivia Whiz advertising sheet presents a woodgrain countertop game with a green question-screen title and five yellow buttons. Merit advertised a 10,000-question capacity, multiple cabinet configurations and one- or two-player operation." width="1187" height="1536" loading="lazy"></button><figcaption>The 1985 Trivia Whiz advertising sheet presents a woodgrain countertop game with a green question-screen title and five yellow buttons. Merit advertised a 10,000-question capacity, multiple cabinet configurations and one- or two-player operation. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a> <a class="src-tag" href="#source-64" aria-label="Source 64">[64]</a></figcaption></figure><p>The original sales material explains the format. Players begin with 10,000 points and may commit a quarter, half or all of their score before selecting among four answers. The right answer produces a gain, with an additional reward for quick responses. An incorrect guess sacrifices the points placed at risk. If a player has lost all the score, play can continue rather than necessarily forcing an immediate purchase of another credit. The DIP settings allow operators to determine whether correct answers are displayed; that small choice affects the way a machine teaches its repeat players. A person who knows the answers already can compete for faster scoring. The person still learning the questions can remain interested because the categories and the point choices differ across rounds. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/trivia-whiz-1985-reverse.jpg" alt="Reverse of the 1985 Trivia Whiz flyer: instructions explain points, answer selection and the bonus, while the drawings below advertise the countertop, mini bar-top, upright and cocktail formats, as well as conversion kits." width="1189" height="1536" loading="lazy"></button><figcaption>Reverse of the 1985 Trivia Whiz flyer: instructions explain points, answer selection and the bonus, while the drawings below advertise the countertop, mini bar-top, upright and cocktail formats, as well as conversion kits. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a> <a class="src-tag" href="#source-64" aria-label="Source 64">[64]</a></figcaption></figure><p>Advertising the capacity for ten thousand questions was not necessarily a statement that every manufactured program ROM held that many. The exact combination in a given set could vary because Merit supplied standard and custom question modules. The difference matters when trying to identify an acquired board. Trivia Whiz was one of the arcade games for which the material of play itself grew stale. Once a regular player knew the answers, a fixed question set became less difficult and potentially less interesting. For an operator in a bar, replacing the questions could revive a game without replacing the equipment at a substantial expense.</p><p>Feuer described a feedback process: tracking the rate at which questions were being answered correctly, swapping question sets between locations and offering new sets for sale. It meant the game had a relationship with its location that was unusual in much of the arcade business. Geographic variations were possible; specialized subject modules could serve a particular population of patrons. The dealer and service network mattered because it could replenish the content. The company's later success depended on institutionalizing the cycle of a finished cabinet, recurring software, feedback from the market and improvements to the system. Trivia Whiz was an early example in which that relationship can be clearly seen in the sources. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><p>Preservation of the machine is also preservation of its content. MAME identifies original Trivia Whiz sets carrying 6221 program identifiers, followed by second, third, fourth and fifth or Deluxe fifth editions. Individual ROM markings and internal date strings differ; dates embedded in program data may represent a revision or software build rather than commercial introduction. Fourth-edition sets contain early 1986 dates. The horizontal Deluxe V set has a date of April 15, 1987. Related families include Tic Tac Trivia, the word-phrase game Phraze Craze and Match 'Em Up, including German program differences documented in the preserved sets. The United Kingdom’s Merit/Barcrest Tic Tac Trivia program has been separately identified and its current emulation carries a not-working qualification. A bootleg or unofficial derivative such as The Couples does not enlarge the list of confirmed Merit-developed games. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p><p>The question ROMs themselves are structurally different from a game program. A later independent reconstruction of the trivia data describes a shared vocabulary or compression dictionary, question content stored separately, and a permutation of data addresses. The driver also documents a test routine and type indicators. A correct dump of the program alone is therefore insufficient for preserving a fully working trivia game. The question data and its ordering matter just as much to what appears on screen. Many machines that are visually similar have different editions, category sets or localized data; a photograph of their title alone may conceal meaningful software variation. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><h2 id="super-pit-boss-and-a-lineage-of-board-systems">Super Pit Boss, and a lineage of board systems</h2><p>The Super Pit Boss sales sheet illustrates the growing range of choices available within one menu. It offered Bonus Blackjack, Roll Them Bones, Joker Poker, Super 7-Stud, Off to the Races, trivia variants and Super Phraze Craze. Its optional keyboard permitted entry of as many as twelve advertisements to be displayed on screen. The 9-inch countertop version was specified at 13 inches high by 16 wide by 19 deep; a 13-inch model was also offered. That size was a remarkable reduction compared with the early Sweet Shawnee upright. In the literature, both play and a custom-message facility make the cabinet useful to a location. Later Megatouch software expanded that advertising function considerably, although the hardware and programming changed. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/super-pit-boss-flyer.jpg" alt="Super Pit Boss advertises multiple game families, a compact 9-inch version, a 13-inch option and custom advertising entered through an optional keyboard. The flyer gives cabinet dimensions for the small model." width="1197" height="1536" loading="lazy"></button><figcaption>Super Pit Boss advertises multiple game families, a compact 9-inch version, a 13-inch option and custom advertising entered through an optional keyboard. The flyer gives cabinet dimensions for the small model. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a> <a class="src-tag" href="#source-68" aria-label="Source 68">[68]</a></figcaption></figure><p>The later board family illustrates the expansion of that platform. The MAME meritm driver describes successive CRT-250-series configurations: a Z80 CPU, dual Yamaha V9938 video display processors, AY8930-class sound and a reference oscillator of 21.47727 MHz. CRT-254 added provisions for a Dallas DS1204 security device, CRT-256 for additional question ROMs, and CRT-258 incorporated the Microtouch touchscreen interface expansion with UART and relocated processor. The CRT-260 integrated touchscreen communications with a watchdog, a security key and the serial-link hardware used for MegaLink. Those feature descriptions are useful for identifying a board, but board version codes are not interchangeable with an advertised game name. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/merit-pcb-unconfirmed.jpg" alt="Collector-supplied photograph of a Merit board populated with socketed chips and numerous connectors. Component layout is preserved in the image; exact PCB model and revision remain unconfirmed, so it is not captioned as a CRT-260." width="500" height="375" loading="lazy"></button><figcaption>Collector-supplied photograph of a Merit board populated with socketed chips and numerous connectors. Component layout is preserved in the image; exact PCB model and revision remain unconfirmed, so it is not captioned as a CRT-260. Collector-supplied photograph; exact board model unconfirmed. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>Program copyrights and version labels give a working succession of games. Americana is identified in the 1987 material; Dodge City, Pit Boss II and Super Pit Boss appear in the later preserved sets associated with 1988; Superstar programs are documented around 1990, Superstar 30 and Superstar III 30 around 1993, Megastar in 1994, Supertouch 30 around 1993–94, and Megatouch in 1994. These dates are not a substitute for original trade-show shipment dates. A late 1980s flyer and a board whose program identifies itself a year later may both be accurate descriptions of different releases. Multiple regional restrictions and related configurations have been documented in the driver. The technician who needs to choose ROMs or parts will want the exact model, not only the year and title families. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p><h2 id="electronic-darts-pub-time-and-the-wall-mounted-scorpion">Electronic darts, Pub Time and the wall-mounted Scorpion</h2><p>Merit did not restrict itself to screens. It developed Bull Buster Darts and entered an expanding electronic-darts market in which an operator could appeal to regular league customers. In his 1985 interview Feuer discussed both the product and the possibilities of leagues and tournaments, an important move for the company. Where an arcade game might rely on the next player putting in another quarter, a dart team could schedule a weekly meeting, involving friends and repeat visits for hours rather than minutes. The machine could score a traditional game to make it possible for a group to concentrate on throwing instead of keeping the count. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/bull-buster-1985.jpg" alt="Original Bull Buster Darts flyer, photographed by a collector. It shows the enclosed upright target and player display, advertises fourteen modes and contrasts the selectable double-bull scoring profiles. The surrounding tabletop/floor has been cropped." width="1101" height="1408" loading="lazy"></button><figcaption>Original Bull Buster Darts flyer, photographed by a collector. It shows the enclosed upright target and player display, advertises fourteen modes and contrasts the selectable double-bull scoring profiles. The surrounding tabletop/floor has been cropped. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>The Bull Buster flyer describes a set of fourteen modes including variations on 301 and 501, High Score, Baseball, Shanghai, Exacta and Cut-Throat. Its Pro-Select feature differentiates the inner bull and outer portion of the bull for 50 versus 25 points, whereas the alternate standard configuration treats them as 50. The materials advertise displays, audible and visual feedback, missed-dart signalling, electronic scoring, front access to the target boards and lamps, security arrangements and tournament or league kits. The target and playing surfaces of an electronic dart machine have obvious wear considerations not shared by ROM-based tabletop games, and sales language therefore emphasizes the machine’s serviceability as well as its game options. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><p>Merit's place in the dart industry was strengthened by its acquisition of Nomac's Pub Time business in August 1986. A trade report in the August 15 issue of Play Meter describes an agreement dated August 18, a slight dating anomaly in the publication itself; the safest statement is that it was announced in August. The reported transaction included patents, trademarks, tooling, copyrights and inventory, with facilities and personnel retained and Nomac's Fred Kelley and Bill McClure available to advise. By October, the trade press was reporting both the Pub Time family and Merit's earlier darts work. A manufacturer that had already built a target game now had access to another established product line rather than needing to create every element of its distribution and support network from scratch. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><p>A 1987 article documents Bull Buster, Deluxe Bull Buster, the Crick-Kit 4500 and 5000 variants and add-on module, Pub Time standard and deluxe formats, wall-mounted Pub Time models, and a VIP custom-message processor. The article's photograph provides a visual overview of Merit's video and trivia hardware in the same period. The woodgrain finishes disguise a diverse range: an upright cabinet, shorter upright or cabaret presentations and a tabletop cabinet. There is not enough legible identifying artwork in that particular image to assign exact game names to every object photographed. The contemporary caption identifies them collectively as Merit trivia and video-card machines. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/merit-1987-cabinet-lineup.jpg" alt="Five Merit trivia and video-card cabinet configurations in an October 1987 Play Meter trade photograph. Four standing formats surround a cocktail table with its screen facing upward. The original caption describes them collectively; individual models are not identified." width="814" height="736" loading="lazy"></button><figcaption>Five Merit trivia and video-card cabinet configurations in an October 1987 Play Meter trade photograph. Four standing formats surround a cocktail table with its screen facing upward. The original caption describes them collectively; individual models are not identified. Play Meter, October 1987 / International Arcade Museum Library. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></figcaption></figure><p>By April 1990 the Pub Time II Plus 2 could offer overhead cricket scoring, 25 game variations, automatic player-change management and league support. It included missed-dart sensing, retention of credits and an envelope slot for league information, while the associated Stat-Pak system assisted with the administrative side of the game. Premier Edition and upgrade packages were also exhibited. Merit was designing both an electronic game and some infrastructure around the local leagues which supplied regular players. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p><p>The Scorpion is particularly interesting from a cabinet collector's point of view. The surviving wall-mount flyer depicts a broad rectangular electronic target designed to be fastened to a wall, with a display and running scores above the target itself. The product was advertised at 40 inches high, 24 wide and only 6 deep. It offered changeable target sizes, scoring for a range of standard games, bookkeeping and diagnostics, a single-player challenger and provisions for one to four players. A person building an arcade recreation should take the factory dimensions at face value as external sizes, not as enough evidence to infer the partitions, mounting brackets and back panel that make the original safe and practical. The design fits the wall-game format which Merit had addressed in earlier years, adapted now to an electronic dart market. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/scorpion-wall.jpg" alt="The Merit Scorpion wall-mounted dart-game flyer: electronic scoreboard over the target, compact vertical layout and the Solo Challenger option. The advertised cabinet is just six inches deep, a notable space-saving design. Original photographed sales leaflet." width="1005" height="971" loading="lazy"></button><figcaption>The Merit Scorpion wall-mounted dart-game flyer: electronic scoreboard over the target, compact vertical layout and the Solo Challenger option. The advertised cabinet is just six inches deep, a notable space-saving design. Original photographed sales leaflet. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>By 1995 league administration had progressed beyond the machines themselves. In a May profile Play Meter interviewed Don Nogowski, Merit's chief financial officer and general manager, about the Electronic Data System (EDS). An operator could fax in score sheets; Merit staff entered the data and returned league results within 24 hours. The company claimed nearly half a million dollars of investment and offered fax machines to suitable locations. It projected savings in the fees associated with league management. These figures represent claims attributed to the company by the trade report, rather than independent revenue or performance audits. What is clear is that the system was reported as available for the 1995 season. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/merit-1995-dart-staff.jpg" alt="The May 1995 Play Meter cover story identifies members of the dart-promotion staff, left to right: Jim Beyer, Lucas Reeves, Bob Wiles, Scott Dougherty, Daniel Aymar and Lane Helgeson. Electronic dart targets are visible behind the group." width="1038" height="519" loading="lazy"></button><figcaption>The May 1995 Play Meter cover story identifies members of the dart-promotion staff, left to right: Jim Beyer, Lucas Reeves, Bob Wiles, Scott Dougherty, Daniel Aymar and Lane Helgeson. Electronic dart targets are visible behind the group. Play Meter, May 1995 / International Arcade Museum Library. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></figcaption></figure><p>The same profile described a traveling promotion team and ten customized vans, as well as a purchase package that could include an on-site promoter working for several weeks. Jimmy Beyer directed national darts promotions, with regional specialists helping develop the leagues in a variety of markets. Beyond the sale of a cabinet, Merit thus offered services which required people, communications infrastructure and a continuing relationship with the location. It was this kind of organization, rather than merely offering attractive artwork, that distinguished its place in coin-op distribution.</p><h2 id="genie-a-different-kind-of-interchangeable-cabinet">Genie: a different kind of interchangeable cabinet</h2><p>The 1988 Genie Games flyer presents a modular countertop game system with three pictured alternatives. Bull's Eye, Scramble and Pitter Pattern appear in different panel configurations, and the literature describes a swivel base, security hasp and interchangeable circuit boards. It was promoted as a dedicated game for the price of a kit. The trade announcements describe complete games as well as modules, not merely a set of screen selections like the Pit Boss menu. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a> <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/genie-games.jpg" alt="Genie Games' 1988 flyer pictures Bull’s Eye, Pitter Pattern and Scramble in related compact cabinet forms. The interchangeable modules and swivel-base design are specifically advertised." width="1183" height="1536" loading="lazy"></button><figcaption>Genie Games' 1988 flyer pictures Bull’s Eye, Pitter Pattern and Scramble in related compact cabinet forms. The interchangeable modules and swivel-base design are specifically advertised. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a> <a class="src-tag" href="#source-65" aria-label="Source 65">[65]</a></figcaption></figure><p>Bull's Eye offered target-game variants such as 301 Exacta and High Score. Pitter Pattern required the player to repeat patterns of dots, exercising memory rather than relying on a video shooter’s rapid reflexes. Scramble was a word game for one or two players. Four Score, documented in later literature, involved connecting the dots and is not pictured in the surviving three-product brochure. A 1990 exhibition report describes the ability to interchange the plexiglass display, control panel and printed circuit board without tools; the operator could change the nature of the game while retaining much of the cabinet. This is a different architecture from updating an EPROM in an otherwise identical video game. Physical controls and displays were parts of the game module. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p><p>In coin-operated manufacturing, the compromises of this approach are familiar. A retailer could stock an entire module and supply a range of games while reusing cabinet parts. An individual location owner did not have to find a buyer for a complete machine simply to try out another game. The factory, meanwhile, could offer specialist features such as target arrangements or pattern displays that would be less practical on an all-purpose control panel. The number of confirmed Genie configurations is relatively small today, but the family is an important branch of Merit's history because it shows that its game-changing ideas were not always dependent on full-screen video or later touchscreen computers.</p><h2 id="from-buttons-to-a-finger-on-the-glass">From buttons to a finger on the glass</h2><p>Touchscreens changed the physical machine as much as its software. Merit's experience with a bank of buttons at the front of a cabinet gave it an established audience and a sequence of upgrade opportunities, but an on-screen interface placed a much broader variety of controls within the same space. A trivia question could display four answer squares instead of labels associated with separate buttons. A solitaire program could show the card layout and accept selection directly over the card or destination. A picture puzzle could ask the player to indicate the difference by touching a spot. The player no longer had to translate a screen image into the movements of a trackball or a numbered button. Merit's later hardware made that direct manipulation the natural interface for dozens of kinds of games.</p><p>The company was exhibiting touchscreen technology by October 1991. In the trade show's equipment listings, its Superstar 2000 is identified as a multigame video-lottery terminal with both touchscreen and conventional button controls, alongside separate Montana and South Dakota Superstar products. The fact that Merit supported touch in this particular regulated-market line is important evidence of technical experience, but it does not establish the date of its first Megatouch or prove that the lottery machine's software was the direct ancestor of it. The company was developing equipment for multiple classes of customer. Similar brand names in a surviving set should not be allowed to merge the regulated products into the history of amusement-only machines. <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></p><p>The Pit Boss Supertouch 30 flyer is an especially expressive bridge between the eras. A large headline promises that the new machines are literally in touch. Touchscreen Solitaire and Run 21 occupy colored panels, and the bottom banner advertises 35 games in one. Despite the name Supertouch 30, this particular sales sheet offers a total of 35. It pictures both a traditional upright and a compact countertop presentation. The flyer promotes upgrade capability, bookkeeping, color graphics, several game categories and more than 10,000 trivia questions. A Star Tech Journal listing in November 1994 corroborates the existence of the family. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/supertouch-30.jpg" alt="Merit’s Pit Boss Supertouch 30 sales flyer advertises 35 games, emphasizing the new touchscreen Solitaire and Run 21. Both upright and countertop hardware are pictured. The discrepancy between the product’s “30” name and this advertised 35-game configuration is left visible." width="828" height="1073" loading="lazy"></button><figcaption>Merit’s Pit Boss Supertouch 30 sales flyer advertises 35 games, emphasizing the new touchscreen Solitaire and Run 21. Both upright and countertop hardware are pictured. The discrepancy between the product’s “30” name and this advertised 35-game configuration is left visible. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>A Megatouch flyer celebrates the 1994 AMOA members' award for most innovative new technology and advertises a selection of several established games, a set of 20,000 trivia questions, and new cabinet formats. Its 18-year track-record claim is broadly consistent with a 1977 start and suggests a date around 1995 for this piece of literature. The exact year cannot be inferred from the slogan alone. It displays an angled screen surrounded by a cabinet with coin entry and art at the side, and offers cabaret and 19-inch upright presentations as alternatives. The material places the Megatouch name in the period when the touchscreen was a device worth promoting on the front of the flyer, rather than an assumed feature of every machine in the family. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/megatouch-video.jpg" alt="A blue early Megatouch Video flyer with the award emblem, touchscreen menu and sample cabinet formats. It advertises Great Solitaire, Run 21, Royal Flash and three trivia games with a stated 20,000-question inventory. The precise publication date is not printed in the surviving image." width="850" height="1093" loading="lazy"></button><figcaption>A blue early Megatouch Video flyer with the award emblem, touchscreen menu and sample cabinet formats. It advertises Great Solitaire, Run 21, Royal Flash and three trivia games with a stated 20,000-question inventory. The precise publication date is not printed in the surviving image. Merit Industries, owner-supplied original sales leaflet. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>The May 1995 Play Meter cover story places this development in a useful contemporary setting. The report identified the Megatouch and Megatouch II already established in the market, and the Megatouch III as forthcoming. Among the games named were Run 21, Great Solitaire, Royal Flash and Trivia Whiz 2000. The company's account of operator relations emphasizes the use of revenue reports, surveys, calls and maintenance feedback. A representative might receive suggestions at the start of the week, and Myers described the possibility of implementing some of them in a game by the end of it. The rapid turnaround was a claim made in the company profile, not something that can be established for every development project from an individual ROM image. It does, however, capture a key difference between Merit's product and a cabinet manufactured once, then supported with little further change. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/merit-1995-myers-feuer.jpg" alt="Dave Myers, vice president of sales and marketing, and company president Peter Feuer photographed together for the May 1995 Play Meter cover story. These are named portraits from the company's mature touchscreen era, not unidentified publicity photographs." width="524" height="633" loading="lazy"></button><figcaption>Dave Myers, vice president of sales and marketing, and company president Peter Feuer photographed together for the May 1995 Play Meter cover story. These are named portraits from the company's mature touchscreen era, not unidentified publicity photographs. Play Meter, May 1995 / International Arcade Museum Library. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></figcaption></figure><p>The same article reports that demand for touchscreen products had led the company to increase its production staff. Myers, who had been an operator before joining Merit, spoke about how locations evaluated the price and durability of their equipment. National director Dan McAllister managed the sales team. It included Ron Hunt, Paul Chilopolous, Bob Lentz, Chuck West and Tom Hines. These names are worth retaining because the development of the countertop business was inseparable from distribution and field support, particularly when the cabinet required adjustments or new software. The placement of the box and the choice of games on it could matter even when the underlying hardware was identical. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/merit-1995-sales-team.jpg" alt="The May 1995 report's caption identifies sales team members left to right: Ron Hunt, Paul Chilopolous, Bob Lentz, Chuck West, Tom Hines and Dan McAllister. The trade-show display behind them advertises bar-top revenue and repeat play." width="1035" height="558" loading="lazy"></button><figcaption>The May 1995 report's caption identifies sales team members left to right: Ron Hunt, Paul Chilopolous, Bob Lentz, Chuck West, Tom Hines and Dan McAllister. The trade-show display behind them advertises bar-top revenue and repeat play. Play Meter, May 1995 / International Arcade Museum Library. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/merit-1995-nogowski.jpg" alt="Merit chief financial officer and general manager Don Nogowski in the May 1995 Play Meter profile, pictured beside his office computer. He discussed the company’s fax-based electronic data system for dart leagues in the same issue." width="499" height="558" loading="lazy"></button><figcaption>Merit chief financial officer and general manager Don Nogowski in the May 1995 Play Meter profile, pictured beside his office computer. He discussed the company’s fax-based electronic data system for dart leagues in the same issue. Play Meter, May 1995 / International Arcade Museum Library. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></figcaption></figure><p>The 1995 manual for Pit Boss Megatouch II records the CRT-260 electronics, EPROMs and key device, with instructions for operating the 13-inch countertop and cabaret models and 19-inch upright. It describes protected compartments and touchscreen calibration, a service task that became increasingly important once the monitor became the only interface for a wide range of games. A fault that made a touch register in the wrong part of the screen was no longer limited to a single game mechanic; it affected every item on a menu and even the ability to configure the cabinet. The controller, glass assembly and calibration routines were therefore part of what had to be preserved along with a program ROM. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><h2 id="megatouch-xl-the-cd-rom-transition">Megatouch XL: the CD-ROM transition</h2><p>In 1997 Merit promoted a significantly different system under the XL name. Trade listings by April of that year placed XL alongside existing products and upgrade options, and the original anniversary brochure gives a much fuller picture of what the company believed the next generation could do. One of the most consequential changes was CD-ROM-based distribution. The earlier Merit cabinet might need a technician to replace program and question chips, install an additional memory module or otherwise alter a board. A CD-ROM gave the manufacturer a way to package larger amounts of graphics, audio and game content into one installation, while the brochures advertised periodic updates and new optional tournament game packs. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/xl-1997-cover.jpg" alt="Megatouch XL anniversary flyer, marked 1977–1997, shows the color countertop unit, its menu of selectable games and the advertised CD-ROM software upgrade. The anniversary device is additional contemporary support for the company's 1977 origin." width="1191" height="1536" loading="lazy"></button><figcaption>Megatouch XL anniversary flyer, marked 1977–1997, shows the color countertop unit, its menu of selectable games and the advertised CD-ROM software upgrade. The anniversary device is additional contemporary support for the company's 1977 origin. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>The advertised hardware combined an SVGA-capable display, digital sound and Microtouch hardware. It offered international or localized software configurations and support for linked play. The company presented a larger mix of photography, animation and sound than the comparatively simple graphics of many of its earlier games. That was not merely a matter of higher resolution. Photo Hunt benefited from detailed pairs of pictures. Trivia could make use of visual clues. A menu of colorful game thumbnails made it easier to select a different game without needing to understand a different control panel. An update might offer enough new games to justify returning to a machine the player had previously exhausted. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/xl-1997-games-left.jpg" alt="A page of the XL sales spread illustrates a variety of named games, including 11 Up, Tri-Towers, Photo Hunt, Great Solitaire, Power Solitaire and Royal Flash. The presentation shows the range and pairing of screen styles rather than implying that every listed game was independently sold as an arcade cabinet." width="1187" height="1536" loading="lazy"></button><figcaption>A page of the XL sales spread illustrates a variety of named games, including 11 Up, Tri-Towers, Photo Hunt, Great Solitaire, Power Solitaire and Royal Flash. The presentation shows the range and pairing of screen styles rather than implying that every listed game was independently sold as an arcade cabinet. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/xl-1997-games-right.jpg" alt="The companion XL spread, showing board, matching, word and arcade-style selections such as Checkerz, Quik Match, Trivia Whiz, Mystery Phraze, Four Play and Hoop Jones. The software menu made these unlike games available with the same touchscreen interface." width="1187" height="1536" loading="lazy"></button><figcaption>The companion XL spread, showing board, matching, word and arcade-style selections such as Checkerz, Quik Match, Trivia Whiz, Mystery Phraze, Four Play and Hoop Jones. The software menu made these unlike games available with the same touchscreen interface. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/xl-1997-specifications.jpg" alt="The XL specification sheet presents the 19-inch cabaret configuration, CD-ROM upgrades, Microtouch screen, Mega-Link, service access and multiple software options." width="1186" height="1536" loading="lazy"></button><figcaption>The XL specification sheet presents the 19-inch cabaret configuration, CD-ROM upgrades, Microtouch screen, Mega-Link, service access and multiple software options. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>The official Game Descriptions manual is a better guide to the software catalogue than the games advertised on one illustrated flyer. Its documented XL baseline includes card games such as Run 21 and Royal Flash, Great Solitaire and Power Solitaire, word and trivia applications such as Mystery Phraze and Trivia Whiz, visual games such as Photo Hunt and Pix Mix, and puzzle titles such as the matching or memory games. It identifies named adult-image variants as distinct menu entries. Their inclusion in the catalog is a fact about the historical product, not a reason to treat those alternate-image variants as entirely new original game designs. The 1997 brochure also described lockout provisions, so operators could configure the machine’s menu to suit a particular location. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><p>The XL5000 listings expand the range with Quik Cell, the tile-matching Tai-Play, Take 2, Puck Shot, Double Solitaire, Chug 21 and other selections. The official descriptions identify some games that require two linked machines, a feature important in the shift from individual play to competition with someone at another unit. Super XL5000 adds Power Trivia. The XL6000 catalog includes Tennis Ace, Fast Lane, Trip Flip, Route 66 and the expanded Super Route 66. An October 1998 trade listing advertised XL6000, while the later compatibility table records the 1999 model-year version. That difference is readily explained by an edition marketed ahead of its model year, although a precise first shipping date is not established. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></p><p>A console-style model name, game program title, annual edition, hardware board and cabinet shape could all differ. They must not be counted as if each referred to one independently developed arcade game. The broad catalog at the end of this history records the software in the groupings that the manufacturer itself used. It provides a way to locate titles within the evolving product instead of inferring dates from current menu images or looking at a later cabinet and assuming that its entire game library was original to that release.</p><h2 id="maxx-force-and-ion">MAXX, FORCE and ION</h2><p>As the machines moved into PC-based hardware, changing an entire software platform sometimes also meant a change in motherboard, graphics support, storage and system interfaces. Merit’s technical reference names the Telco 486 motherboard for some XL configurations and the Unicorn and Telco 586 boards for MAXX. These names identify documented configurations, rather than yielding one universal specification for every unit bearing one of the labels. The Blue MAXX manual in 1999 identifies a Mitsubishi 586 motherboard and a dedicated I/O board arrangement, IDE hard disk, touchscreen controller and VGA presentation, with 13-inch countertop or 19-inch upright depending on the machine ordered. The move from the custom CRT-series boards toward general-purpose PC technology gave a location new ways to service and upgrade a cabinet. It also introduced dependencies on motherboard generations and disk content. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p><p>MAXX enlarged the catalog of games such as Monster Madness, Snap Shot and Look Out. The last is an area-reveal action game, while MGA Championship Golf offers course selection, club choices and timed power and aiming/spin inputs. A visual matching or card title did not necessarily need the same control interface as a golf simulator, but the touchscreen could present all of those interfaces as graphics on the glass. MAXX 2K, 2K Plus and Diamond added further titles. Jumble Safari was renamed Word Safari in a later catalog, reminding us that alternate names should be keyed together when establishing the creative inventory and not counted twice solely because a menu label changed. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></p><p>FORCE appeared in the early 2000s as another platform. Manufacturer board documentation records a FORCE board specification issued April 10, 2002, and other component utilization dates point to subsequent eVo and Fusion hardware. Technical manuals document conversions of XL/MAXX countertop machines to FORCE using new motherboard, power supply, touchscreen controller and coupler hardware. The installation instructions do not imply that the upgrade is a simple software swap. The cabinet might be preserved while a substantial part of the internal system was replaced. This is a significant factor for a collector who wants to identify a machine or look for a suitable drive. It is often the components actually present, rather than the cabinet generation painted on the exterior, that decide what software can run. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p><p>The ION generation is particularly well documented through Merit's own software release notes, PM0616-01 Rev JJ. Those notes supply a dated milestone more reliable than the broad model family recollection. ION 2006, version 20.00, was released September 22, 2005, describing a new motherboard and wireless support among the changes. The release notes for version 21.05 on May 15, 2006 describe linking a Megatouch to AMI jukebox equipment. These are software release dates; the previous year or date printed on a disk may be the build or copyright date. An advertised 2006 edition could therefore have been available in the autumn of 2005. <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></p><p>Similarly the 2010 software branch version 32.03 carries a September 30, 2009 date. ION 2011 version 34.01 is dated September 2, 2010; ION 2012 version 36.01 is dated September 1, 2011. A 2011.5 update in April 2011 introduced Japanese support for Trivia Whiz 2 and refreshed some other language databases and localizations. This meticulous record of updates is valuable because the titles in the handbook alone cannot distinguish every question set, language release and compatibility fix. Some variations described in an annual catalogue were refinements or additional translations rather than entirely distinct game families. For the emulator author or archivist, the version notes provide evidence that the software changed after a particular platform’s commercial introduction. <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></p><h2 id="linked-games-tournaments-and-new-business-tools">Linked games, tournaments and new business tools</h2><p>The popular image of a Megatouch is a single touchscreen on a bar. That picture does not capture the networking and administrative products Merit developed around it. The 2001 TournaMAXX brochure announces a service that could arrange national, regional and location-based tournaments. The installation offer describes a kit available conditionally for participating locations, a 56K modem, phone cable and monthly subscription. It promises nightly automatic updates to the software, rankings, and tournament material. The operator could offer customers competition outside their immediate location without needing expensive dedicated networking infrastructure. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/tournamaxx-2001-cover.jpg" alt="TournaMAXX’s 2001 cover introduces a connected competition service and features the stylized trophy logo. Its advertised additional revenue is a promotional claim; the service's rankings and remote administration are described more concretely inside the brochure." width="1186" height="1536" loading="lazy"></button><figcaption>TournaMAXX’s 2001 cover introduces a connected competition service and features the stylized trophy logo. Its advertised additional revenue is a promotional claim; the service's rankings and remote administration are described more concretely inside the brochure. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/tournamaxx-2001-ranking-system.jpg" alt="Tournament brochure page describing installation, rankings and the 2001-era Level II regional/location system alongside a cabinet illustration. Player recognition and recurring competition are central to the design." width="1187" height="1536" loading="lazy"></button><figcaption>Tournament brochure page describing installation, rankings and the 2001-era Level II regional/location system alongside a cabinet illustration. Player recognition and recurring competition are central to the design. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>The brochure describes a one-time player entry, a choice of ranking levels and branded tournaments. It also offers a business interface which could change selected game settings, pricing, volume, high-score displays and reports remotely. An operator could examine bookkeeping results and connection information from an office rather than make the trip to a particular bar for each change. The Hot Topic feature took this connection in a different direction from competitive ranking: it offered periodically refreshed current-events material for games such as Quiz Show and Mystery Phraze. A game could be given up-to-date content without a new set of physical question ROMs. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/tournamaxx-2001-remote-operator-interface.jpg" alt="TournaMAXX also advertised remote settings, reports and the Hot Topic content feature. The brochure illustrates a desktop computer, connected tournament information and the kinds of games an operator could manage." width="1187" height="1536" loading="lazy"></button><figcaption>TournaMAXX also advertised remote settings, reports and the Hot Topic content feature. The brochure illustrates a desktop computer, connected tournament information and the kinds of games an operator could manage. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>A published 2001–02 event schedule reveals the specificity of the program. The October 26–November 15 Trick or Treat event featured Monster Madness and Great Solitaire; the Fall Classic scheduled November 22–December 13 featured TriTowers and Tai-Play. The Christmas Jingle, December 20–January 3, used Boxxi and Wild 8s, followed by the Winter Freeze using 11 Ball and Run21, the Sweetheart event with Box Glide and Boxxi, and Spring Thaw with Monster Madness and TriTowers. These are promoted events, not independent evidence that every location was able to hold each one. They show how Merit combined seasonal marketing with games that could live on a cabinet for years. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/tournamaxx-2001-2002-event-schedule.jpg" alt="Official 2001–02 TournaMAXX event schedule with named tournaments, dates and game logos. It is an example of a promotional calendar supporting repeat commercial play rather than a separate set of arcade cabinet launches." width="1186" height="1536" loading="lazy"></button><figcaption>Official 2001–02 TournaMAXX event schedule with named tournaments, dates and game logos. It is an example of a promotional calendar supporting repeat commercial play rather than a separate set of arcade cabinet launches. Merit Industries, historical manufacturer sales literature; owner-supplied archive. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></figcaption></figure><p>MegaNet subsequently developed dial-up and broadband connection and remote services. Its 2006 installation manual distinguishes ION 2006/2007 configurations with wired, dial-up and wireless connectivity from FORCE configurations offering dial-up and Ethernet support; separate setup choices applied to the location's network. The initial dial-up connection could require up to 40 minutes. This tells a great deal about the challenges of adding online services to a route business in the mid-2000s: the local phone facility, the communication settings, the end of a software download and the ability to register the machine all belonged to the operator’s work. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p><p>The expansion of AMI jukebox linking in the ION releases further blurred the boundaries between entertainment devices within a location. The customer playing a game could select music from the jukebox catalogue without walking away to make a separate selection. Through manufacturer-approved software and network features the two machines could contribute to a single location's entertainment offering. Merit’s 2008 catalogue advertised over 10,000 connections to MegaNet and more than thirty Mega-Link-capable games, including paired or head-to-head play in some of the familiar card, sports, word and matching titles. Company claims about increased music or machine revenue are advertising estimates and should not be treated as independent evidence of income. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></p><p>Merit also entered a cashless payment relationship. A 2009 regulatory filing by USA Technologies states that its October 2008 agreement covered e-Port devices, software and connectivity for Merit's countertop entertainment systems, allowing players to purchase credits with debit or credit cards at participating units. The filing reports that Merit indicated an installed base of more than 250,000 touch screen games. This is a particularly useful corporate-scale measure, but it remains a figure reported by Merit to its payment partner, not an independently counted number of surviving examples or a count of an individual cabinet generation. It shows how far the counter-based enterprise of the early 1980s had developed by the end of the following two decades. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a></p><h2 id="the-late-cabinet-family-aurora-elite-edge-fusion-and-entertainer">The late cabinet family: Aurora, Elite Edge, Fusion and Entertainer</h2><p>Merit's 2008 product catalog presents four visually distinctive commercial designs, each serving a different part of the location. The Aurora has a relatively upright flat display with a low rounded base that incorporates dynamic lights and additional joystick and buttons; the catalogue specified 17- and 19-inch LCD choices and dimensions of 18 inches wide, 20.3 high and 12.75 deep, at approximately 65 pounds. It advertised a slide-out servicing tray, an easily accessible cash door, and the Quick-Click software-update arrangement. The 700-bill stacker, rather than the earlier small coin-only apparatus, is another indicator of the change in the location's equipment. Player convenience and collections management were both design requirements. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/aurora-2008.jpg" alt="Megatouch Aurora in the 2008 factory catalog. The upright rectangular LCD rises above a curved blue-lit base incorporating controls, and the specification column gives its screen choices, service access and outer dimensions." width="1584" height="1224" loading="lazy"></button><figcaption>Megatouch Aurora in the 2008 factory catalog. The upright rectangular LCD rises above a curved blue-lit base incorporating controls, and the specification column gives its screen choices, service access and outer dimensions. Merit Industries, original 2008 manufacturer catalog. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></figcaption></figure><p>The Elite Edge retains a conventional cabinet-like appearance and a lower console profile. The catalogue emphasizes a large cashbox, a low tabletop design and a 700-bill Mars stacker. At 17.75 inches wide, 17.625 high and 15.25 deep, it is lower and deeper than the Aurora, with a footprint and viewing angle appropriate to its intended placement. The screen illustration is a color ball-matching game with an arc of successive colored targets. The catalog's images make it possible to identify two superficially similar generations of touchscreen product by their bodies rather than the image of a particular game running on them. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/elite-edge-2008.jpg" alt="Factory product page for the low-profile Megatouch Elite Edge, showing the rectangular silver surround, screen tilt, base controls and large-capacity collection equipment described in the specifications." width="1584" height="1224" loading="lazy"></button><figcaption>Factory product page for the low-profile Megatouch Elite Edge, showing the rectangular silver surround, screen tilt, base controls and large-capacity collection equipment described in the specifications. Merit Industries, original 2008 manufacturer catalog. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></figcaption></figure><p>The Fusion is a compact stand-up cabinet. Its screen is surrounded by the molded body that gives the player space to draw close; the taper toward the base is notably unlike the traditional woodgrain upright cabinets in the 1987 trade photograph. It was advertised at 20 inches wide, 61 high and 21 deep and about 171 pounds. Its coin and bill capacity was substantially greater than the earliest countertops: a 700-bill stacker and a five-thousand-coin box were advertised. The lower parts of the cabinet were roomy enough to accommodate optional equipment such as a printer or ticket dispenser. The screen angle is described as optimized for glare reduction and player comfort. Those details make clear that the new styling was not simply a cosmetic redesign; the cabinet was a response to different maintenance and commercial requirements. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/fusion-2008.jpg" alt="The 2008 catalog's Fusion cabinet, a molded compact upright with an angled LCD, bright front branding and increased internal collection capacity. Its dimensions and advertised service features accompany the manufacturer's cabinet illustration." width="1584" height="1224" loading="lazy"></button><figcaption>The 2008 catalog's Fusion cabinet, a molded compact upright with an angled LCD, bright front branding and increased internal collection capacity. Its dimensions and advertised service features accompany the manufacturer's cabinet illustration. Merit Industries, original 2008 manufacturer catalog. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></figcaption></figure><p>Merit's Entertainer offered an entirely different placement arrangement. It descended from the Wallette, a booth-oriented wall or table-end terminal. The company advertised a pivoting display so customers seated on either side could use the screen, and the possibility of playing games and music on the screen. The original 2008 catalog specifies external dimensions of 16.5 inches wide by 19 high by 9.5 deep, approximately 65 pounds, or 16.7 by 21.1 by 9.5 inches and 75 pounds with the premium sound system. A customer seated at a table could choose music or start a small game without requiring additional floor or counter space. The smaller wall-mounted unit deserves notice in its own right, particularly for collectors interested in the ways manufacturers placed games in spaces where a full-size cabinet could not fit. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/merit/entertainer-2008.jpg" alt="Merit’s 2008 Megatouch Entertainer, cataloged as a wall or booth/table-end system. The flat screen and pivoting mount permit seated use; the inset illustrates the optional sound-equipped variant." width="1584" height="1224" loading="lazy"></button><figcaption>Merit’s 2008 Megatouch Entertainer, cataloged as a wall or booth/table-end system. The flat screen and pivoting mount permit seated use; the inset illustrates the optional sound-equipped variant. Merit Industries, original 2008 manufacturer catalog. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></figcaption></figure><p>These design choices did not limit Merit to reproducing earlier tabletop games. The 2008 software catalog advertises a broad selection including action-oriented games, matching and photo puzzles, word games, sports, competitive cards and new licensed programs. Fast Play was advertised as approximately one-and-a-half-minute play defaulting to a single credit. An Auto-Continue feature was advertised to let a customer proceed through levels without repeatedly acknowledging the continuation dialog. Those are examples of ways in which the software itself was adapted to both the duration of a player's visit and the location’s pricing decisions. The combination of the networked platform, existing cabinet compatibility and configurable game catalog offered a way to change how the same room could serve its customers. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p><h2 id="ownership-changes-and-the-last-generation">Ownership changes and the last generation</h2><p>The corporate ownership changed during the multimedia era. A federal discovery ruling, Merit Industries, Inc. v. Feuer (2001), discusses the August 1998 asset sale to Merit Acquisition Corporation and Feuer's continued involvement with operations until the new chief executive arrived in February 1999. The underlying allegations were disputed; the decision is not evidence that the allegations were proven. The transaction and chronology are useful for identifying company ownership. Riverside's investment portfolio independently records its involvement from August 1998 until December 2002. Harbour Group identifies Merit Industries among its acquisitions, and RePlay's later reporting on Harbour's entertainment investments identifies Merit as the 2002 entrance into the amusements business. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a> <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a> <a class="src-tag" href="#source-62" aria-label="Source 62">[62]</a></p><p>AMI Entertainment’s own timeline records a 2009 merger of Rowe with Merit to form AMI Entertainment Network. That published corporate history supplies an explicit date for the combination under the AMI name, and the prior ownership transactions explain why collaboration between jukebox and amusement technology had been possible before the date. The history of merger and legal names is not the same as the chronology of hardware release. It is possible for a partnership to have an engineering relationship, a shared investor, and a combined corporate structure at different points in time. <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a> <a class="src-tag" href="#source-57" aria-label="Source 57">[57]</a></p><p>In December 2011 an interview with AMI creative director A. J. Russo describes a new generation of touchscreen games, a widescreen presentation, networking, player accounts, linked competition and a 3D engine. He had been with the company since 1999 and described the way development teams used Philadelphia as a market for feedback. His examples are useful first-person evidence of the continuing development approach. They also recall the importance of Photo Hunt as an accessible, widely recognizable game. The shift to Megatouch Live, including the branded ML-1 terminal, represented an effort to carry the countertop system forward when mobile devices had begun offering portable touchscreen entertainment outside the operator's locations. An earlier player surveying a button-based coin-operated machine in 1983 could scarcely have recognized the technology of a networked widescreen ML-1, but the goal of offering a menu of entertainment that could be refreshed remained remarkably consistent. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a></p><p>Canadian trademark assignment history records changes between Merit Industries, AMI Entertainment Network and Megatouch LLC, with a 2013 change involving the new Megatouch entity. The documented legal assignment should be distinguished from the earlier 2009 merger. A patent record for the company's swing-out motherboard concept also records changing assignment names, while the original invention illustrates the work of designing a compact amusement device whose motherboard a service technician could reach without removing the entire enclosure. Those legal records are useful for reconstructing the names associated with the company and technology, rather than treating the brand on a marquee as one permanently unchanged legal company. <a class="src-tag" href="#source-57" aria-label="Source 57">[57]</a> <a class="src-tag" href="#source-63" aria-label="Source 63">[63]</a></p><p>January 7, 2014 is the decisive public milestone for the end of the development business. RePlay’s newsletter reported the announcement that Megatouch LLC was ceasing development and production of its touchscreen terminals and software. The ML-1 terminal, Megatouch Live, and ION software updates were to be discontinued. The company attributed the decision to falling demand, with revenue insufficient to support the ongoing development and maintenance cost. Existing inventory would be sold and limited technical service and warranty support would continue. The announcement was not the closure of the AMI jukebox business, and the separate Rowe changer activity was to continue. A subsequent trade report in InterGame confirmed the wind-down, reporting that a smaller Megatouch staff would remain to support operators and tournaments. Plans called for shutting down certain online Live and credit-card features during the following months. This is a dated cessation announcement, not a conclusive corporate dissolution date for every legal entity associated with its name. <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a> <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a></p><p>There are few better examples of the different lifespans of coin-operated hardware, software and services. A surviving cabinet can remain on location, in a collection or in a home decades after its original marketing. The operating software can be more fragile, depending on storage media, a security key, a particular controller or a particular software revision. Network-dependent functionality may be lost when the server that supplied scores, content and transactions disappears. An offline working Megatouch is an important still-operating physical example, but its continued play alone cannot establish that all its original connected features remain available.</p><h2 id="a-documented-software-catalog">A documented software catalog</h2><p>The following catalogue records the names in Merit's published material and software records by family. A dedicated physical game, a menu program, a localized version, an update, and an optional network-only title are different forms of publication. The table therefore distinguishes generations and catalog entries. Several programs recur in more than one group or are renamed across updates; the purpose is to locate the material, not to present a misleading count of unique commercial arcade releases. The official Game Descriptions handbook describes software beginning with XL and continuing through the 2011 edition. Later release notes identify annual updates but do not by themselves establish a complete all-time catalogue of every independent game. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p><h2 id="early-product-and-platform-inventory">Early product and platform inventory</h2><div class="table-scroll"><table><thead><tr><th>Documented period</th><th>Named products/groups</th><th>Qualification</th></tr></thead><tbody><tr><td>1977–1981 early electronics and video-card products</td><td>The Crystal Ball; Jacks or Better; Draw Poker; Sweet Shawnee I and II; Racetrack</td><td>Original brochure and October 1981 show listing; separate named products, dates provisional.</td></tr><tr><td>1983 onward countertop</td><td>Pit Boss; Pit Boss Jr.; Player’s Choice (reported conversion); Pit Boss II; Super Pit Boss</td><td>Original sales literature, regulatory records, and preserved program families; configurations varied.</td></tr><tr><td>1985–87 trivia</td><td>Trivia Whiz, II, III, IV, Deluxe V; Tic Tac Trivia; Phraze Craze; Match ’Em Up</td><td>Editions and related game families; not independent cabinet counts.</td></tr><tr><td>1985 onward darts</td><td>Bull Buster; Deluxe Bull Buster; Crick-Kit 4500/5000; Pub Time standard/deluxe/wall; Pub Time II Plus 2; Scorpion</td><td>Dedicated target machines and modules; Nomac line acquired August 1986.</td></tr><tr><td>1988 Genie Games</td><td>Bull’s Eye; Pitter Pattern; Scramble; Four Score</td><td>Dedicated game/control/board modules.</td></tr><tr><td>1987–1995 video platforms</td><td>Americana; Dodge City; Superstar; Superstar 30; Superstar III 30; Megastar; Supertouch 30; Megatouch; Megatouch II/III</td><td>Program and cabinet/platform labels, not all independent game families.</td></tr><tr><td>1991 regulated video lottery</td><td>Superstar 2000; Montana Superstar; South Dakota Superstar</td><td>Trade exhibit separate from amusement-only lineup.</td></tr></tbody></table></div><h2 id="xl-to-ion-software-inventory-by-catalog-grouping">XL to ION software inventory, by catalog grouping</h2><p>Names below follow the manufacturer’s edition groupings in the Game Descriptions handbook. There are 217 named catalog entries across 29 groupings; entries repeated across editions or naming variants are deliberately retained, so this is not the count of distinct original Merit games. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></p><div class="table-scroll"><table><thead><tr><th>Manufacturer grouping</th><th>Named game entries</th><th>Entries</th></tr></thead><tbody><tr><td>Megatouch XL</td><td>Run 21; Royal Flash; Trivia Whiz; Memoree; Erotic Memoree; Tri-Towers; Four Play; Conquest; Strip Club; 11 Up; Mystery Phraze; Hoop Jones; Zip 21; Checkerz; Quik Match; Power Solitaire; Pix Mix; Erotic Pix Mix; Photo Hunt; Erotic Photo Hunt; Great Solitaire; Match ‘Em Up; Erotic Match ‘Em Up</td><td>23</td></tr><tr><td>Megatouch XL 5000 New Games</td><td>Quik Cell; Tai-Play; Take 2; Puck Shot; Pile On; Double Solitaire; Chug 21; Merry Maidens; Funky Monkey</td><td>9</td></tr><tr><td>Super XL 5000 New Games</td><td>Power Trivia</td><td>1</td></tr><tr><td>XL 6000 New Games</td><td>Hooter; Trip Flip; Tennis Ace; Route 66; Super Route 66; 3 Blind Mice; Fast Lane</td><td>7</td></tr><tr><td>MAXX New Games</td><td>MGA Championship Golf; Look Out; Erotic Look Out; Mega-Link Trivia; Monster Madness; Snap Shot</td><td>6</td></tr><tr><td>MAXX 2K New Games</td><td>QB Zone; Pharaoh’s 9; Goooal; Air Shot; Wild 8’s (also in Megatouch Gold); Wild Apes (also in Megatouch Gold)</td><td>6</td></tr><tr><td>MAXX 2K Plus New Games</td><td>Quintzee; Jumble Safari (Renamed Word Safari on Ruby/Force 2003)</td><td>2</td></tr><tr><td>MAXX Diamond New Games</td><td>Boxxi; Moondrop; Outer Spades; Crazy Hearts; Euchre Nights; Foxy Boxxi; Pile High; Quiz Show; Astro Joe</td><td>9</td></tr><tr><td>Force 2002 &amp; MAXX Emerald New Games</td><td>Speed Draw; Chip Away; Backjammin; Quik Chess; Battle 31; Snubbel; Gender Bender; BoxGlide; Head-2-Head Trivia; Head-2-Head Photo Hunt; Erotic Head-2-Head Photo Hunt; Erotic Trivia Whiz; Erotic Power Trivia; Erotic Mystery Phraze</td><td>14</td></tr><tr><td>MegaNet Spring 2002 New Games</td><td>Hot Topics Jumble Crossword; Hot Topics Word Jumble; Hot Topics Quiz Show; Hot Topics Mystery Phraze</td><td>4</td></tr><tr><td>Force 2003 &amp; MAXX Ruby New Games</td><td>Q-Shot; ESP Run; ESP War; Head-2-Head Gender Bender; Head-2-Head Word Safari; Let It Ride® Poker (“Take it Back Poker” in International Releases); Let It Ride® Trivia (“Take it Back Trivia” in International Releases); Mega Bowling; Wordster; Jumble; Jumble Crossword®; Flash 7; Skat; 11 Ball; Lonestar; Super Lonestar; Tri-Castles; Super Snubbel</td><td>18</td></tr><tr><td>Force 2003.5 &amp; MAXX Ruby 2 New Games</td><td>Card Bandits; Kids’ Kolortime; Megatouch Switcheroo; Kids’ Photo Hunt</td><td>4</td></tr><tr><td>Force 2004 &amp; MAXX Sapphire New Games</td><td>Rack 'Em; Domino 5; Pharaoh's Fortune; Gin Rummy; Magic Charms; Word Dojo; Word Serve; Trivia Treasure; Megatouch Battle Command; 3 Some; Castle Bandits; Big Time Roller</td><td>12</td></tr><tr><td>Force 2005 &amp; MAXX Jade New Games</td><td>TV Guide Mini Crossword; Tic Tac Trivia; Tic-A-Tac 21; Meteor Shower; Word Fever; Rack 'Em 9 Ball; Race Poker; Boxdrop; Megatouch Mini Golf; Vinci-Ball; CDM Fantasy Sports; Erotic Card Bandits; Erotic Castle Bandits</td><td>13</td></tr><tr><td>Force 2005.5 &amp; MAXX Jade 2 New Games</td><td>Motor Match; Texas Hold ‘Em</td><td>2</td></tr><tr><td>Ion 2006, Force 2006 &amp; MAXX Crown New Games</td><td>Breakin’ Bricks; Card Raiders; Crypt Raiders; Conga Fish (Ion only); Fast Traxx (Ion only); Feeding Frosty; Full-Motion Video Boxxi (Ion only); Golf Around the World; Golf Space Adventure; Monkey Bash; Space Crusader (Ion Only); Sticker Book; Texas Hold ‘Em 2 (Ion &amp; Force only); UNO® 52 Poker; Video Whiz (Ion only)</td><td>15</td></tr><tr><td>Ion 2006.5 &amp; Force 2006.5 New Games</td><td>Sudoku6</td><td>1</td></tr><tr><td>MegaNet Spring 2006 New Games</td><td>Draggle Drop; UNO®</td><td>2</td></tr><tr><td>Ion 2007 &amp; Force 2007 New Games</td><td>Pack Rabbit (Ion only); Chug Monkey; Tuxedo Run (Ion Only); Office Bash; Hollywood Match; UNO®; Draggle Drop; Coco Loco; Luxor; Penthouse® Video Strip Poker (Ion games only)</td><td>10</td></tr><tr><td>Ion 2007.5 &amp; Force 2007.5 New Games</td><td>Outlaw Poker; Cattle Drive</td><td>2</td></tr><tr><td>MegaNet Spring 2007 New Games</td><td>Photo Pop; Zen Word; Dodge Bull</td><td>3</td></tr><tr><td>Ion 2008 &amp; Force 2008 New Games</td><td>Beer Pong (Ion Only); Chainz 2: Relinked; Luxor: Survival; Tricky Fish; Ink Rally; Card Pirates; Jolly Pirates; Penthouse® Video Mix (Ion Only); Photo Pop; Zen Word; Dodge Bull</td><td>11</td></tr><tr><td>MegaNet Fall 2007 New Games</td><td>Beer Pong 21 (Ion Only); Luxor 2 (Ion Only)</td><td>2</td></tr><tr><td>Ion 2008.5 &amp; Force 2008.5 New Games</td><td>Beer Pong 21 (Ion Only); Luxor 2 (Ion Only)</td><td>2</td></tr><tr><td>Ion 2009 &amp; Force 2009 New Games</td><td>Lucky 11’s; Avalanche Jack; Super Boxxi; My Ex; Deflection; Super Cell Chaos (Hi-Res Required); Triple Crown Boxing (Ion Only); Trivia Whiz 2 (Hi-Res Required); Skee-Ball (Ion Only); Spider Kings; 13 Spiders; Chainz 2: Puzzler (Hi-Res Required); Megatouch Battle Command; Australia’s Thunder From Down Under Photo Hunt; Australia’s Thunder From Down Under Foxy Boxxi</td><td>15</td></tr><tr><td>Ion 2009.5 &amp; Force 2009.5 New Games</td><td>Fight the Landlord</td><td>1</td></tr><tr><td>MegaNet Fall 2009 New Games</td><td>Tug of Words (Ion only); Brain in Gear (Ion only)</td><td>2</td></tr><tr><td>Ion 2010 and Force 2010 New Games</td><td>Tug of Words (Ion only); Brain in Gear (Ion only); Touchdown Poker; Funkier Monkey; Text Twist Lightning; Little Shop of Treasures; Stunt Squirrel; Megatouch Memory; Jackpot Corner (Ion only)</td><td>9</td></tr><tr><td>Ion 2011 and Force 2011 New Games</td><td>Boxxi Blitz (Ion only); Casino Cats Final Table Hold ‘Em (widescreen only); Flick &amp; Kick Football (Ion only); Little Shop Road Trip; Penthouse Foxy Boxxi; Penthouse Photo Hunt; Penthouse Panty Bandits; Penthouse Super Boxxi; Space Farmer (Ion only); Trix (widescreen only); Word Dojo 2 (Ion only); Zombie Cats (Ion only)</td><td>12</td></tr></tbody></table></div><h2 id="survival-and-the-open-record">Survival and the open record</h2><p>Today the Merit name is liable to evoke one of three memories: a bar-top cabinet with physical buttons, a wall or upright dedicated to darts, or one of the brightly colored Megatouch systems. The documented history brings all three together. The early period's printed arcade and game materials are still inadequately represented in many reference sources. The manufacturer's range is unusually well suited to a catalogued chronology of program, cabinet and board families rather than a simplistic list of game names.</p><p>An important goal for the next archival pass is to identify original brochure dates for the first Games of Merit machines. A verified board revision and serial label from the photographed Pit Boss would sharpen its identification. More contemporary documentation could establish how the first touchscreen amusement units were shipped before the 1994 award and distinguish those dates from Merit's documented work on video lottery. The relationship of the earliest dedicated machines to the later program identifiers cannot be resolved by a title list alone. The original release plates, service manuals and game-set records will be particularly useful. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a> <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></p><p>The exact inventory of late connected software likewise remains open. The original annual game-description book and ION release notes establish a very substantial portion of the catalog, including the ways certain titles reappear as enhanced variants, alternate names or device exclusives. They should be preserved intact, with the model and version names and release dates legible. A title in an operator's later software menu does not necessarily establish who developed its design: some of the later games involve licensing or recognizable traditional designs, and the attribution must follow the program or documentation rather than the name of the cabinet it ran on. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a> <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a></p><p>The survival of Merit cabinet art and woodwork is equally important. An old sales leaflet can tell a collector what was sold, but its stylized illustration may leave off the side panel hardware or the layout of the service compartment. A survivor with its doors still intact can tell a story about how it was built and maintained. The 1985 red logo, the early striped wordmark, and the late Megatouch branding trace changes in the company's presentation across three decades. The images and source material available today offer much more than a list of games: a view of an operator's equipment changing from physical buttons and electronic card patterns to a touchscreen, and ultimately to a connected entertainment terminal.</p><h2 id="sources-and-archival-references">Sources and archival references</h2><p id="source-1"><strong>1. Play Meter Sept 15 1985 p18</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1985-September-15/18" target="_blank" rel="noopener">Source</a>.</p><p id="source-2"><strong>2. Play Meter Feb 15 1981 scan 069</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1981-02-15/PlayMeter-1981-02-15-069.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-3"><strong>3. Cash Box Oct 31 1981</strong> <a href="https://retrocdn.net/images/a/a6/CashBox_US_1981-10-31.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-4"><strong>4. Play Meter Oct 1 1983 scan 30</strong> <a href="https://elibrary.arcade-museum.com/classic/Play-Meter/1983-October-01/30" target="_blank" rel="noopener">Source</a>.</p><p id="source-5"><strong>5. Play Meter Dec 1 1984 scan 54</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1984-December-01/54" target="_blank" rel="noopener">Source</a>.</p><p id="source-6"><strong>6. Play Meter Mar 15 1986 scan 43</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-March-15/43" target="_blank" rel="noopener">Source</a>.</p><p id="source-7"><strong>7. Play Meter Oct 15 1986 scan 40</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-October-15/40" target="_blank" rel="noopener">Source</a>.</p><p id="source-9"><strong>9. Play Meter Nov 15 1983 scan 027</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-11-15/PlayMeter-1983-11-15-027.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-10"><strong>10. NJ ABC Bulletin 2434 p17, decision Feb 21 1984, published Mar 13 1984</strong> <a href="https://dspace.njstatelib.org/server/api/core/bitstreams/bcaee2c2-a26e-4d91-b0d9-1e3274f6c318/content" target="_blank" rel="noopener">Source</a>.</p><p id="source-11"><strong>11. NJ ABC Approved Video Game and Crane Machines</strong> <a href="https://www.nj.gov/oag/abc/downloads/2017%20Approved%20Video%20Games%20List.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-12"><strong>12. RePlay Apr 19 2017</strong> <a href="https://www.replaymag.com/merit-founder-pete-feuer-has-passed/" target="_blank" rel="noopener">Source</a>.</p><p id="source-13"><strong>13. Peter Feuer obituary, Goldsteins’ Rosenberg’s Raphael-Sacks, 2017</strong> <a href="https://obits.goldsteinsfuneral.com/peter-feuer" target="_blank" rel="noopener">Source</a>.</p><p id="source-14"><strong>14. Merit Industries v Feuer, 201 F.R.D. 382 (2001),</strong> <a href="https://app.midpage.ai/document/merit-industries-inc-v-feuer-8731726" target="_blank" rel="noopener">Source</a>.</p><p id="source-16"><strong>16. Mike Shaw, Play Meter Aug 15 1986 p16</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-08-15/PlayMeter-1986-08-15-016.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-17"><strong>17. MAME merit.cpp</strong> <a href="https://raw.githubusercontent.com/mamedev/mame/master/src/mame/merit/merit.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-18"><strong>18. Arcade Trivia Archive Apr 19 2026</strong> <a href="https://quiz.toys/posts/cracking-merit-trvwhiz/" target="_blank" rel="noopener">Source</a>.</p><p id="source-19"><strong>19. Play Meter Dec 15 1985 p45</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1985-December-15/45" target="_blank" rel="noopener">Source</a>.</p><p id="source-21"><strong>21. Merit Industries original Pit Boss setup manual, preserved at ARC Arcade Archive.</strong> <a href="https://arcarc.xmission.com/PDF_Countertop/Merit/Pit_Boss.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-22"><strong>22. MAME meritm.cpp</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/merit/meritm.cpp" target="_blank" rel="noopener">Source</a>.</p><p id="source-23"><strong>23. Merit PM8923-0E Pit Boss Megatouch II manual copyright 1995</strong> <a href="https://www.meritgames.com/Support_Center/manuals/megatouch2.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-24"><strong>24. Play Meter Oct 1989 scan 106</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1989-10/PlayMeter-1989-10-106.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-25"><strong>25. Play Meter May 1989 scan 93</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1989-May/93" target="_blank" rel="noopener">Source</a>.</p><p id="source-26"><strong>26. Strong Arcade Flier Collection Guide</strong> <a href="https://museumofplay.org/app/uploads/2021/09/Guide-to-the-Arcade-flier-collection_Library-and-Archives_031119.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-27"><strong>27. Star Tech Journal Nov 1994 vol16 no9 p6</strong> <a href="https://elibrary.arcade-museum.com/Star-Tech-Journal/1994-November-16-9/6" target="_blank" rel="noopener">Source</a>.</p><p id="source-28"><strong>28. Play Meter Dec 1988 scan 101</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1988-December/101" target="_blank" rel="noopener">Source</a>.</p><p id="source-29"><strong>29. Play Meter April 1990 ACME supplement printed p40 scan 104</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1990-04/PlayMeter-1990-04-104.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-30"><strong>30. Play Meter Aug 15 1986 printed p6</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-08-15/PlayMeter-1986-08-15-006.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-31"><strong>31. Play Meter Oct 1987 printed p23</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1987-10/PlayMeter-1987-10-023.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-32"><strong>32. Play Meter May 1995 printed p16</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1995-05/PlayMeter-1995-05-016.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-33"><strong>33. Play Meter, May 1995, printed p.18, Merit Industries cover story.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1995-05/PlayMeter-1995-05-018.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-34"><strong>34. Play Meter April 1997 scan 146 and July 1997 scan 152</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1997-April/146" target="_blank" rel="noopener">Source</a>.</p><p id="source-35"><strong>35. Play Meter, December 1997, scan p.12</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1997-December/12" target="_blank" rel="noopener">Source</a>.</p><p id="source-36"><strong>36. October 1998 scan 164</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1998-October/164" target="_blank" rel="noopener">Source</a>.</p><p id="source-37"><strong>37. Blue MAXX manufacturer manual PM0220-03 copyright 1999</strong> <a href="https://device.report/m/b995265359502dd8336f1fbfe7f0978471a180e277481a7af3afae38d0991245.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-39"><strong>39. manufacturer TECH2007 reference</strong> <a href="https://www.meritgames.com/Service%20Center/tech2007.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-40"><strong>40. conversion manual PM0550-08</strong> <a href="https://www.meritgames.com/Support_Center/MEGATOUCH%20MAXX%20TO%20FORCE%20CONVERSION%20INSTRUCTIONS%20(meritgames).pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-41"><strong>41. manufacturer 2005 MAXX and FORCE technical manuals</strong> <a href="https://www.meritgames.com/Support_Center/manuals/90003010%20Maxx%20TSM_Rev%20C.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-42"><strong>42. Merit board identification chart</strong> <a href="https://www.meritgames.com/Support_Center/manuals/board%20id.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-43"><strong>43. Arcade Doctor retrospective compatibility table</strong> <a href="https://meritgames.com/megatouch-platforms-and-software/" target="_blank" rel="noopener">Source</a>.</p><p id="source-44"><strong>44. Merit Entertainment MegaNet installation/user manual PM0391-20 copyright 2006</strong> <a href="https://megatouchmods.com/manuals/Assorted/MEGANET-INSTALLATION-AND-USER-MANUAL-PM0391-20.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-45"><strong>45. Merit Megatouch product catalog 2008</strong> <a href="https://www.meritgames.com/manuals/Marketing%7CPDF%7CMegatouch_Catalog_2008_lores.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-46"><strong>46. October 1991 Play Meter scan143</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1991-October/143" target="_blank" rel="noopener">Source</a>.</p><p id="source-48"><strong>48. AMI/Merit Megatouch Game Descriptions, 47 pages,</strong> <a href="https://www.meritgames.com/Support_Center/GAMEDESCRIPTIONS.PDF" target="_blank" rel="noopener">Source</a>.</p><p id="source-49"><strong>49. ION Software Release Notes PM0616-01 Rev JJ</strong> <a href="https://www.meritgames.com/Ion.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-51"><strong>51. GameTime sales sheet</strong> <a href="https://bmigaming.com/Games/Flyers/video-arcade-games/megatouch-gametime-touchscreen-video-game-software-manual-merit-ami-entertainment.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-52"><strong>52. Riverside Company, Merit Industries investment portfolio (invested August 1998, exited December 2002).</strong> <a href="https://www.riversidecompany.com/investment-portfolio/merit-industries" target="_blank" rel="noopener">Source</a>.</p><p id="source-53"><strong>53. Harbour Group, acquisition history.</strong> <a href="https://harbourgroup.com/acquisition-history/" target="_blank" rel="noopener">Source</a>.</p><p id="source-54"><strong>54. AMI Entertainment, Our Story (2009 Rowe/Merit merger).</strong> <a href="https://amientertainment.com/our-story/" target="_blank" rel="noopener">Source</a>.</p><p id="source-55"><strong>55. RePlay Instant E-News, January 7, 2014, Megatouch Announces Closure.</strong> <a href="https://myemail.constantcontact.com/RePlay-News--Megatouch-Announces-Closure--Sweeps-Bill-Introduced-in-California.html?aid=l9a1qNQ11M0&amp;soid=1102037583727" target="_blank" rel="noopener">Source</a>.</p><p id="source-56"><strong>56. InterGame, January 8, 2014, Megatouch to cease production.</strong> <a href="https://www.amusementsandattractions.com/amusements/news/megatouch-to-cease-production" target="_blank" rel="noopener">Source</a>.</p><p id="source-57"><strong>57. Canadian Intellectual Property Office, MERIT ENTERTAINMENT, trademark 1329184; assignment history.</strong> <a href="https://ised-isde.canada.ca/cipo/trademark-search/1329184?wbdisable=true" target="_blank" rel="noopener">Source</a>.</p><p id="source-58"><strong>58. USA Technologies, 2009 Form 10-K, October 2008 e-Port agreement and Merit-reported installed base.</strong> <a href="https://www.sec.gov/Archives/edgar/data/896429/000118811209002061/t66291_10k.htm" target="_blank" rel="noopener">Source</a>.</p><p id="source-59"><strong>59. A. J. Russo interview, Technical.ly, December 23, 2011, AMI creative director on networked games.</strong> <a href="https://technical.ly/philly/2011/12/23/a-j-russo-on-winning-at-photo-hunt-proposing-through-megatouch-friday-qa/" target="_blank" rel="noopener">Source</a>.</p><p id="source-60"><strong>60. Merit Industries original historical sales flyers: Games of Merit brochure, Sweet Shawnee II, Pit Boss, Trivia Whiz, Super Pit Boss, Genie, Scorpion, Bull Buster, Supertouch, Megatouch Video, XL and TournaMAXX. Preserved in the project source archive; source listings where known.</strong> <a href="https://flyers.arcade-museum.com/arcades/show/9003" target="_blank" rel="noopener">Source</a>.</p><p id="source-61"><strong>61. Owner-supplied surviving Pit Boss cabinet photographs; original source photographer/listing not identified, original pixels cropped to remove phone interface.</strong></p><p id="source-62"><strong>62. RePlay, The Gores Group Buys AMI Entertainment, 2017; Harbour’s 2002 Merit acquisition.</strong> <a href="https://www.replaymag.com/the-gores-group-buys-ami-entertainment-ami-ceo-excited-about-deal/" target="_blank" rel="noopener">Source</a>.</p><p id="source-63"><strong>63. Patent US8475285B2, Swinging motherboard for amusement device; patent record and assignments.</strong> <a href="https://patents.google.com/patent/US8475285B2/en" target="_blank" rel="noopener">Source</a>.</p><p id="source-64"><strong>64. Merit Industries, Trivia Whiz (1985) original two-sided flyer; Arcade Flyer Archive listing.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3283" target="_blank" rel="noopener">Source</a>.</p><p id="source-65"><strong>65. Merit Industries, Genie Games original brochure; Arcade Flyer Archive listing.</strong> <a href="https://flyers.arcade-museum.com/arcades/show/7907" target="_blank" rel="noopener">Source</a>.</p><p id="source-66"><strong>66. Merit Industries, Sweet Shawnee II original flyer; Arcade Flyer Archive listing.</strong> <a href="https://flyers.arcade-museum.com/arcades/show/9427" target="_blank" rel="noopener">Source</a>.</p><p id="source-67"><strong>67. Merit Industries, Pit Boss original flyer; Arcade Flyer Archive listing.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/4413" target="_blank" rel="noopener">Source</a>.</p><p id="source-68"><strong>68. Merit Industries, Super Pit Boss original flyer; Arcade Flyer Archive listing.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/4045" target="_blank" rel="noopener">Source</a>.</p><div class="public-note"><strong>Have something we are missing?</strong> Early Merit brochures, cabinet plates, documented board revisions and period software records are especially valuable. <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20Merit%20Industries%20Contribution">Contribute evidence</a>.</div></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Merit Industries · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
