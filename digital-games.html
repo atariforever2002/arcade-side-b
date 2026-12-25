@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Digital Games, Inc. | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="From Southern California cocktail cabinets to the development of an early first-person racing game.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/digital-games.html">
+<meta property="og:title" content="Digital Games, Inc. | Arcade Side B">
+<meta property="og:description" content="From Southern California cocktail cabinets to the development of an early first-person racing game.">
+<meta property="og:url" content="https://arcadesideb.com/digital-games.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Digital Games, Inc.", "description": "From Southern California cocktail cabinets to the development of an early first-person racing game.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/digital-games.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/digital-games/Model_474_Flyer_Front.webp"], "datePublished": "2026-12-25", "dateModified": "2026-12-25"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Digital Games</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Digital Games, Inc.</h1>
+<p class="deck">From Southern California cocktail cabinets to the development of an early first-person racing game.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#from-cocktail-tables-to-the-road-at-night">From cocktail tables to the road at night</a><a href="#the-repair-shop-that-became-a-manufacturer">The repair shop that became a manufacturer</a><a href="#selling-games-before-the-money-ran-out">Selling games before the money ran out</a><a href="#the-cocktail-table-as-a-product">The cocktail table as a product</a><a href="#dual-two-sports-four-controls">Dual: two sports, four controls</a><a href="#knock-out-the-model-574">Knock-Out: the Model 574</a><a href="#challenger-playing-against-the-machine">Challenger: playing against the machine</a><a href="#a-game-built-out-of-logic">A game built out of logic</a><a href="#designing-a-board-for-repair">Designing a board for repair</a><a href="#combo-three-games-under-one-tabletop">Combo: three games under one tabletop</a><a href="#heavy-traffic-a-motorcycle-in-the-arcade">Heavy Traffic: a motorcycle in the arcade</a><a href="#air-combat-four-sticks-and-two-jet-fighters">Air Combat: four sticks and two jet fighters</a><a href="#from-california-to-the-distributor-s-warehouse">From California to the distributor's warehouse</a><a href="#the-last-days-of-digital-games">The last days of Digital Games</a><a href="#night-racer-a-road-made-out-of-light">Night Racer: a road made out of light</a><a href="#night-racer-under-the-micronetics-name">Night Racer under the Micronetics name</a><a href="#midway-and-datsun-280-zzzap">Midway and Datsun 280 Zzzap</a><a href="#atari-s-night-driver-and-the-disputed-picture">Atari's Night Driver and the disputed picture</a><a href="#the-documented-digital-games-catalog">The documented Digital Games catalog</a><a href="#preservation-and-surviving-evidence">Preservation and surviving evidence</a><a href="#sources-and-archival-references">Sources and archival references</a></nav><div class="sidebar-note">Six documented marketed models; Night Racer adds a separate development credit. Mini Golf remains unconfirmed.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Digital Games company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Digital Games, Inc.</div><div class="wordmark">Digital Games<span>San Dimas, California, United States</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">June 21, 1974</span><span class="snapshot-note">California articles of incorporation, filing stamp corroborated by contemporary Play Meter.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">June 1976 (reported manufacturing closure)</span><span class="snapshot-note">Night Racer subsequently marketed by Micronetics.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">6 marketed models + Night Racer development</span><span class="snapshot-note">Distinct product families; aliases and cabinet variants are not extra titles.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Design, manufacture, distribution and service</span><span class="snapshot-note">Corporate purpose recorded on incorporation document.</span></div></div></section><div class="public-note">Company credits distinguish Digital Games’ development and manufacturing from Micronetics’ later commercial release of Night Racer. Dates and product counts follow surviving period evidence.</div><h2 id="from-cocktail-tables-to-the-road-at-night">From cocktail tables to the road at night</h2><p>A Southern California company that began with electronic repair work moved into coin-operated video games in 1974, built an adaptable line of paddle machines, and helped develop one of the early first-person driving games before disappearing from the manufacturing business in 1976. Digital Games left behind a small but unusually revealing catalog. Its advertising and service literature show how a young manufacturer approached the practical problems of making video games affordable to buy, straightforward to maintain and interesting enough to earn repeat play. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p><h2 id="the-repair-shop-that-became-a-manufacturer">The repair shop that became a manufacturer</h2><p>In April 1975, Play Meter published an article by Gene Beley and Sonny Albarado about the growing cocktail-table video game business. Among the companies discussed was Digital Games, whose Steve Holder described a transformation that had taken place in little more than a year. He and Bill Prast had started a Los Angeles repair business called Amusement Device Engineering in early 1974. By the following spring, Holder was talking about a newly occupied 30,000-square-foot assembly plant in San Dimas and shipments of approximately 100 machines a week. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/playmeter-1975-04-028.jpg" alt="The April 1975 Play Meter cocktail-table report, printed p.30. The lower paragraphs describe Bill Prast and Steve Holder’s repair-shop origins, investment and early sales; the workshop photograph is of A-1 Manufacturing, not Digital Games. Play Meter / Gaming Alexandria, 600 DPI archival scan." width="2884" height="3800" loading="lazy"></button><figcaption>The April 1975 Play Meter cocktail-table report, printed p.30. The lower paragraphs describe Bill Prast and Steve Holder’s repair-shop origins, investment and early sales; the workshop photograph is of A-1 Manufacturing, not Digital Games. Relevant passage highlighted for readability. Play Meter / Gaming Alexandria, 600 DPI archival scan. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a href="https://archive.org/details/play-meter-volume-1-number-5-april-1975-600dpi/">High-resolution scan source</a>.</figcaption></figure><p>Holder's figures describe the company's reported operating scale, not audited production. His account also explains how the founders secured manufacturing space, financed assembly and found buyers. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p><p>According to the Play Meter account, investor Ken Berger encouraged the move into manufacturing. Bill Bailey Jr. and his father, who had already been involved in making video games for Circle International, helped direct the young business toward Circle for manufacturing space. Digital Games was formed in June 1974. The first page of the California articles of incorporation, reproduced by historian Keith Smith, bears a June 21, 1974 filing stamp and describes the corporation’s business as the design, manufacture, distribution and servicing of electronic games and equipment. This directly confirms the incorporation date. Smith also mentions an April 1973 founding date reported in a later trade article; whether that refers to an earlier business activity or reflects a mistake remains unclear. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/incorporation.png" alt="First page of Digital Games, Inc.’s California articles of incorporation. The official filing stamp reads June 21, 1974; the stated purpose includes designing, manufacturing, distributing and servicing electronic games and equipment. California corporate filing, reproduced by Keith Smith." width="557" height="741" loading="lazy"></button><figcaption>First page of Digital Games, Inc.’s California articles of incorporation. The official filing stamp reads June 21, 1974; the stated purpose includes designing, manufacturing, distributing and servicing electronic games and equipment. Relevant passage highlighted for readability. California corporate filing, reproduced by Keith Smith. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></figcaption></figure><p>The name Amusement Device Engineering is a useful clue to the background from which the company emerged. Repairing electronic amusement equipment and making a product that operators could service were closely related concerns. Holder was not merely a name associated with the founding of Digital Games. In the same April 1975 issue of Play Meter, a letter signed by him identifies his position as field engineer. He wrote about helping operators diagnose problems with their machines and expressed appreciation for the magazine's technical coverage. The company's surviving service manual would later spell out this attitude toward maintenance in considerably greater detail. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/playmeter-1975-04-010.jpg" alt="The April 1975 letters page contains Steve Holder’s signed letter identifying his role as Digital Games field engineer, a rare piece of direct contemporary testimony. Play Meter / Gaming Alexandria, 600 DPI archival scan." width="2903" height="3800" loading="lazy"></button><figcaption>The April 1975 letters page contains Steve Holder’s signed letter identifying his role as Digital Games field engineer, a rare piece of direct contemporary testimony. Relevant passage highlighted for readability. Play Meter / Gaming Alexandria, 600 DPI archival scan. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a href="https://archive.org/details/play-meter-volume-1-number-5-april-1975-600dpi/">High-resolution scan source</a>.</figcaption></figure><h2 id="selling-games-before-the-money-ran-out">Selling games before the money ran out</h2><p>Holder's account of the company's early sales arrangements is especially revealing. A conventional distributor could require thirty to ninety days of credit, according to the April 1975 interview. Digital Games could not afford to have even thirty machines tied up on credit for long. Materials, components and assembly had to be paid for before the proceeds of a sale necessarily arrived. The solution was to make use of direct-sales promotional salesmen who brought in cash, rather than relying immediately on the conventional distribution arrangements that would later become available to the company. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>Direct sales shortened the interval between assembling a machine and receiving payment. Digital Games subsequently obtained national distribution through Seeburg and worked with other conventional distributors. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>Bristol Industries was another participant in this early commercial network. In the same Play Meter article, Holder explained that Bristol initially marketed Digital Games tables before producing its own. The relationship illustrates how closely sales and manufacturing could overlap in the early cocktail-table business. A distributor or marketer might sell another company's equipment before entering production itself. A machine's presence in another firm's catalog therefore cannot, by itself, settle who designed or built its electronics. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>The geographical evidence becomes firmer as Digital Games begins advertising under its own name. Its June–July 1975 advertisement gives 545 Terrace Drive, San Dimas, California, as the address, and that address recurs on sales literature for Model 474, Combo, Heavy Traffic and Air Combat. The reverse of the Dual upright flyer instead directs inquiries to Don Stone at a San Dimas post office box. The differences in contact details are useful documentary traces of how the company reached its customers; they do not establish that Stone held a particular corporate office. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/playmeter-1975-Jun_Jul-004.jpg" alt="Full-page green advertisement from June–July 1975. Digital Games shows the octagonal woodgrain cocktail table and all three playing-field diagrams: Dual, Knock-Out and 474. The caption under the diagrams explicitly advertises interchangeable Knock-Out and 474 logic. Digital Games / Play Meter." width="1181" height="1700" loading="lazy"></button><figcaption>Full-page green advertisement from June–July 1975. Digital Games shows the octagonal woodgrain cocktail table and all three playing-field diagrams: Dual, Knock-Out and 474. The caption under the diagrams explicitly advertises interchangeable Knock-Out and 474 logic. Digital Games / Play Meter. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure><p>By the time of the April 1975 interview, Holder said that Digital Games was shipping equipment to Germany and Japan as well as serving the American market. Production totals by model and export destination remain unknown. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>The company's June–July 1975 advertisement offers another piece of evidence for its international ambitions. It advertised electrical configurations for 110 or 220 volts and 50 or 60 cycles. The later individual American sales sheets commonly specify 115 volts, 60 cycles and 100 watts. Rather than treating those figures as contradictory, it is helpful to distinguish between a general advertisement promoting equipment to different markets and a specification for a particular domestic model. The advertised alternatives do not establish the actual electrical configuration of every exported machine. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><h2 id="the-cocktail-table-as-a-product">The cocktail table as a product</h2><p>Digital Games made its early reputation with paddle games in wooden cocktail cabinets. The surviving Model 474 flyer shows a low, octagonal-topped table with a recessed screen, woodgrain finish and controls mounted beneath the edges of the top. A central coin mechanism sits below the playing surface. The cabinet was advertised as 29 inches high, with a top measuring 29⅝ by 35½ inches and a shipping weight of 160 pounds. A 19-inch monitor and single-piece logic board formed the electronic core. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Model_474_Flyer_Front.webp" alt="The 1975 Model 474 sales flyer shows a woodgrain octagonal-topped cocktail cabinet with a deeply recessed 19-inch monitor and front coin door. Its plain finish suited bars and restaurants. Digital Games / Arcade Flyer Archive." width="1182" height="1536" loading="lazy"></button><figcaption>The 1975 Model 474 sales flyer shows a woodgrain octagonal-topped cocktail cabinet with a deeply recessed 19-inch monitor and front coin door. Its plain finish suited bars and restaurants. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></figcaption></figure><p>This was not simply an upright game laid on its back. The physical arrangement put the controls at the sides of the table and made the screen available to seated players. The advertisement offered one-, two- and four-player options, an illuminated coin switch, an electrical play meter and a free-game feature. In the vocabulary of the flyer, the play meter meant a coin counter rather than the magazine of the same name. A locking coin vault was advertised with a capacity of $500. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><p>The wooden table also became a common platform for more than one game. In April 1975, Holder described plans to offer interchangeable logic boards costing approximately $200, so an operator would not have to purchase a complete new table to change the game. By June–July, the company's Fast Action Games advertisement specifically promoted interchangeability between Knock-Out and Model 474. Much later, after the reported closure of Digital Games, Pico Indoor Sports advertised working Model 474 Challenger Pong and Model 574 Knockout logic boards for $200 in the October 30 and November 6, 1976 issues of Cash Box. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><p>The remarkable thing about those later advertisements is not just the price. They show that the model numbers corresponded to distinguishable pieces of game hardware, and that replacement or alternative boards continued to circulate in the distribution trade. The Model 474 service handbook contains an electrical drawing for the shared 474/574 cocktail cabinet cable harness, a further piece of direct evidence for the relationship. The two games did not merely happen to use similar-looking wooden furniture. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><p>Digital Games did not confine its paddle games to the table cabinet. The Dual flyer shows a woodgrain upright with a conventional sloping control panel, four rotary knobs and a vertically mounted cabinet front containing the coin mechanism. Its advertised dimensions were 60 inches high, 30 inches wide and 24 inches deep; shipping weight was 210 pounds. Hockey and tennis were two playing choices within this product, not evidence of two additional independently marketed machines. A cocktail form of Dual also appears in the company's general advertising. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><p>The factory side-view drawing additionally gives the base width as 19⅝ inches. The same diagram appears on Combo’s later sales sheet; the top and base dimensions are useful restoration references, although neither diagram gives the cabinet panel thicknesses or a full cutting pattern. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><h2 id="dual-two-sports-four-controls">Dual: two sports, four controls</h2><p>The red-and-black sales sheet for Dual gives an excellent view of an upright video game from the middle of the paddle-game era. Four rotary controls occupy the pale control panel, beneath a large dark screen surround. There is no elaborate painted side panel; the woodgrain cabinet itself provides most of the visual character. The manufacturer advertised realistic sounds, a single logic board and a 19-inch solid-state monitor. Operators could charge a quarter or half a dollar for play. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Dual_Flyer_Front.webp" alt="Dual’s red-and-black upright flyer shows a dark woodgrain cabinet, flat cream control panel and four rotary knobs, designed for either two- or four-player hockey or tennis. Digital Games / Arcade Flyer Archive." width="1178" height="1536" loading="lazy"></button><figcaption>Dual’s red-and-black upright flyer shows a dark woodgrain cabinet, flat cream control panel and four rotary knobs, designed for either two- or four-player hockey or tennis. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></figcaption></figure><p>The reverse of the flyer is more informative about the games than the photograph. Two drawings show the difference between hockey and tennis. The hockey drawing has short goal openings at either end, with solid boundaries around them, while the tennis drawing has open ends. Both show four paddles, divided between opposing sides, with a dotted center line. In hockey the opening limits the target through which a player can score; in tennis the opposing player must defend a much broader end of the court. These are small changes in the screen drawing, but potentially important changes in how the players position their paddles and aim the ball. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>Dual was offered for two or four players. With four physical controls available on the upright, the game could accommodate teams rather than simply two people standing at opposite ends of a video tennis court. The cocktail version offered another seating arrangement for the same basic sporting choices. Neither cabinet form needs to be treated as a separate game in a list of the company's output. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Dual_Flyer_Reverse.webp" alt="The reverse of Dual’s flyer gives the 60-inch height, 30-inch width and 24-inch depth, alongside the two sports’ distinct playing-field diagrams. Digital Games / Arcade Flyer Archive." width="1177" height="1536" loading="lazy"></button><figcaption>The reverse of Dual’s flyer gives the 60-inch height, 30-inch width and 24-inch depth, alongside the two sports’ distinct playing-field diagrams. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></figcaption></figure><p>The original upright specification gives a shipping weight of 210 pounds, and the electrical requirement is listed as 115 volts alternating current, 60 cycles, 100 watts. These were practical details for operators as much as they were technical specifications: they established how much space the machine required, what was involved in transporting it, and whether it could be connected to the existing electrical supply at a location. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>The flyer includes a full factory warranty and an electrical coin meter. A locking coin vault was advertised to hold $500. The reverse even names the person to whom prospective customers were to direct inquiries, Don Stone. Few other details of Stone's position have survived, but his name is part of the documentary record of the company's sales operation. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><h2 id="knock-out-the-model-574">Knock-Out: the Model 574</h2><p>The name Knock-Out is easy to mistake for a boxing game when encountered without a photograph or an advertising sheet. Digital Games used it for another paddle-controlled video amusement. Its June–July 1975 advertisement places it alongside Dual and Model 474, and the reverse of the later Combo flyer provides a particularly useful depiction of its playing field. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p><p>There are banks of small targets at opposite ends of the field: squares on one side and cross-shaped marks on the other. Four paddles are drawn between those banks. The visual arrangement sets it apart from Dual's hockey and tennis. It suggests a contest involving the target arrays rather than simply getting the ball past an opponent's paddle. The surviving illustration does not establish whether targets disappeared when struck, how scoring worked or how the game handled collisions. An instruction card or the original 574 technical documentation would be valuable for settling those details. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p><p>The identity of the board is more securely established. In the autumn of 1976, the Los Angeles distributor Pico Indoor Sports advertised Model 574 Knockout logic boards in working condition. The Model 474 handbook supplies an independent clue: its figure iii labels the cocktail cable harness for both 474 and 574. In conjunction with the 1975 advertising, these records identify 574 as the hardware designation associated with Knock-Out, rather than an additional title that ought to be inserted into the catalog. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p><p>That distinction is still useful to a collector. A detached board bearing a number may outlast the cabinet, instructions and artwork that once identified it. A period distributor advertisement and an original wiring drawing offer better evidence for interpreting that number than the assumption that every distinct model designation represents an otherwise unknown video game. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p><p>A collector listed in the Vintage Arcade Preservation Society database reports having a working Knock Out 574 board. The preservation discussion at MAMEWorld also identifies technical material for Knock Out as being held in a private collection. These are promising indications that more of the game can eventually be recovered, although they do not constitute an independent examination of the board or manual. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p><h2 id="challenger-playing-against-the-machine">Challenger: playing against the machine</h2><p>Model 474 is the most thoroughly documented of Digital Games' paddle machines. Its service literature identifies the game as Challenger, a name that appears again in the distributor's description of the board as Challenger Pong. Unlike many surviving sales sheets, the handbook does not stop at an illustration of the product. It actually describes the experience of playing it. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>In ordinary competitive play, the ball begins near the center of the screen and moves toward a paddle. The players return it to each other, with the difficulty increasing as a rally continues. The manufacturer describes changes in the pace of the ball that can catch a player by surprise. Four-player competition adds a second pair of paddles, providing front and back positions on the opposing sides of the playing field. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Model_474_Flyer_Reverse.webp" alt="Factory Model 474 side/top drawing: cabinet height 29 inches, tabletop 29⅝ by 35½ inches, side-view base 19⅝ inches. The bottom diagrams contrast player-versus-machine and player-versus-player modes. Digital Games / Arcade Flyer Archive." width="1183" height="1536" loading="lazy"></button><figcaption>Factory Model 474 side/top drawing: cabinet height 29 inches, tabletop 29⅝ by 35½ inches, side-view base 19⅝ inches. The bottom diagrams contrast player-versus-machine and player-versus-player modes. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></figcaption></figure><p>The handbook also describes the tension of approaching the winning point. Rather than treating the remainder of the contest as a formality, its account imagines the disadvantaged player recovering as the leader loses concentration. The technical description on printed page 6 identifies game-over logic associated with scores of eleven or fifteen. It is not clear from the surviving description alone which configuration or mode used each limit, so those two values should not be assigned to particular versions without examining the switching logic. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>Challenger's machine-opponent game is the feature that makes the Model 474 particularly interesting. The screen does not simply present an electronically controlled imitation of another human player's paddle. A wall at the opposite end has an opening, with a small barrier positioned near it. The player attempts to return the ball in such a way that it reaches the opening, while the barrier makes that target more difficult to hit. A successful shot past the obstacle is the objective. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>That arrangement gives the solitary player something distinct to attempt. A conventional two-person paddle contest requires someone to occupy the opposite side. Challenger instead provides a target that can be attacked by the player alone. Its game against the machine is achieved with an arrangement of walls, openings and hardware-generated objects rather than an opponent whose decisions depend on a program. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>Two people can also cooperate in the machine-opponent version. Each controls a paddle, increasing the coverage available to return the ball and creating additional angles from which it can approach the opening. The manufacturer describes the cooperative arrangement as making the contest easier. It gives a pair of players an alternative to competing against each other and creates a different use for the same controls fitted to the table. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>A successful game against the machine could award a free game. The handbook describes an illuminated indicator at the front of the cabinet, showing the player that the reward was available. The operator could disable that feature. This option should be distinguished from setting an amusement machine to permanent free play: the reward is tied to the outcome of the paid game and is intended to encourage the player to succeed. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The flyer depicts the player-versus-machine and player-versus-player fields side by side; the handbook supplies the rules behind those drawings. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><h2 id="a-game-built-out-of-logic">A game built out of logic</h2><p>The Model 474 handbook also preserves something of the technical world in which Digital Games' engineers worked. The complete Challenger circuit diagram has no central processor running a stored program. Its moving objects and rules are produced by interconnected logic circuits, timers, counters and latches. For a reader accustomed to later arcade boards with a CPU and banks of game ROMs, the distinction is considerable. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The timing foundation is a five-megahertz crystal oscillator. Its output is distributed to counters associated with the horizontal and vertical positions of the television display. As the monitor scans the picture, those circuits provide the timing references from which the locations of individual objects can be generated. The manual names a series of horizontal and vertical decoding stages responsible for such features as the boundaries of the court, the net, the paddles and portions of the score display. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>A video ball must have a position, a direction and a visible shape. Digital Games' engineers implemented those jobs with different groups of components. Up/down counters keep track of the ball's position along horizontal and vertical axes; comparison logic relates the stored position to the display timing. Shift registers help produce the visible shape. Direction and speed latches influence the way the position counters are advanced. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>A collision is an electrical event in this design. When the appropriate conditions occur at the same time, a latch or gate causes a change to the ball's movement. The handbook describes reversals associated with the edges of the playing field and the paddles. It also describes changes of speed, so the same object can move differently as a rally develops. The behavior does not require a sequence of instructions to be fetched from memory. It follows from the arrangement of the circuit itself. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The controls are another instructive example. Each of the four rotary potentiometers connects to a 555 timer circuit. A pulse related to the vertical frame starts the timing operation; turning a knob changes the resulting interval. Additional counter and decoding circuitry turns that interval into the position of a paddle on the screen. The apparent movement of a paddle is therefore the visible consequence of changing an electrical timing relationship, not a software routine reading an abstract joystick coordinate. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The display of the score is similarly specialized. The score circuitry includes a 7490 decade counter at board position 6K. The handbook identifies 6L as the multiplexing stage and 6M as the seven-segment decoder-driver. Gates and multiplexing select the necessary score information, and the display logic determines when the appropriate portions of the numerals are to appear. The resulting digits are part of the video image rather than a separate mechanical score register. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>Coin and start functions are handled by the section described as the executive circuit. Its latches and gates coordinate the beginning of a game, the serve, the selection of play modes and the conclusion of the contest. This division of the board into functional sections becomes especially useful when a technician must determine why a machine will display a picture but not start a game, or why a paddle moves correctly while the score behaves incorrectly. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The audio system uses dedicated gates, latches and counting logic to produce sounds associated with events in the game. The handbook's audio description is brief compared with the ball and paddle circuitry, but the separate diagram and troubleshooting entries establish that sound was treated as its own repairable function. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>A parts list on printed page 4 includes the 7400 quad NAND gate, 7402 NOR gate, 7410 triple NAND gate, 7473 and 7474 flip-flops, 7486 exclusive-OR logic, 74193 up/down counters, 74195 shift registers and 555 timers. Other components include 9316 counters and 9321 and 9322 decoding or selection devices. These ordinary integrated circuits, connected in particular combinations, provided the game's identity. Altering its behavior would involve changing the circuitry or introducing another board, not merely substituting a program ROM. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>This is also why the surviving schematic is so useful for preservation. It records the connections through which game behavior emerges. An accurate electronic simulation would have to account for those relationships, including the timing and interaction of the various functional blocks. A recreated paddle game that merely resembles Challenger visually would not, by itself, establish that the original hardware behavior had been preserved. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><h2 id="designing-a-board-for-repair">Designing a board for repair</h2><p>The company explicitly explains its decision to mount integrated circuits in sockets. It acknowledges the added manufacturing expense, then argues that the arrangement reduces the difficulties associated with removing failed components from a circuit board, particularly after the warranty has expired. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>A technician consulting the handbook does not have to identify a particular chip solely by following every printed circuit trace. Components have grid locations. The manual explains how those locations relate to a numbered and lettered layout and how the individual pins of an integrated circuit are identified. The accompanying parts tables associate a position on the board with both a device type and a functional description. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Model_474_574_Figure_iii_Cabinet_Harness.png" alt="The actual Model 474/574 shared cocktail harness drawing identifies the four paddle controls, mode and start switches, monitor, speaker and coin equipment. Digital Games, original Model 474 handbook, figure iii." width="1584" height="1224" loading="lazy"></button><figcaption>The actual Model 474/574 shared cocktail harness drawing identifies the four paddle controls, mode and start switches, monitor, speaker and coin equipment. Digital Games, original Model 474 handbook, figure iii. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure><p>The troubleshooting guide begins with a visible or audible symptom. A missing wall, incorrect paddle movement, defective score segment, failure to start, absent sound or loss of synchronization directs attention toward a group of components associated with the relevant circuit. The engineer can narrow the investigation to a particular area rather than treating the entire board as a single mysterious object. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>Figure xi supplies reference waveforms for several test points, including composite synchronization and composite video. With suitable measuring equipment, a technician has a documented representation of signals to compare against a faulty machine. The printed component tables also distinguish such functions as horizontal and vertical decoding, ball pulse generation, score multiplexing, paddle timing and sound latching. These are details that a sales flyer would never have been expected to preserve. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>Figure iii, the shared cabinet cable harness, is another important part of the service literature. It identifies the four paddle controls, the player-versus-machine and player-versus-player buttons, the start switch, coin switch and counter, the monitor connection, an eight-ohm speaker and the cabinet safety interlock. A common harness for Model 474 and Model 574 was practical evidence of the interchangeable platform advertised in 1975. An operator could understand which elements belonged to the cabinet and which were supplied by the removable game logic. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Model_474_Figure_xi_Reference_Waveforms.png" alt="Six labeled oscilloscope reference traces in the original 474 handbook illustrate the company’s service documentation, including composite sync and video. Digital Games, original Model 474 handbook, figure xi." width="1584" height="1224" loading="lazy"></button><figcaption>Six labeled oscilloscope reference traces in the original 474 handbook illustrate the company’s service documentation, including composite sync and video. Digital Games, original Model 474 handbook, figure xi. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure><p>The handbook combines cabinet-level maintenance guidance with circuit diagrams and component-level troubleshooting. Its opening instructions ask operators to inspect newly delivered cabinets for shipping damage, loose wiring and foreign objects, and to check connections to the coin switch, monitor, interlock, potentiometers and logic board. The authors explicitly recommend leaving monitor servicing to trained technicians because of the stored high voltage. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><h2 id="combo-three-games-under-one-tabletop">Combo: three games under one tabletop</h2><p>In 1976, Digital Games offered another approach to variety. Instead of emphasizing the exchange of separate boards, Combo combined three familiar playing fields within one advertised machine. The green-and-black sales sheet names Knock-Out, Tennis and Hockey and promises four modes, giving twelve combinations. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Combo_Flyer_Front.webp" alt="The Combo flyer’s curved title and green surround frame a low octagonal cocktail cabinet. Three game selections share one table, including tennis, hockey, and Knock-Out. Digital Games / Arcade Flyer Archive." width="1175" height="1536" loading="lazy"></button><figcaption>The Combo flyer’s curved title and green surround frame a low octagonal cocktail cabinet. Three game selections share one table, including tennis, hockey, and Knock-Out. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure><p>The reverse shows the three fields clearly. Tennis retains the long upper and lower boundaries and open scoring ends. Hockey introduces goals. Knock-Out has the opposing banks of targets. The illustrations establish that the advertised choice consisted of genuine differences in the arrangement of the screen, rather than different names for an identical playing field. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><p>Combo uses the same advertised external dimensions and shipping weight as the Model 474 table. The photograph, however, shows a machine with its own control and selection arrangement at the front. Side-mounted rotary controls remain part of the design. The company advertised one-piece logic, a 19-inch monitor, the free-game option, an illuminated coin switch and a locking vault. Its one-year warranty explicitly covered the logic board, potentiometers and monitor. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Combo_Flyer_Reverse.webp" alt="Combo’s reverse shows the same 29-inch height and octagonal dimensions as Model 474. Three separate field diagrams preserve the target banks of Knock-Out and the open or goal-lined fields of tennis and hockey. Digital Games / Arcade Flyer Archive." width="1180" height="1536" loading="lazy"></button><figcaption>Combo’s reverse shows the same 29-inch height and octagonal dimensions as Model 474. Three separate field diagrams preserve the target banks of Knock-Out and the open or goal-lined fields of tennis and hockey. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure><p>A March 13, 1976 Cash Box report describes Combo in terms of three previously successful games, while also discussing the company's Air Combat machine and a new marketing appointment. It provides contemporary corroboration of the product's existence beyond the undated details of the artwork. Although the three named games were already familiar to the manufacturer, Combo is a distinct commercial product in its own right. Conversely, its twelve advertised combinations do not justify adding twelve separate releases to the company's catalog. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><p>The combination of multiple playing fields in a single cabinet offered an alternative to choosing one dedicated game or exchanging a board. The surviving literature does not establish the exact circuit differences between Combo and Challenger, nor does the description of a one-piece board prove that their electronics were identical. An original Combo schematic would make that comparison possible. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><h2 id="heavy-traffic-a-motorcycle-in-the-arcade">Heavy Traffic: a motorcycle in the arcade</h2><p>The October 1975 issue of Play Meter contains a full-page advertisement for Heavy Traffic, a machine quite unlike the cocktail tables that Digital Games had been promoting earlier that year. Its chief physical attraction was a set of motorcycle-style handlebars. The screen was mounted in a woodgrain upright cabinet, with instrument-like graphics surrounding the controls. Instead of sliding a paddle along the end of a tennis court, the player had to guide a vehicle through traffic. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/playmeter-1975-10-008.jpg" alt="Digital Games’ October 1975 Heavy Traffic advertisement presents the woodgrain upright with a genuine motorcycle-style handlebar, overhead road display, and a promise of sound and vibration. It establishes marketing in 1975 even though some surviving flyers are cataloged 1976. Digital Games / Play Meter." width="1346" height="1700" loading="lazy"></button><figcaption>Digital Games’ October 1975 Heavy Traffic advertisement presents the woodgrain upright with a genuine motorcycle-style handlebar, overhead road display, and a promise of sound and vibration. It establishes marketing in 1975 even though some surviving flyers are cataloged 1976. Digital Games / Play Meter. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure><p>The illustration of the screen in the surviving sales literature depicts a road seen from above. Lane markings run along the road, and small vehicles occupy the playing area. Later descriptions identify it as a traffic-avoidance game. Its appearance belongs to the overhead driving tradition rather than the first-person view that would occupy Ted Michon's attention the following year. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>The handlebar arrangement was a departure from the rotary knobs fitted to the company's paddle-game cabinets. A player encountering Heavy Traffic could recognize the intended activity before inserting a coin. The instrument-style graphics and motorcycle controls made the cabinet part of the presentation of the game, while the October advertisement promised sound and vibration. The surviving literature does not explain how the vibration was produced. A parts manual or examination of a surviving cabinet would be needed to establish the mechanism. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Heavy_Traffic_Flyer_Front.webp" alt="A subsequent Heavy Traffic sales sheet pictures two views of the motorcycle-racing cabinet, including the unusual handlebar controls and angled screen. Digital Games / Arcade Flyer Archive." width="1195" height="1536" loading="lazy"></button><figcaption>A subsequent Heavy Traffic sales sheet pictures two views of the motorcycle-racing cabinet, including the unusual handlebar controls and angled screen. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure><p>Heavy Traffic offered one- or two-player operation. Later catalog descriptions identify the two-player arrangement as alternating turns, rather than simultaneous competition on the same roadway. The professional and amateur settings gave the game another degree of flexibility. Exactly how those settings altered the behavior of the traffic or the speed of the game is not established by the advertising. A later description gives a distance-based scoring system with a maximum reading of 999; original instructions or a playable example would be needed to confirm it. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>The cabinet was advertised as 59 inches high, 25 inches wide and 34 inches deep, with a shipping weight of 250 pounds. Compared with the Dual upright, Heavy Traffic was narrower and substantially deeper, an arrangement consistent with the need to accommodate its distinctive controls and monitor. The screen measured 23 inches, rather than the 19 inches advertised for the earlier paddle games. Its electrical specifications list 115 volts, 60 cycles and 100 watts. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>Digital Games again emphasized a single-piece logic board, an electrical coin meter and a locking cash compartment. The one-year warranty on the logic and monitor was a relevant selling point for equipment expected to spend considerable time in public operation. The coin equipment accommodated quarter or half-dollar play, providing the operator with a choice of pricing. The company had changed the subject and physical arrangement of its game while retaining several familiar commercial and service features. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>The dating of Heavy Traffic illustrates a problem with assigning a single release year from a surviving flyer. The Arcade Flyer Archive catalogs the alternate flyer under 1976, and modern game databases frequently use that year. But the October 1975 Play Meter advertisement is original evidence of the manufacturer's promotion of the game. Cash Box also mentioned Heavy Traffic in its October 11, 1975 issue, placing the machine in a report about the commercial activities of Circle International. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>The Cash Box account refers to a September 26 opening at 2225 West Pico Boulevard in Los Angeles and reports Dean McMurdie's success with Atari's Jaws and Digital Games' Heavy Traffic. It identifies his Seeburg territory as Arizona, Hawaii and Southern California. The report also refers to Bill Prast's plans to present three new arcade units at the industry convention, alongside games the company had already been making in volume. Those proposed new units are not identified individually in the available transcription. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>Heavy Traffic was therefore commercially promoted by October 1975, although its first shipment date remains unknown. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><h2 id="air-combat-four-sticks-and-two-jet-fighters">Air Combat: four sticks and two jet fighters</h2><p>Air Combat extended Digital Games' repertoire in another direction. Where Heavy Traffic asked a player to negotiate a roadway, Air Combat offered a contest between aircraft. The manufacturer's flyer presents it as a two-player jet fighting game, with a pair of controls for each player. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>The original cabinet photograph shows a tall woodgrain upright with a yellow control panel. The four stick-like controls stand out against its otherwise relatively plain exterior. Aircraft and cloud graphics surround the monitor. Small aircraft and scoring information appear in the promotional view of the screen. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Air_Combat_Flyer_Front.webp" alt="Air Combat’s original flyer pictures a woodgrain jet-fighter cabinet with a yellow four-stick control panel beneath aircraft-themed monitor art. Digital Games / Arcade Flyer Archive." width="1199" height="1536" loading="lazy"></button><figcaption>Air Combat’s original flyer pictures a woodgrain jet-fighter cabinet with a yellow four-stick control panel beneath aircraft-themed monitor art. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></figcaption></figure><p>Later accounts identify the controls as two eight-direction sticks for each player, one governing the movement of the aircraft and the other the direction of its fire. That description is consistent with the arrangement of the four controls in the flyer. Unlike a game in which a player steers and presses a single firing button, a separate directional firing control permits the player to aim independently of the direction of movement. The full set of directions and restrictions would need to be verified against an instruction card or working machine. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>The competition was timed, with points awarded for successful hits according to later game descriptions. The original advertising promises extended play, an incentive for doing well during the initial period of a game. It does not establish the precise score required for an extension or the complete timing and collision rules. The available evidence nevertheless identifies it as a different form of competition from the paddle games: both players command aircraft, and the object is to attack the opposing player rather than exchange a single moving ball. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Air_Combat_Flyer_Reverse.webp" alt="Air Combat’s factory front and side drawings specify a 65¾-inch height, 30-inch width and 28¼-inch depth. The side profile is different from the motorcycle game despite their identical advertised shipping weight. Digital Games / Arcade Flyer Archive." width="1206" height="1536" loading="lazy"></button><figcaption>Air Combat’s factory front and side drawings specify a 65¾-inch height, 30-inch width and 28¼-inch depth. The side profile is different from the motorcycle game despite their identical advertised shipping weight. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></figcaption></figure><p>The game cost fifty cents to play, according to the manufacturer. This is a difference from the quarter-or-half-dollar option advertised for Dual and Heavy Traffic. With both players participating in the same contest, the price of the game need not be interpreted as the price charged separately to each individual; the flyer does not establish a separate per-player charge. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>Air Combat also had a 23-inch solid-state monitor, a coin counter, a locking coin vault and a one-year warranty on the logic board and monitor. Its advertised height was 65¾ inches, width 30 inches and depth 28¼ inches. It weighed 250 pounds for shipping, the same figure given for Heavy Traffic despite the very different shape of the two cabinets. Its listed electrical requirement was again 115 volts, 60 cycles and 100 watts. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/air-combat-assembly.png" alt="Three Air Combat upright cabinets on the production line in a March 1976 trade photograph, their monitor surrounds and control panels visible. The image is a reproduction of the original RePlay photograph. RePlay, March 1976, reproduced by Keith Smith." width="499" height="330" loading="lazy"></button><figcaption>Three Air Combat upright cabinets on the production line in a March 1976 trade photograph, their monitor surrounds and control panels visible. The image is a reproduction of the original RePlay photograph. RePlay, March 1976, reproduced by Keith Smith. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure><p>The two uprights shared a number of operator-facing features without being interchangeable games in the sense documented for the Model 474 and 574 tables. No original Air Combat or Heavy Traffic schematic has been examined to establish the extent to which their electronics were related. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>Bill Prast receives a design attribution for Air Combat in modern game records, which also name Ted Michon as a contributor to its development. Michon's own recollections provide a much more unusual reason for remembering the machine. Digital Games shipped Air Combat equipment to West Germany, where problems with the games reportedly required his attention. That trip brought him into contact with an early German driving simulator. The experience helped set in motion the project that would become Night Racer. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>Smith's interview-based account does not establish the shipment quantity or the precise fault. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>Air Combat must also be distinguished from the much later games using that name, particularly those associated with Namco. The Digital Games product belongs to the 1970s coin-operated competition between comparatively simple screen-generated aircraft. Its surviving sales sheet, dated trade coverage and association with Michon's work identify a specific early machine. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><h2 id="from-california-to-the-distributor-s-warehouse">From California to the distributor's warehouse</h2><p>The surviving copies of Digital Games' flyers tell a second story when turned over. One reverse of the Heavy Traffic sales sheet bears two stamps for Hegge Distributing, Inc., in Crofton, Nebraska. Beneath the printed cabinet drawings and electrical specifications is a trace of the business through which that copy of the literature circulated. It is direct physical evidence of a distributor association, rather than a modern database classification. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Heavy_Traffic_Flyer_Reverse_Hegge.webp" alt="The reverse of the Heavy Traffic flyer includes the original 59-by-25-by-34-inch cabinet drawings and two Hegge Distributing stamps from Crofton, Nebraska. This is documentary evidence of the sales literature’s regional circulation, not proof of a particular cabinet’s journey. Digital Games / Arcade Flyer Archive." width="1195" height="1536" loading="lazy"></button><figcaption>The reverse of the Heavy Traffic flyer includes the original 59-by-25-by-34-inch cabinet drawings and two Hegge Distributing stamps from Crofton, Nebraska. This is documentary evidence of the sales literature’s regional circulation, not proof of a particular cabinet’s journey. Digital Games / Arcade Flyer Archive. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure><p>The stamp does not say how many machines Hegge sold, where the machines were installed, or whether the particular example pictured on the front ever reached Nebraska. It establishes a more limited relationship: at least one piece of Heavy Traffic sales literature was associated with a distributor outside California. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><p>The December 1975 issue of Play Meter contains another example of the regional trade. Pico Indoor Sports, at 2251 West Pico Boulevard in Los Angeles, included Digital Games among a group of equipment lines that also comprised Ebsco Amusements, Mirco Games, PMC Electronics and U.S. Billiards. This was the setting in which a company with a relatively small catalog competed for the attention of operators: its equipment could be presented alongside the products of several other manufacturers by the same distributor. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/pico-indoor-sports-1975-november.jpg" alt="Pico Indoor Sports advertisement, November 1975, printed p. 42 (cropped to the relevant advertisement). The Los Angeles distributor explicitly lists Digital Games alongside four other manufacturers. Play Meter / International Arcade Museum." width="358" height="400" loading="lazy"></button><figcaption>Pico Indoor Sports advertisement, November 1975, printed p. 42 (cropped to the relevant advertisement). The Los Angeles distributor explicitly lists Digital Games alongside four other manufacturers. Play Meter / International Arcade Museum. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></figcaption></figure><p>By March 1976, Cash Box was reporting a new appointment at Digital Games. William Prast was identified as president, and Jim Schwabe, previously associated with TRW, was named vice president of marketing. The report mentions both Combo and Air Combat. Read together, these details place the effort to expand the company's product range alongside an effort to develop its marketing organization. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><p>The August 1976 Billboard International Disco Sourcebook provides a compact picture of the manufacturer's catalog, listing cocktail versions of Dual, Knockout and 474 and upright versions of Dual, Heavy Traffic and Air Combat. The directory was published after the reported closure of Digital Games, and the information may have been collected earlier. It is evidence of how the company's product line was identified in the trade, not necessarily evidence that the San Dimas factory was still taking orders in August. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><p>The distinction between a manufacturer remaining in business and its machines remaining available becomes clearer in the advertisements of the second half of 1976. In July, Play Meter carried a sale advertisement from Advance Distributing and Advance International that included Heavy Traffic at $795. Other games from established manufacturers appeared in the same advertisement. This is a documented distributor offer, rather than a factory list price, and it cannot establish whether the advertised unit was new or used, or whether it belonged to stock affected by the company's closure. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><p>Pico Indoor Sports' autumn 1976 board advertisements likewise document the continuing trade in Challenger and Knock-Out hardware after the reported shutdown. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><p>The November 1975 issue of Play Meter contains an earlier Pico Indoor Sports advertisement naming Digital Games alongside Ebsco Amusements, Mirco Games, PMC Electronics and U.S. Billiards. This confirms Pico marketed Digital Games in late 1975, before the distributor’s 1976 classified advertisements. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><h2 id="the-last-days-of-digital-games">The last days of Digital Games</h2><p>The company described by Steve Holder in April 1975 was growing quickly enough to occupy a substantial factory. A little over a year later, Digital Games ceased operations according to the account subsequently collected by Keith Smith. The intervening period saw the introduction of several new machines, the appointment of a marketing executive and the beginning of an unusually ambitious driving-game project. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/prast-kahn.png" alt="Bill Prast (left) and Skip Kahn (right), pictured in March 1976. The reproduced trade-magazine portraits place faces alongside two names important to the transition from Digital Games to Micronetics. RePlay, March 1976, reproduced by Keith Smith." width="489" height="284" loading="lazy"></button><figcaption>Bill Prast (left) and Skip Kahn (right), pictured in March 1976. The reproduced trade-magazine portraits place faces alongside two names important to the transition from Digital Games to Micronetics. RePlay, March 1976, reproduced by Keith Smith. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure><p>Michon's recollections describe financial difficulties and disruption within the company, including changes in its engineering and management personnel. Those recollections are important because they come from someone directly involved in the development work. But without the company's financial records, it is not possible to measure the relative contributions of production expenses, distribution arrangements, the costs of developing new equipment or other commercial decisions to its failure. Holder's earlier account of the difficulty of financing machines sold on credit gives a contemporary view of an actual financial constraint, not a complete explanation of what happened in 1976. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/assembly-room.png" alt="A March 1976 RePlay photograph of the Digital Games printed-circuit-board assembly room. Workers sit at benches with electronics laid out for assembly. RePlay, March 1976, reproduced by Keith Smith." width="537" height="330" loading="lazy"></button><figcaption>A March 1976 RePlay photograph of the Digital Games printed-circuit-board assembly room. Workers sit at benches with electronics laid out for assembly. RePlay, March 1976, reproduced by Keith Smith. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure><p>Smith places the shutdown on Friday, June 25, 1976. He reports that U.S. Medical Industries purchased the company's inventory at auction and that employees returned to work the following Monday under Skip Kahn's Micronetics operation. Smith's separate compilation of incorporation dates lists Micronetics, Inc. as incorporated on June 24, one day before the reported shutdown, with an address at 6000 San Vicente Boulevard in Los Angeles. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>The closeness of those dates is consistent with a transition in which work could continue under another corporate name. It is not sufficient to identify Micronetics legally as Digital Games under a new name, or to establish who owned the intellectual property and manufacturing equipment after the sale. The original corporate filings and auction documentation have not been located for comparison with the recollections. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>The surviving Night Racer flyer uses a different address for Micronetics: 1007 West Foothill Boulevard, Azusa, California. It promotes the driving machine under that company's name, rather than identifying it as a Digital Games product. Whatever the precise legal arrangements behind the transfer, the documentary trail makes it possible to distinguish the engineering work carried out during the life of Digital Games from the commercial promotion of the resulting machine by Micronetics. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>Night Racer therefore occupies an important place at the end of the company's story. It is evidence of development activity that did not necessarily result in a Digital Games-branded production machine. The project continued beyond the closure of the business that had initiated it, and its underlying ideas and engineering would also find their way into a different manufacturer's arcade driving game. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><h2 id="night-racer-a-road-made-out-of-light">Night Racer: a road made out of light</h2><p>The origins of Night Racer lie partly outside the American arcade industry. In his account of the project, Ted Michon recalled encountering Reiner Foerst's Nürburgring driving simulator during the trip to West Germany associated with the Air Combat machines. The simulator was operating in a bowling alley. Its presentation of the road from the driver's point of view suggested an entirely different approach from the overhead roadway of Heavy Traffic. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>A driver looking ahead into a dark landscape sees the edges of the road converge toward a distant point. As the vehicle advances, the roadside markers appear to approach and spread apart. Curves alter the apparent position of those markers, even though they belong to the same continuous road. The German machine generated a representation of this changing perspective using analog electronics. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>Michon remembered inspecting the simulator's circuitry and considering its approach too expensive for the kind of equipment Digital Games could manufacture. Foerst's recollection of their encounter differs in some respects, particularly concerning its conclusion. Neither recollection should be expanded into a claim that Digital Games purchased the German circuit design. What is securely attributable to Michon is his interest in the problem of generating the perspective electronically at a cost appropriate to an arcade machine. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>His proposed solution involved a microprocessor. According to his interview with historian Keith Smith, management rejected that approach. The design that followed instead used medium-scale integrated logic and programmable read-only memories, or PROMs, to calculate the screen positions needed for the road. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>That combination sets Night Racer apart from Challenger in an important respect. The earlier paddle game's service handbook describes a board in which counters and gates maintain the positions of a handful of objects in a two-dimensional field. Night Racer required the electronics to represent objects at changing apparent distances. Yet the answer was not simply to install a general-purpose computer. Michon had to find a way of doing the necessary arithmetic with the devices available to the project. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>One of the problems in representing perspective is that the apparent size and position of a distant object do not change at a constant rate as it approaches the observer. Dividing quantities to account for distance can become costly when the hardware has to calculate many positions rapidly. Michon recalled using scaled logarithm and antilogarithm values to help implement the calculations. A logarithmic representation allows multiplication and division to be transformed into addition and subtraction, with a table used to recover the corresponding value. PROMs could hold precalculated values rather than requiring the machine to calculate them afresh on every occasion. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>The distinction between a lookup table and a program is particularly useful here. The presence of a PROM does not automatically establish that a game contains a processor executing instructions. A memory device may supply a value in response to an address generated by the surrounding logic. In the design Michon describes, the tables were part of the hardware solution to a mathematical problem. Without an original Night Racer schematic and verified memory contents, the precise bit widths, table organization and timing of the implementation remain unknown. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>For a driver, the mathematics was invisible. The result was a road defined by bright markers moving through a dark screen. The changing positions of the markers represented forward motion and changes of direction. The design did not need to depict a fully detailed landscape to convey the impression of approaching a curve. The economy of the image was a consequence of the kind of view the game was trying to create as well as of the constraints of the electronics. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>Michon's account also identifies contributions that could easily disappear from a bare list of game credits. Susan Michon supplied artwork and helped assemble the prototype. Bill Prast contributed sound effects. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>The project survived the closure of Digital Games, although Michon himself departed before the Micronetics commercial release. He went on to establish Techni-Cal, subsequently known as Technical Magic. His later recollections preserve a record of the engineering decisions made at Digital Games even though the resulting production machine bore a different manufacturer's name. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><h2 id="night-racer-under-the-micronetics-name">Night Racer under the Micronetics name</h2><p>The surviving Micronetics sales flyer presents Night Racer as a finished upright arcade machine. A steering wheel replaces the handlebars of Heavy Traffic. The promotional view of the screen shows the road markers, a digital instrument display and a warning of an approaching turn. The machine has a 23-inch monitor, and the advertising describes adjustable game time, extended play and variable bonus time. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Night_Racer_Flyer_Front.webp" alt="The bright blue Micronetics Night Racer flyer depicts its upright steering-wheel machine, the horizon-like road display, and a colorful marquee. The commercial seller was Micronetics, not the closed Digital Games factory. Micronetics / Arcade Flyer Archive." width="1186" height="1536" loading="lazy"></button><figcaption>The bright blue Micronetics Night Racer flyer depicts its upright steering-wheel machine, the horizon-like road display, and a colorful marquee. The commercial seller was Micronetics, not the closed Digital Games factory. Micronetics / Arcade Flyer Archive. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></figcaption></figure><p>The advertisement offers one- or two-coin operation, but does not specify every duration setting or the exact bonus-time calculation. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><p>The flyer identifies Micronetics at its Azusa address. One surviving reverse bears a stamp for Portale Automatic Sales, 1319 West Pico Boulevard, Los Angeles. Like the Hegge stamp on the Heavy Traffic sheet, the Portale stamp is a surviving trace of the route through which a manufacturer's sales literature entered the amusement-equipment trade. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/Night_Racer_Flyer_Reverse_Portale.webp" alt="The Night Racer rear sales sheet describes the first-person driving experience. A Portale Automatic Sales stamp at the bottom documents a Los Angeles distributor association. Micronetics / Arcade Flyer Archive." width="1187" height="1536" loading="lazy"></button><figcaption>The Night Racer rear sales sheet describes the first-person driving experience. A Portale Automatic Sales stamp at the bottom documents a Los Angeles distributor association. Micronetics / Arcade Flyer Archive. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></figcaption></figure><p>Modern catalog records differ over whether Night Racer belongs to 1976 or 1977. Smith reports a December 1976 commercial release, while the surviving alternate flyer is cataloged as 1977 by the Arcade Flyer Archive. Arcade-history identifies both upright and sit-down versions under 1976; the Museum of the Game uses 1977 and also associates ADP Automaten with a German version. That last association would benefit from a contemporary German advertisement or distribution record. The evidence establishes development during 1976 and commercial promotion under Micronetics by the following year, without fixing the first delivery date or the production quantities of each cabinet form. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><p>The December 15, 1978 issue of Play Meter offers a useful glimpse of the machine's subsequent commercial life. On printed page 7, Advance Distributing advertised a like-new Micronetics Night Racer for $995, alongside an Atari Night Driver for $1,095. Two competing examples of the first-person driving format were being offered to operators on the same page, two years after the period in which their development histories intersected. These were distributor prices for particular advertised machines, not a comparison of their original factory prices. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/digital-games/playmeter-1978-12-15-007.jpg" alt="Advance Distributing’s December 15, 1978 equipment-sale advertisement places Micronetics Night Racer among the arcade-and-video offerings, listed as like new at $995. Atari Night Driver appears at $1,095. Play Meter / International Arcade Museum." width="1306" height="1700" loading="lazy"></button><figcaption>Advance Distributing’s December 15, 1978 equipment-sale advertisement places Micronetics Night Racer among the arcade-and-video offerings, listed as like new at $995. Atari Night Driver appears at $1,095. Relevant passage highlighted for readability. Play Meter / International Arcade Museum. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure><h2 id="midway-and-datsun-280-zzzap">Midway and Datsun 280 Zzzap</h2><p>The Night Racer project also reached Midway through a demonstration involving Bill Prast and Hank Ross. The resulting commercial arrangement is described in the later recollections as a license or agreement to produce a related driving game. The signed agreement has not been located, so its financial terms and the precise rights granted cannot be reconstructed from the interviews alone. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>The engineering relationship is much clearer. In Smith's account, Jamie Fenton recalled working on Midway's version and using the perspective routines associated with the licensed design. Fenton remembered implementing the game in approximately six weeks. Michon separately recalled supplying optimized lookup tables after the team encountered difficulties performing the necessary calculations on the programmable hardware used by Dave Nutting Associates. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>These recollections complement each other. They describe both the receiving engineer's use of the existing work and the original developer's assistance in adapting the mathematics. The use of programmable hardware at Midway did not make the earlier lookup-table work irrelevant. A processor that could carry out general arithmetic still faced limits on how much arithmetic could be performed during the time available to update the display. A table of values prepared for the purpose could reduce that burden. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>The Midway machine was initially known as Midnite Racer. It became Datsun 280 Zzzap in connection with a promotion involving a Datsun automobile giveaway. Its relationship to Night Racer does not mean that the two production machines were identical. Midway's presentation included a distinctive dashboard, a flag-waving referee and crash messages, and its graphic arrangement differed from the Micronetics game. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>Accounts differ over the precise timing of the convention appearance and the sequence of the licensing demonstration. Smith gives November 1976 for the AMOA appearance, while another historical account places it in October. His own descriptions of the timing of the demonstration are not entirely consistent between installments. The technical collaboration is the better-established part of the story; an original convention report and the license agreement would help resolve the business chronology. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>Datsun 280 Zzzap should consequently be identified as a Midway commercial product with an important technical connection to the Digital Games development project, not as another machine manufactured and sold by Digital Games. The engineering contribution remains noteworthy without assigning the entire Midway game to the company that initiated Night Racer. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><h2 id="atari-s-night-driver-and-the-disputed-picture">Atari's Night Driver and the disputed picture</h2><p>Atari's Night Driver is another familiar machine associated with the emergence of the first-person night-driving format. Its dark roadway, bright roadside markers and representation of the view from behind the steering wheel invite comparison with Night Racer and Foerst's simulator. The precise documentary relationship is less certain than the connection between Michon and the Midway engineers. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>Atari engineer Dave Shepperd recalled working from a paper image that showed a cabinet and a screen populated by small white squares. In his recollection, the picture was German or was described to him as German. He had not seen the actual game operating. Historian Marty Goldberg has suggested instead that Atari licensed a Micronetics flyer, an identification that has been disputed. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>The difference is consequential. A photograph of Foerst's simulator and a flyer for Night Racer would represent different routes by which the concept reached Atari. Shepperd's memory of a paper image does not, on its own, settle which machine it depicted. Nor does it establish that Atari received Michon's mathematical tables or circuit design. No equivalent to the converging Fenton and Michon recollections has been identified for a transfer of that engineering work to Atari. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>Atari's own presentation was distinctive. The player's view included the fixed image of the car's hood, supplied as a physical graphic rather than as a fully generated moving vehicle on the screen. Sparse rectangular roadside markers suggested the route ahead. Atari's implementation deserves to be distinguished from the Micronetics and Midway machines even where their visual approach was similar. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><p>The development of the format is best understood as a connected history of ideas, demonstrations and particular engineering solutions. Foerst's analog simulator stimulated Michon's investigation of digital perspective. Michon's work at Digital Games developed into a production machine sold by Micronetics and contributed directly to the Midway project. Atari's source image and any associated license remain less securely identified. There is no need to reduce these relationships to a claim that every subsequent night-driving machine was built from the same circuit. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><h2 id="the-documented-digital-games-catalog">The documented Digital Games catalog</h2><p>The company's surviving advertising establishes at least six marketed models. Dual, Knock-Out and Challenger appear in the June–July 1975 trade advertisement; Heavy Traffic appears in the October issue. Combo and Air Combat are documented in the first part of 1976. Night Racer adds a separate development credit, with commercial release under the Micronetics name. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><p>Dual's tennis and hockey choices, the four play modes advertised for Combo and the different cabinet versions are part of that output without necessarily representing separate commercial game families. The use of both a model number and a descriptive name for Knock-Out and Challenger likewise does not increase the number of distinct marketed products. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><p>A more difficult entry is Mini Golf, which some modern databases associate with Digital Games in 1980. That date sits uneasily alongside the accounts of the company's June 1976 closure. There may be an explanation for the attribution, but a contemporary advertisement, game board or corporate record identifying the same manufacturer has not been found. The game cannot yet be added to the documented 1974–76 catalog. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><div class="table-scroll"><table><thead><tr><th>Title or model</th><th>Documented date</th><th>Company role</th><th>Game type</th></tr></thead><tbody><tr><td>Dual</td><td>1975</td><td>Marketed by Digital Games</td><td>Hockey/tennis, two or four players</td></tr><tr><td>Knock-Out / Model 574</td><td>1975</td><td>Marketed by Digital Games</td><td>Target-bank paddle game</td></tr><tr><td>Challenger / Model 474</td><td>1975</td><td>Marketed by Digital Games</td><td>One-, two-, four-player paddle game</td></tr><tr><td>Combo</td><td>1976</td><td>Marketed by Digital Games</td><td>Three advertised fields, cocktail</td></tr><tr><td>Heavy Traffic</td><td>Advertised October 1975</td><td>Marketed by Digital Games</td><td>Motorcycle racing, upright</td></tr><tr><td>Air Combat</td><td>1976</td><td>Marketed by Digital Games</td><td>Jet combat, four sticks</td></tr><tr><td>Night Racer</td><td>1976–77 launch evidence</td><td>Developed at Digital Games; sold by Micronetics</td><td>First-person racing</td></tr><tr><td>Mini Golf (DGI)</td><td>1980 database attribution</td><td>Unverified</td><td>Not counted</td></tr></tbody></table></div><h2 id="preservation-and-surviving-evidence">Preservation and surviving evidence</h2><p>The surviving Model 474 handbook is particularly valuable because the information contained in it is not dependent on the continued existence of a cabinet in playable condition. A restorer can recover the intended wiring, identify logic devices by their position and function, and understand the relationships between the controls, timing circuits, moving objects and score display. An engineer studying the game can begin with the manufacturer's own circuit descriptions rather than trying to infer all of its behavior from a few still photographs. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The preservation picture for the other machines is less complete. A 2025 discussion on the Killer List of Videogames forums records a collector's report of possessing a Heavy Traffic board and another collector's attempt to identify incomplete Digital Games hardware. The VAPS inventory entry for Knock-Out identifies a reportedly working 574 board. A discussion of discrete-logic game preservation at MAMEWorld identifies privately held Knock Out technical documentation. An auction catalog also describes a Model 474 restoration project. These records are leads to surviving equipment; they do not amount to an authenticated inventory of all remaining cabinets or a confirmation that the games have been accurately emulated. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The Larry Bieza Coin-Op and Amusements History Collection at The Strong National Museum of Play includes Digital Games advertising for Combo, Heavy Traffic and Knockout, and separately identifies Micronetics Night Racer material. The collection preserves another documentary route to these machines. Its finding aid makes it possible to locate material by manufacturer even when a surviving game is difficult to find. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The original Knock-Out service documentation would help answer questions about its target-based play and the relationship of its circuitry to Challenger. Heavy Traffic's vibration mechanism, the exact controls and timing of Air Combat, and the original Night Racer electronics remain other particularly useful subjects for examination. Corporate filings, the auction record and early 1976 RePlay reports could clarify the circumstances under which the people and development work moved from Digital Games to Micronetics. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>Digital Games was in the business of manufacturing arcade video games for a remarkably brief period. In the course of that period it moved from an electronic repair shop to a factory offering interchangeable paddle machines, then to dedicated motorcycle and aerial-combat games. The Challenger handbook preserves the engineering of its early products in unusual detail. Michon's account of Night Racer preserves another kind of history: the effort to solve a new problem in real-time perspective with the electronics the company could afford. Together they reveal two distinct sides of a manufacturer whose contribution to early arcade games extends beyond the names on its surviving cabinets. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><h2 id="sources-and-archival-references">Sources and archival references</h2><p id="source-1"><strong>1. Play Meter April 1975, printed p.30, Gene Beley and Sonny Albarado, “Cocktails, Anyone?” Original trade coverage of Digital Games and contemporary marketing practices.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1975-04/PlayMeter-1975-04-028.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-2"><strong>2. Play Meter April 1975, printed p.12. Steve Holder’s letter, identifying him as Digital Games field engineer.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1975-04/PlayMeter-1975-04-010.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-3"><strong>3. California articles of incorporation of Digital Games, Inc., filed June 21, 1974; first-page scan reproduced by Keith Smith in his June 7, 2014 article.</strong> <a href="https://allincolorforaquarter.blogspot.com/2014/06/the-pre-history-of-night-driver-part-2.html" target="_blank" rel="noopener">Source</a>.</p><p id="source-4"><strong>4. Keith Smith, The (Pre) History of Night Driver, Part 2: Night Racer, June 7, 2014. Participant recollections and reproduced March 1976 RePlay photographs.</strong> <a href="https://allincolorforaquarter.blogspot.com/2014/06/the-pre-history-of-night-driver-part-2.html" target="_blank" rel="noopener">Source</a>.</p><p id="source-5"><strong>5. Keith Smith, Early Video Game Companies — Incorporation Dates, October 2012.</strong> <a href="https://allincolorforaquarter.blogspot.com/2012/10/early-video-game-companies-in.html" target="_blank" rel="noopener">Source</a>.</p><p id="source-6"><strong>6. Digital Games, Fast Action Games advertisement, Play Meter June–July 1975, scan p.4.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1975-Jun_Jul/PlayMeter-1975-Jun_Jul-004.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-7"><strong>7. Digital Games, Model 474, original 1975 sales flyer, both sides. Arcade Flyer Archive / Dphower.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2328" target="_blank" rel="noopener">Source</a>.</p><p id="source-8"><strong>8. Digital Games, Dual, original 1975 sales flyer, both sides. Arcade Flyer Archive / Dphower.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2325" target="_blank" rel="noopener">Source</a>.</p><p id="source-9"><strong>9. Digital Games, Combo, original 1976 sales flyer, both sides. Arcade Flyer Archive / Dphower.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2176" target="_blank" rel="noopener">Source</a>.</p><p id="source-10"><strong>10. Digital Games, Heavy Traffic, original sales flyer, alternate 1976 cataloged version, both sides. Arcade Flyer Archive / Dphower.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/5958" target="_blank" rel="noopener">Source</a>.</p><p id="source-11"><strong>11. Digital Games, Air Combat, original 1976 sales flyer, both sides. Arcade Flyer Archive / Dphower.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/1588" target="_blank" rel="noopener">Source</a>.</p><p id="source-12"><strong>12. Digital Games, Model 474 technical handbook, original 23-page archival scan, particularly printed pp. 1–10 and figures iii and xi. Original retained in project archive.</strong></p><p id="source-13"><strong>13. Digital Games, Heavy Traffic announcement, Play Meter October 1975, scan p.8.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1975-10/PlayMeter-1975-10-008.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-14"><strong>14. Cash Box, October 11, 1975, California Clippings (trade coverage of Heavy Traffic).</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1975/CB-1975-10-11.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-15"><strong>15. Cash Box, March 13, 1976, California Clippings (Combo, Air Combat, personnel).</strong> <a href="https://retrocdn.net/images/b/b5/CashBox_US_1976-03-13.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-16"><strong>16. Play Meter, December 1975, Pico Indoor Sports advertisement.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1975-December/1" target="_blank" rel="noopener">Source</a>.</p><p id="source-17"><strong>17. Play Meter, July 1976, Advance Distributing/Advance International sale advertisement.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1976-July/1" target="_blank" rel="noopener">Source</a>.</p><p id="source-18"><strong>18. Cash Box October 30, 1976, classified advertisements, printed p.55.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1976/Cash-Box-1976-10-30.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-19"><strong>19. Cash Box November 6, 1976, classified advertisements, printed p.53.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1976/Cash-Box-1976-11-06.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-20"><strong>20. Billboard International Disco Sourcebook, August 1976, p. D-55.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Billboard/70s/1976/Billboard%201976-08-14.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-21"><strong>21. Micronetics Night Racer, original flyer, both sides. Arcade Flyer Archive / Dphower.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2999" target="_blank" rel="noopener">Source</a>.</p><p id="source-22"><strong>22. Play Meter, December 15, 1978, p.7, Advance Distributing aftermarket equipment advertisement.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1978-12-15/PlayMeter-1978-12-15-007.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-23"><strong>23. Keith Smith, The (Pre) History of Night Driver, Part 5, July 25, 2014. Midway and licensing recollections.</strong> <a href="https://allincolorforaquarter.blogspot.com/2014/07/the-pre-history-of-night-driver-part-5.html" target="_blank" rel="noopener">Source</a>.</p><p id="source-24"><strong>24. Keith Smith, The (Pre) History of Night Driver, Part 6, July 31, 2014. Atari’s development and recollections.</strong> <a href="https://allincolorforaquarter.blogspot.com/2014/07/the-pre-history-of-night-driver-part-6.html" target="_blank" rel="noopener">Source</a>.</p><p id="source-25"><strong>25. Atari Archive, Night Driver, July 1980.</strong> <a href="https://www.atariarchive.org/blog/night-driver-july-1980/" target="_blank" rel="noopener">Source</a>.</p><p id="source-26"><strong>26. Strong National Museum of Play, Larry Bieza coin-op and amusements history collection finding aid, p.19.</strong> <a href="https://www.museumofplay.org/app/uploads/2021/09/Finding-Aid-to-the-Larry-Bieza-coin-op-and-amusements-history-collection_082321.pdf#page=19" target="_blank" rel="noopener">Source</a>.</p><p id="source-27"><strong>27. KLOV, 1975–76 Digital Games PCB ID, 2025 collector discussion.</strong> <a href="https://forums.arcade-museum.com/threads/1975-76-digital-games-pcb-id.554113/" target="_blank" rel="noopener">Source</a>.</p><p id="source-28"><strong>28. VAPS collection, collector-reported working Knock-Out 574 board.</strong> <a href="https://www.arcade-museum.com/members/detail/Kaizen-463179/games" target="_blank" rel="noopener">Source</a>.</p><p id="source-29"><strong>29. MAMEWorld, discrete logic preservation discussion.</strong> <a href="https://www.mameworld.info/ubbthreads/showthreaded.php?Cat=&amp;Number=315380&amp;o=&amp;page=&amp;sb=5&amp;vc=1&amp;view=" target="_blank" rel="noopener">Source</a>.</p><p id="source-30"><strong>30. Museum of the Game, Night Racer catalog entry; secondary release-date and cabinet identification.</strong> <a href="https://www.arcade-museum.com/Videogame/night-racer" target="_blank" rel="noopener">Source</a>.</p><p id="source-31"><strong>31. MobyGames, Digital Games catalog and associated developer credits.</strong> <a href="https://www.mobygames.com/company/32618/digital-games-inc/" target="_blank" rel="noopener">Source</a>.</p><p id="source-32"><strong>32. Museum of the Game, 1980 game listings; Mini Golf attribution remains unresolved.</strong> <a href="https://www.arcade-museum.com/year/1980/All" target="_blank" rel="noopener">Source</a>.</p><p id="source-33"><strong>33. Play Meter, November 1975, printed p.42. Pico Indoor Sports advertisement and Berlin exhibition report.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1975-11/PlayMeter-1975-11-040.pdf" target="_blank" rel="noopener">Source</a>.</p><p id="source-34"><strong>34. Digital Games, Knock Out!, original 1975 sales flyer. Arcade Flyer Archive / Dphower.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2327" target="_blank" rel="noopener">Source</a>.</p><div class="public-note"><strong>Have something we are missing?</strong> Digital Games cabinet photographs, board serials, original service manuals and recollections are especially valuable. <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20Digital%20Games%20Contribution">Contribute evidence</a>.</div></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Digital Games · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
