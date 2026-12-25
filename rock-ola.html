@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Rock-Ola | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="From Chicago’s jukebox factory to the video arcade: Rock-Ola, the Cinematronics license, Eyes, Nibbler, its developers and unreleased games.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/rock-ola.html">
+<meta property="og:title" content="Rock-Ola | Arcade Side B">
+<meta property="og:description" content="From Chicago’s jukebox factory to the video arcade: Rock-Ola, the Cinematronics license, Eyes, Nibbler, its developers and unreleased games.">
+<meta property="og:url" content="https://arcadesideb.com/rock-ola.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Rock-Ola",
+  "description": "From Chicago’s jukebox factory to the video arcade: Rock-Ola, the Cinematronics license, Eyes, Nibbler, its developers and unreleased games.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://arcadesideb.com/rock-ola.html"
+  },
+  "isPartOf": {
+    "@id": "https://arcadesideb.com/#website"
+  },
+  "image": [
+    "https://arcadesideb.com/assets/rockola/kedzie-factory.jpeg"
+  ],
+  "datePublished": "2026-09-29"
+}
+</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Rock-Ola</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Rock-Ola</h1>
+<p class="deck">From Chicago’s jukebox factory to the video arcade: Rock-Ola, the Cinematronics license, Eyes, Nibbler, its developers and unreleased games.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#from-jukeboxes-to-video-games">From jukeboxes to video games</a><a href="#before-video-scales-games-jukeboxes-rifles-and-a-giant-chicago-factory">Before video: scales, games, jukeboxes, rifles, and a giant Chicago factory</a><a href="#the-first-move-license-a-proven-vector-game">The first move: license a proven vector game</a><a href="#field-testing-and-the-first-business-plan">Field testing and the first business plan</a><a href="#1-star-castle-cinematronics-design-rock-ola-licensed-manufacture-marketing">1. Star Castle — Cinematronics design, Rock-Ola licensed manufacture/marketing</a><a href="#2-armor-attack-another-cinematronics-license">2. Armor Attack — another Cinematronics license</a><a href="#the-license-was-valuable-enough-to-defend-in-court">The license was valuable enough to defend in court</a><a href="#a-catalog-assembled-from-japan">A catalog assembled from Japan</a><a href="#3-warp-warp-namco-through-rock-ola-model-g-201">3. Warp Warp — Namco through Rock-Ola, Model G-201</a><a href="#4-fantasy-snk-license-model-g-202">4. Fantasy — SNK license, Model G-202</a><a href="#5-jump-bug-hoei-license-alpha-denshi-development-model-g-203">5. Jump Bug — Hoei license, Alpha Denshi development, Model G-203</a><a href="#6-pioneer-balloon-snk-license-model-g-204">6. Pioneer Balloon — SNK license, Model G-204</a><a href="#the-g-series-model-numbers-reveal-a-real-product-program">The G-series model numbers reveal a real product program</a><a href="#from-licensed-games-to-an-internal-development-group">From licensed games to an internal development group</a><a href="#7-survival-rock-ola-in-house-model-g-205">7. Survival — Rock-Ola in-house, Model G-205</a><a href="#8-eyes-digitrex-techstar-and-rock-ola-model-g-206">8. Eyes — Digitrex, Techstar and Rock-Ola, Model G-206</a><a href="#9-mermaid-sanritsu-license-model-g-207">9. Mermaid — Sanritsu license, Model G-207</a><a href="#10-demon-rock-ola-s-vector-game-model-g-301">10. Demon — Rock-Ola&#x27;s vector game, Model G-301</a><a href="#11-nibbler-the-game-that-outlived-the-division-model-g-208">11. Nibbler — the game that outlived the division, Model G-208</a><a href="#12-levers-a-last-rushed-product-at-the-edge-of-shutdown">12. Levers — a last, rushed product at the edge of shutdown</a><a href="#unreleased-games-and-prototypes">Unreleased games and prototypes</a><a href="#qb-3-six-faces-of-a-cube">QB-3 — six faces of a cube</a><a href="#rocket-racer-a-vector-racer-that-ran-out-of-company">Rocket Racer — a vector racer that ran out of company</a><a href="#suzam-the-unfinished-maze-idea">Suzam — the unfinished maze idea</a><a href="#clone-unconfirmed-title">Clone — unconfirmed title</a><a href="#inside-kedzie-a-small-software-group-in-an-old-manufacturing-world">Inside Kedzie: a small software group in an old manufacturing world</a><a href="#hardware-costs-and-declining-sales">Hardware costs and declining sales</a><a href="#the-end-of-the-video-division">The end of the video division</a><a href="#open-historical-questions">Open historical questions</a><a href="#the-three-year-video-experiment">The three-year video experiment</a><a href="#arcade-video-catalog-and-commercial-roles">Arcade video catalog and commercial roles</a><a href="#sources">Sources and archival references</a></nav><div class="sidebar-note">Twelve operator-facing video products and three documented unreleased projects, 1980–83.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Rock-Ola company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Rock-Ola Manufacturing Corporation</div><div class="wordmark">Rock-Ola<span>Chicago, Illinois · United States</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">1926–27</span><span class="snapshot-note">David Rockola’s scale-company roots; Rock-Ola Manufacturing Corporation name from 1932.</span></div><div class="snapshot-cell"><span class="snapshot-label">End</span><span class="snapshot-value">1983 video division</span><span class="snapshot-note">Jukebox business continued; current brand survives under later ownership.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">12 commercial/video product families</span><span class="snapshot-note">Three additional internal or unreleased projects, not counted as commercial titles.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Manufacturing + licensing + development</span><span class="snapshot-note">Jukeboxes, amusement machines, arcade game licensing, internal software and export.</span></div></div></section><div class="public-note">Founder: David C. Rockola. The video operation was based at the historic 800 North Kedzie Avenue plant. The count identifies commercially offered video games, including the Levers conversion kit; it is not a total for Rock-Ola’s entire mechanical and jukebox business.</div><h2 id="from-jukeboxes-to-video-games">From jukeboxes to video games</h2>
+<p>Long before rock and roll became a phrase, David Rockola&#x27;s surname was already appearing on coin-operated machines. His Chicago company became one of the best-known American jukebox manufacturers. For a short period at the beginning of the 1980s it also made vector shooters, licensed Japanese games and designed its own arcade software.</p>
+<p>Rock-Ola&#x27;s video operation did not follow the usual golden-age script. It was not a young Silicon Valley company built around one breakthrough game, nor was it a pinball specialist that gradually converted its engineering culture to video. Rock-Ola came into video as an established manufacturer looking for a way into a fast-moving market. Its first move was licensing. Its second was more licensing. Only after that did it build a small internal game group, and even then the group often worked with inherited or repurposed hardware rather than clean-sheet systems.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/company-logo.png" alt="The Rock-Ola name in its distinctive jukebox-era treatment, preserved in Keith Smith’s historical account." width="193" height="56" loading="lazy"></button><figcaption>The Rock-Ola name in its distinctive jukebox-era treatment, preserved in Keith Smith’s historical account. <a class="src-tag" href="#source-3">[3]</a></figcaption></figure>
+<p>A Cinematronics vector shooter shared a catalog with a Namco maze game, an SNK multi-scene fantasy, a Sanritsu sailing race and a maze game from a small Miami rights holder. Then came Nibbler and two ambitious vector prototypes. The range reflected a manufacturer experimenting with licenses, conversions and internal software development.</p>
+<h2 id="before-video-scales-games-jukeboxes-rifles-and-a-giant-chicago-factory">Before video: scales, games, jukeboxes, rifles, and a giant Chicago factory</h2>
+<p>Some accounts place David Rockola&#x27;s own scale-manufacturing activity in 1926; the current company uses 1927 as its founding year. The Rock-Ola Manufacturing Corporation name dates to 1932. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<p>David Rockola had experience with trade stimulators, scales and amusement equipment before the company became synonymous with jukeboxes.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/kedzie-factory.jpg" alt="Rock-Ola’s 800 North Kedzie Avenue factory, shown in a period company illustration preserved by Keith Smith, The Golden Age Arcade Historian." width="400" height="296" loading="lazy"></button><figcaption>Rock-Ola’s 800 North Kedzie Avenue factory, shown in a period company illustration preserved by Keith Smith, The Golden Age Arcade Historian. <a class="src-tag" href="#source-3">[3]</a></figcaption></figure>
+<p>By the mid-1930s Rock-Ola had moved into the enormous industrial complex at 800 North Kedzie Avenue in Chicago. Later accounts describe the site as a former piano factory covering several city blocks, with hundreds of thousands of square feet of production space and additional buildings around the main plant. The scale of that plant is important when imagining the video-game group nearly fifty years later. Rock-Ola&#x27;s game designers were not working in a purpose-built high-tech campus. They were a relatively small team tucked inside an old manufacturing organism with decades of machinery, unused rooms, storage areas, production floors, and institutional habits built around products very different from arcade video games. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/david-rockola.jpg" alt="David Rockola in a historical press photograph, reproduced in Keith Smith’s Rock-Ola history." width="265" height="320" loading="lazy"></button><figcaption>David Rockola in a historical press photograph, reproduced in Keith Smith’s Rock-Ola history. <a class="src-tag" href="#source-3">[3]</a></figcaption></figure>
+<p>Jukeboxes became Rock-Ola&#x27;s signature business. The company survived the Depression, expanded its music-machine line, and during World War II converted manufacturing capacity to military production, including M1 carbines. After the war, the jukebox business flourished again. By the 1950s and 1960s Rock-Ola was one of the names that defined the visual vocabulary of the American jukebox: chrome, illuminated plastics, elaborate cabinets, and mechanisms meant to deliver reliable public entertainment night after night.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/low-boy-scale.jpg" alt="The Rock-Ola Low Boy coin-operated scale, photographed in the historical material collected by Keith Smith." width="138" height="320" loading="lazy"></button><figcaption>The Rock-Ola Low Boy coin-operated scale, photographed in the historical material collected by Keith Smith. <a class="src-tag" href="#source-3">[3]</a></figcaption></figure>
+<p>That heritage gave Rock-Ola real strengths when video games arrived. It knew metalwork, wood cabinets, coin doors, distribution, service documentation, field support, export, and the economics of route-operated equipment. It also created a handicap. A company that had spent decades refining relatively long-lived mechanical and electromechanical products was entering an industry in which a game could become old news in months. In video, a manufacturer could not simply build a durable box. It needed a steady stream of compelling software, and it needed it quickly.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/target-skill.jpg" alt="Target Skill amusement machine, an example of early coin-operated equipment associated with David Rockola’s career. Via Keith Smith." width="239" height="320" loading="lazy"></button><figcaption>Target Skill amusement machine, an example of early coin-operated equipment associated with David Rockola’s career. Via Keith Smith. <a class="src-tag" href="#source-3">[3]</a></figcaption></figure>
+<p>By the end of the 1970s, <em>Space Invaders</em> and the games that followed it had made that lesson impossible to ignore. Rock-Ola was still fundamentally a jukebox company, but video games were pulling operator money and floor space into a new category. The question was no longer whether Rock-Ola understood coin-op. It was whether the company could convert that understanding into a competitive video-game pipeline. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/jukebox-1428.png" alt="Model 1428 jukebox, photographed in the Rock-Ola historical material reproduced by Keith Smith." width="182" height="300" loading="lazy"></button><figcaption>Model 1428 jukebox, photographed in the Rock-Ola historical material reproduced by Keith Smith. <a class="src-tag" href="#source-3">[3]</a></figcaption></figure>
+<h2 id="the-first-move-license-a-proven-vector-game">The first move: license a proven vector game</h2>
+<p>Rock-Ola entered the video-game business through Cinematronics. A December 1980 <em>Cash Box</em> report announced that Rock-Ola had concluded an agreement to manufacture and market <em>Star Castle</em>. The article is especially useful because it is contemporary, specific, and written before decades of collector shorthand blurred the roles of developer, manufacturer, and distributor. Cinematronics created <em>Star Castle</em>. Rock-Ola did not. Rock-Ola&#x27;s role was a licensed manufacturing and marketing role, with particularly important export rights. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p>
+<p>That arrangement was logical. <em>Star Castle</em> was already one of the striking vector games of the period. Cinematronics&#x27; black-and-white vector hardware drew crisp lines rather than a raster image, producing a visual identity that stood apart from the tile and sprite graphics dominating most of the market. Rock-Ola could enter video without first building a game-development department from nothing. It could take an already proven product, apply its manufacturing and distribution capabilities, and learn the business from the inside.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/star-castle-announcement.jpg" alt="Cash Box, December 13, 1980: Rock-Ola announces the Cinematronics Star Castle license and describes its three-part video strategy." width="1011" height="1001" loading="lazy"></button><figcaption>Cash Box, December 13, 1980: Rock-Ola announces the Cinematronics Star Castle license and describes its three-part video strategy. <a class="src-tag" href="#source-5">[5]</a></figcaption></figure>
+<p>The licensing arrangement also opened a door that mattered later. According to Tim Skelly&#x27;s recollection in Keith Smith&#x27;s Rock-Ola history, Rock-Ola&#x27;s Cinematronics license included the right to develop its own games on the vector system. Rock-Ola built its own motherboard implementation and could use the vector display technology as a foundation. That right would eventually produce <em>Demon</em> and the ambitious QB-3 prototype. In other words, <em>Star Castle</em> was more than Rock-Ola&#x27;s first product in the video field. It was also the technical bridge into the company&#x27;s later internal vector work. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<h3 id="field-testing-and-the-first-business-plan">Field testing and the first business plan</h3>
+<p>The company’s first video move looks more deliberate when the trade press is read in sequence. Rock-Ola was not announcing a sudden conversion from jukeboxes to games. In late 1980 <em>Play Meter</em> described management as treating the video market as unusually volatile and taking a conservative approach while it evaluated what kind of product could meet operator-income expectations. Rock-Ola had tested candidate games rather than simply buying the first license offered. The December <em>Cash Box</em> announcement for <em>Star Castle</em> makes the same point from the company side: Rock-Ola said it had done extensive field testing before settling on the Cinematronics title. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p>
+<p>The December 13, 1980 Cash Box story is unusually specific about management&#x27;s ambitions. Senior vice president David R. Rockola described a plan with three strands: obtain licenses to successful outside games; acquire proven independent producers; and build an internal development operation. He projected production in mid-December, recalling the firm&#x27;s earlier Jig Saw and World Series amusement machines as examples of its production experience. The report establishes the acquisition plan as an announced intention, not evidence that a particular studio was purchased. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p>
+<p>That caution explains the shape of the first catalog. Rock-Ola already possessed the expensive parts of a coin-machine business—factory capacity, cabinet skills, sales relationships, export channels, service experience, and a recognized name. What it did not possess was a mature video-game design organization with several proven projects moving through development at once. Licensing narrowed that gap. A licensed game could arrive with its central software and play concept already solved, while Rock-Ola concentrated on manufacturing, cabinet integration, documentation, distribution, and market access.</p>
+<p>There was another reason to begin this way. The video market of 1980-81 was not only growing quickly; it was full of copying, regional licensing arrangements, and overlapping claims about who could manufacture what in which territory. A company entering internationally needed contracts that did more than put a logo on a cabinet. It needed clearly defined rights. Rock-Ola’s Cinematronics arrangement gave it that kind of foothold.</p>
+<h3 id="1-star-castle-cinematronics-design-rock-ola-licensed-manufacture-marketing">1. Star Castle — Cinematronics design, Rock-Ola licensed manufacture/marketing</h3>
+<p>Cinematronics developed Star Castle, while Rock-Ola obtained the license to manufacture and market it. The agreement gave Rock-Ola exclusive export sales and marketing rights in Europe and Canada and nonexclusive rights elsewhere. The factory reported substantial orders before production, and surviving Rock-Ola-branded hardware confirms the arrangement became a physical product. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<p>The game itself is a foundational vector shooter: the player circles a central fortress made of rotating rings, destroys sections of the shield, and tries to hit the core while surviving counterfire and hostile ships. For Rock-Ola, though, the gameplay matters less than what the product represented. The company had found an immediate entrance into the fastest-growing part of coin-op without needing to invent a game from scratch.</p>
+<h3 id="2-armor-attack-another-cinematronics-license">2. Armor Attack — another Cinematronics license</h3>
+<p>The relationship continued with <em>Armor Attack</em>. A July 1981 <em>Cash Box</em> report described Rock-Ola marketing the game for export under license from Cinematronics. The report looked back on <em>Star Castle</em> as Rock-Ola&#x27;s video-game debut and specified broad export rights for <em>Armor Attack</em>, including exclusive territories in Europe, Canada, Australia, and Japan. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<p>Cinematronics&#x27; original game puts the player in an overhead urban battlefield, driving a jeep through streets while tanks and helicopters close in. The vector display is combined with a printed city overlay, an economical way to give the sparse line graphics a richer environment. Rock-Ola again functioned as a licensed manufacturer/marketer rather than the originating developer.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/armor-attack-export.jpg" alt="Cash Box, July 11, 1981: the original report on Armor Attack export rights under the Cinematronics license." width="1048" height="1320" loading="lazy"></button><figcaption>Cash Box, July 11, 1981: the original report on Armor Attack export rights under the Cinematronics license. <a class="src-tag" href="#source-6">[6]</a></figcaption></figure>
+<p>The two Cinematronics titles gave Rock-Ola a credible start, but licensing one supplier&#x27;s games was not a complete product strategy. The company still needed a stream of new titles, and vector games were only one branch of a market that was rapidly filling with colorful Japanese raster games. Rock-Ola&#x27;s next phase therefore looked east.</p>
+<h3 id="the-license-was-valuable-enough-to-defend-in-court">The license was valuable enough to defend in court</h3>
+<p>Rock-Ola’s <em>Star Castle</em> arrangement quickly became more than a manufacturing exercise. It also forced the company to learn the legal side of the international video-game business.</p>
+<p>In early 1981 Rock-Ola obtained an injunction in Frankfurt against a West German game marketed as <em>Space Castle</em>, which Rock-Ola argued infringed the <em>Star Castle</em> game it had licensed from Cinematronics. Contemporary <em>Play Meter</em> and <em>Cash Box</em> coverage described Rock-Ola’s exclusive European manufacturing/distribution rights and the company’s efforts to stop unauthorized copies at European trade shows and through court action. Rock-Ola later said several other importers or distributors had withdrawn <em>Star Castle</em> copies after legal pressure. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<p>That episode matters to the company history for two reasons. First, it confirms that Rock-Ola’s role was substantive. An exclusive territorial license carried commercial value that the company was willing to defend with lawyers in multiple countries. Rock-Ola was not merely rebadging a few machines for casual export. It was trying to establish a protected international video-game business using rights acquired from an original developer.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/star-castle-injunction.jpg" alt="Cash Box, March 28, 1981, printed page 46: report of the Frankfurt injunction concerning a Star Castle copy." width="1036" height="1114" loading="lazy"></button><figcaption>Cash Box, March 28, 1981, printed page 46: report of the Frankfurt injunction concerning a Star Castle copy. <a class="src-tag" href="#source-31">[31]</a></figcaption></figure>
+<p>Second, the dispute shows how quickly the company had to adapt to a different kind of intellectual property problem. Rock-Ola had decades of experience with patents, mechanisms, trademarks, and manufacturing, but video games created a new question: what exactly was being copied when another machine reproduced a game’s visible play? The early-1980s industry was still sorting out how copyright law applied to interactive audiovisual works. Rock-Ola’s European enforcement sat inside that larger fight over cloned games.</p>
+<p>The company carried the lesson forward. Later in 1981 David Rockola publicly warned potential copiers about <em>Armor Attack</em>, saying the company had taken steps to protect the game in foreign markets and was prepared to act quickly. Whatever one thinks of the legal rhetoric, it reveals an organization trying to treat video licenses as proprietary assets rather than disposable products. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<h2 id="a-catalog-assembled-from-japan">A catalog assembled from Japan</h2>
+<p>Rock-Ola&#x27;s early raster catalog is a snapshot of how international the arcade business had become by 1981-82. Rather than depend on one Japanese partner, Rock-Ola drew from several. Namco supplied <em>Warp Warp</em>. SNK supplied <em>Fantasy</em> and <em>Pioneer Balloon</em>. Hoei was the licensing source for <em>Jump Bug</em>, which was developed by Alpha Denshi. Sanritsu supplied <em>Mermaid</em>. Rock-Ola packaged these games into its own cabinet and support ecosystem, producing a family of machines with G-series model numbers and shared manufacturing conventions. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<p>This was not simply a matter of importing finished cabinets. Surviving Rock-Ola manuals, flyers, cabinet parts, and model designations show the company treating the games as Rock-Ola products for its market. That distinction again matters. The software origin remained elsewhere, but the physical machine, service literature, distribution, and operator relationship could be Rock-Ola&#x27;s.</p>
+<h3 id="3-warp-warp-namco-through-rock-ola-model-g-201">3. Warp Warp — Namco through Rock-Ola, Model G-201</h3>
+<p><em>Warp Warp</em> is the first numbered Rock-Ola raster product in the surviving cabinet sequence, Model G-201. Rock-Ola&#x27;s service manual identifies the G-201 overall assembly and breaks the machine into Rock-Ola cabinet, control-panel, monitor, game-board, and power-supply assemblies. That manual is valuable because it turns an abstract licensing relationship into a concrete manufactured product. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p>
+<p>Namco&#x27;s game alternates between two forms of play. In the open area, the player shoots enemies with a gun. Entering the central warp zone changes the rules and moves the action into a maze, where time-delay bombs replace direct gunfire. The player can vary the delay by holding the button, making the maze phase feel different from the freer shooting phase.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/warp-warp-manual.jpg" alt="Rock-Ola Warp Warp factory service-manual cover, preserved by Arcade Anonymous." width="1600" height="2071" loading="lazy"></button><figcaption>Rock-Ola Warp Warp factory service-manual cover, preserved by Arcade Anonymous. <a class="src-tag" href="#source-37">[37]</a></figcaption></figure>
+<p>The Rock-Ola manual calls the two fields Vacuum World and Maze World. The center warp zone must be blinking when the fighter enters. In the maze, destroying more than one enemy in a single bomb blast increases the bonus; in the open field enemy missiles add a separate threat. The operator can set the number of fighters. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<h3 id="4-fantasy-snk-license-model-g-202">4. Fantasy — SNK license, Model G-202</h3>
+<p>SNK&#x27;s <em>Fantasy</em> is one of the strangest games to wear Rock-Ola branding. Its title sounds generic; its structure is anything but. The player repeatedly tries to rescue a kidnapped girlfriend across a chain of dramatically different scenes. Pirates, balloons, climbing sequences, animals, helicopters, and London imagery appear in a game that feels less like one coherent mechanical challenge than a series of miniature arcade episodes stitched into a single adventure.</p>
+<p>Rock-Ola&#x27;s version is Model G-202. Surviving sales literature identifies the game as manufactured under license from SNK, and later reference work places Rock-Ola&#x27;s North American release in 1982 after SNK&#x27;s 1981 original. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<p>The original factory service manual names the protagonists Tom and Cheri and describes eight consecutive scenes. Tom must land his balloon on a pirate ship, fight the pirates, travel 3,000 kilometers in the balloon while avoiding birds and coconuts, climb to a nest, cross 2,000 kilometers of jungle, rescue Cheri from the village and finally fly another 3,000 kilometers to London Bridge. At that last location he can maneuver the pursuing helicopters into cannon fire; after rescuing Cheri the story restarts at a harder speed. The manual makes it clear that Fantasy&#x27;s variety was planned into the rules, not merely a succession of cosmetic backgrounds. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/fantasy-manual.jpg" alt="Factory Fantasy service manual and parts catalog cover, preserved by Arcade Anonymous." width="1520" height="2150" loading="lazy"></button><figcaption>Factory Fantasy service manual and parts catalog cover, preserved by Arcade Anonymous. <a class="src-tag" href="#source-35">[35]</a></figcaption></figure>
+<p><em>Fantasy</em> matters to Rock-Ola&#x27;s later story for another reason: the SNK 6502-based hardware family became something the internal group could reuse. The video team was not always given the luxury of specifying new hardware for a new game. Reworking what the company already had—boards, cabinets, parts, and inventory—became part of the job. That cost-conscious culture would shape <em>Nibbler</em>.</p>
+<h3 id="5-jump-bug-hoei-license-alpha-denshi-development-model-g-203">5. Jump Bug — Hoei license, Alpha Denshi development, Model G-203</h3>
+<p><em>Jump Bug</em> looks at first like another whimsical early-1980s platform game, but it has a distinctive rhythm. The player controls a constantly bouncing car, steering in the air, firing upward, and passing through a sequence of environments that include cityscapes, clouds, plains, volcanoes, pyramids, and an underwater area. Treasure collection and shooting are mixed with the unusual movement system.</p>
+<p>The Rock-Ola sales material states that the game was manufactured under license from Hoei. Development credit belongs to Alpha Denshi. Surviving Rock-Ola cabinet evidence identifies G-203 as the model. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/jump-bug-manual.jpg" alt="Rock-Ola Jump Bug service manual cover, archived by International Arcade Museum." width="1600" height="2071" loading="lazy"></button><figcaption>Rock-Ola Jump Bug service manual cover, archived by International Arcade Museum. <a class="src-tag" href="#source-34">[34]</a></figcaption></figure>
+<p>A December 15, 1981 Game Machine report (page 30) makes the geographic agreement explicit: Hoei International gave Rock-Ola the U.S. manufacturing rights and Sega the manufacturing and selling rights elsewhere. Sega was expected to introduce Jump Bug in Japan in early December. The same report pictured the cabinet. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<p>The product&#x27;s later importance is easy to miss. When Rock-Ola&#x27;s internal designers were pushed to produce new games from existing material, the <em>Jump Bug</em> hardware and cabinet family were part of the available pool. <em>Levers</em> would eventually be associated with a conversion-oriented approach using that platform rather than a wholly new machine architecture.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/jump-bug-license.jpg" alt="Game Machine, December 15, 1981, p. 30: Hoei granted Rock-Ola U.S. rights and Sega rights elsewhere. The original report includes a machine photograph." width="747" height="1529" loading="lazy"></button><figcaption>Game Machine, December 15, 1981, p. 30: Hoei granted Rock-Ola U.S. rights and Sega rights elsewhere. The original report includes a machine photograph. <a class="src-tag" href="#source-33">[33]</a></figcaption></figure>
+<p>Rock-Ola&#x27;s service manual identifies eight scenes and an eight-direction joystick. The manual traces one round from the city through fields, volcanic terrain, pyramid, two underwater areas and the sea-air stage; the car exits the underwater stage via an elevator and ends the round by landing on a runway. Money bags, diamonds and clouds provide points. The next round returns to the city at increased difficulty. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<h3 id="6-pioneer-balloon-snk-license-model-g-204">6. Pioneer Balloon — SNK license, Model G-204</h3>
+<p><em>Pioneer Balloon</em> may be the purest example of the oddball appeal in Rock-Ola&#x27;s licensed catalog. The basic premise sounds simple: pilot a balloon over an old-west landscape and attack targets below. The actual game piles on surreal details until historical logic is beside the point. The screen can fill with hazards and enemies that seem to have wandered in from unrelated games. Keith Smith&#x27;s Rock-Ola history singled out the giant yellow apes as an especially memorable example of the game&#x27;s cheerful disregard for setting. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>Rock-Ola&#x27;s two-page flyer identifies the product as manufactured under license from SNK and lists G-204 for the upright and GC-204 for the cocktail configuration. It also lays out multiple scenes, reinforcing that the game was sold on variety as much as on one core mechanic. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/pioneer-balloon.png" alt="Pioneer Balloon gameplay display with Rock-Ola branding, preserved by Keith Smith." width="311" height="400" loading="lazy"></button><figcaption>Pioneer Balloon gameplay display with Rock-Ola branding, preserved by Keith Smith. <a class="src-tag" href="#source-10">[10]</a></figcaption></figure>
+<p>A more direct account comes from Joystik&#x27;s September 1982 AOE report. The writer tried Pioneer Balloon on Rock-Ola&#x27;s stand at the Chicago show, describing six terrains that started with birds and covered wagons before moving over the ocean and ending at Fort Freedom. The report singled out the gorilla throwing coconuts while floating on a raft and then described Jump Bug on the machine next to it. This is period evidence of the two Rock-Ola games being shown together and a rare account of how a player reacted to them. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/pioneer-balloon-review.jpg" alt="Joystik, September 1982, p. 30: a contemporary player’s account of Pioneer Balloon at the AOE trade show." width="516" height="1353" loading="lazy"></button><figcaption>Joystik, September 1982, p. 30: a contemporary player’s account of Pioneer Balloon at the AOE trade show. <a class="src-tag" href="#source-36">[36]</a></figcaption></figure>
+<p><em>Pioneer Balloon</em> never became a marquee American hit, but its survival in Rock-Ola literature is useful because it shows how seriously the company treated these licensed titles. They were not anonymous boards pushed through an importer. Rock-Ola gave them model numbers, cabinets, literature, and a place in a coherent product line.</p>
+<h2 id="the-g-series-model-numbers-reveal-a-real-product-program">The G-series model numbers reveal a real product program</h2>
+<p>It is easy to make Rock-Ola’s licensed games look like a miscellaneous pile of imports. The surviving factory paperwork argues against that interpretation. From <em>Warp Warp</em> through <em>Nibbler</em>, a sequence of Rock-Ola model numbers gives the video line a recognizable manufacturing spine: G-201, G-202, G-203, G-204, G-205, G-206, G-207, and G-208. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p>
+<p>The sequence does not mean Rock-Ola designed eight successive games. It means Rock-Ola turned games from several origins into products that fit its own manufacturing and service system. A licensed Namco program could become Rock-Ola G-201. An SNK game could become G-202 or G-204. <em>Eyes</em>, whose underlying creative and rights history ran through Luis Sanchez, Digitrex, and Techstar, became Rock-Ola G-206 in upright form and GC-206 in cocktail form. <em>Nibbler</em>, created inside Rock-Ola, became G-208. The model number describes the Rock-Ola product implementation, not necessarily authorship of the software.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-cabinet-drawing.jpg" alt="Eyes G-206 service manual: factory cabinet assembly and associated parts drawing." width="1053" height="1370" loading="lazy"></button><figcaption>Eyes G-206 service manual: factory cabinet assembly and associated parts drawing. <a class="src-tag" href="#source-20">[20]</a></figcaption></figure>
+<p>The paperwork also demonstrates what Rock-Ola brought to the arrangement. A factory product needed much more than program ROMs. It needed a cabinet, power system, monitor interface, controls, coin handling, harnesses, service procedures, replaceable assemblies, operator adjustments, troubleshooting information, shipping preparation, and parts that a distributor or route technician could actually order. Rock-Ola’s manuals translated software into that physical support system.</p>
+<p>The cocktail prefixes are another reminder that a “game” was not necessarily one box. <em>Eyes</em> is documented as G-206 upright and GC-206 cocktail, and other titles also appeared in more than one cabinet format. That matters when counting survivors or interpreting advertisements. A cocktail machine, upright machine, conversion, and licensed regional cabinet can all represent the same underlying title while being materially different manufactured products.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-manual.jpg" alt="The original Rock-Ola Eyes model G-206 service manual cover." width="1010" height="1315" loading="lazy"></button><figcaption>The original Rock-Ola Eyes model G-206 service manual cover. <a class="src-tag" href="#source-20">[20]</a></figcaption></figure>
+<p>The G-series also helps identify the moment when Rock-Ola’s strategy changed. G-201 through G-204 are strongly associated with licensed games from established Japanese developers or rights holders. G-205 <em>Survival</em> is an in-house Rock-Ola development. G-206 <em>Eyes</em> returns to an outside licensing chain. G-207 <em>Mermaid</em> is another Japanese license. G-208 <em>Nibbler</em> is in-house. The sequence therefore preserves the hybrid nature of the business: Rock-Ola did not switch cleanly from “licensee” to “developer.” For a time it did both at once.</p>
+<p>That hybrid model was rational. An internal team takes time to become productive, especially when it begins without a stable hardware platform of its own. Outside games could keep the product pipeline moving while the Chicago group learned the technology and developed original concepts. The problem was that Rock-Ola never had enough time—or enough uninterrupted commercial success—for the internal side to mature into a long-running pipeline.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-credit-board.jpg" alt="Eyes service manual credit-counter board component layout and parts list." width="1053" height="1370" loading="lazy"></button><figcaption>Eyes service manual credit-counter board component layout and parts list. <a class="src-tag" href="#source-20">[20]</a></figcaption></figure>
+<p>The numbering after G-208 becomes less secure. Specialist reconstructions associate <em>Levers</em> with G-209, <em>Demon</em> is firmly documented as G-301, and prototype histories have proposed numbers such as G-302 for Rocket Racer and G-401 for QB-3. Only the well-supported designations should be presented as settled facts. A model number can be a powerful clue, but it cannot turn a prototype into a release or convert an uncertain reconstruction into factory documentation.</p>
+<h2 id="from-licensed-games-to-an-internal-development-group">From licensed games to an internal development group</h2>
+<p>Licensing got products onto the market, but it did not solve the long-term problem. A manufacturer dependent entirely on outside designs had limited control over schedule, technology, and product identity. Rock-Ola therefore assembled an internal video-game team around people already inside the company and programmers hired for the new work.</p>
+<p>The names that recur most often in the surviving Rock-Ola story are Larry Gleason, Mike Perkins, Joe Ulowetz, John Jaugilas, Joe Bak, Robin Mueller, and Lonnie Ropp. Their exact job-title chronology is less important here than what they collectively did. They created games inside a company whose main business was still jukeboxes and vending-related equipment, while adapting to a production culture that was reluctant to throw away usable inventory. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>Keith Smith&#x27;s oral-history material gives a vivid picture of the environment. The game group occupied rooms inside the sprawling Kedzie plant, sometimes working long days with slow development tools. Compiling code, linking it, burning EPROMs, and testing a change could consume a large part of a day. The team also inherited a very practical management directive: reuse what Rock-Ola already owned whenever possible.</p>
+<p>John Jaugilas later described the group in blunt terms as a kind of board-recycling operation. Instead of receiving a newly designed hardware platform for every project, the developers could be handed surplus or unsuccessful game boards and asked to make something better from them. That constraint helps explain the unusual technical genealogy of Rock-Ola&#x27;s in-house games. It also makes their best work more impressive. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<h3 id="7-survival-rock-ola-in-house-model-g-205">7. Survival — Rock-Ola in-house, Model G-205</h3>
+<p><em>Survival</em> is one of Rock-Ola&#x27;s most obscure commercial games and one of the points where the catalog begins to feel less like a set of imports and more like the output of an internal shop. The surviving cabinet documentation identifies Model G-205 and describes a dedicated Rock-Ola implementation built around hardware related to the familiar Phoenix-style architecture. A surviving 29-page manual and at least one dedicated machine in collector census records confirm that the game crossed well beyond a paper concept. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<p>The game uses a biological theme unusual for the period. The player controls a cell-like object through maze-like fields and shoots medicine into veins. Destroying structures changes the playfield, and the player manages limited shots while working toward aid stations and additional lives. The theme is abstract enough that the game can look almost like a top-down shooter built out of microscopic diagrams.</p>
+<p>The factory manual is particularly clear about the mechanics: eight increasingly difficult mazes are built of veins and membranes. Shooting veins erases them; the first virus shot determines the color of the reborn viruses, and when all four viruses match they become invulnerable. Removing the last membrane briefly opens four aid stations where the player can replenish shots. Five baby cells earned at those stations grant another large blue cell. The eight-maze sequence repeats with additional viruses. The normal factory setting is three cells per player, with the first bonus at 25,000 points. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/survival-rules.jpg" alt="Rock-Ola Survival service manual, introductory gameplay section: eight mazes, veins, viruses, aid stations and extra cells." width="1601" height="1234" loading="lazy"></button><figcaption>Rock-Ola Survival service manual, introductory gameplay section: eight mazes, veins, viruses, aid stations and extra cells. <a class="src-tag" href="#source-38">[38]</a></figcaption></figure>
+<p><em>Survival</em> was not a major seller. Its significance here is evidentiary and chronological. G-205 fits between the earlier licensed G-201 through G-204 machines and <em>Eyes</em> at G-206. It shows Rock-Ola trying to establish its own product stream while still relying heavily on existing hardware ideas and cabinet standards.</p>
+<h3 id="8-eyes-digitrex-techstar-and-rock-ola-model-g-206">8. Eyes — Digitrex, Techstar and Rock-Ola, Model G-206</h3>
+<p>At first glance the concept sounds like a <em>Pac-Man</em> variation built by someone with a surreal sense of humor. The player controls a mobile eyeball wearing a tiny hat, travels through mazes, and clears each field by shooting target objects rather than eating dots. Hostile eyes patrol the maze and fire back. Rock-Ola&#x27;s service manual describes eight fields and shows operator-selectable settings for lives, bonus thresholds, and coinage. The U.S. machine is Model G-206, with Rock-Ola literature also identifying a GC-206 cocktail version. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>The development and licensing chain is the important part. Contemporary Rock-Ola advertising states that the game was manufactured under exclusive license from Digitrex/Techstar. Surviving U.S. program sets display different copyright wording—one naming Digitrex Techstar and another naming Techstar Inc.—while retaining Rock-Ola presentation. A Zaccaria implementation changes the regional presentation again, putting Zaccaria&#x27;s name on the title screen while preserving the Techstar copyright identity. The physical and software evidence therefore points to a layered arrangement, not a simple case of Rock-Ola internally designing the game. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-flyer.jpg" alt="Rock-Ola’s original Eyes sales flyer with eight maze names and cabinet specifications. Historical scan preserved in the Eyes research archive." width="850" height="1100" loading="lazy"></button><figcaption>Rock-Ola’s original Eyes sales flyer with eight maze names and cabinet specifications. Historical scan preserved in the Eyes research archive. <a class="src-tag" href="#source-21">[21]</a></figcaption></figure>
+<p>Period trade reporting makes the relationship much clearer but not perfectly clear. The May 22, 1982 issue of <em>Cash Box</em> reported a licensing agreement between Rock-Ola Manufacturing and Techstar of Miami for <em>Eyes</em>. It named Techstar president Bill Olliges and described Rock-Ola as the Chicago manufacturer. The accompanying photograph included David Rockola, Donald Rockola, Olliges, Ed Miller, Bette Lockhart, and Luis Sanchez. The caption&#x27;s organizational labeling of Sanchez does not sit neatly with the broader evidence that ties him to the Florida development side of the project. That discrepancy is one reason the exact Sanchez/Rock-Ola employment or contractual relationship remains an open research detail rather than something this article pretends to settle. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-zaccaria-flyer.jpg" alt="Original Zaccaria Eyes flyer: the distinctly different European cabinet presentation." width="850" height="1200" loading="lazy"></button><figcaption>Original Zaccaria Eyes flyer: the distinctly different European cabinet presentation. <a class="src-tag" href="#source-22">[22]</a></figcaption></figure>
+<p>The 1982 copyright record names Luis Sanchez doing business as Digitrex on the authorship side and Techstar as claimant. A former Techstar engineer later remembered a different, unidentified programmer; the actual hands-on coding credit therefore remains unresolved. Techstar conveyed the license, Rock-Ola manufactured and sold the U.S. machine, and Zaccaria implemented the European version. The original contracts between these parties have not surfaced. See the <a href="eyes.html">independent Eyes history</a> for the full account. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p>
+<p>Rock-Ola&#x27;s flyer presents eight named maze patterns; the G-206 service manual includes cabinet diagrams, parts lists and schematics. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-us-screen.jpg" alt="Eyes U.S. title screen naming Digitrex Techstar and Rock-Ola; preserved emulation screenshot." width="224" height="288" loading="lazy"></button><figcaption>Eyes U.S. title screen naming Digitrex Techstar and Rock-Ola; preserved emulation screenshot. <a class="src-tag" href="#source-22">[22]</a></figcaption></figure>
+<p>The program variants add another layer. One U.S. set opens with “ROCK-OLA PRESENTS” and Digitrex Techstar copyright wording. Another U.S. set keeps Rock-Ola&#x27;s presentation but uses a simpler Techstar Inc. copyright. The Zaccaria version changes the presentation line to Zaccaria while leaving Techstar visible. The variations are small, but historically they are useful because software itself records the shifting commercial identities around the same underlying game.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-us-screen-2.jpg" alt="Another U.S. title screen with Techstar Inc. identification; preserved emulation screenshot." width="224" height="288" loading="lazy"></button><figcaption>Another U.S. title screen with Techstar Inc. identification; preserved emulation screenshot. <a class="src-tag" href="#source-22">[22]</a></figcaption></figure>
+<p>The G-206 manual documents the cabinet and assembly numbers. The surviving Techstar-marked board variants do not establish whether Rock-Ola used two distinct board generations or exactly which company fabricated each revision. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p>
+<p>How well did <em>Eyes</em> perform? The strongest period evidence found so far is encouraging but should be described carefully. In July 1982, <em>Cash Box</em> reported Rock-Ola sales vice president Ron Moskal saying that <em>Eyes</em> had maintained cash earnings within the top five pieces during eight to ten weeks of testing at arcades and locations around the United States and that it was available through Rock-Ola distributors. That is a contemporary company claim reported by a trade paper, not an audited nationwide sales figure. It nevertheless shows that Rock-Ola believed it had a competitive game and was actively selling it. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-zaccaria-screen.jpg" alt="The Zaccaria presentation of Eyes, retaining the Techstar copyright; preserved emulation screenshot." width="224" height="288" loading="lazy"></button><figcaption>The Zaccaria presentation of Eyes, retaining the Techstar copyright; preserved emulation screenshot. <a class="src-tag" href="#source-22">[22]</a></figcaption></figure>
+<p>By September 8–12, 1982 the company was presenting Eyes alongside its jukeboxes and beverage-vending machines at a distributor gathering at Kiawah Island. The October 30 Cash Box report noted an unnamed new internally developed video game privately shown to distributors; it did not identify that game. A November 13 report quoted sales vice president Ron Moskal praising Eyes&#x27; reliability as well as its popularity and looking forward to the next game at the AMOA exhibition. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a><a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/eyes-signing.jpg" alt="Cash Box, May 22, 1982, p. 38: the original Rock-Ola–Techstar Eyes licensing photograph and report." width="1038" height="1116" loading="lazy"></button><figcaption>Cash Box, May 22, 1982, p. 38: the original Rock-Ola–Techstar Eyes licensing photograph and report. <a class="src-tag" href="#source-7">[7]</a></figcaption></figure>
+<p>Keith Smith reports that Eyes reached fifth place on a RePlay software chart; the original chart has not been recovered. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<h3 id="9-mermaid-sanritsu-license-model-g-207">9. Mermaid — Sanritsu license, Model G-207</h3>
+<p><em>Mermaid</em> is one of the least visible Rock-Ola releases. The title suggests fantasy; the game is actually a sailing race. The player guides a yacht through gates while avoiding hazards such as rocks and animals. “Mermaid” is the boat&#x27;s name rather than a promise of aquatic mythology.</p>
+<p>The game came from Sanritsu, and Rock-Ola&#x27;s surviving cabinet trail identifies Model G-207. Dedicated cabinets have surfaced mainly through conversions, and production marquees and related parts survive, but documentation is thin compared with <em>Eyes</em> or <em>Nibbler</em>. A specialist Rock-Ola cabinet reference describes the release as very limited and notes the Sanritsu <em>Mermaid/Yachtsman</em> hardware relationship. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<h3 id="10-demon-rock-ola-s-vector-game-model-g-301">10. Demon — Rock-Ola&#x27;s vector game, Model G-301</h3>
+<p><em>Demon</em> is one of the most important titles in the Rock-Ola research because it sits at the point where licensing technology turned into internal development. Keith Smith&#x27;s history identifies <em>Demon</em> as the first game produced by Rock-Ola&#x27;s internal group and credits Joe Ulowetz with the black-and-white vector design. The underlying technical opportunity came from the Cinematronics relationship: Rock-Ola had rights to work with the vector system and had built its own implementation around it. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>The game is no longer an undocumented rumor. Rock-Ola’s own service manual identifies <strong>DEMON G-301</strong>. The manual includes installation information, cabinet and control-panel assemblies, logic/sound assemblies, EPROM part numbers, and troubleshooting material. That is factory-level evidence of a defined Rock-Ola product. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/demon-gameplay.png" alt="Demon monitor/bezel imagery preserved in Keith Smith’s historical record." width="400" height="348" loading="lazy"></button><figcaption>Demon monitor/bezel imagery preserved in Keith Smith’s historical record. <a class="src-tag" href="#source-10">[10]</a></figcaption></figure>
+<p>Demon&#x27;s operator manual describes an astronaut with an initial reserve of 100 laser shots and one screen-clearing panic bomb per life. Collecting a fire gem adds 25 shots, but the astronaut must deliver it to the cargo shuttle before it turns lethal. An uncollected gem can become a fireball. Delivering ten gems grants an extra life and recharges the bomb; a drone is normally worth 100 points and a Demon kill 1,500. Four selectable difficulty levels range from easy to extremely hard, with moderate recommended at installation. This detail makes the surviving manual valuable both for playing the game and for understanding its coin-op design. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p>
+<p>For a long time, however, an uncomfortable question remained: how far did <em>Demon</em> actually get into the market? Surviving dedicated hardware is exceptionally scarce, and later collector discussion sometimes describes the video division as shutting down around the time several products were approaching production. A manual proves production preparation; it does not by itself prove broad distribution.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/demon-manual.jpg" alt="Rock-Ola Demon model G-301 service-manual cover; period factory documentation, scanned by Arcade Anonymous." width="1600" height="2071" loading="lazy"></button><figcaption>Rock-Ola Demon model G-301 service-manual cover; period factory documentation, scanned by Arcade Anonymous. <a class="src-tag" href="#source-41">[41]</a></figcaption></figure>
+<p>A 1982 advertisement from Thomas Automatics, Inc. offered Demon as part of its modular SuperStar line. It identified Demon as new for that year and illustrated a Demon-branded upright module. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p>
+<p>The May 1, 1982 issue of Play Meter (printed page 30) identifies Thomas Automatics as a British exhibitor and reports that it demonstrated Astro Combat, Space Battle and Demon at the AOE. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/demon-aoe.jpg" alt="Play Meter, May 1, 1982, printed p. 30: Thomas Automatics (U.K.) exhibited Demon alongside Astro Combat and Space Battle." width="554" height="289" loading="lazy"></button><figcaption>Play Meter, May 1, 1982, printed p. 30: Thomas Automatics (U.K.) exhibited Demon alongside Astro Combat and Space Battle. <a class="src-tag" href="#source-25">[25]</a></figcaption></figure>
+<p>These records establish an operator-facing offer and trade-show exhibition. Neither establishes how many Demon modules sold, whether Rock-Ola also shipped complete machines directly, or the terms of the board-supply arrangement.</p>
+<h3 id="11-nibbler-the-game-that-outlived-the-division-model-g-208">11. Nibbler — the game that outlived the division, Model G-208</h3>
+<p>If Rock-Ola has one internally developed video game that escaped obscurity, it is <em>Nibbler</em>. Keith Smith&#x27;s Rock-Ola history credits Joe Ulowetz as designer and programmer, with support from John Jaugilas and Lonnie Ropp. The game used an SNK-related hardware base already familiar to Rock-Ola, which fits the company&#x27;s practice of reusing boards and parts rather than starting every project with new electronics. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>The idea is beautifully simple. The player controls a continuously moving snake inside a maze and eats objects scattered around the path. Every bite lengthens the snake. There are no conventional enemies; the danger comes from the player&#x27;s own growing body and the need to plan a route quickly enough to avoid trapping oneself. That lack of direct combat was intentional and gave the game a personality very different from the shooters that dominated the era.</p>
+<p>The actual G-208 manual specifies 32 waves to see all the maze and bonus-object patterns, progressively faster play and continued play at maximum difficulty thereafter. A switch lets operators choose whether the snake pauses at corners; its normal setting was three Nibblers and one coin per play. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/nibbler-flyer.png" alt="Rock-Ola Nibbler sales flyer, preserved in Keith Smith’s historical collection." width="321" height="400" loading="lazy"></button><figcaption>Rock-Ola Nibbler sales flyer, preserved in Keith Smith’s historical collection. <a class="src-tag" href="#source-26">[26]</a></figcaption></figure>
+<p>Rock-Ola&#x27;s sales flyer identifies Model G-208 and also offered a GC-208 cocktail version. The service manual survives. Cabinet documentation shows that some Nibbler machines reused earlier Rock-Ola cabinet stock, a physical reflection of the internal philosophy the programmers remembered: inventory was there to be used. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p><em>Nibbler</em> also acquired a second life through high-score culture. Because the score could roll into extraordinarily high totals and because skilled play could continue for marathon lengths, the game became associated with attempts to reach one billion points. Rock-Ola itself became involved by offering a free Nibbler machine to the first player to hit the billion mark. Tim McVey&#x27;s eventual achievement in Ottumwa became a local event, commemorated by a “Tim McVey Day” poster that survives in the historical image record. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/nibbler-manual.jpg" alt="Rock-Ola Nibbler model G-208 service manual and parts catalog cover." width="1600" height="2071" loading="lazy"></button><figcaption>Rock-Ola Nibbler model G-208 service manual and parts catalog cover. <a class="src-tag" href="#source-43">[43]</a></figcaption></figure>
+<p>The high-score saga has continued for decades and is now better known to many modern players than Rock-Ola&#x27;s original manufacturing story. That afterlife can distort perspective if it is allowed to dominate the company history, but it is still important. It shows that one Rock-Ola game found a cultural identity strong enough to survive the collapse of the division that made it.</p>
+<p>A possible Olympia licensing relationship for Nibbler remains unverified.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/tim-mcvey-day.jpg" alt="Tim McVey Day poster celebrating the Nibbler billion-point milestone in Ottumwa, preserved in Keith Smith’s Rock-Ola history." width="410" height="640" loading="lazy"></button><figcaption>Tim McVey Day poster celebrating the Nibbler billion-point milestone in Ottumwa, preserved in Keith Smith’s Rock-Ola history. <a class="src-tag" href="#source-11">[11]</a></figcaption></figure>
+<p>May 28, 1983 Cash Box reported that Rock-Ola&#x27;s Frank Schulz described Nibbler as gaining popularity around the country, alongside rising jukebox sales. It is a contemporary company assessment rather than audited unit sales. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<h3 id="12-levers-a-last-rushed-product-at-the-edge-of-shutdown">12. Levers — a last, rushed product at the edge of shutdown</h3>
+<p>Levers reached the conversion-kit market, but evidence of a conventional dedicated production run is weak. Surviving parts and contemporary trade reporting place it at the market-facing stage in the division&#x27;s final year.</p>
+<p>The game was developed by Joe Bak and Joe Ulowetz. It features a small character climbing a structure of teetering platforms or levers while avoiding falling hazards. The red-hatted character led to the development nickname “Amishman,” though surviving recollections leave some ambiguity about whether that name always referred to exactly the same build. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/levers-character.png" alt="Levers character and gameplay detail, preserved via Keith Smith’s interview-based history." width="90" height="118" loading="lazy"></button><figcaption>Levers character and gameplay detail, preserved via Keith Smith’s interview-based history. <a class="src-tag" href="#source-10">[10]</a></figcaption></figure>
+<p>Mike Perkins remembered management demanding a new game on an impossibly short schedule—roughly six weeks. Bak volunteered <em>Levers</em>, and the team pushed through long hours to get something ready. The rushed schedule is visible in the oral history, where the developers themselves were not sentimental about the finished result. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>Later trade listings place <em>Levers</em> in Rock-Ola&#x27;s 1983 lineup, and surviving parts include production-style marquees and a known conversion configuration. Cabinet researchers associate it with a possible G-209 designation and with <em>Jump Bug</em> hardware/cabinet reuse. The question mark on that model number should remain; it is not strong enough to print as an unquestioned factory fact. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/levers-and-rocket.jpg" alt="Cash Box, April 16, 1983: Levers described as a new conversion kit and Rocket Racer as a game premiered at AOE ’83." width="519" height="720" loading="lazy"></button><figcaption>Cash Box, April 16, 1983: Levers described as a new conversion kit and Rocket Racer as a game premiered at AOE ’83. <a class="src-tag" href="#source-42">[42]</a></figcaption></figure>
+<p>The April 16, 1983 Cash Box AOE report directly calls Levers a conversion kit introduced at the exhibition and separately names Rocket Racer among the new games premiered at the show. The distinction supports Levers&#x27; operator-facing classification without treating the Rocket Racer premiere as proof of normal shipment. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<h2 id="unreleased-games-and-prototypes">Unreleased games and prototypes</h2>
+<p>QB-3, Rocket Racer and Suzam show what the internal team attempted beyond its commercial product line.</p>
+<h3 id="qb-3-six-faces-of-a-cube">QB-3 — six faces of a cube</h3>
+<p>QB-3 is the most technically and conceptually ambitious Rock-Ola prototype known from the period. The principal designer/programmer was Robin Mueller, with gameplay contributions from John Jaugilas. The player moves across the faces of a rotating three-dimensional cube, fighting enemies whose behavior becomes more complex with their numerical identities. Jaugilas later described enemies that could track the player across faces and special threats designed to prevent safe hiding on edges. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>The game was tested in the Chicago area and reportedly produced wildly inconsistent earnings. In one location it sometimes performed near the top, while on other days it was barely played. Years later Mike Perkins encountered a job applicant who unintentionally solved the mystery: the man had been a devoted QB-3 player who spent hours on the machine, apparently accounting for the strong days almost by himself. The anecdote is funny, but it is also a useful warning about small-sample location tests. One unusually dedicated player can make a prototype look healthier than it is. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/qb3-flyer.jpg" alt="Original Rock-Ola QB-3 sales flyer, 1982. International Arcade Museum / The Arcade Flyer Archive." width="850" height="1089" loading="lazy"></button><figcaption>Original Rock-Ola QB-3 sales flyer, 1982. International Arcade Museum / The Arcade Flyer Archive. <a class="src-tag" href="#source-46">[46]</a></figcaption></figure>
+<p>QB-3 was shown publicly but never released. Surviving material includes a flyer, ROM/code history sufficient for emulation, and scarce hardware. The version seen in MAME may not represent the final intended build, so it should not automatically be treated as a perfect reconstruction of what Rock-Ola hoped to sell. The project remains in the unreleased/internal group.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/qb3-screen.png" alt="QB-3 preserved-program screenshot showing its cube-based spatial play; via Keith Smith." width="400" height="299" loading="lazy"></button><figcaption>QB-3 preserved-program screenshot showing its cube-based spatial play; via Keith Smith. <a class="src-tag" href="#source-10">[10]</a></figcaption></figure>
+<h3 id="rocket-racer-a-vector-racer-that-ran-out-of-company">Rocket Racer — a vector racer that ran out of company</h3>
+<p>Rocket Racer was designed by John Jaugilas, with sound work by Mike Perkins. It used the Cinematronics-derived vector lineage but aimed for a very different experience: a first-person or forward-view space racing game built around flying through tunnel-like courses. A surviving Rock-Ola flyer gives the project a surprisingly finished marketing face even though the game never reached normal release. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>Cash Box reported Rocket Racer&#x27;s premiere at AOE 1983; a later trade listing dated it to March. Jaugilas&#x27;s recollection indicates it had not proceeded to field testing before the video group was disbanded. Show presentation did not become a normal commercial release. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a><a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/rockola/rocket-racer-flyer.jpg" alt="Original Rocket Racer promotional art, 1983. International Arcade Museum / The Arcade Flyer Archive." width="850" height="1100" loading="lazy"></button><figcaption>Original Rocket Racer promotional art, 1983. International Arcade Museum / The Arcade Flyer Archive. <a class="src-tag" href="#source-47">[47]</a></figcaption></figure>
+<h3 id="suzam-the-unfinished-maze-idea">Suzam — the unfinished maze idea</h3>
+<p>Suzam is the least documented of the three. Lonnie Ropp was developing it as a three-dimensional maze game when Rock-Ola shut down the video operation. It never reached completion, and the surviving evidence does not justify claims about a finished cabinet, commercial release, or even a fully settled hardware platform. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<h3 id="clone-unconfirmed-title">Clone — unconfirmed title</h3>
+<p>A game name, Clone, remains an unconfirmed archival lead. There is insufficient evidence to identify it as either a commercial product or a documented internal project.</p>
+<h2 id="inside-kedzie-a-small-software-group-in-an-old-manufacturing-world">Inside Kedzie: a small software group in an old manufacturing world</h2>
+<p>The oral history becomes most useful when it moves away from titles and describes how the Rock-Ola group actually worked. The developers were operating inside a company whose physical and managerial culture had been built long before software engineering became a normal coin-op profession.</p>
+<p>By the early 1980s the old 800 North Kedzie complex was enormous relative to the size of the game group. Lonnie Ropp recalled the video staff working in a secured section of the factory behind key-coded locks. The isolation was partly about industrial espionage and partly about ordinary security concerns in the surrounding neighborhood. The image is wonderfully incongruous: a handful of programmers and engineers experimenting with vector math and maze-game logic inside a sprawling prewar manufacturing plant best known for jukeboxes. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>The team itself was assembled from several backgrounds. Larry Gleason managed the group. Mike Perkins handled sound and technical work. Joe Ulowetz, John Jaugilas, Joe Bak, Robin Mueller, and Lonnie Ropp became important contributors to the in-house games and prototypes. Not everyone arrived as a veteran arcade designer; some were learning systems and methods while the product schedule was already running. That made the group more like a newly formed laboratory inside an old manufacturer than a mature studio with established tools and roles. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>The development tools make that difference vivid. Ropp remembered working with large floppy disks and a workflow in which code had to be compiled and linked, then burned into EPROMs before the team could see the result on the actual game hardware. A full cycle could consume roughly half a day. In his recollection, that sometimes meant only about two meaningful code iterations in a day. Today a programmer can change a value and see the result almost immediately; Rock-Ola’s programmers could spend hours waiting to discover whether a small idea worked. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>That delay changes the way the games should be judged. A modern emulator makes it easy to tweak behavior repeatedly. The original team did not have that luxury. Every design decision lived inside a slow hardware loop. When a game needed balancing, animation timing, collision changes, enemy behavior, or a new display effect, the programmer had to think carefully about what was worth putting through the next build-and-burn cycle.</p>
+<p>The hours could be punishing as well. The surviving recollections describe ten- to fourteen-hour days, with programmers sometimes staying until two in the morning. There was humor in the group—stories about “rubber rooms,” game-induced excitement, and employees elsewhere in the company regarding the video people as slightly crazy—but the pace was not casual. These were people trying to build products under the pressure of a market in which each month mattered. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>Hardware reuse added another layer. Rock-Ola management naturally saw circuit boards and assemblies as inventory with real cost. The developers therefore had incentives, and at times instructions, to make new ideas fit hardware already on hand. In a jukebox or traditional manufacturing environment that instinct was sensible. In video games it could become a constraint because software and hardware were advancing together. A board that was financially attractive to reuse might be technically awkward for the next concept.</p>
+<p><em>Nibbler</em> is the best example of turning that constraint into an advantage. The internal team did not need a completely new visual technology to make it distinctive. Joe Ulowetz used the available raster environment to create a continuously growing snake moving through mazes, while level design, speed, and path planning created the challenge. The result was stronger than the circumstances that produced it. Other projects show the opposite side: ambitious ideas such as QB-3 and Rocket Racer were being asked to live within technology whose roots reached back to the Cinematronics license that had started Rock-Ola’s video adventure.</p>
+<p>The company’s traditional strengths were still visible. When a game did become a product, Rock-Ola could produce professional manuals, parts drawings, cabinet assemblies, sales literature, and distributor support. The gap was not that the company could not manufacture. The gap was between a manufacturing organization’s need for economical, supportable products and a video market’s appetite for rapid novelty.</p>
+<p>That tension helps explain why the internal designers deserve separate attention even though Rock-Ola’s catalog is dominated numerically by licensed material. They were not just adapting other companies’ games. They were learning to create original software inside a structure that had not been built for software development. <em>Demon</em>, <em>Survival</em>, <em>Nibbler</em>, <em>Levers</em>, QB-3, Rocket Racer, and Suzam are evidence of that transition in progress.</p>
+<p>It also makes the 1983 shutdown more poignant. The group did not close because it had run out of ideas. Rocket Racer had reached public-show material. Suzam was still in development. QB-3 had already tested unusual spatial play. The company closed the operation because the business case was failing around the work. The surviving prototypes are therefore snapshots of a team whose technical confidence was increasing at the same time its institutional runway was disappearing.</p>
+<h2 id="hardware-costs-and-declining-sales">Hardware costs and declining sales</h2>
+<p>It would be easy to look at Rock-Ola&#x27;s short video life and conclude that the company simply did not understand games. The surviving testimony points to something more complicated.</p>
+<p>The team had capable engineers and programmers. Several went on to successful work in home computer games or pinball. The problem was structural. Rock-Ola was trying to compete in a business that rewarded rapid iteration, specialized game design, and increasingly sophisticated hardware while management still viewed boards, cabinets, and parts as expensive inventory to be reused. That approach could save money, but it also meant developers were sometimes solving yesterday&#x27;s hardware problem while competitors were designing tomorrow&#x27;s platform. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>The company also relied heavily on licensing. Licensing was not inherently a bad strategy—many successful American arcade companies built major businesses around Japanese games—but a license-driven lineup needed strong title selection, fast contracting, marketing, and a reliable flow of follow-ups. Rock-Ola&#x27;s catalog has flashes of quality and a great deal of personality, but it never established the run of major hits needed to make the video division indispensable to the larger corporation.</p>
+<p>Meanwhile, the underlying jukebox business was under pressure. Mike Perkins remembered declining jukebox sales as the first visible warning. The company reduced hours, and at one point paychecks dropped. The developers who had been able to ignore the business side while working on games could no longer do so. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>This is also where the broader 1982-83 industry crash matters, but it should not be used as a one-line explanation. Rock-Ola&#x27;s video difficulties began inside a company with its own product and sales problems, and the crash intensified an already difficult situation. The shutdown was not simply “the crash killed Rock-Ola.” It was a traditional manufacturer, under pressure in its core business, deciding that an experimental division had not become strong enough to justify continued investment.</p>
+<h2 id="the-end-of-the-video-division">The end of the video division</h2>
+<p>Rock-Ola still had video work visible in 1983. <em>Levers</em> was in the trade stream. Rocket Racer reached the show period. Suzam was under development. Then the group ended.</p>
+<p>Keith Smith&#x27;s oral-history account states that Rock-Ola moved to a four-day workweek and shut down the video-game division in 1983. Team members dispersed to other companies. John Jaugilas and Joe Bak went into home/computer game work at Action Graphics. Lonnie Ropp moved on to Entertainment Sciences and later became a prolific pinball designer. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>The exact day of the internal shutdown is unknown. The product trail extends into the spring of 1983.</p>
+<p>Rock-Ola itself did not disappear. The company continued in jukeboxes and related products, eventually leaving the old Kedzie complex. In 1992 Glenn Streeter&#x27;s Antique Apparatus Company acquired Rock-Ola&#x27;s jukebox assets and moved production to Torrance, California. The brand continued through subsequent ownership and still sells jukeboxes today. That continuity is why the company snapshot should not give Rock-Ola a false corporate “death date.” The video division ended; the Rock-Ola name did not. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>The June 30, 1984 Cash Box equipment directory still listed Eyes, Nibbler and Rocket Racer. That catalog&#x27;s use of earlier introduction dates demonstrates why a retrospective operator listing can preserve a product after the development team has been closed, and why it is not evidence of continuing production. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<h2 id="open-historical-questions">Open historical questions</h2>
+<p><strong>Demon distribution scale.</strong> How many modules were sold, and what was the exact Rock-Ola–Thomas Automatics commercial relationship?</p>
+<p><strong>Luis Sanchez.</strong> The May 1982 signing-photo caption identifies Sanchez as affiliated with Rock-Ola; the copyright record identifies Sanchez doing business as Digitrex. His exact contractual or employment relationship has not been established.</p>
+<p><strong>Olympia / Nibbler licensing.</strong> The secondary licensing trail needs stronger direct documentation. It does not affect <em>Nibbler</em>&#x27;s status as a Rock-Ola product.</p>
+<p><strong>Eyes.</strong> Smith&#x27;s reported fifth-place RePlay chart ranking awaits the original chart.</p>
+<h2 id="the-three-year-video-experiment">The three-year video experiment</h2>
+<p>Rock-Ola entered video with the instincts of an established coin-machine manufacturer: license something proven, manufacture it well, sell it through existing channels, and reuse expensive assets whenever possible. Those instincts worked better in some parts of the business than others. The licensing strategy produced a catalog that ranged from excellent to eccentric. The hardware-reuse strategy constrained the internal team but also produced <em>Nibbler</em>, a game with a remarkably durable afterlife. The vector license that began as a way to manufacture Cinematronics products eventually gave the team room to attempt <em>Demon</em> and QB-3. Even the failures reveal how golden-age arcade games were actually made—not just by visionary designers with blank checks, but by people working inside old factories, under schedules, budgets, inventory constraints, and management decisions.</p>
+<p>Rock-Ola&#x27;s video business was brief, improvised, and ultimately unsuccessful as a long-term corporate expansion. It was also creative, international, technically resourceful, and far more interesting than its small footprint suggests. For three years, one of America&#x27;s great jukebox companies tried to become something else. The attempt left behind twelve operator-facing products, three documented internal projects, a handful of unresolved mysteries, and several games that still reward anyone willing to look beyond the familiar names of the golden age.</p>
+<h2 id="arcade-video-catalog-and-commercial-roles">Arcade video catalog and commercial roles</h2>
+<div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Product</th><th scope="col">Year / period</th><th scope="col">Rock-Ola product status</th><th scope="col">Origin / development role</th><th scope="col">Evidence note</th></tr></thead><tbody><tr><td>Star Castle</td><td>1980</td><td>Commercial/operator-facing</td><td>Cinematronics</td><td>Contemporary Cash Box license/manufacture/marketing report</td></tr><tr><td>Armor Attack</td><td>1981</td><td>Commercial/operator-facing</td><td>Cinematronics</td><td>Contemporary Cash Box export-marketing report</td></tr><tr><td>Warp Warp</td><td>1981-82</td><td>Commercial/operator-facing, G-201</td><td>Namco</td><td>Rock-Ola service manual and cabinet/product evidence</td></tr><tr><td>Fantasy</td><td>1981-82</td><td>Commercial/operator-facing, G-202</td><td>SNK</td><td>Rock-Ola licensed sales literature</td></tr><tr><td>Jump Bug</td><td>1981-82</td><td>Commercial/operator-facing, G-203</td><td>Alpha Denshi; Hoei license</td><td>Rock-Ola licensed sales literature/cabinet evidence</td></tr><tr><td>Pioneer Balloon</td><td>1982</td><td>Commercial/operator-facing, G-204/GC-204</td><td>SNK</td><td>Rock-Ola flyer</td></tr><tr><td>Mermaid</td><td>1982</td><td>Commercial/operator-facing, G-207; very limited</td><td>Sanritsu</td><td>Cabinet/parts and product evidence</td></tr><tr><td>Eyes</td><td>1982</td><td>Commercial/operator-facing, G-206/GC-206</td><td>Luis Sanchez / Digitrex-Techstar chain</td><td>Cash Box agreement, Rock-Ola flyer/manual, ROM/title variants</td></tr><tr><td>Demon</td><td>1982</td><td>Commercial/operator-facing, G-301; distribution scale unresolved</td><td>Rock-Ola in-house; Joe Ulowetz</td><td>Rock-Ola manual; TAI sales ad; Play Meter AOE report</td></tr><tr><td>Survival</td><td>1982</td><td>Commercial/operator-facing, G-205</td><td>Rock-Ola in-house</td><td>Manual, surviving dedicated hardware/cabinet evidence</td></tr><tr><td>Nibbler</td><td>1982</td><td>Commercial/operator-facing, G-208/GC-208</td><td>Rock-Ola in-house; Joe Ulowetz with Jaugilas/Ropp support</td><td>Flyer, manual, oral history</td></tr><tr><td>Levers</td><td>1983</td><td>Commercial/operator-facing edge case; likely tiny/abnormal release</td><td>Rock-Ola in-house; Joe Bak/Joe Ulowetz</td><td>Trade listing, production parts/conversion evidence, oral history</td></tr><tr><td>QB-3</td><td>1982</td><td>Unreleased/internal project</td><td>Robin Mueller; John Jaugilas contributions</td><td>Trade-show/prototype/test evidence; MAME/surviving hardware</td></tr><tr><td>Rocket Racer</td><td>1983</td><td>Unreleased/internal project</td><td>John Jaugilas; Mike Perkins sound</td><td>Flyer/show evidence; no normal production/field-test trail</td></tr><tr><td>Suzam</td><td>1983 era</td><td>Unreleased/internal project</td><td>Lonnie Ropp</td><td>Oral history; unfinished</td></tr><tr><td>Clone</td><td>unknown</td><td>Outside count; unverified archival lead</td><td>Unknown</td><td>Insufficient evidence; preserve lead only</td></tr></tbody></table></div>
+<h2 id="sources">Sources and archival references</h2>
+<p id="source-1"><strong>1. Rock-Ola official company history</strong> <a href="https://www.rock-ola.com/pages/history" target="_blank" rel="noopener">View source</a></p>
+<p id="source-2"><strong>2. Rock-Ola current company/about/contact material</strong> <a href="https://www.rock-ola.com/pages/contact-us" target="_blank" rel="noopener">View source</a></p>
+<p id="source-3"><strong>3. Keith Smith, The Story of Rock-Ola Video Games, Part 1: Background (2012)</strong> <a href="https://allincolorforaquarter.blogspot.com/2012/10/the-story-of-rock-ola-video-games-part.html" target="_blank" rel="noopener">View source</a></p>
+<p id="source-4"><strong>4. Rock-Ola 800 N. Kedzie factory history</strong> <a href="https://jukeboxhistory.info/rockola/factory.htm" target="_blank" rel="noopener">View source</a></p>
+<p id="source-5"><strong>5. Cash Box, December 13, 1980, Star Castle agreement</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1980/CB-1980-12-13.pdf#page=36" target="_blank" rel="noopener">View source</a></p>
+<p id="source-6"><strong>6. Cash Box, July 11, 1981, Armor Attack export launch</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1981/CB-1981-07-11.pdf#page=33" target="_blank" rel="noopener">View source</a></p>
+<p id="source-7"><strong>7. Cash Box, May 22, 1982, Rock-Ola/Techstar Eyes agreement</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1982/CB-1982-05-22.pdf#page=38" target="_blank" rel="noopener">View source</a></p>
+<p id="source-8"><strong>8. Cash Box, July 17, 1982, Eyes test earnings</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1982/CB-1982-07-17.pdf#page=35" target="_blank" rel="noopener">View source</a></p>
+<p id="source-9"><strong>9. Rock-Ola Demon G-301 factory service manual</strong> <a href="https://www.manualslib.com/manual/1143401/Rock-Ola-Demon-G-301.html" target="_blank" rel="noopener">View source</a></p>
+<p id="source-10"><strong>10. Keith Smith, The Story of Rock-Ola Video Games, Part 2 (2012); interviews with original staff</strong> <a href="https://allincolorforaquarter.blogspot.com/2012/10/the-story-of-rock-ola-video-games-part-2.html" target="_blank" rel="noopener">View source</a></p>
+<p id="source-11"><strong>11. Keith Smith, The Story of Rock-Ola Video Games, Part 3 (2012); interviews and Nibbler history</strong> <a href="https://allincolorforaquarter.blogspot.com/2012/10/the-story-of-rock-ola-video-games-part-3.html" target="_blank" rel="noopener">View source</a></p>
+<p id="source-12"><strong>12. Museum of the Game / surviving Star Castle product record</strong> <a href="https://www.arcade-museum.com/Videogame/star-castle" target="_blank" rel="noopener">View source</a></p>
+<p id="source-13"><strong>13. Arcade Anonymous, Rock-Ola Cabinet Documentation</strong> <a href="https://arcadesanonymous.neocities.org/rockola" target="_blank" rel="noopener">View source</a></p>
+<p id="source-14"><strong>14. Rock-Ola Warp Warp G-201 service/parts documentation</strong> <a href="https://manualzz.com/doc/6201764/rock-ola-g-201-warp-warp-service-manual" target="_blank" rel="noopener">View source</a></p>
+<p id="source-15"><strong>15. Rock-Ola Fantasy sales flyer (1981), International Arcade Museum / Arcade Flyer Archive</strong> <a href="https://flyers.arcade-museum.com/videogames/show/1379" target="_blank" rel="noopener">View source</a></p>
+<p id="source-16"><strong>16. Fantasy release/origin reference</strong> <a href="https://www.arcade-museum.com/Videogame/fantasy" target="_blank" rel="noopener">View source</a></p>
+<p id="source-17"><strong>17. Rock-Ola Jump Bug sales flyer (1981), The Arcade Flyer Archive</strong> <a href="https://flyers.arcade-museum.com/videogames/show/515" target="_blank" rel="noopener">View source</a></p>
+<p id="source-18"><strong>18. Rock-Ola Pioneer Balloon sales flyer (1982), The Arcade Flyer Archive</strong> <a href="https://flyers.arcade-museum.com/videogames/show/1390" target="_blank" rel="noopener">View source</a></p>
+<p id="source-19"><strong>19. Survival service manual / surviving product record</strong> <a href="https://www.arcade-museum.com/Videogame/survival" target="_blank" rel="noopener">View source</a></p>
+<p id="source-20"><strong>20. Rock-Ola Eyes model G-206 factory service manual</strong> <a href="https://www.arcade-museum.com/manuals-videogames/E/eyes.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-21"><strong>21. Rock-Ola Eyes original sales flyer, 1982</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3807" target="_blank" rel="noopener">View source</a></p>
+<p id="source-22"><strong>22. Eyes U.S. and Italian title screens, flyers and technical images, preserved in the Eyes history</strong> <a href="https://arcadesideb.com/eyes.html" target="_blank" rel="noopener">View source</a></p>
+<p id="source-23"><strong>23. Techstar Inc. company history; Florida corporate records, copyright deposit and trade material</strong> <a href="https://arcadesideb.com/techstar.html" target="_blank" rel="noopener">View source</a></p>
+<p id="source-24"><strong>24. Thomas Automatics “SuperStars” Demon advertisement, 1982</strong> <a href="https://flyers.arcade-museum.com/videogames/show/4598" target="_blank" rel="noopener">View source</a></p>
+<p id="source-25"><strong>25. Play Meter, May 1, 1982, AOE coverage</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-05-01/PlayMeter-1982-05-01-028.pdf#page=1" target="_blank" rel="noopener">View source</a></p>
+<p id="source-26"><strong>26. Rock-Ola Nibbler sales flyer, 1982</strong> <a href="https://flyers.arcade-museum.com/videogames/show/686" target="_blank" rel="noopener">View source</a></p>
+<p id="source-27"><strong>27. Nibbler service/product documentation</strong> <a href="https://www.arcade-museum.com/Videogame/nibbler" target="_blank" rel="noopener">View source</a></p>
+<p id="source-28"><strong>28. Cash Box, May 28, 1983, equipment listing including conversion kits</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/Cash-Box-1983-05-28.pdf#page=36" target="_blank" rel="noopener">View source</a></p>
+<p id="source-29"><strong>29. Cash Box, April 16 and June 25, 1983, trade-show and product reports</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/Cash-Box-1983-04-16.pdf#page=56" target="_blank" rel="noopener">View source</a></p>
+<p id="source-30"><strong>30. Play Meter, December 1, 1980, Rock-Ola entry strategy</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1980-December-01/1" target="_blank" rel="noopener">View source</a></p>
+<p id="source-31"><strong>31. Cash Box, March 28, 1981, Rock-Ola injunction report, printed p. 46</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1981/CB-1981-03-28.pdf#page=62" target="_blank" rel="noopener">View source</a></p>
+<p id="source-32"><strong>32. Eyes (1982): copyright, authorship, commercial versions and former engineer testimony</strong> <a href="https://arcadesideb.com/eyes.html" target="_blank" rel="noopener">View source</a></p>
+<p id="source-33"><strong>33. Game Machine No. 179, December 15, 1981, p. 30: Hoei Grants Jump Bug</strong> <a href="https://onitama.tv/gamemachine/pdf/19811215p.pdf#page=16" target="_blank" rel="noopener">View source</a></p>
+<p id="source-34"><strong>34. Rock-Ola Jump Bug Service Manual and Parts Catalog, introduction p. 1-1</strong> <a href="https://www.arcade-museum.com/manuals-videogames/J/Jump-Bug-Manual.pdf#page=3" target="_blank" rel="noopener">View source</a></p>
+<p id="source-35"><strong>35. Rock-Ola Fantasy Service Manual and Parts Catalog, introduction p. 1-1, Arcade Anonymous scan</strong> <a href="https://arcadesanonymous.neocities.org/rockola/Fantasy_Z-EN.pdf#page=2" target="_blank" rel="noopener">View source</a></p>
+<p id="source-36"><strong>36. Joystik, September 1982, pp. 30–31, AOE trade-show report</strong> <a href="https://arcarc.xmission.com/Magazines%20and%20Books/Joystik%20Magazines%20%2810%20Issues%29/Joystik_Vol1-1_82-Sep.pdf#page=32" target="_blank" rel="noopener">View source</a></p>
+<p id="source-37"><strong>37. Rock-Ola Warp Warp Service Manual and Parts Catalog, p. 1-1, Arcade Anonymous scan</strong> <a href="https://arcadesanonymous.neocities.org/rockola/WarpWarp_Z-EN.pdf#page=4" target="_blank" rel="noopener">View source</a></p>
+<p id="source-38"><strong>38. Rock-Ola Survival Service Manual, introduction and option switches</strong> <a href="https://www.arcade-museum.com/manuals-videogames/S/Survival.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-39"><strong>39. Cash Box, October 30, 1982, p. 36: annual distributors meeting</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1982/CB-1982-10-30.pdf#page=36" target="_blank" rel="noopener">View source</a></p>
+<p id="source-40"><strong>40. Cash Box, November 13, 1982, trade column: Eyes popularity and reliability</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1982/CB-1982-11-13.pdf#page=37" target="_blank" rel="noopener">View source</a></p>
+<p id="source-41"><strong>41. Rock-Ola Demon model G-301 service and parts manual, p. 1-1, Arcade Anonymous scan</strong> <a href="https://arcadesanonymous.neocities.org/rockola/Demon_Z-EN.pdf#page=2" target="_blank" rel="noopener">View source</a></p>
+<p id="source-42"><strong>42. Cash Box, April 16, 1983, p. 56 PDF: Levers conversion kit and Rocket Racer premiere</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/Cash-Box-1983-04-16.pdf#page=56" target="_blank" rel="noopener">View source</a></p>
+<p id="source-43"><strong>43. Rock-Ola Nibbler model G-208 service manual, p. 1-1 and option switches</strong> <a href="https://www.arcade-museum.com/manuals-videogames/N/Nibbler.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-44"><strong>44. Cash Box, May 28, 1983, printed p. 34: Nibbler popularity and jukebox sales</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/Cash-Box-1983-05-28.pdf#page=34" target="_blank" rel="noopener">View source</a></p>
+<p id="source-45"><strong>45. Cash Box, June 30, 1984, p. 30: manufacturers equipment directory</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1984/CB-1984-06-30.pdf#page=30" target="_blank" rel="noopener">View source</a></p>
+<p id="source-46"><strong>46. Rock-Ola QB-3 sales flyer, 1982, International Arcade Museum / The Arcade Flyer Archive</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3094" target="_blank" rel="noopener">View source</a></p>
+<p id="source-47"><strong>47. Rock-Ola Rocket Racer flyer, 1983, International Arcade Museum / The Arcade Flyer Archive</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/2/rocket-racer-02524-01.jpg" target="_blank" rel="noopener">View source</a></p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Rock-Ola · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"/></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
