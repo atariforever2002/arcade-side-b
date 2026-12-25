@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Kitronix / Kitset Electronics | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="From Auckland electronics kits to homegrown New Zealand arcade games, Malzak and the search for vanished machines.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/kitronix.html">
+<meta property="og:title" content="Kitronix / Kitset Electronics | Arcade Side B">
+<meta property="og:description" content="From Auckland electronics kits to homegrown New Zealand arcade games, Malzak and the search for vanished machines.">
+<meta property="og:url" content="https://arcadesideb.com/kitronix.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Kitronix / Kitset Electronics",
+  "description": "From Auckland electronics kits to homegrown New Zealand arcade games, Malzak and the search for vanished machines.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://arcadesideb.com/kitronix.html"
+  },
+  "isPartOf": {
+    "@id": "https://arcadesideb.com/#website"
+  },
+  "image": [
+    "https://arcadesideb.com/assets/kitronix/malzak-front.jpg"
+  ],
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25"
+}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Kitronix</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Kitronix / Kitset Electronics</h1>
+<p class="deck">From Auckland electronics kits to homegrown New Zealand arcade games, Malzak and the search for vanished machines.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#introduction">Introduction</a><a href="#before-the-arcades-kitronix-in-auckland-electronics">Before The Arcades: Kitronix In Auckland Electronics</a><a href="#from-kitronix-to-kitset-electronics-limited">From Kitronix To Kitset Electronics Limited</a><a href="#ralph-stevenson-and-the-two-company-business-orbit">Ralph Stevenson And The Two-Company Business Orbit</a><a href="#why-new-zealand-built-arcade-machines-at-all">Why New Zealand Built Arcade Machines At All</a><a href="#kitronix-as-a-game-writing-manufacturer">Kitronix As A Game-Writing Manufacturer</a><a href="#malzak-the-flagship-case-study">Malzak — The Flagship Case Study</a><a href="#the-name-and-the-date">The name and the date</a><a href="#a-local-machine-not-just-a-local-label">A local machine, not just a local label</a><a href="#a-game-that-looks-familiar">A game that looks familiar</a><a href="#what-survives-technically">What survives technically</a><a href="#about-500-sets-useful-but-not-yet-primary">“About 500 sets” — useful but not yet primary</a><a href="#the-trademark-record">The trademark record</a><a href="#technical-snapshot-what-the-surviving-malzak-hardware-tells-us">Technical snapshot: what the surviving Malzak hardware tells us</a><a href="#playing-malzak">Playing Malzak</a><a href="#malzak-ii-a-real-revision-but-not-yet-a-separate-family">Malzak II — A Real Revision, But Not Yet A Separate Family</a><a href="#panix-a-confirmed-game-with-a-missing-preservation-chain">Panix — A Confirmed Game With A Missing Preservation Chain</a><a href="#the-bootleg-question">The “bootleg” question</a><a href="#what-would-close-the-panix-gap">What would close the Panix gap</a><a href="#galactic-invaders-the-title-survives-better-than-the-manufacturer-marking">Galactic Invaders — The Title Survives Better Than The Manufacturer Marking</a><a href="#gp-racer-a-surviving-name-from-the-early-racing-output">GP Racer — A Surviving Name From The Early Racing Output</a><a href="#the-machines-whose-names-are-still-missing">The Machines Whose Names Are Still Missing</a><a href="#reported-exports-to-australia">Reported Exports To Australia</a><a href="#saved-in-stages-how-malzak-survived">Saved In Stages — How Malzak Survived</a><a href="#memory-and-collector-recognition">Memory and collector recognition</a><a href="#hardware-recovery-and-manufacturer-identification">Hardware recovery and manufacturer identification</a><a href="#the-2002-rom-dump">The 2002 ROM dump</a><a href="#mame-2003-and-2005">MAME, 2003 and 2005</a><a href="#public-play-in-2013">Public play in 2013</a><a href="#institutional-collection-by-2014">Institutional collection by 2014</a><a href="#a-preservation-story-with-a-beginning-and-an-endpoint">A preservation story with a beginning and an endpoint</a><a href="#the-sportronic-side-story">The Sportronic Side Story</a><a href="#corporate-afterlife">Corporate Afterlife</a><a href="#what-kitronix-tells-us-about-clones">What Kitronix Tells Us About “Clones”</a><a href="#arcade-catalog">Arcade catalog</a><a href="#what-remains-unresolved">What Remains Unresolved</a><a href="#why-kitronix-belongs-on-arcade-side-b">Why Kitronix Belongs On Arcade Side B</a><a href="#sources">Sources and archival references</a></nav><div class="sidebar-note">Four named families; surviving software, documented cabinet evidence and remaining gaps distinguished.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Kitronix company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Kitset Electronics Limited</div><div class="wordmark">Kitronix<span>Auckland, New Zealand</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">November 1, 1966</span><span class="snapshot-note">Earliest documented use of the Kitronix name; Kitset incorporated July 18, 1973.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">April 30, 1984</span><span class="snapshot-note">Last documented wholesale licence cancellations; not an arcade closure date.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">4 named arcade game families</span><span class="snapshot-note">Malzak, Panix, Galactic Invaders and GP Racer; other unnamed machines are documented.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Local arcade hardware and software</span><span class="snapshot-note">Locally written Malzak and Panix, with the manufacturer’s cabinet work documented.</span></div></div></section><div class="public-note">Four named game families are identified at different levels of evidence; the true output was larger. Malzak II is counted as a revision, not an extra family. The 1966 symbol is authentic pre-arcade branding.</div><h2 id="introduction">Introduction</h2><p>Kitronix occupies an unusual place in arcade history. It began, at least in the surviving record, as an Auckland mail-order electronics-kit and component name in the 1960s. By the 1970s the name was explicitly tied to Ralph Alister Stevenson and to Kitset Electronics Limited. In the import-restricted New Zealand market of the late 1970s and early 1980s, Kitronix became more than an importer or cabinet assembler: published historical research identifies it as a company that wrote its own arcade software and built locally made machines. Its best-known game, <em>Malzak</em>, resembles the international hit <em>Scramble</em> at a glance, yet surviving code and firsthand evidence point to an independently written New Zealand program, local cabinet work, and a small-scale engineering culture that does not fit neatly into the usual “licensed original versus pirate clone” categories. The company’s complete arcade catalog is still not known. Four named game families can currently be defended, but contemporary research says the true output was larger. That gap—between what New Zealand built and what preservation managed to save—is central to the Kitronix story.  <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><h2 id="before-the-arcades-kitronix-in-auckland-electronics">Before The Arcades: Kitronix In Auckland Electronics</h2><p>The name Kitronix was in use in Auckland long before the arcade boom. A period advertisement in the 1 November 1966 issue of <em>Radio, Electronics and Communications</em> is the earliest hard documentary anchor recovered so far. It presents KITRONIX at P.O. Box 6135, Wellesley Street, Auckland, New Zealand, and calls the business “Mail Order Electronic Kitset and Component Specialists.” The advertisement lists standard printed-circuit boards, amplifier kits, and a Kitronix Small Reflex Broadcast Receiver kit. In other words, the name did not begin as an arcade label. It belonged to the culture of hobby electronics, kit construction, printed circuits, components, and small-scale practical engineering. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/kitronix-1966-ad.jpg" alt="Kitronix’s original electronics-kit advertisement, November 1, 1966, printed p. 34 (World Radio History). The large wordmark and boxed emblem are visible at the foot." width="1700" height="964" loading="lazy"></button><figcaption>Kitronix’s original electronics-kit advertisement, November 1, 1966, printed p. 34 (World Radio History). The large wordmark and boxed emblem are visible at the foot. <a class="src-tag" href="#source-1">[1]</a></figcaption></figure><p>That matters because the arcade business that followed looks much less surprising when viewed from those roots. Early video games were physical electronics products as much as software products. A company comfortable with circuit boards, custom wiring, component sourcing, enclosures, and kit assembly already possessed many of the skills required to enter the coin-operated amusement trade. The jump from mail-order electronics to an upright arcade machine was large, but it was not a jump from an unrelated field.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/kitronix-1966-symbol.jpg" alt="Detail of the original 1966 boxed electronic-symbol logo; pre-arcade brand evidence." width="1700" height="791" loading="lazy"></button><figcaption>Detail of the original 1966 boxed electronic-symbol logo; pre-arcade brand evidence. <a class="src-tag" href="#source-1">[1]</a></figcaption></figure><p>The 1966 advertisement also fixes the correct spelling. The historical New Zealand name is <strong>Kitronix</strong>, with an X. This is important because modern searches easily collide with unrelated “Kitronics” businesses in Australia and elsewhere, as well as modern electronics firms with similar names. The Auckland advertisement removes that ambiguity. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>One caution remains. The 1966 advertisement proves that a business called Kitronix existed in Auckland. It does <strong>not</strong>, by itself, prove that Ralph Alister Stevenson personally controlled the business in 1966. Later records tie Stevenson and Kitronix together unmistakably, but no 1966 ownership document has been recovered. The evidence supports describing 1966 as the earliest documented Kitronix business activity, while avoiding an unsupported claim about its earliest ownership.</p><p>The broader historical value of the advertisement is substantial. It establishes a pre-arcade identity grounded in exactly the kinds of hands-on electronics work that would later characterize the surviving <em>Malzak</em> hardware: boards, components, wiring, and practical construction rather than mass production on the scale of an Atari, Sega, Namco, or Taito. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><p>The surviving November advertisement also documents a two-part design identity: the large geometric KITRONIX wordmark and a boxed device-symbol emblem. The receiver kit cost 73 shillings and sixpence, while the standalone board cost eleven shillings and sixpence. The advertised kit supplied components and transistors, but the purchaser still needed an enclosure and listening accessories. The advertisement appeared on printed page 34. Its pre-arcade branding is not evidence that the same logo was used on arcade cabinets. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><h2 id="from-kitronix-to-kitset-electronics-limited">From Kitronix To Kitset Electronics Limited</h2><p>The next strong bridge appears in the early 1970s. Kitset Electronics Limited was incorporated in New Zealand on 18 July 1973 as company number 87988. The surviving public Companies Register records its later registered office and address for service at 761 East Coast Road, Browns Bay, Auckland. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/gazette-1974-grant.jpg" alt="January 24, 1974 Gazette, p. 127: the grant names Kitset Electronics including Kitronix. Relevant entry highlighted for readability." width="1491" height="2200" loading="lazy"></button><figcaption>January 24, 1974 Gazette, p. 127: the grant names Kitset Electronics including Kitronix. Relevant entry highlighted for readability. <a class="src-tag" href="#source-2">[2]</a></figcaption></figure><p>New Zealand Gazette material then makes the relationship between Kitset Electronics and the Kitronix trade name explicit. A wholesalers’ licence notice published on 24 January 1974 lists <strong>“Kitset Electronics Ltd. (including Kitronix)”</strong> with an operative date of 1 January 1974 and business locations in Auckland and East Coast Bays. A second Gazette notice, dated 13 June 1974, is even more useful for identity control. In a schedule of licences surrendered or revoked, it separately lists <strong>“Kitronix (Stevenson, Ralph Alister, trading as)”</strong> and <strong>“Kitset Electronics Ltd. (including ‘Kitronix’)”</strong>, both in East Coast Bays. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/gazette-1974-trading.jpg" alt="June 13, 1974 Gazette, p. 1178: adjacent entries associate Stevenson trading as Kitronix and the incorporated company. Relevant entry highlighted for readability." width="1473" height="2200" loading="lazy"></button><figcaption>June 13, 1974 Gazette, p. 1178: adjacent entries associate Stevenson trading as Kitronix and the incorporated company. Relevant entry highlighted for readability. <a class="src-tag" href="#source-3">[3]</a></figcaption></figure><p>Those two entries are the legal/trading-name bridge at the heart of this research. They show that Kitronix was not merely a name later attached to Kitset by hobby databases. Ralph Alister Stevenson was formally recorded trading as Kitronix, while Kitset Electronics Limited was formally recorded as including Kitronix. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><p>The surviving record also shows that Kitset continued to maintain a wholesale-business footprint through the period in which New Zealand’s arcade industry developed. Gazette records show a Takapuna wholesaler licence operative from 1 January 1978. That licence was cancelled effective 31 March 1979, but the same documentary sequence shows a new Auckland licence beginning 1 April 1979. The one-day transition is important: the 1979 cancellation is not evidence that the company shut down. It is better read as a licence/location change. Later Gazette material records two Kitset Electronics Auckland wholesaler licences cancelled effective 30 April 1984. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/gazette-1978.jpg" alt="March 22, 1978 Gazette, p. 683: Kitset Electronics, Takapuna, licensed from January 1. Relevant entry highlighted for readability." width="1517" height="2200" loading="lazy"></button><figcaption>March 22, 1978 Gazette, p. 683: Kitset Electronics, Takapuna, licensed from January 1. Relevant entry highlighted for readability. <a class="src-tag" href="#source-4">[4]</a></figcaption></figure><p>These licensing dates help bracket commercial activity, but they must not be mistaken for exact arcade-production dates. A wholesale licence tells us that the company was participating in commerce under the relevant tax regime; it does not tell us which game was being built on a given day or whether arcade production continued until the final licence cancellation.</p><p>The company itself legally survived far beyond the arcade era. The present Companies Register records Kitset Electronics Limited as removed on 11 December 2015. That date belongs in a corporate-afterlife sidebar, not in the arcade-production timeline. A company can remain registered for decades after the specific line of business that made it historically interesting has disappeared. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/gazette-1979-auckland.jpg" alt="August 16, 1979 Gazette, p. 2448: Auckland licence operative April 1, 1979. Relevant entry highlighted for readability." width="1498" height="2200" loading="lazy"></button><figcaption>August 16, 1979 Gazette, p. 2448: Auckland licence operative April 1, 1979. Relevant entry highlighted for readability. <a class="src-tag" href="#source-5">[5]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/gazette-1979-takapuna.jpg" alt="August 16, 1979 Gazette, p. 2452: Takapuna licence cancellation effective March 31, 1979. Relevant entry highlighted for readability." width="1501" height="2200" loading="lazy"></button><figcaption>August 16, 1979 Gazette, p. 2452: Takapuna licence cancellation effective March 31, 1979. Relevant entry highlighted for readability. <a class="src-tag" href="#source-5">[5]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/gazette-1985.jpg" alt="May 2, 1985 Gazette, p. 1963: two Auckland wholesale licences ended April 30, 1984; not a proven arcade production date. Relevant entry highlighted for readability." width="1484" height="2200" loading="lazy"></button><figcaption>May 2, 1985 Gazette, p. 1963: two Auckland wholesale licences ended April 30, 1984; not a proven arcade production date. Relevant entry highlighted for readability. <a class="src-tag" href="#source-6">[6]</a></figcaption></figure><h2 id="ralph-stevenson-and-the-two-company-business-orbit">Ralph Stevenson And The Two-Company Business Orbit</h2><p>The Kitronix story becomes clearer once a second company is added: <strong>Electronic Group Limited</strong>. Electronic Group was incorporated on 5 April 1974 as company number 90723. It was a separate legal entity from Kitset Electronics Limited. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><p>The primary New Zealand trademark register provides the reason Electronic Group matters to arcade history. The MALZAK trademark is Trade Mark No. <strong>139787</strong>, filed on <strong>19 November 1981</strong>. The owner is <strong>ELECTRONIC GROUP LTD</strong>. The mark was in Class 9, with a broad specification that explicitly included “coin or counter-freed apparatus.” Its status is now expired, with the register recording 1 March 1990 as the expiry/removal date.</p><p>The filing is a particularly useful piece of period evidence because it establishes <em>Malzak</em> in a formal commercial record in 1981. It does not prove that 19 November was the game’s first day on location, but it is a contemporary anchor for the name and for its connection to coin-operated apparatus. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><p>The Companies Register also clarifies the relationship between the people and companies, though it does not establish a parent-subsidiary hierarchy. In the surviving current record, Ralph Alister Stevenson is the sole listed shareholder of Electronic Group Limited, holding 25,000 shares, or 100 percent. The same surviving record lists him as director. Electronic Group’s registered/service address is 761 East Coast Road, Browns Bay—the same address later recorded for Kitset Electronics. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>Kitset’s surviving public shareholding record shows Stevenson holding 8,000 of 10,000 shares, or 80 percent. D. J. Bone and H. H. Harper each hold 1,000 shares, or 10 percent. Stevenson is also the listed director. The Companies Register warns that for older appointments, especially appointments before the electronic system era, displayed appointment dates can reflect later data entry rather than the original date of office. We therefore use the register to establish the surviving corporate relationship, not to reconstruct every exact 1981 board appointment. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>The safest historical description is consequently straightforward: <strong>Kitset Electronics and Electronic Group were separate Stevenson-controlled companies operating from the same Browns Bay address in the surviving records. Kitset is the company physically associated with arcade manufacture; Electronic Group held the MALZAK trademark.</strong> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><p>That is a stronger and cleaner conclusion than saying Electronic Group was merely “associated” with Kitronix. At the same time, it is more disciplined than calling Electronic Group Kitset’s parent company without an ownership filing proving that corporate relationship. Stevenson’s control links the entities. The precise legal architecture between them in 1981 remains open. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><h2 id="why-new-zealand-built-arcade-machines-at-all">Why New Zealand Built Arcade Machines At All</h2><p>Kitronix makes the most sense when placed inside New Zealand’s trade environment rather than treated as an isolated curiosity. Historical research by Melanie Swalwell emphasizes the role of import restrictions and import licensing in shaping the country’s digital-game industry. New Zealand was not cut off from the American and Japanese arcade worlds; popular designs, systems, components, and ideas clearly circulated. But complete imported goods faced barriers and costs that made local manufacture, local assembly, local branding, and hybrid products economically meaningful. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p><p>That environment produced a game industry that looked different from the familiar histories centered on California, Chicago, Tokyo, Osaka, or Kyoto. Some New Zealand companies imported boards and built local cabinets. Others licensed titles. Bootleg and copied boards also existed. Still others designed their own electronics or wrote their own software while borrowing genres, visual conventions, or gameplay structures from internationally successful games.</p><p>Swalwell’s early research counted as many as roughly eleven New Zealand companies involved, at one point or another, in arcade manufacture, though she cautioned that some firms might ultimately prove to have been distributors rather than manufacturers. Te Ara, the Encyclopedia of New Zealand, likewise describes around eleven New Zealand-based companies making arcade games in the late 1970s and 1980s and names Kitronix as a leading example. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><p>Kitronix is especially valuable because it resists a simple category. According to Swalwell, unlike competitor Chastronics, Kitronix did not operate arcades. It made games. And in the cases where ROM evidence was examined, the code complicated the word “clone.” <em>Malzak</em> resembles <em>Scramble</em>. <em>Panix</em> resembles <em>Space Panic</em>. Yet the reported code analysis found the programs unlike known games and suggested they had been written locally from scratch.</p><p>The result is a local/global hybrid that is easy to misdescribe from a modern preservation database. If “clone” is used to mean “a game that strongly imitates another title’s visual or gameplay design,” it can be descriptively useful. If it is used to mean “a copied program ROM” or “a direct unauthorized binary reproduction,” it becomes technically misleading in the best-documented Kitronix cases.</p><p>That distinction should remain visible on Arcade Side B. New Zealand’s arcade industry was not isolated originality in a vacuum, nor was it merely piracy. It was a local manufacturing culture operating in constant contact with international arcade ideas under economic conditions that made local rebuilding worthwhile. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><h2 id="kitronix-as-a-game-writing-manufacturer">Kitronix As A Game-Writing Manufacturer</h2><p>The strongest general statement we can make about Kitronix is that it <strong>wrote games</strong>, rather than simply importing completed foreign machines. Swalwell’s 2005 DiGRA paper explicitly contrasts Kitronix with firms whose roles were primarily elsewhere in the amusement chain. Her discussion identifies <em>Malzak</em> and <em>Panix</em> as locally written programs despite their clear resemblance to famous international titles. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>Later work by Swalwell and Michael Davidson extends the product list. Their dedicated <em>Malzak</em> case study describes Kitset Electronics / Kitronix as producing multiple games: named titles include <em>Galactic Invaders</em>, <em>Panix</em>, and <em>Malzak</em>, while the company also made several early black-and-white racing-car games, several early black-and-white “ping pong” games, and a light-gun rifle game.</p><p>This is crucial for the company census. A database that lists only the named survivors understates the company’s output. The present Arcade Side B hard count is four named families, because four can be defended without inventing titles. But the historical output was definitely larger. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><p>This is one of the places where an archival website should resist the temptation to turn uncertainty into an unsupported total. The phrase “four confirmed named families” is not the same as “the company made four games.” We know it made more. We do not yet know how many more.</p><p>The missing games are not trivial side notes. They demonstrate how uneven arcade preservation can be. Cabinets disappear. Operators scrap machines. Boards are converted. Marquees and paperwork vanish. Local titles that never received international distribution may leave almost no searchable footprint. Kitronix’s catalog is therefore both a product history and a preservation problem. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><h2 id="malzak-the-flagship-case-study">Malzak — The Flagship Case Study</h2><h3 id="the-name-and-the-date">The name and the date</h3><p><em>Malzak</em> is the Kitronix game that survived well enough to let the company’s history be reconstructed in detail. The exact release date is still not completely settled. Early scholarship by Swalwell uses 1981, and the primary MALZAK trademark filing on 19 November 1981 gives that year a strong contemporary anchor. A later 2021 scholarly chapter uses 1980, and the current MAME driver notes that surviving cabinet artwork suggests a 1980 release.</p><p>The best interpretation is that <strong>1981 is the best-supported contemporary anchor; some later evidence and scholarship place the game in 1980.</strong> The exact launch day remains unknown without a dated advertisement, invoice, operator record, or other period release document. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><h3 id="a-local-machine-not-just-a-local-label">A local machine, not just a local label</h3><p>The strongest evidence for <em>Malzak</em> as a New Zealand-made product is physical. The Swalwell/Davidson case study recounts Michael Davidson finding a cabinet marked “made by Kitset Electronics, New Zealand” and a board clearly marked Kitset Electronics. Davidson then traced Ralph Stevenson, who confirmed that the game had been made from the ground up in New Zealand and that an Apple II had been used in development. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/malzak-front.jpg" alt="Surviving Malzak upright, front view. Photo credit: International Arcade Museum / Museum of the Game (KLOV)." width="300" height="593" loading="lazy"></button><figcaption>Surviving Malzak upright, front view. Photo credit: International Arcade Museum / Museum of the Game (KLOV). <a class="src-tag" href="#source-19">[19]</a></figcaption></figure><p>Later scholarship summarizes <em>Malzak</em> as a wholly New Zealand-made arcade game with local cabinet, artwork, buttons, and joysticks, coded from the ground up. The phrasing matters. This was not merely an imported foreign PCB dropped into a New Zealand wooden box. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/malzak-angle.jpg" alt="Angled view of the surviving Malzak cabinet, including side panel and marquee. Photo credit: International Arcade Museum / Museum of the Game (KLOV)." width="300" height="543" loading="lazy"></button><figcaption>Angled view of the surviving Malzak cabinet, including side panel and marquee. Photo credit: International Arcade Museum / Museum of the Game (KLOV). <a class="src-tag" href="#source-19">[19]</a></figcaption></figure><h3 id="a-game-that-looks-familiar">A game that looks familiar</h3><p>At a glance, <em>Malzak</em> belongs to the design world opened by Konami’s <em>Scramble</em>. It is a side-view shooter with spacecraft movement, scrolling terrain, targets, and a visual language that invites the comparison. Some preservation databases simply call it a <em>Scramble</em> clone. That shorthand captures the resemblance but not the technical history.</p><p>Swalwell’s research says that <em>Malzak</em> and <em>Panix</em> ROMs were dumped and analyzed and that their code was unlike known games. The conclusion was not that the games were free of overseas influence; rather, the evidence suggested that they were written locally rather than made by copying the original program code. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>“locally written game strongly influenced by <em>Scramble</em>” is therefore more precise than “bootleg of <em>Scramble</em>.” The latter phrase implies a technical relationship that the code evidence does not support.</p><h3 id="what-survives-technically">What survives technically</h3><p>Current MAME preserves both <em>Malzak</em> and <em>Malzak II</em> in `src/mame/misc/malzak.cpp`. The driver identifies Kitronix as manufacturer and models a Signetics 2650 CPU, two Signetics 2636 devices for sprites, SAA5050 character-display hardware, custom playfield graphics, and two SN76477 sound generators. It documents an eight-way joystick and a single action button; firing and bomb dropping are handled through the same button. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/malzak-board.jpg" alt="Recovered Malzak PCB photograph in Arcade Italia’s machine archive; note the extensive wiring and components." width="444" height="620" loading="lazy"></button><figcaption>Recovered Malzak PCB photograph in Arcade Italia’s machine archive; note the extensive wiring and components. <a class="src-tag" href="#source-17">[17]</a></figcaption></figure><p>The MAME driver remains explicitly preliminary. Current flags mark the game not working, with imperfect sound, graphics, and colors. The driver’s own TODO list records unresolved collision behavior, palette/superimposition questions, timing, and sound. This is another preservation lesson: being “in MAME” does not mean every behavior of the original hardware has been reconstructed perfectly.</p><p>The driver also contains one of the most vivid surviving descriptions of a <em>Malzak</em> board. Notes attributed to the MAME contributor known as “The Guru” describe the examined board as hand-etched and heavily modified with wires and resistors, with a prototype-like appearance. The board carried five dumped EPROMs, a Signetics 2650, two 2636 chips, SRAM, SAA5020/SAA5050 devices, dual SN76477 chips, and other logic. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><p>That description must be used carefully. It tells us what <strong>one recovered board</strong> looked like. It does not establish that every production <em>Malzak</em> board was hand-etched or that every machine was a prototype. But it fits the overall picture of small-scale local manufacture and engineering iteration. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><h3 id="about-500-sets-useful-but-not-yet-primary">“About 500 sets” — useful but not yet primary</h3><p>The current MAME driver comment says <em>Malzak</em> “sold about 500 sets, fairly decent for the time.” This figure is interesting but should remain attributed to MAME documentation unless a period sales ledger, invoice trail, or firsthand manufacturer record is recovered. The estimate remains a preservation-source claim rather than an audited production total. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><h3 id="the-trademark-record">The trademark record</h3><p>MALZAK Trade Mark No. 139787 is one of the most valuable primary documents in the entire Kitronix project. The mark was filed 19 November 1981 by Electronic Group Ltd. in Class 9. Its specification includes “coin or counter-freed apparatus,” placing the mark squarely inside the commercial category that includes coin-operated amusement equipment. The mark expired on 1 March 1990.</p><p>This record does several jobs at once. It proves the spelling and commercial use of the name in a primary register. It confirms Electronic Group’s ownership of the mark. It anchors the name in 1981. And, combined with the Companies Register, it connects the game’s intellectual-property side to a separate company controlled by Ralph Stevenson.</p><h3 id="technical-snapshot-what-the-surviving-malzak-hardware-tells-us">Technical snapshot: what the surviving Malzak hardware tells us</h3><p>The preserved <em>Malzak</em> hardware is valuable because it lets the history move beyond company names and visual resemblance. MAME’s current driver models a <strong>Signetics 2650</strong> processor and two <strong>Signetics 2636</strong> devices, with the latter handling sprite-oriented duties and collision behavior. Character/video functions involve Philips <strong>SAA5020/SAA5050</strong> parts, while the documented sound hardware includes two <strong>SN76477</strong> complex sound generators. The recovered board described in MAME’s preservation notes also carried 5101 and 2114 SRAM, a 6 MHz crystal, Intel/Signetics-style peripheral logic, and a large amount of conventional logic and passive components. There were no PALs or PROMs noted on that examined board.</p><p>That parts list is useful for more than technical trivia. It places <em>Malzak</em> inside a late-1970s/early-1980s design vocabulary built from comparatively accessible general-purpose and video-oriented components rather than a single proprietary arcade platform. The hardware is therefore consistent with the broader picture of a small electronics company engineering a game from available parts. Nothing about the board requires an enormous vertically integrated manufacturer. It looks like something a capable local electronics shop could design, modify, test, and manufacture in limited quantities.</p><p>The driver’s memory map also shows that <em>Malzak</em> is not simply a static collection of copied screens. Program ROM, working RAM, two 2636 video areas, playfield graphics, high-score/coin-count storage, and SAA5050 video RAM occupy distinct regions. MAME separately loads terrain data, screen data, and graphics data. The emulation still has unresolved collision and presentation questions, but the structure is recognizably that of a purpose-built game system. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p><p>Control design was simple: an eight-way joystick and one action button. According to the driver comments, the same button handles firing and bomb dropping. That economy fits the game’s <em>Scramble</em>-like play language while also showing that the actual control implementation was Kitronix’s own machine-level problem to solve.</p><p><em>Malzak II</em> strengthens the case for active local iteration. It does not merely substitute a different title string. MAME maps nonvolatile storage for the later set, supplies default NVRAM so it boots in the Version II state, and models a multi-position POT/test control. The program contains logic that checks a selected version and uses a banking bit only in <em>Malzak II</em>. Even without period sales literature, those changes show an engineering revision substantial enough to leave a different software-and-configuration footprint.</p><p>There is also a cautionary lesson in the hardware evidence. MAME labels the games not working and flags sound, graphics, and colors as imperfect. Its source contains explicit TODO items for sprite/playfield collision behavior, tile orientation, timing, layer superimposition, and sound. The emulator is therefore a preservation document as much as a finished reproduction. It tells us what has been learned, what has been dumped, and what remains technically uncertain. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p><p>That distinction is important for Arcade Side B. It would be easy to present an emulator screenshot as though it were a perfect facsimile of the original cabinet experience. The better approach is to say that MAME preserves the known program and much of the hardware model, while the project itself documents remaining inaccuracies. The original machine—not the emulator—is the historical object. The emulator is one of the tools that has kept that object intelligible. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p><h3 id="playing-malzak">Playing Malzak</h3><p>A single coin starts one player and two coins allow two players, according to the preserved instruction display. The joystick moves the ship through scrolling terrain and the action button handles the weapons. On-screen fuel and a row of five sector markers followed by MALZAK show the progress of a run. The objective is to survive the sectors and destroy Malzak; watch the fuel bar and prioritize fuel targets where possible. Enemy objects on the merit table are worth 80, 100 and 150 points; the final target is displayed at 800 points in the separate Malzak II instruction image. Because MAME still reports imperfect collision behavior, color and sound, the screenshots are evidence of the preserved program, not a substitute for testing original hardware. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/malzak-title.jpg" alt="Malzak instruction screen and merit table (emulation capture, Arcade Italia/MAME)." width="240" height="240" loading="lazy"></button><figcaption>Malzak instruction screen and merit table (emulation capture, Arcade Italia/MAME). <a class="src-tag" href="#source-17">[17]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/malzak-gameplay.jpg" alt="Malzak gameplay in the preserved emulation: ship, landscape, sectors and fuel gauge (Arcade Italia/MAME)." width="480" height="480" loading="lazy"></button><figcaption>Malzak gameplay in the preserved emulation: ship, landscape, sectors and fuel gauge (Arcade Italia/MAME). <a class="src-tag" href="#source-17">[17]</a></figcaption></figure><h2 id="malzak-ii-a-real-revision-but-not-yet-a-separate-family">Malzak II — A Real Revision, But Not Yet A Separate Family</h2><p><em>Malzak II</em> is not a casual database typo. MAME preserves it as a distinct ROM set and a clone/revision of <em>Malzak</em>. The software and machine configuration differ in meaningful ways. The <em>Malzak II</em> map adds NVRAM, the driver models an extra POT/test setting, and the program uses version-selection logic not used by the first set. MAME supplies default NVRAM so the game boots in “version II.” The title screen itself visibly reads MALZAK II. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/malzak-ii-instructions.jpg" alt="Malzak II instructions, including the sector objective and merit table; capture credit International Arcade Museum / Museum of the Game (KLOV)." width="470" height="470" loading="lazy"></button><figcaption>Malzak II instructions, including the sector objective and merit table; capture credit International Arcade Museum / Museum of the Game (KLOV). <a class="src-tag" href="#source-19">[19]</a></figcaption></figure><p>That is enough to treat <em>Malzak II</em> as a real revision. It is <strong>not</strong> enough, under the project’s counting rules, to count it as a fifth unique game family.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/malzak-ii-gameplay.jpg" alt="Malzak II gameplay in the preserved MAME implementation (Arcade Italia/MAME)." width="480" height="480" loading="lazy"></button><figcaption>Malzak II gameplay in the preserved MAME implementation (Arcade Italia/MAME). <a class="src-tag" href="#source-18">[18]</a></figcaption></figure><p>Why the restraint? Because preservation nomenclature and commercial product history are not automatically the same thing. No period Kitronix advertisement, price list, cabinet sales sheet, invoice, operator listing, or other contemporary evidence has yet shown that <em>Malzak II</em> was sold as a separately marketed sequel rather than as a revised program or machine version. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><p>Until such evidence appears, Arcade Side B counts one <em>Malzak</em> family and discusses <em>Malzak II</em> inside it. This keeps the census reproducible and prevents software-set differences from inflating company output. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p><h2 id="panix-a-confirmed-game-with-a-missing-preservation-chain">Panix — A Confirmed Game With A Missing Preservation Chain</h2><p>If <em>Malzak</em> is the Kitronix title that preservation gradually illuminated, <em>Panix</em> is the opposite: a historically documented game whose surviving technical trail becomes thinner the harder one looks. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>Te Ara names <em>Panix</em> as a Kitronix game. Swalwell’s 2005 research also identifies it directly and describes it as resembling Universal’s <em>Space Panic</em>. Most importantly, the paper says that the ROMs of <em>Malzak</em> and <em>Panix</em> were dumped “to MAME” and analyzed, and that the code was unlike known games. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> That statement is the strongest technical evidence currently available for <em>Panix</em>.</p><p>It is also the source of a modern puzzle. Current MAME code search does not expose a Kitronix <em>Panix</em> arcade driver or a public machine entry comparable to <em>Malzak</em>. Extensive searching through MAME-oriented references, NZTronix references, preservation scholarship, collector material, and current databases has not produced a public <em>Panix</em> ROM filename set, hashes, a named dumper, a board owner, or a merged MAME release. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><p>This does <strong>not</strong> weaken the game’s attribution to Kitronix. It means that “a ROM was dumped and analyzed” is not the same thing as “the game became a permanent, public, supported emulator entry.” A dump can remain private. A driver can remain incomplete. A submission can fail to merge. Files can be lost. Research material can exist without later being redistributed.</p><p>The available evidence establishes that <strong>by 2005, researchers reported that a Panix ROM dump had been analyzed in the MAME/preservation context; a current public MAME arcade driver or traceable public ROM chain has not been reconstructed.</strong></p><p>That makes <em>Panix</em> one of the most revealing items on the page. It shows why preservation status is not binary. A game can be remembered, named, technically examined, and still become difficult to access two decades later. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><h3 id="the-bootleg-question">The “bootleg” question</h3><p>A 2023 public Arcade-History status log records a proposal to classify <em>Panix</em> as a bootleg of <em>Space Panic</em>. That proposal was refused. A database moderation decision is not proof that <em>Panix</em> was original, but it reinforces the need for cautious language. The stronger published evidence—the code-analysis statement—supports locally written software despite obvious design borrowing.</p><p>The available evidence does not justify calling <em>Panix</em> a “Space Panic bootleg” as a settled technical fact. “A locally written Kitronix game strongly resembling <em>Space Panic</em>” is better supported. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><h3 id="what-would-close-the-panix-gap">What would close the Panix gap</h3><p>The ideal discovery would be any one of the following: a cabinet photograph with provenance, a Kitset-marked PCB, ROM hashes and filenames tied to a board, preservation correspondence naming the dumper and owner, a historical MAME submission, an archived NZTronix page, or a collector holding with a traceable history. Those artifacts remain valuable leads for future preservation. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p><h2 id="galactic-invaders-the-title-survives-better-than-the-manufacturer-marking">Galactic Invaders — The Title Survives Better Than The Manufacturer Marking</h2><p><em>Galactic Invaders</em> is the third confirmed named Kitronix family. Its status became defensible when the dedicated Swalwell/Davidson research explicitly listed it among the company’s games, independently of specialist databases. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/galactic-invaders.jpg" alt="Surviving title-bearing Galactic Invaders cabinet; museum lists manufacturer as unknown. Kitronix attribution is separately documented. Photo credit: International Arcade Museum / Museum of the Game (KLOV)." width="513" height="511" loading="lazy"></button><figcaption>Surviving title-bearing Galactic Invaders cabinet; museum lists manufacturer as unknown. Kitronix attribution is separately documented. Photo credit: International Arcade Museum / Museum of the Game (KLOV). <a class="src-tag" href="#source-20">[20]</a></figcaption></figure><p>The surviving artifact situation is unusual. The International Arcade Museum preserves photographs of an upright cabinet visibly titled <strong>GALACTIC INVADERS</strong>, proving that a machine by that name physically existed. Yet the museum currently lists the manufacturer as Unknown. Arcade-History attributes the game to Kitronix / Kitset Electronics Limited.</p><p>Those two sources should not be blended into a stronger claim than either makes. The museum image independently verifies the title and cabinet. The Kitronix attribution comes from the scholarly production list and the specialist database tradition. What remains missing is a photograph of a Kitronix/Kitset maker plate, a marked PCB, a manual, a flyer, or another provenance-bearing artifact directly tying the surviving cabinet to Kitset. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p><p>Arcade-History describes <em>Galactic Invaders</em> as a <em>Space Invaders</em> clone or bootleg, and its public status log shows an accepted 2023 “bootleg of Taito’s Space Invaders” classification. The International Arcade Museum uses more cautious wording, saying it is possibly a bootleg of <em>Space Invaders</em>.</p><p>The project keeps that classification unresolved at the technical level. No ROM or PCB analysis comparable to the <em>Malzak</em> work has been recovered. We can say that the game is presented by preservation databases as a <em>Space Invaders</em>-type clone and that the cabinet plainly participates in the late-1970s/early-1980s invader-game lineage. We should not assert copied program code unless code evidence appears. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p><h2 id="gp-racer-a-surviving-name-from-the-early-racing-output">GP Racer — A Surviving Name From The Early Racing Output</h2><p><em>GP Racer</em> is the fourth confirmed named family and the one most closely connected to Kitronix’s earlier black-and-white game output. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>The broader historical source says Kitronix made several early black-and-white racing-car games. Arcade-History’s Kitronix entry identifies <strong>GP Racer</strong> and cites a surviving machine photograph. The cabinet photograph carries <strong>GP RACER</strong> on the marquee and shows driving controls, including steering and pedal hardware. That physical title-bearing artifact is what moved the game from a plausible database attribution into the project’s hard census.</p><p>The exact release year remains unknown. Arcade-History displays “197?” as a placeholder. Arcade Side B does not convert a placeholder into a date. The game belongs to the company’s early period, but a period advertisement, invoice, operator record, or dated photograph is still needed before a specific year can be stated confidently. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>Direct manufacturer marking remains another open issue. The current evidence chain is: a title-bearing surviving machine image, specialist Kitronix attribution, and independent scholarly evidence that Kitronix produced multiple early racing games. That is enough for a confirmed named family in a conservative company census. It is not as strong as the maker-marked cabinet/board evidence available for <em>Malzak</em>.</p><p>The preservation form “Grand Prix Racer” appears in some cataloging, but the cabinet title visible in the surviving evidence is GP RACER. The catalog uses the physical title and treats expanded forms as secondary indexing aids. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><h2 id="the-machines-whose-names-are-still-missing">The Machines Whose Names Are Still Missing</h2><p>A complete Kitronix page cannot stop at four named games because the best historical sources explicitly say there were more. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>Swalwell and Davidson describe <strong>several early black-and-white racing-car games</strong>. <em>GP Racer</em> now supplies one name within that category, but it does not account for the rest. The number, titles, and hardware variations of the remaining racing machines are unknown.</p><p>They also describe <strong>several early black-and-white “ping pong” games</strong>. Modern preservation catalogs sometimes capitalize “Ping Pong” as though it were a title. The strongest scholarly wording, however, treats “ping pong” as a category rather than naming one formal product. No cabinet marquee, flyer, board label, manual, or period operator listing has been recovered that proves a Kitronix game formally titled <em>Ping Pong</em>. It is therefore not added to the hard title count. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>Finally, the case-study research mentions a <strong>light-gun rifle game</strong>. A modern preservation catalog still describes the Kitronix entry generically as an “unknown light gun game.” That is actually useful negative evidence: it suggests the title has not simply been overlooked in a standard database. Broad generic searching has been saturated, and the next breakthrough will probably require a photograph, collector memory, trade advertisement, surviving machine, or museum accession.</p><p>These missing machines are not embarrassing holes to hide. They are evidence about the fragility of regional arcade history. A company can be well enough documented to prove that it made a category of machines while the individual product names have vanished.</p><p>The known catalog can be summarized as follows: <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p><strong>Confirmed named families: 4. Known true output: higher than 4. Exact total: unresolved.</strong></p><p>That is both accurate and more historically interesting than a false precision. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><h2 id="reported-exports-to-australia">Reported Exports To Australia</h2><p>Kitronix was not necessarily confined to New Zealand. Swalwell’s 2005 DiGRA paper states that at least one New Zealand company—Kitronix—exported arcade machines to Australia during the period. Later synthesis uses slightly softer language, saying some Kitronix machines are believed to have been exported to Australia. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>After repeated searches, no commercial route has been recovered for that statement. There is no confirmed distributor name, invoice, operator account, Australian advertisement, shipping record, or Australian-provenance surviving cabinet in the current evidence set.</p><p>That does not justify deleting the export claim. It comes from specialist historical research. It does justify careful attribution: <strong>published research reports that Kitronix exported arcade machines to Australia, but the distributor/customer channel has not yet been reconstructed.</strong> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>One separate Australia connection is fully documented but belongs to preservation history, not original commerce. In 2002 a New Zealand-held <em>Malzak</em> board was sent across the Tasman to an Australian MAME contributor known as “The Guru” for dumping. That later preservation transfer must not be confused with 1980s commercial exports.</p><p>The Australia question remains one of the most attractive open leads. A single operator advertisement, auction provenance, distributor document, or surviving Australian cabinet could transform a one-sentence scholarly claim into a reconstructed commercial chapter. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><h2 id="saved-in-stages-how-malzak-survived">Saved In Stages — How Malzak Survived</h2><p>The survival of <em>Malzak</em> is almost as interesting as the original manufacture. It was not preserved in one heroic act. Different people saved different layers of the game at different times. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><h3 id="memory-and-collector-recognition">Memory and collector recognition</h3><p>Michael Davidson’s recollections, as presented in the Swalwell/Davidson case study, begin with playing <em>Malzak</em> at the Acacia Bay motor camp near Lake Taupo. He later remembered seeing another cabinet at a Palmerston North second-hand-shop auction in the early 1990s. Around 1997 he began searching collector forums for the game and found that recognition of the title was strongly New Zealand-specific. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p><p>That memory work mattered. A rare regional game whose name is not known internationally is difficult to search for and easy to misidentify. Collectors often become the bridge between a machine’s commercial life and its later academic or institutional history.</p><h3 id="hardware-recovery-and-manufacturer-identification">Hardware recovery and manufacturer identification</h3><p>Davidson eventually located a cabinet carrying the Kitset Electronics New Zealand marking and a Kitset-marked board. He then found Ralph Stevenson. That sequence turned a remembered title into a documented local-manufacturing case. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><h3 id="the-2002-rom-dump">The 2002 ROM dump</h3><p>The case-study text provides a specific chain for the surviving ROM dump. Davidson persuaded Hamilton collector <strong>Garrick Laing</strong>, who had a <em>Malzak</em> board, to send it to the Australian MAME contributor known as <strong>The Guru</strong>. The board was dumped in 2002 and the ROMs passed to the MAME project.</p><p>This is a rare luxury in preservation research: a named collector, a board, an international transfer, a named preservation contributor, and a documented purpose. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><h3 id="mame-2003-and-2005">MAME, 2003 and 2005</h3><p><em>Malzak</em> first appeared in MAME 0.77u3, released 13 December 2003. Preservation databases credit Barry Rodewald in the addition history. <em>Malzak II</em> entered as a clone in MAME 0.97u1, released 9 June 2005.</p><p>MAME did not freeze the game in perfect form. The driver remains preliminary and contains open hardware questions. But the software became reproducibly identifiable, its ROM hashes entered the preservation ecosystem, and the title could be studied beyond the surviving physical board. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><h3 id="public-play-in-2013">Public play in 2013</h3><p>At the first Digital Nationz entertainment expo in Auckland in 2013, the Play It Again project reported that visitors could see and play <em>Malzak</em> in a Videogames History Museum assembled by collectors <strong>Michael Davidson and Mark Barlow</strong>. The same event produced a remarkable human link to the original manufacturing process: an electrical engineer who had worked assembling <em>Malzak</em> cabinets in Auckland in the early 1980s appeared and recalled details of construction. The public post unfortunately does not identify him by name. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/kitronix/malzak-2013-display.jpg" alt="Michael Davidson’s Malzak cabinet with a live screen, shown in the archived Play It Again collector interview. Photo credit: Play It Again / Michael Davidson." width="1200" height="1606" loading="lazy"></button><figcaption>Michael Davidson’s Malzak cabinet with a live screen, shown in the archived Play It Again collector interview. Photo credit: Play It Again / Michael Davidson. <a class="src-tag" href="#source-26">[26]</a></figcaption></figure><p>The event demonstrates a transition from private collector preservation to public historical interpretation. <em>Malzak</em> was no longer only an odd machine in somebody’s storage; it was being presented as part of New Zealand’s game heritage. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><h3 id="institutional-collection-by-2014">Institutional collection by 2014</h3><p>In May 2014 the New Zealand Film Archive announced that it had begun collecting historic game and computer material from private collectors. Its post specifically states that the collected material included a <strong>Malzak arcade cabinet</strong>.</p><p>The public record has not yet yielded a present-day Ngā Taonga accession number or object page for that cabinet, so the project does not claim that it is currently on public display or available for inspection. But the 2014 statement is enough to establish institutional acquisition. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><h3 id="a-preservation-story-with-a-beginning-and-an-endpoint">A preservation story with a beginning and an endpoint</h3><p>The preservation timeline is:</p><p><strong>collector memory → physical rediscovery → manufacturer identification → 2002 ROM dump → 2003 MAME support → 2005 <em>Malzak II</em> preservation → 2013 playable public exhibition → 2014 Film Archive collection</strong>. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><p>It also creates a useful contrast with <em>Panix</em>. The two games were both described as ROM-dumped and analyzed by 2005. Yet only <em>Malzak</em> now has a traceable public MAME history and a rich physical-provenance chain. Preservation is not simply a switch that gets flipped from “lost” to “saved.” <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><p>Davidson’s later collector interview describes the cabinet itself as dating from 1982, another important qualification against the earlier 1980/1981 dating. He singles out the locally built machine and custom cabinet artwork rather than simply the program. The photographs show distinctive blue and orange artwork around the monitor and front panels. His recollection is valuable firsthand provenance, but it is not a dated launch document and should not be used to resolve the release year on its own. In the archived collector photo a live screen is visible; this documents a working public display, not the release configuration of every surviving machine. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><h2 id="the-sportronic-side-story">The Sportronic Side Story</h2><p>Kitronix also intersects with New Zealand’s early home-console history. Collector reporting in the New Zealand Vintage Computer Forums states that after Sportronic went into receivership, Kitronix acquired and on-sold remaining inventory, producing examples badged Kitronix / Kitset Electronics. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p><p>This is useful context because it reinforces Kitset’s position in the broader local electronics and games ecosystem, but it must be kept separate from the coin-op catalog. The Sportronic console included light-gun capability, which creates an easy but unsupported temptation to identify it with Kitronix’s otherwise unnamed coin-operated rifle game. The evidence does not justify that merger.</p><p>The Sportronic material is a separate home-console story, not part of the arcade-game count. It shows how small New Zealand electronics companies could move across kitsets, consoles, inventory acquisitions, and arcade hardware without the clean product divisions familiar from larger international corporations. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p><h2 id="corporate-afterlife">Corporate Afterlife</h2><p>Kitset Electronics and Electronic Group outlived the arcade era as legal entities. Kitset Electronics was removed from the Companies Register on 11 December 2015. Electronic Group’s current register record shows removal on 8 July 2016. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>Those dates can be tempting because they are precise. They are also potentially misleading in an arcade-history article. Nothing in the present evidence says Kitset was manufacturing arcade machines anywhere near 2015, and nothing says Electronic Group remained an arcade intellectual-property company through 2016.</p><p>The correct use of these dates is narrower: the legal entities persisted long after the early-1980s coin-op activity that makes them historically notable. Their long corporate afterlife may help explain why company records survive, but it should not stretch the arcade timeline artificially. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><h2 id="what-kitronix-tells-us-about-clones">What Kitronix Tells Us About “Clones”</h2><p>Kitronix is a useful case study in why the word <strong>clone</strong> needs unpacking in arcade history. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><p>At least three different relationships are often collapsed under that word:</p><p>1. a direct copied program or bootleg board; 2. a locally written game that imitates another game’s mechanics, visual structure, or genre conventions; 3. a legal or semi-formal regional adaptation using imported and local elements. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><p>The evidence places <em>Malzak</em> and <em>Panix</em> most securely in the second category. They visually and mechanically echo famous international games, but the published code analysis says their program code was unlike known games. That does not make them culturally independent of <em>Scramble</em> and <em>Space Panic</em>. It means the technical act was more substantial than copying ROMs.</p><p><em>Galactic Invaders</em> remains less settled. Preservation databases classify it as an invader-game bootleg/clone, but the project lacks code-level evidence. GP Racer is too poorly documented technically to make a similar judgment.</p><p>This distinction matters because regional game industries are often erased twice: first when their games disappear, and again when surviving databases reduce the ones that remain to “bootleg of X.” Kitronix is not evidence that every local imitation was an original masterpiece. It is evidence that historical categories need to follow the hardware and code rather than assume the relationship from appearance alone. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><h2 id="arcade-catalog">Arcade catalog</h2><p>Four named families are supported at different strengths; other known machine types remain uncounted. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Title / family</th><th scope="col">Date</th><th scope="col">Classification</th><th scope="col">Evidence and relationship</th></tr></thead><tbody><tr><td>Malzak / Malzak II</td><td>1980–82, date unresolved</td><td>Local development; revision within family</td><td>Manufacturer-marked hardware; trademark filed Nov. 19, 1981; MAME supports two preserved sets. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></td></tr><tr><td>Panix</td><td>Date unresolved</td><td>Local program resembling Space Panic</td><td>Scholarly report of ROM analysis; current public ROM and driver chain unresolved. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></td></tr><tr><td>Galactic Invaders</td><td>Date unresolved</td><td>Attributed to Kitronix</td><td>Title-bearing cabinet; museum manufacturer unknown; attribution also documented in scholarship. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></td></tr><tr><td>GP Racer</td><td>1970s? unconfirmed</td><td>Attributed early driving game</td><td>Surviving machine picture cited by specialist catalog; direct maker marking missing. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></td></tr><tr><td>Unnamed racing games</td><td>Late 1970s / early 1980s, undated</td><td>Additional output, excluded from count</td><td>Several black-and-white racing products reported. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></td></tr><tr><td>Unnamed ping-pong games</td><td>Undated</td><td>Additional output, excluded from count</td><td>Several black-and-white ball-and-paddle products reported. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></td></tr><tr><td>Unidentified rifle game</td><td>Undated</td><td>Additional output, excluded from count</td><td>Light-gun arcade game known from scholarship; not identified with Sportronic console. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></td></tr></tbody></table></div><h2 id="what-remains-unresolved">What Remains Unresolved</h2><p>Several historical questions remain open. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><p><strong>Panix provenance</strong> is the largest imbalance. The game is well enough documented to count, but not well enough preserved publicly to reconstruct the board and ROM chain. A single photograph or old MAME submission could change that quickly.</p><p><strong>Galactic Invaders provenance</strong> needs a direct Kitset/Kitronix marking or technical artifact. The cabinet exists; the manufacturer attribution is well supported by scholarship; the missing step is physical linkage. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><p><strong>GP Racer provenance and date</strong> remain open. The title-bearing cabinet is valuable, but a period advertisement, board label, or dated operator document would strengthen both attribution and chronology.</p><p><strong>The unnamed games</strong> remain the biggest census problem. The project knows categories and plurality, not the individual titles or exact total.</p><p><strong>Australian exports</strong> remain a credible but unreconstructed commercial lane. A distributor or operator name would be a major breakthrough. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><p><strong>The Film Archive / Ngā Taonga cabinet</strong> needs a current accession/custody record if one is publicly available.</p><p><strong>Early corporate ownership</strong> could be sharpened by dated 1980–83 company filings. Today’s register proves a strong Stevenson-controlled common-business orbit, but not every historical shareholding date.</p><p>Collectors, former employees, operators, and families may be able to contribute photographs, paperwork, memories, or corrections. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p><h2 id="why-kitronix-belongs-on-arcade-side-b">Why Kitronix Belongs On Arcade Side B</h2><p>Kitronix is almost a perfect Arcade Side B subject because its importance is easy to miss if arcade history is told only through internationally famous manufacturers. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><p>It was small. Its catalog is incomplete. Its best-known game is obscure outside New Zealand. Some of its products disappeared so thoroughly that even their titles are now unknown. The company’s surviving games resemble overseas hits closely enough that a casual database description can flatten the story into “clone maker.”</p><p>But the deeper evidence reveals something richer. The Kitronix name reaches back to Auckland’s 1960s electronics-kit culture. Kitset Electronics became the legal manufacturing company behind the trade name. Ralph Stevenson controlled the business orbit that included both Kitset and Electronic Group. New Zealand’s import environment created incentives for local manufacture. Kitronix wrote software. <em>Malzak</em> was built locally and coded locally. Its ROMs survived only because collectors identified and moved a board across national borders for preservation. Its cabinet eventually entered a national archive collection. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><p>And <em>Panix</em> reminds us how close that same process can come to failing. A historian can tell us that the ROM was dumped and analyzed, yet two decades later the public technical chain can still be missing.</p><p>The story is therefore not just “New Zealand had an arcade company.” It is about how global game ideas were rebuilt locally, how small electronics firms crossed into coin-op manufacture, how corporate records and hobbyist memories fit together, and how survival depends on a chain of people who may never have imagined themselves as archivists.</p><p>Kitronix belongs in arcade history not because it rivaled Atari or Namco in scale, but because it shows what the arcade industry looked like far from the centers usually used to define it. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><h2 id="sources">Sources and archival references</h2><p id="source-1"><strong>1. Radio, Electronics and Communications, 1 Nov. 1966, KITRONIX advertisement, p. 34. World Radio History scan.</strong> <a href="https://www.worldradiohistory.com/AUSTRALIA/Radio-and-Electronics/60s/Radio-Electronics-and-Communications-1966-11.pdf#page=36" target="_blank" rel="noopener">View original record</a></p><p id="source-2"><strong>2. New Zealand Gazette, 24 Jan. 1974, Wholesalers’ Licences Under the Sales Tax Act, listing “Kitset Electronics Ltd. (including Kitronix).”</strong> <a href="https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1974/1974%20ISSUE%20003.pdf#page=19" target="_blank" rel="noopener">View original record</a></p><p id="source-3"><strong>3. New Zealand Gazette, 13 June 1974, listing “Kitronix (Stevenson, Ralph Alister, trading as)” and “Kitset Electronics Ltd. (including ‘Kitronix’).”</strong> <a href="https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1974/1974%20ISSUE%20057.pdf#page=28" target="_blank" rel="noopener">View original record</a></p><p id="source-4"><strong>4. New Zealand Gazette, 22 Mar. 1978, Wholesalers’ Licences Under the Sales Tax Act — Notice No. 1978/3; Kitset Electronics Ltd., Takapuna, operative 1 Jan. 1978.</strong> <a href="https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1978/1978%20ISSUE%20020.pdf#page=35" target="_blank" rel="noopener">View original record</a></p><p id="source-5"><strong>5. New Zealand Gazette, 16 Aug. 1979, Wholesalers’ Licences Under the Sales Tax Act — Notice No. 1979/10; Takapuna licence cancelled from 31 Mar. 1979 and Auckland licence operative from 1 Apr. 1979.</strong> <a href="https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1979/1979%20ISSUE%20076.pdf#page=26" target="_blank" rel="noopener">Auckland grant, p. 2448</a> · <a href="https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1979/1979%20ISSUE%20076.pdf#page=30" target="_blank" rel="noopener">Takapuna cancellation, p. 2452</a></p><p id="source-6"><strong>6. New Zealand Gazette, 2 May 1985; two Kitset Electronics Ltd. Auckland wholesale licences recorded as cancelled from 30 Apr. 1984.</strong> <a href="https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1985/1985%20ISSUE%20079.pdf#page=19" target="_blank" rel="noopener">View original record</a></p><p id="source-7"><strong>7. New Zealand Companies Register — KITSET ELECTRONICS LIMITED, company no. 87988, NZBN 9429040536323. Public register examined 28 Sep. 2026.</strong> <a href="https://companies-register.companiesoffice.govt.nz/" target="_blank" rel="noopener">Source / registry search</a></p><p id="source-8"><strong>8. New Zealand Companies Register — ELECTRONIC GROUP LIMITED, company no. 90723, NZBN 9429040514314. Public register examined 28 Sep. 2026.</strong> <a href="https://companies-register.companiesoffice.govt.nz/" target="_blank" rel="noopener">Source / registry search</a></p><p id="source-9"><strong>9. IPONZ Trade Mark Case Search — MALZAK, Trade Mark No. 139787, filed 19 Nov. 1981, owner ELECTRONIC GROUP LTD, Class 9, expired 1 Mar. 1990. Public register examined 28 Sep. 2026.</strong> <a href="https://www.iponz.govt.nz/about-ip/trade-marks/search/" target="_blank" rel="noopener">Source / registry search</a></p><p id="source-10"><strong>10. Melanie Swalwell, DiGRA 2005 paper on early New Zealand game history. Key findings: Kitronix wrote games; Malzak and Panix ROM analysis; Australian export statement; import-policy context.</strong> <a href="https://dl.digra.org/index.php/dl/article/download/225/225/222" target="_blank" rel="noopener">View original record</a></p><p id="source-11"><strong>11. Melanie Swalwell and Michael Davidson, “Game History and the Case of ‘Malzak’: Theorizing the Manufacture of ‘Local Product’ in 1980s New Zealand,” in Locating Emerging Media. Key source for cabinet/board markings, Davidson recovery history, Stevenson confirmation, 2002 ROM dump, product list, trademark research.</strong> <a href="https://www.academia.edu/738239/Game_History_and_the_Case_of_Malzak_Theorising_the_manufacture_of_local_product_in_1980s_New_Zealand" target="_blank" rel="noopener">Source / registry search</a></p><p id="source-12"><strong>12. Melanie Swalwell, “Heterodoxy in Game History: Towards More ‘Connected Histories’,” later synthesis describing Malzak as wholly New Zealand-made and coded on an Apple II.</strong> <a href="https://www.researchgate.net/publication/359733381_Heterodoxy_in_Game_History_Towards_More_%27Connected_Histories%27" target="_blank" rel="noopener">View original record</a></p><p id="source-13"><strong>13. Te Ara — Encyclopedia of New Zealand, “Arcade, computer and video games.” Identifies Kitronix as a leading New Zealand arcade company and names Malzak and Panix.</strong> <a href="https://teara.govt.nz/en/arcade-computer-and-video-games/print" target="_blank" rel="noopener">View original record</a></p><p id="source-14"><strong>14. Play It Again, “Play It Again at Digital Nationz,” 18 Oct. 2013. Documents playable Malzak display, Michael Davidson and Mark Barlow, and appearance of an unnamed engineer who assembled cabinets.</strong> <a href="https://blogs.flinders.edu.au/play-it-again/2013/10/18/play-it-again-at-digital-nationz/" target="_blank" rel="noopener">View original record</a></p><p id="source-15"><strong>15. New Zealand Film Archive / Play It Again, “Game Preservation at the New Zealand Film Archive: A New Venture,” 12 May 2014. States NZFA had collected a Malzak arcade cabinet.</strong> <a href="https://playitagainproject.com/game-preservation-at-the-new-zealand-film-archive-a-new-venture/" target="_blank" rel="noopener">View original record</a> · <a href="https://ourdigitalheritage.org/hostedArchives/playitagain/game-preservation-at-the-new-zealand-film-archive-a-new-venture/index.html" target="_blank" rel="noopener">Archived institutional announcement</a></p><p id="source-16"><strong>16. MAME source, src/mame/misc/malzak.cpp. Current technical implementation and preservation notes for Malzak / Malzak II.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/malzak.cpp" target="_blank" rel="noopener">View original record</a></p><p id="source-17"><strong>17. Arcade Italia MAME machine entry — Malzak. Confirms MAME first release 0.77u3 (13 Dec. 2003) and current preliminary status.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=malzak" target="_blank" rel="noopener">View original record</a></p><p id="source-18"><strong>18. Arcade Italia MAME machine entry — Malzak II. Confirms first MAME release 0.97u1 (9 June 2005) and clone relationship.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=malzak2" target="_blank" rel="noopener">View original record</a></p><p id="source-19"><strong>19. International Arcade Museum / Museum of the Game — Malzak artifact images.</strong> <a href="https://www.arcade-museum.com/Videogame/malzac" target="_blank" rel="noopener">View original record</a></p><p id="source-20"><strong>20. International Arcade Museum / Museum of the Game — Galactic Invaders surviving cabinet; manufacturer presently listed Unknown.</strong> <a href="https://www.arcade-museum.com/Videogame/galactic-invaders" target="_blank" rel="noopener">View original record</a></p><p id="source-21"><strong>21. Arcade-History — GP Racer, Kitronix / Kitset Electronics Ltd., source listed as machine picture.</strong> <a href="https://www.arcade-history.com/?id=30237&amp;n=gp-racer&amp;page=detail" target="_blank" rel="noopener">View original record</a></p><p id="source-22"><strong>22. Arcade-History — Galactic Invaders, Kitronix / Kitset Electronics Ltd.; clone classification treated as database attribution, not independent code proof.</strong> <a href="https://www.arcade-history.com/?id=4428&amp;n=galactic-invaders&amp;page=detail" target="_blank" rel="noopener">View original record</a></p><p id="source-23"><strong>23. Arcade-History public status log — records refused 2023 Panix “Space Panic bootleg” proposal and accepted Galactic Invaders classification.</strong> <a href="https://www.arcade-history.com/index.php?action=stats&amp;choix=1&amp;lemot=&amp;page=status&amp;position=113&amp;types=0" target="_blank" rel="noopener">View original record</a></p><p id="source-24"><strong>24. New Zealand Vintage Computer Forums — collector account of Kitronix/Kitset acquisition/on-sale of remaining Sportronic inventory.</strong> <a href="https://www.classic-computers.org.nz/forums/viewtopic.php?f=16&amp;mobile=mobile&amp;t=1492" target="_blank" rel="noopener">View original record</a></p><p id="source-25"><strong>25. International Arcade Museum / Museum of the Game — Acceptable Use, Copyright, and Trademark policy. As of 30 Sep. 2026, commercial websites may use up to 10 videogame/pinball images per publisher with required credit and links; written descriptions are excluded without custom permission.</strong> <a href="https://www.arcade-museum.com/acceptable-use-copyright-trademarks" target="_blank" rel="noopener">View original record</a></p><p id="source-26"><strong>26. Michael Davidson, collector interview, Play It Again; firsthand account and photograph of his Malzak cabinet (described as 1982).</strong> <a href="https://ourdigitalheritage.org/hostedArchives/playitagain/collector-michael-davidson/index.html" target="_blank" rel="noopener">Archived interview</a></p><p id="source-27"><strong>27. Play It Again, Videogames History Museum at Digital Nationz; exhibition recollections and cabinet assembler’s visit.</strong> <a href="https://playitagainproject.com/videogames-history-museum-digital-nationznation/" target="_blank" rel="noopener">Project report</a></p><p id="source-28"><strong>28. Arcade-History, Malzak, technical catalog and machine photograph.</strong> <a href="https://www.arcade-history.com/?id=1553&amp;n=malzak&amp;page=detail" target="_blank" rel="noopener">Catalog record</a></p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Kitronix · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
