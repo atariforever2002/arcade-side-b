@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Falcon | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Crazy Kong, contested licenses, original hardware, Top Roller and the short life of a Japanese arcade company.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/falcon.html">
+<meta property="og:title" content="Falcon | Arcade Side B">
+<meta property="og:description" content="Crazy Kong, contested licenses, original hardware, Top Roller and the short life of a Japanese arcade company.">
+<meta property="og:url" content="https://arcadesideb.com/falcon.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Falcon",
+  "description": "Crazy Kong, contested licenses, original hardware, Top Roller and the short life of a Japanese arcade company.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://arcadesideb.com/falcon.html"
+  },
+  "isPartOf": {
+    "@id": "https://arcadesideb.com/#website"
+  },
+  "image": [
+    "https://arcadesideb.com/assets/falcon/falcon-8-ad.jpg"
+  ],
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25"
+}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Falcon</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Falcon</h1>
+<p class="deck">Crazy Kong, contested licenses, original hardware, Top Roller and the short life of a Japanese arcade company.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#the-problem-with-a-simple-falcon-story">The problem with a simple Falcon story</a><a href="#before-the-collapse-falcon-appears-in-1981">Before the collapse: Falcon appears in 1981</a><a href="#crazy-kong-the-title-that-made-falcon-visible">Crazy Kong: the title that made Falcon visible</a><a href="#playing-crazy-kong">Playing Crazy Kong</a><a href="#crazy-kong-part-ii-and-the-family-problem">Crazy Kong Part II and the family problem</a><a href="#kyoei-separate-company-intertwined-operation">Kyoei: separate company, intertwined operation</a><a href="#haruo-inoue-and-falcon-s-public-apology">Haruo Inoue and Falcon's public apology</a><a href="#falcon-s-catalog-beyond-crazy-kong">Falcon's catalog beyond Crazy Kong</a><a href="#1-crazy-kong-crazy-kong-part-ii">1. Crazy Kong / Crazy Kong Part II</a><a href="#2-frog">2. Frog</a><a href="#3-silver-land">3. Silver Land</a><a href="#4-jin">4. Jin</a><a href="#5-royal-mahjong-falcon-bootleg-v1-01">5. Royal Mahjong — Falcon bootleg v1.01</a><a href="#6-crazy-junior-crazy-kong-jr">6. Crazy Junior / Crazy Kong Jr.</a><a href="#7-dorodon">7. Dorodon</a><a href="#8-burble">8. Burble</a><a href="#9-yamato">9. Yamato</a><a href="#10-falcons-wild-world-wide-poker">10. Falcons Wild - World Wide Poker</a><a href="#11-jump-bug-falcon-fjb-00-family-hardware">11. Jump Bug — Falcon FJB-00-family hardware</a><a href="#12-challenge-girl-falcon-bootleg">12. Challenge Girl — Falcon bootleg</a><a href="#13-top-roller">13. Top Roller</a><a href="#14-flipper-jack">14. Flipper Jack</a><a href="#the-u-s-branch-falcon-international-in-dallas">The U.S. branch: Falcon International in Dallas</a><a href="#falcon-8-a-portable-arcade-test-bench">Falcon-8: a portable arcade test bench</a><a href="#failure-in-1984">Failure in 1984</a><a href="#what-happened-after-falcon-wing-eagle-and-the-limits-of-continuity">What happened after Falcon? Wing, Eagle, and the limits of continuity</a><a href="#leads-outside-the-fourteen-family-count">Leads outside the fourteen-family count</a><a href="#the-unidentified-galaga-family-counterfeit">The unidentified Galaga-family counterfeit</a><a href="#the-elevator-action-board-lead">The Elevator Action board lead</a><a href="#puckman-and-ms-pac-man-boards">Puckman and Ms. Pac-Man boards</a><a href="#witch-card">Witch Card</a><a href="#koipyuta-koipyuta-2">Koipyuta / Koipyuta 2</a><a href="#the-predators-falconun-false-positive">The Predators / falconun false positive</a><a href="#congorilla">Congorilla</a><a href="#what-falcon-was-and-what-it-was-not">What Falcon was — and what it was not</a><a href="#the-unresolved-questions-that-still-matter">The unresolved questions that still matter</a><a href="#a-short-life-with-a-long-shadow">A short life with a long shadow</a><a href="#arcade-output-and-associated-products">Arcade output and associated products</a><a href="#sources">Sources and archival references</a></nav><div class="sidebar-note">Fourteen named associated families: manufacturing, licensing, bootlegs, technical products and development credits distinguished.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Falcon company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Falcon Co., Ltd. / 株式会社ファルコン</div><div class="wordmark">Falcon<span>Tokyo, Japan</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">August 1981</span><span class="snapshot-note">Established August 1981, according to contemporary 1984 reporting. Exact registry day unknown.</span></div><div class="snapshot-cell"><span class="snapshot-label">Business failure</span><span class="snapshot-value">May 10, 1984</span><span class="snapshot-note">Dishonored-bill business failure; formal dissolution date not recovered.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">14 associated game/product families</span><span class="snapshot-note">Includes board manufacture, bootlegs, regional sales and original development; not 14 in-house designs.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Hardware, licensing and game development</span><span class="snapshot-note">Crazy Kong and associated hardware; documented Top Roller development and U.S. test equipment.</span></div></div></section><div class="public-note">The fourteen-family figure records strongly supported Falcon associations, not fourteen original Falcon-developed games. The new scan evidence resolves the earlier Inoue name misreading and documents the February 1, 1983 Falcon-8 and game advertisements.</div><h2 id="the-problem-with-a-simple-falcon-story">The problem with a simple Falcon story</h2><p>Falcon is the kind of arcade company that becomes less simple the more evidence survives. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/falcon-logo.jpg" alt="Original black Falcon bird emblem, enlarged from the same 1983 Falcon-8 advertisement." width="523" height="328" loading="lazy"></button><figcaption>Original black Falcon bird emblem, enlarged from the same 1983 Falcon-8 advertisement. <a class="src-tag" href="#source-13">[13]</a></figcaption></figure><p>At first glance, the company seems easy to summarize. Falcon is the Japanese name most collectors connect with <em>Crazy Kong</em>, the enormously successful early-1980s imitation of Nintendo's <em>Donkey Kong</em>. From there it is tempting to call Falcon a bootleg manufacturer, list a handful of copied games, mention Nintendo's lawsuits, and move on.</p><p>That version is not exactly false, but it is incomplete enough to be misleading.</p><p>The surviving record shows a company operating in several overlapping worlds at once. Falcon participated in a genuine manufacturing-rights relationship around <em>Donkey Kong</em> before that relationship collapsed into litigation over quantities, exports, and unauthorized copies. It worked in unusually close proximity to another company, Kyoei, whose executives and business functions overlapped Falcon's operation. A later criminal judgment documented Falcon personnel doing real technical and production work on copied game boards: software changes, bare-board design, production artwork, parts procurement, and coordination with outside board makers. Yet Falcon was also directly credited in period trade press as the developer of <em>Top Roller</em>, a game for which Jaleco acquired the rights and handled release. Surviving boards show Falcon-marked hardware beyond <em>Crazy Kong</em>. Falcon also had a separately documented U.S. representative, Falcon International, which promoted games and a compact test device called the Falcon-8 from Dallas in 1983.</p><p>Then the paper trail becomes stranger. Falcon failed in May 1984 after less than three years in business. A later company called Wing was already operating by September 1985 with a Haruo Inoue as an officer or agent. Current Wing records identify its representative as 井上治雄, a Japanese name that later patent records explicitly connect with the English form Haruo Inoue. Falcon's own 1983 company notice identifies its representative director as 井上治雄, matching the later records. Period reports do still differ over when Haruo Inoue was Falcon's president or former president. Later Eagle and Dragon gaming patents add still more continuity clues without supplying the one thing historians need most: a clean corporate record showing what became of Falcon and who, legally, carried anything forward.</p><p>That makes Falcon ideal Arcade Side B material. The company was important enough to leave a trail across court cases, trade magazines, surviving PCBs, U.S. advertisements, and preservation projects, but not orderly enough to fit the tidy company histories usually written decades later. The useful question is not “Was Falcon legitimate or a bootlegger?” The better question is: <strong>what did Falcon actually do, title by title and year by year, and what can the surviving evidence genuinely support?</strong></p><h2 id="before-the-collapse-falcon-appears-in-1981">Before the collapse: Falcon appears in 1981</h2><p>The most defensible corporate starting point is August 1981. <em>Game Machine</em>'s June 15, 1984 report on Falcon's failure said the company had been established in that month. No registry-grade document found so far gives a more exact incorporation day, so August 1981 should remain the best-supported establishment month. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/kong-injunction.jpg" alt="Game Machine No.194, August 15, 1982, p.26: headline and opening columns of the Nintendo/Falcon account. © アミューズメント通信社 (Amusement Press)." width="1187" height="1284" loading="lazy"></button><figcaption>Game Machine No.194, August 15, 1982, p.26: headline and opening columns of the Nintendo/Falcon account. © アミューズメント通信社 (Amusement Press). <a class="src-tag" href="#source-2">[2]</a></figcaption></figure><p>That timing matters because <em>Donkey Kong</em> had only just appeared. Nintendo unveiled the game in Japan in July 1981, and the sudden demand created both a licensing opportunity and a copying opportunity. Falcon entered that environment almost immediately.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/kong-december.jpg" alt="Game Machine No.202, December 1, 1982, p.26: excerpt of a different rights-chain account and suit for reported damages. © アミューズメント通信社 (Amusement Press)." width="785" height="869" loading="lazy"></button><figcaption>Game Machine No.202, December 1, 1982, p.26: excerpt of a different rights-chain account and suit for reported damages. © アミューズメント通信社 (Amusement Press). <a class="src-tag" href="#source-3">[3]</a></figcaption></figure><p>A U.S. federal decision in <em>Nintendo of America v. Elcon Industries</em> later described a September 1981 agreement in Japan between Nintendo and Falcon. According to that court's account, Falcon was a Japanese corporation permitted to manufacture the game under specific limitations. The arrangement carried a royalty of ¥10,000 per game, restricted disposition to Japan, prohibited export and transfers to third parties, and required English-language Nintendo license stickers. The agreement was terminated on January 29, 1982. <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></p><p>But a contemporary Japanese trade account presents the route differently. <em>Game Machine</em> No.202, dated December 1, 1982, reported that Nintendo had granted similar manufacturing rights to Kyoei in September 1981, with strict limits on quantity and a ban on exports, and that Kyoei then transferred those manufacturing rights to Falcon. The article said Falcon was operating under Haruo Inoue and began manufacturing <em>Crazy Kong</em>. It also reported Nintendo's allegation that Falcon manufactured several times the authorized quantity and exported a large number without permission. The same piece described Nintendo's October 13 suit against Falcon and “former president” Haruo Inoue. This is not a minor wording difference: one strong legal source describes a Nintendo-to-Falcon agreement, while a contemporary trade report describes Nintendo-to-Kyoei-to-Falcon rights.</p><p>The underlying original 1981 agreement has not surfaced in the research archive. Until it does, the honest history has to preserve both accounts rather than picking the cleaner one.</p><h2 id="crazy-kong-the-title-that-made-falcon-visible">Crazy Kong: the title that made Falcon visible</h2><p><em>Crazy Kong</em> is Falcon's central historical object, but even here the word “bootleg” needs context. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/linear-august.jpg" alt="Star Tech Journal, August 1982, p.2: Linear Electronics advertisement distinguishing Falcon I/II and other Kong board families." width="830" height="1106" loading="lazy"></button><figcaption>Star Tech Journal, August 1982, p.2: Linear Electronics advertisement distinguishing Falcon I/II and other Kong board families. <a class="src-tag" href="#source-11">[11]</a></figcaption></figure><p>The game is unmistakably derived from <em>Donkey Kong</em>. Its play structure, goals, and major stage concepts copy Nintendo's hit. Yet the legal record indicates that Falcon was not simply an anonymous pirate who copied a board from scratch and sold it under the table. At least part of Falcon's initial production existed inside a manufacturing-rights relationship with Nintendo, whether directly or through Kyoei. The dispute came over the scope of those rights: quantity, exports, and the continued manufacture and sale of unauthorized copies.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/linear-september.jpg" alt="Star Tech Journal, September 1982, p.2: later Linear Electronics service advertisement for Falcon 01/02." width="830" height="1106" loading="lazy"></button><figcaption>Star Tech Journal, September 1982, p.2: later Linear Electronics service advertisement for Falcon 01/02. <a class="src-tag" href="#source-12">[12]</a></figcaption></figure><p>That distinction explains why surviving material can look contradictory. Falcon boards were widespread enough to become a recognizable service category in the American trade. In August 1982, Linear Electronics advertised “CRAZY KONG MODS” and explicitly said its work had been tested on Falcon Boards I and II, Orca Boards I and II, and standard Nintendo TKG3/TKG4 hardware. A September 1982 Linear advertisement again referred to “Falcon 01, 02, Orca, Etc.” Later service advertising generalized the compatibility to Kong-type boards. These advertisements do not prove that “I/II” or “01/02” were Falcon's own official revision names, but they do show that Falcon hardware was common enough to be a distinct, recognized board family in the repair and modification market.</p><p>The August 1982 Linear Electronics ad went further than merely naming board families. It priced its Crazy Kong modification at $184.95, advertised four selectable difficulty levels from the stock program to extra hard, and described the medium setting as becoming more difficult after three sets. It also identified compatibility with two different memory-chip types. This is evidence of a separate commercial service ecosystem around the game, not Falcon's factory pricing or instructions. The September ad's changed wording reinforces that repair shops had to distinguish board variants when selling upgrades. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p><p>The sheer scale of the dispute also separates Falcon from the many tiny, anonymous board-copy operations of the period. <em>Game Machine</em> No.202 reported Nintendo's allegation that unauthorized <em>Crazy Kong</em> copies exceeded 9,000 units. That number is an allegation in a litigation report, not a neutral production audit, but it shows the commercial stakes. Nintendo pursued injunctive relief and damages; the trade press treated the fight as a major test of the young video-game copyright business.</p><p>The most useful way to describe <em>Crazy Kong</em> is therefore not “Falcon stole <em>Donkey Kong</em>” and not “Falcon was an authorized Nintendo licensee.” Both formulations flatten a changing relationship. A safer account is this: <strong>Falcon participated in an initially licensed or rights-based manufacturing arrangement around Nintendo's <em>Donkey Kong</em>, then became the target of litigation over production beyond the authorized scope, export, and continued manufacture of <em>Crazy Kong</em>.</strong></p><h3 id="playing-crazy-kong">Playing Crazy Kong</h3><p>The underlying platform-game objective is familiar: move the climber across girders and ladders, avoid rolling obstacles and fireballs, and reach the goal, or clear the rivets in a later stage. A four-way joystick and jump button govern the action. The timer or bonus counter rewards completion and drops as a stage proceeds. Defeated obstacles, collected objects and completed stages contribute to the score. A preserved Crazy Kong board is not identical to Nintendo's own hardware, however. The MAME driver groups Falcon and Kyoei sets in the Crazy Climber hardware lineage, and differentiates the Kyoei/Falcon set and several Falcon Part II variants. The 1981 title screen of the former contains no Falcon copyright, while the Part II title explicitly says Falcon. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/kong-gameplay.png" alt="Crazy Kong gameplay from preserved software." width="224" height="256" loading="lazy"></button><figcaption>Crazy Kong gameplay from preserved software. <a class="src-tag" href="#source-47">[47]</a></figcaption></figure><p>That distinction becomes especially vivid in the surviving images. The game can be recognized in the characteristic ladder-and-girder arrangement and the gorilla perched above the screen, but artwork, screen colors and the actual PCB layout differ between regional presentations. The photographed Part II board from Arcade PCB Fever is useful because it ties the Falcon name to an actual board rather than an attractive reproduction cabinet. The archival marquee samples document the familiar red, yellow and blue star design, but an individual cabinet could have received conversion art after it was originally manufactured. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/kong-marquee.jpg" alt="Crazy Kong marquee artwork preserved by Arcade Italia; exact cabinet provenance not claimed." width="1200" height="369" loading="lazy"></button><figcaption>Crazy Kong marquee artwork preserved by Arcade Italia; exact cabinet provenance not claimed. <a class="src-tag" href="#source-47">[47]</a></figcaption></figure><h3 id="crazy-kong-part-ii-and-the-family-problem">Crazy Kong Part II and the family problem</h3><p>Preservation catalogs distinguish <em>Crazy Kong</em> and <em>Crazy Kong Part II</em>, along with numerous sets, revisions, regional variants, and related boards. For company-output counting, treating each ROM set as a separate Falcon product would inflate the evidence. The research therefore counts <em>Crazy Kong</em> as one family. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/kong-title.png" alt="Preserved Crazy Kong title screen, dated 1981 but without the Falcon copyright name." width="224" height="256" loading="lazy"></button><figcaption>Preserved Crazy Kong title screen, dated 1981 but without the Falcon copyright name. <a class="src-tag" href="#source-47">[47]</a></figcaption></figure><p>That family also produced an enormous derivative ecosystem. Titles such as <em>Congorilla</em> appear in older databases and collector material, but the evidence does not justify turning every alternate title or derivative into a separate Falcon commercial release. The evidence does not support <em>Congorilla</em> as a standalone Falcon family unless stronger evidence appears; it belongs in the broader <em>Crazy Kong</em> ecosystem.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/kong2-title.png" alt="Crazy Kong Part II preserved title screen, displaying FALCON 1981." width="224" height="256" loading="lazy"></button><figcaption>Crazy Kong Part II preserved title screen, displaying FALCON 1981. <a class="src-tag" href="#source-47">[47]</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/kong2-board.jpg" alt="Photograph of Falcon Crazy Kong Part 2 circuit board from Arcade PCB Fever." width="1200" height="1600" loading="lazy"></button><figcaption>Photograph of Falcon Crazy Kong Part 2 circuit board from Arcade PCB Fever. <a class="src-tag" href="#source-10">[10]</a></figcaption></figure><h2 id="kyoei-separate-company-intertwined-operation">Kyoei: separate company, intertwined operation</h2><p>No Falcon history is complete without Kyoei, but Kyoei should not be casually merged into Falcon. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/criminal-trial.jpg" alt="Game Machine No.213, June 1, 1983, p.30: report of the criminal defendants in the Osaka court. © アミューズメント通信社 (Amusement Press)." width="794" height="772" loading="lazy"></button><figcaption>Game Machine No.213, June 1, 1983, p.30: report of the criminal defendants in the Osaka court. © アミューズメント通信社 (Amusement Press). <a class="src-tag" href="#source-6">[6]</a></figcaption></figure><p>The 1990 Osaka District Court, Sakai Branch criminal judgment concerning copied <em>Donkey Kong Jr.</em> boards names 株式会社ファルコン and 株式会社キョウエイ as separate corporate defendants. Their stated corporate purposes differed: Falcon was associated with amusement-equipment manufacture and sale, while Kyoei's role centered on buying and selling amusement equipment. The judgment also preserved conflicting testimony about how independent the two actually were.</p><p>Falcon's principal testified that Kyoei had been separated or made independent around April 1982. Kyoei's principal, by contrast, described Kyoei as remaining effectively Falcon's sales department. Cross-directorship and operational overlap further complicate the picture. That is exactly the sort of structure that later summaries tend to erase: two legal entities could be distinct on paper and still function in a tightly integrated commercial pipeline.</p><p>The same judgment provides unusually detailed evidence of what Falcon personnel did in the copied-board business. In the <em>Donkey Kong Jr.</em> operation, Falcon's principal described assisting with software changes, design of the bare printed circuit board, production artwork or master material, parts procurement, and arranging outside board manufacturers. The court relied on those activities when finding joint production responsibility. A subcontractor's representative testified that an order was received at Falcon's office from a Falcon employee and that ROMs were supplied there; completed boards were delivered to both Falcon and Kyoei, while invoices went to Kyoei.</p><p>That is valuable because it moves Falcon beyond the vague phrase “bootleg publisher.” The company possessed or coordinated real engineering and production capabilities. Those capabilities could be applied to unauthorized copying, but they were still capabilities: software modification, board layout, component sourcing, and manufacturing logistics.</p><p>The judgment found that from about August 25 through November 9, 1982, the conspiracy produced about 5,057 counterfeit <em>Donkey Kong Jr.</em> boards at three locations and sold about 5,051 boards through December 23, 1982, to 59 buyers for ¥306,822,000. It also preserves testimony that around June 1982 Kyoei's principal asked Falcon's principal to arrange counterfeit boards for “Galaga and the like.” The exact commercial title of a Falcon-associated <em>Galaga</em> counterfeit has not been identified, so the available evidence does not support adding a <em>Galaga</em> family to the named output count. The testimony remains important as evidence of the production network.</p><h2 id="haruo-inoue-and-falcon-s-public-apology">Haruo Inoue and Falcon's public apology</h2><p>Several contemporary English-language reports name Haruo Inoue as Falcon's president. No.194 of <em>Game Machine</em> in August 1982 identifies him in the Crazy Kong litigation. No.202 in December describes him as president in the earlier licensing period, but calls him the former president in connection with the October 13 lawsuit. No.207 in March 1983 and No.213 in June again identify him as Falcon's president during the criminal case. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/police-report.jpg" alt="Game Machine No.207, March 1, 1983, p.30: report of the arrests and emerging criminal enforcement. © アミューズメント通信社 (Amusement Press)." width="1212" height="524" loading="lazy"></button><figcaption>Game Machine No.207, March 1, 1983, p.30: report of the arrests and emerging criminal enforcement. © アミューズメント通信社 (Amusement Press). <a class="src-tag" href="#source-5">[5]</a></figcaption></figure><p>An especially significant document is the notice placed by Falcon itself, dated March 7, 1983, and printed on page 7 of <em>Game Machine</em> No.209, April 1. The company identifies itself as 株式会社ファルコン at Takaido-nishi 1-4-4, Suginami, Tokyo, and the signatory is 代表取締役 井上治雄, representative director Haruo Inoue. The original high-resolution scan clearly shows the character 治, not 浩: its upper-right shape is 台 rather than 告. Earlier low-resolution research misread this character. The corrected reading matches the later patent and trade-press records. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/falcon-apology.jpg" alt="Falcon company-authored apology dated March 7, 1983, Game Machine No.209, April 1, p.7; names Inoue Haruo and acknowledges investigation of copied boards." width="748" height="700" loading="lazy"></button><figcaption>Falcon company-authored apology dated March 7, 1983, Game Machine No.209, April 1, p.7; names Inoue Haruo and acknowledges investigation of copied boards. <a class="src-tag" href="#source-7">[7]</a></figcaption></figure><p>The notice is also more than a corporate name or change of address. Falcon acknowledged that authorities had investigated its manufacture of copied PCBs in relation to copyright law, apologized for the trouble and disorder the company's actions had caused the industry, pledged not to repeat such conduct, and specifically thanked Sega Enterprises for its guidance in reaching that decision. This is the company's own public statement, not an admission reconstructed from a later collector recollection. It is not a statement of precisely which games were covered, nor does it establish the outcome of Nintendo's separate proceedings. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p><p>The notice appeared in the same issue that covered Japan's growing debate over the operation and self-regulation of amusement businesses. Falcon's public commitment should be read within that contemporary context, rather than treated as a final legal judgment: the criminal-case reports continued into June, and a later court judgment documented activities in 1982. Conversely, the company's 1983 development credit for Top Roller shows that its business did not end at the moment of the apology.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/inoue-name.jpg" alt="High-resolution detail of the signature: 井上治雄, correcting an earlier misreading of the name." width="270" height="628" loading="lazy"></button><figcaption>High-resolution detail of the signature: 井上治雄, correcting an earlier misreading of the name. <a class="src-tag" href="#source-7">[7]</a></figcaption></figure><p>The shared spelling, name and industry make the later Haruo Inoue records especially significant. They strengthen the continuity of the person's involvement in the industry, without establishing the legal succession of Falcon by Wing or Eagle. What remains uncertain is the precise office-holder transition implicit in the period references to a former president. A corporate register or court exhibit could help clarify that timeline. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p><h2 id="falcon-s-catalog-beyond-crazy-kong">Falcon's catalog beyond Crazy Kong</h2><p>The most revealing way to understand Falcon is to leave the temptation of a single company label behind and examine the surviving titles one by one. The fourteen-family catalog is broad on purpose. It records meaningful Falcon associations while keeping the company's specific role visible. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p><h3 id="1-crazy-kong-crazy-kong-part-ii">1. Crazy Kong / Crazy Kong Part II</h3><p><strong>Falcon role:</strong> licensed or rights-based manufacturer at the beginning; later manufacturer/seller of copies alleged to exceed the authorized scope.</p><p><em>Crazy Kong</em> is the foundation of Falcon's reputation and the title around which most of the surviving corporate history clusters. As described above, the precise path of the original Nintendo rights remains disputed between strong sources. What is not in serious doubt is that Falcon manufactured <em>Crazy Kong</em> boards in substantial numbers and became the focus of Nintendo litigation over unauthorized production and export. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p><p>The family should be treated as one product line rather than split into every preserved set or board revision. Falcon's recognizable hardware presence in American service advertising adds physical-market context that the court cases alone cannot provide.</p><h3 id="2-frog">2. Frog</h3><p><strong>Falcon role:</strong> bootlegger/manufacturer of a <em>Frogger</em> copy.   <strong>Year:</strong> 1981.</p><p><em>Frog</em> is one of the clearest examples of Falcon operating outside a legitimate license relationship. Current preservation sources identify it as a Falcon bootleg of Konami/Sega's <em>Frogger</em>. It belongs in Falcon's catalog because the title and manufacturer attribution are stable enough to clear the research threshold, not because every surviving detail of its commercial release is known. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a><a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p><p>Its 1981 date also shows how quickly Falcon's output expanded around the same time as <em>Crazy Kong</em>. This was not a company that spent years building an original development pipeline before experimenting with copies. Copying and adaptation appear at the very beginning of the known catalog.</p><h3 id="3-silver-land">3. Silver Land</h3><p><strong>Falcon role:</strong> hack/bootleg maker.   <strong>Year:</strong> 1981.   <strong>Underlying game:</strong> Orca's <em>River Patrol</em>.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/silver-land-title.png" alt="Silver Land preserved title screen with Falcon credit." width="256" height="224" loading="lazy"></button><figcaption>Silver Land preserved title screen with Falcon credit. <a class="src-tag" href="#source-31">[31]</a></figcaption></figure><p><em>Silver Land</em> transforms the theme of <em>River Patrol</em>. Preservation descriptions characterize it as a Falcon hack of Orca's game, changing the river-rescue premise into a skiing setting while retaining the underlying game lineage. That makes it historically useful: Falcon was not always making a near-title-for-title copy. The company could reskin, alter presentation, and repurpose an existing hardware/software base into a different commercial identity. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/silver-land-gameplay.png" alt="Silver Land gameplay from surviving software." width="256" height="224" loading="lazy"></button><figcaption>Silver Land gameplay from surviving software. <a class="src-tag" href="#source-31">[31]</a></figcaption></figure><p>The same caution applies here as elsewhere. “Falcon game” does not automatically mean “Falcon original design.” <em>Silver Land</em> is better understood as Falcon's derivative product built from another company's game.</p><h3 id="4-jin">4. Jin</h3><p><strong>Falcon role:</strong> manufacturer/publisher associated directly with the released game; originality is mixed.   <strong>Year:</strong> 1982.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/jin-title.png" alt="Jin title screen, Falcon © 1982; from preserved software." width="240" height="316" loading="lazy"></button><figcaption>Jin title screen, Falcon © 1982; from preserved software. <a class="src-tag" href="#source-32">[32]</a></figcaption></figure><p><em>Jin</em> is a more interesting middle case. Preservation sources list Falcon for the title, but the game's technical and conceptual roots point elsewhere. Its play has a <em>Qix</em>-like territory-capture structure, while hardware and code relationships have been described in connection with <em>Defender</em>. That combination makes <em>Jin</em> difficult to summarize with a single word such as “bootleg.” It is more visibly rearranged and recombined than a straight copy. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/jin-gameplay.png" alt="Jin gameplay screen from preserved software." width="240" height="316" loading="lazy"></button><figcaption>Jin gameplay screen from preserved software. <a class="src-tag" href="#source-32">[32]</a></figcaption></figure><p>For the company history, <em>Jin</em> helps demonstrate that Falcon's technical operation could assemble a commercial product from borrowed ideas and hardware conventions rather than only reproduce a hit board literally. Whether that should be celebrated as “development” is a different question; the evidence supports Falcon's product association, not a claim of wholly original design.</p><h3 id="5-royal-mahjong-falcon-bootleg-v1-01">5. Royal Mahjong — Falcon bootleg v1.01</h3><p><strong>Falcon role:</strong> bootleg hardware/software branch.   <strong>Year:</strong> 1982.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/royal-mahjong.png" alt="Royal Mahjong (Falcon bootleg) gameplay from preserved software." width="256" height="256" loading="lazy"></button><figcaption>Royal Mahjong (Falcon bootleg) gameplay from preserved software. <a class="src-tag" href="#source-33">[33]</a></figcaption></figure><p>The Falcon version of <em>Royal Mahjong</em> is important because it establishes a Falcon hardware lineage outside the better-known action games. Current MAME source identifies a 1982 Falcon bootleg built around FRM-03 hardware. The board family later matters again when evaluating <em>Challenge Girl</em>. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p><p>This title also reinforces the basic shape of Falcon's business: the company was not confined to copying Nintendo platform games. Its associated hardware appears across genres, including Japanese mahjong and later gambling/card-style products.</p><h3 id="6-crazy-junior-crazy-kong-jr">6. Crazy Junior / Crazy Kong Jr.</h3><p><strong>Falcon role:</strong> technical and production participant with Kyoei in unauthorized <em>Donkey Kong Jr.</em> copy boards.   <strong>Year:</strong> 1982.</p><p>If <em>Crazy Kong</em> is Falcon's most famous title, the <em>Donkey Kong Jr.</em> copy-board case provides the clearest view inside how Falcon actually worked. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p><p>The 1990 judgment records a production operation at a scale that makes this more than a collector anecdote. Roughly 5,057 boards were made and about 5,051 sold. Falcon's principal described software changes, bare-board design, production masters, parts purchasing, and subcontractor coordination. Orders and ROMs moved through Falcon's office, while Kyoei handled important commercial functions.</p><p>For historians, this case is more useful than a simple conviction headline. It demonstrates that Falcon possessed an internal or closely coordinated technical-production infrastructure. The same company that period sources would later credit as the developer of <em>Top Roller</em> was also capable of applying its engineering resources to large-scale unauthorized reproduction.</p><h3 id="7-dorodon">7. Dorodon</h3><p><strong>Falcon role:</strong> direct U.S. copyright claimant and strong technical/physical associate; exact development/license relationship unresolved.   <strong>Year:</strong> 1982 in Japan / 1983 U.S. copyright context.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/dorodon-title.png" alt="Dorodon title screen: Falcon name and bird mark visibly appear in the surviving program." width="192" height="240" loading="lazy"></button><figcaption>Dorodon title screen: Falcon name and bird mark visibly appear in the surviving program. <a class="src-tag" href="#source-34">[34]</a></figcaption></figure><p><em>Dorodon</em> is one of the best examples of why Falcon's catalog cannot be classified by a single role. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/dorodon-gameplay.png" alt="Dorodon gameplay screenshot, showing maze and rotating obstacles." width="192" height="240" loading="lazy"></button><figcaption>Dorodon gameplay screenshot, showing maze and rotating obstacles. <a class="src-tag" href="#source-34">[34]</a></figcaption></figure><p>A U.S. Copyright Office registration, PAU000489163 with an effective date of March 29, 1983, is indexed to “Dorodon. - Falcon Company, Ltd.” That directly establishes a Falcon copyright claim in the United States. It does <strong>not</strong> by itself prove that Falcon developed the game, nor does it prove the legitimacy of any upstream rights.</p><p>Modern MAME source remains cautious, labeling the game “UPL (Falcon license?)” and explicitly questioning whether the relationship was a license or bootleg. Technical material also associates Falcon with similar or bootleg PCB hardware. The safest conclusion is therefore narrower than either side of the old assumption: Falcon asserted a U.S. copyright interest and had a strong product/hardware relationship to <em>Dorodon</em>, while the exact UPL-to-Falcon development or licensing chain remains unresolved.</p><h3 id="8-burble">8. Burble</h3><p><strong>Falcon role:</strong> Falcon International offering tied to Falcon Japan; strong derivative/rename relationship to Universal Playland's <em>Friday</em>.   <strong>Year:</strong> 1983.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/burble-yamato-ad.jpg" alt="Play Meter, February 1, 1983, scan n101: full period Falcon International Burble and Yamato advertisement." width="1394" height="1850" loading="lazy"></button><figcaption>Play Meter, February 1, 1983, scan n101: full period Falcon International Burble and Yamato advertisement. <a class="src-tag" href="#source-13">[13]</a></figcaption></figure><p><em>Burble</em> is a case where advertising history and preservation history converge without quite reaching binary proof. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p><p>A 1983 Falcon International flyer offers <em>Burble</em> as a cabinet or kit. The same Falcon International material explicitly presents the Dallas operation as the exclusive representative in the Americas for test equipment and games licensed by Falcon Co., Japan. Independent period evidence establishes Universal Playland's <em>Friday</em> as a 1982 original product. <em>Game Machine</em> No.198 listed <em>Friday</em> among five Universal Playland TV games described as the company's own original products, and No.199 confirmed that <em>Friday</em> appeared at the 20th AM Show, describing play built around collecting underwater treasure and carrying it to a bird.</p><p>A photographed 1982 Universal Playland catalog for <em>Friday</em> shows an undersea-treasure theme with an island/palm setting and hazards including an octopus, unusual fish, and shark. Falcon International's <em>Burble</em> artwork uses the same central motif family. Preservation sources have long identified <em>Burble</em> as a renamed, bootlegged, or derivative version of <em>Friday</em>.</p><p>What is still missing is a surviving <em>Burble</em> board, verified ROM dump, manual, or other artifact that would demonstrate code-level identity. The evidence supports a qualified conclusion: <em>Burble</em> is very likely Falcon's renamed/derivative version of <em>Friday</em>, and the period visual/game description evidence now makes that relationship considerably stronger than a database assertion alone.</p><p>The Falcon International advertisement now has an independently fixed appearance in the February 1, 1983 issue of <em>Play Meter</em>. Its Burble illustration shows the swimmer surrounded by recognizable enemies: the large shark, octopus and island scenery visible in the period description of Friday. The two tiny printed screenshots are direct evidence of how Burble was presented, not a reconstructed screenshot from a currently available emulator. The ad states that both games were offered in three cabinet formats. This does not establish that all three have survived or that a particular photograph of a UPL table represents a Falcon manufactured table. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p><h3 id="9-yamato">9. Yamato</h3><p><strong>Falcon role:</strong> U.S. copyright/regional role through Falcon International; not safely the developer.   <strong>Year:</strong> 1983.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/yamato-gameplay.png" alt="Yamato gameplay from a preserved Sega set, illustrating the game rather than independently establishing the Falcon release." width="192" height="256" loading="lazy"></button><figcaption>Yamato gameplay from a preserved Sega set, illustrating the game rather than independently establishing the Falcon release. <a class="src-tag" href="#source-36">[36]</a></figcaption></figure><p><em>Yamato</em> is precisely the sort of title that gets miscredited when company catalogs are built from a single manufacturer field. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a><a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/yamato-sega-title.png" alt="Surviving Sega Yamato title screen, © 1983 Sega; comparison with Falcon International advertising." width="192" height="256" loading="lazy"></button><figcaption>Surviving Sega Yamato title screen, © 1983 Sega; comparison with Falcon International advertising. <a class="src-tag" href="#source-36">[36]</a></figcaption></figure><p>Falcon International offered <em>Yamato</em> in the United States, and preserved U.S. versions carry Falcon copyright attribution. But the broader technical record points toward E.L.S. development. The catalog therefore includes <em>Yamato</em> as Falcon-associated while explicitly refusing to call Falcon the developer.</p><p>That role distinction matters. Falcon's business was capable of touching a game through regional rights, licensing, marketing, or copyright claims without having originated the program. A historically useful catalog needs to preserve those distinctions rather than force every title into “made by Falcon.”</p><p>The title is a naval-themed perspective shooter. The player controls the gun position from the deck of a battleship, directing fire toward incoming aircraft, ships and other threats in sequences that change the sea and sky scenery. The surviving Sega title screens and the U.S. Falcon-associated release must be read as market identities rather than conclusive sole-developer credits. The February 1983 Falcon advertisement emphasizes the ship-and-ocean setting and depicts three distinct game screens. Its claim to exclusive representation in the Americas is period sales evidence; it does not resolve the precise E.L.S. programming contract. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p><h3 id="10-falcons-wild-world-wide-poker">10. Falcons Wild - World Wide Poker</h3><p><strong>Falcon role:</strong> strong Japanese Falcon hardware/product attribution; exact originality of game design is not established.   <strong>Year:</strong> 1983.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/falcons-wild-title.png" alt="Falcons Wild – World Wide Poker screen, displaying © 1983 FALCON." width="256" height="192" loading="lazy"></button><figcaption>Falcons Wild – World Wide Poker screen, displaying © 1983 FALCON. <a class="src-tag" href="#source-37">[37]</a></figcaption></figure><p><em>Falcons Wild - World Wide Poker</em> provides some of the strongest physical evidence for a Falcon-branded hardware platform outside <em>Crazy Kong</em>. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/falcons-wild-gameplay.png" alt="Falcons Wild preserved card-game screen." width="256" height="192" loading="lazy"></button><figcaption>Falcons Wild preserved card-game screen. <a class="src-tag" href="#source-37">[37]</a></figcaption></figure><p>Current MAME documentation describes original Falcon PCBs marked “831 1.1 MADE IN JAPAN.” A protected version adds RAM and ROM, an AY8910 sound device, and a scratched encrypted 40-pin CPU that MAME notes appears to copy Sega's 315-5018 encryption device. Collector photographs independently show Falcon-labeled EPROMs and matching 8311-family markings.</p><p>The phrase “Falcon original” appears in preservation-set descriptions, but it should not be expanded into a claim that every element of the poker game itself was an original Falcon design. The stronger statement is hardware-centered: by 1983 Falcon had a clearly identifiable board family carrying its own name and Japanese manufacture markings.</p><p>This same board family becomes important decades later in preservation because a <em>Witch Card</em> variant exists on Falcon-marked hardware. MAME dates that software only as 199?, however, so the later software cannot be used to extend the 1981-84 company's lifespan. The board survived; that does not mean the company did.</p><h3 id="11-jump-bug-falcon-fjb-00-family-hardware">11. Jump Bug — Falcon FJB-00-family hardware</h3><p><strong>Falcon role:</strong> manufacturer or source of an unauthorized/bootleg <em>Jump Bug</em> board; not developer of the original game.   <strong>Date:</strong> probably early 1980s; surviving physical examples documented much later.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/jump-bug-gameplay.png" alt="Generic preserved Jump Bug bootleg gameplay; exact mapping to Falcon FJB-00 not established." width="224" height="256" loading="lazy"></button><figcaption>Generic preserved Jump Bug bootleg gameplay; exact mapping to Falcon FJB-00 not established. <a class="src-tag" href="#source-38">[38]</a></figcaption></figure><p>The Falcon <em>Jump Bug</em> evidence comes from surviving boards rather than period advertising. A collector documented a working, smaller-layout PCB with Falcon logo/labels and identified it in discussion as FJB-00. The owner tested the board and reported the full analog sound effects. A second Falcon <em>Jump Bug</em> board has been independently preserved through photographs from a sold Yahoo Auctions Japan listing. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p><p>That is enough to establish a real Falcon-marked <em>Jump Bug</em> hardware family. What has not been solved is the exact ROM-set mapping. MAME contains generic <em>Jump Bug</em> bootleg sets, including a historical Sega-copyright bootleg lineage, but none of the current metadata ties those dumps specifically to the Falcon FJB-00 board.</p><p>The distinction is worth preserving because it prevents a common form of circular research: seeing a Falcon board, seeing a generic bootleg ROM set, and assuming they are the same surviving version. At present the physical Falcon board is strongly documented; its exact dumped software counterpart is not.</p><h3 id="12-challenge-girl-falcon-bootleg">12. Challenge Girl — Falcon bootleg</h3><p><strong>Falcon role:</strong> bootlegger on Falcon-associated FRM-03/SK-1B hardware.   <strong>Date:</strong> 1984? for the preserved Falcon set; exact bootleg month unresolved.   <strong>Original maker:</strong> Paradise Denshi.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/challenge-girl-gameplay.png" alt="Challenge Girl (Falcon bootleg): incomplete emulation with color and operation caveats." width="256" height="240" loading="lazy"></button><figcaption>Challenge Girl (Falcon bootleg): incomplete emulation with color and operation caveats. <a class="src-tag" href="#source-39">[39]</a></figcaption></figure><p>Current MAME source explicitly identifies the dumped set as a bootleg by Falcon and names the game <em>Challenge Girl (Falcon bootleg)</em>. It links the hardware to the FRM-03 lineage also seen in Falcon's <em>Royal Mahjong</em> branch. A Japanese retro-board stock list independently identifies <em>Challenge Girl</em> as a Paradise Denshi title from 1984. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a><a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p><p>The date requires care. MAME retains 1984? because the set itself still has emulation uncertainties, and no month proves whether Falcon produced the bootleg before or after the company's May 10 business failure. The correct historical treatment is therefore to include the Falcon bootleg in the broad catalog without using its uncertain 1984 date to extend Falcon's operating life.</p><h3 id="13-top-roller">13. Top Roller</h3><p><strong>Falcon role:</strong> developer.   <strong>Jaleco role:</strong> acquired the rights in their entirety and released the game.   <strong>Year:</strong> 1983.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/top-roller-report.jpg" alt="Game Machine No.221, October 1, 1983, p.23: original table cabinet and game screen, controls, prices and Falcon development credit. © アミューズメント通信社 (Amusement Press)." width="1600" height="530" loading="lazy"></button><figcaption>Game Machine No.221, October 1, 1983, p.23: original table cabinet and game screen, controls, prices and Falcon development credit. © アミューズメント通信社 (Amusement Press). <a class="src-tag" href="#source-8">[8]</a></figcaption></figure><p><em>Top Roller</em> is one of the most important discoveries in the Falcon project because it changes the company's historical profile. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/top-roller-title.png" alt="Top Roller title screen displaying © 1983 Jaleco." width="224" height="256" loading="lazy"></button><figcaption>Top Roller title screen displaying © 1983 Jaleco. <a class="src-tag" href="#source-40">[40]</a></figcaption></figure><p><em>Game Machine</em> No.221, dated October 1, 1983, reported that Jaleco had released <em>Top Roller</em> on August 23 and explicitly stated that the machine was developed by Falcon Co., Ltd. The same report said Jaleco acquired the rights in their entirety. Current MAME technical material groups <em>Top Roller</em> closely with <em>Yamato</em> at the hardware/developer level and documents the surviving Jaleco 8307-A board, but the period trade report is the decisive evidence for the development credit.</p><p>That means Falcon cannot accurately be described only as a copier or board cloner. At least one period source directly credits it with game development for a title commercialized by a major Japanese arcade company. This does not erase the copying cases; it makes the company more complicated and, historically, more interesting.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/top-roller-gameplay.png" alt="Top Roller gameplay from the preserved arcade program." width="224" height="256" loading="lazy"></button><figcaption>Top Roller gameplay from the preserved arcade program. <a class="src-tag" href="#source-40">[40]</a></figcaption></figure><p>The original Japanese <em>Game Machine</em> page records a more detailed commercial offer than a simple one-line release date. The article headlines a roller skater's jump and body-check maneuvers, shows a photograph of an 18-inch table cabinet, and gives the list price as ¥480,000. PCB-only sales began August 29, 1983, with a list price of ¥128,000. The two dates therefore distinguish the game's announced release from the subsequent board-only offer. These figures are prices printed at the time, not evidence of unit volume, cabinet dimensions or today's resale value. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>The player is a roller skater traveling along a scrolling route. The controls are a four-way lever, which moves the skater left and right and regulates speed using up and down, and a jump button. Street, lake and bridge scenes vary the ground over which the skater moves. Rival skaters interfere with progress: the player can evade them or knock them toward the edge with a body check. Traffic blocks the route from ahead, and jumping obstacles can yield high scores; the ability to leap a river is affected by the skater's speed. The period description also warns about hazards dropped from a helicopter. Reaching the goal advances to another pattern, with increasing difficulty. Distance and defeating enemies contribute to scoring; a certain score gives an extra skater, and three lost skaters end the game under the default described in the original report. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p><p>The image of the table cabinet matters: by showing it beside the screen photo, the article documents an actual presentation of the Japanese product rather than a generic cabinet selected by a modern database. The surviving program's title screen carries Jaleco's 1983 copyright, while the period article unambiguously identifies Falcon as the development source. Together these explain the apparent mismatch between the name a player saw on screen and the company that produced the game. The period price and rule details are rarely supplied by modern database entries, and help reconstruct what the operator was actually offered.</p><h3 id="14-flipper-jack">14. Flipper Jack</h3><p><strong>Falcon role:</strong> Falcon-marked PCB; exact development/manufacturing/subcontract role unresolved.   <strong>Commercial credit:</strong> Jackson Co., Ltd.   <strong>Year:</strong> 1983?</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/flipper-jack-title.png" alt="Flipper Jack preserved title artwork." width="192" height="256" loading="lazy"></button><figcaption>Flipper Jack preserved title artwork. <a class="src-tag" href="#source-41">[41]</a></figcaption></figure><p>Current MAME source describes <em>Flipper Jack</em> as “by Jackson, 1983” and specifically notes that the PCB has a Falcon logo. Current game metadata remains credited to Jackson. A later MAME issue proposed Falcon as developer based on the board evidence, but that proposal is not sufficient to overturn the current role control. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/flipper-jack-gameplay.png" alt="Flipper Jack video pinball layout in preserved software." width="192" height="256" loading="lazy"></button><figcaption>Flipper Jack video pinball layout in preserved software. <a class="src-tag" href="#source-41">[41]</a></figcaption></figure><p>Several explanations remain possible: Falcon could have designed the game, manufactured the PCB, served as a subcontractor, licensed hardware, or supplied some other production function. Until period documentation or stronger physical provenance distinguishes among those possibilities, the safe wording is deliberately modest: <strong>Jackson commercial title on a Falcon-marked PCB; exact Falcon role unresolved.</strong></p><p>That is enough to keep <em>Flipper Jack</em> in the broader fourteen-family association count, but not enough to add another “Falcon-developed” title to the company's biography.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/flipper-jack-pcb.jpg" alt="Archived Flipper Jack circuit-board image; preservation source records Falcon-marked hardware." width="1400" height="551" loading="lazy"></button><figcaption>Archived Flipper Jack circuit-board image; preservation source records Falcon-marked hardware. <a class="src-tag" href="#source-41">[41]</a></figcaption></figure><h2 id="the-u-s-branch-falcon-international-in-dallas">The U.S. branch: Falcon International in Dallas</h2><p>Falcon's American presence is much better documented than a casual search might suggest, but the ownership relationship is less certain than many summaries imply. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/cash-box-expo.jpg" alt="Cash Box, March 19, 1983, AOE preview: Falcon International listed with its Dallas address and test equipment." width="985" height="1358" loading="lazy"></button><figcaption>Cash Box, March 19, 1983, AOE preview: Falcon International listed with its Dallas address and test equipment. <a class="src-tag" href="#source-14">[14]</a></figcaption></figure><p>Period sales material identifies <strong>Falcon International</strong> at <strong>1127 Conveyor Lane, Suite 100, Dallas, Texas 75247</strong>. The company promoted <em>Burble</em> and <em>Yamato</em>, and its flyer described Falcon International as the sole exclusive representative in the Americas for test equipment and games licensed by Falcon Co., Japan. A March 19, 1983 <em>Cash Box</em> preview of the Amusement Operators Expo lists Falcon International at that same Dallas address, assigns booth 1185, and identifies “Falcon 8 video simulator test equipment.” This gives the Dallas operation a solid period trade-show anchor independent of later collector memory.</p><p>What the evidence does <strong>not</strong> prove is that Falcon International was a legally owned subsidiary of Falcon Japan. <em>Game Machine</em> No.238, reporting on Falcon's 1984 collapse, said Falcon International was “said to be a subsidiary” but also made clear that the point was not confirmed. That wording should survive into modern histories.</p><p>The address adds another trap. It is easy to see a period amusement company at 1127 Conveyor Lane and assume the building was Falcon's American headquarters. A 1982 Dallas/Fort Worth business-to-business Yellow Pages scan shows otherwise. Before Falcon International's known 1983 trade-show appearance, the “Amusement Devices” category already listed two separate businesses at the exact 1127 Conveyor address: Magic Coin and Textronix Inc., with different telephone numbers. A later directory still lists Magic Coin there. Falcon International itself does not appear in the complete local Falcon-alphabet runs checked in 1984/85 and 1985/86, although a directory non-listing cannot prove a legal end date.</p><p>The important conclusion is architectural rather than dramatic: 1127 Conveyor Lane was demonstrably shared or multi-tenant commercial space with an amusement-business presence independent of Falcon International. The address cannot be used as proof of parentage, building ownership, or a later relationship with another amusement distributor that happened to use the same location.</p><h3 id="falcon-8-a-portable-arcade-test-bench">Falcon-8: a portable arcade test bench</h3><p>The Falcon-8 is one of the more intriguing physical products in the Falcon story. It was marketed as video-simulator test equipment — essentially a compact device useful for testing arcade boards without a full upright cabinet. Period trade evidence confirms that Falcon International was showing the product in the United States by early 1983. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/falcon-8-ad.jpg" alt="Play Meter, February 1, 1983, scan n100: original Falcon-8 video simulator advertisement, featuring the test bench, keyboard, interface and full feature list." width="1380" height="1850" loading="lazy"></button><figcaption>Play Meter, February 1, 1983, scan n100: original Falcon-8 video simulator advertisement, featuring the test bench, keyboard, interface and full feature list. <a class="src-tag" href="#source-13">[13]</a></figcaption></figure><p>The two advertisements have now been matched directly to an original scanned issue: <em>Play Meter</em>, Volume 9, Number 2, February 1, 1983, archive leaves n100 and n101. The first page features Falcon-8 and the next advertises Burble and Yamato. Earlier sources had attributed the ad variously to February and April; the February appearance is now positively established. A later repeat of the same material in April remains possible, but not necessary for dating the documented launch promotion. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>The first advertisement gives us an actual product photograph and a much more precise picture of the machine than the later survivor recollections alone. The metal-cased unit houses a small color monitor and a front control panel. A separate flat keyboard and an arcade PCB sit in front, connected by cables. It was not a flight simulator or a small arcade game, despite its name. It was a self-contained servicing station intended to let an arcade operator or repair technician reproduce game operation at the bench without bringing in a complete cabinet.</p><p>Falcon advertised a universal harness, cartridge-style interface and separate control keyboard to accommodate a variety of games including video poker. These were commercial claims about compatibility, not proof that any particular modern board could be connected safely. The device included a digital meter, adjustable five-volt supply, indicators for power and output faults, an amplified dual audio circuit and coin-operation checking. The photograph shows a neat package, in contrast to the sprawling collection of separate power supplies, monitor, speakers and control harnesses a repair shop would otherwise assemble. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><p>The ad gives a particularly nice view of the hardware's portability as a selling point. Rather than sending every suspected defective board to a distant repair depot, an operator could bring the compact unit to the machine location. The advertisement stresses both field and shop use. No factory service manual or internal schematic has been located here; the photograph and contemporary feature list are the proper evidence for what the machine was intended to do. The particular surviving example described below had been altered and must not be treated as an original technical specification.</p><p>The adjacent full-page Burble and Yamato advertisement depicts two very different themes: a bright underwater island scene for Burble and naval warfare for Yamato. It describes availability in upright, table and cabaret forms and offers boards, conversion kits and conversion work in the firm's own technical shop. That is direct evidence of the Dallas representative's business model. It was selling service and conversion as well as complete machines. The two ads share the same Dallas address and stylized bird mark. The black mark in the Falcon-8 ad is exceptionally clear in the 600 dpi scan, while the game advertisement uses yellow and blue versions. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>The product also survives physically. In 2025, the owner of a Falcon-8 that had been heavily modified and partly gutted posted detailed restoration observations. The surviving monitor was identified as manufactured by Toei Tsushin Kogyo Co., Ltd.; the CRT tube was a Matsushita 200RB22; the monitor chassis carried the marking TT7JBZ; and the Falcon-8's internal transformer had secondary taps at 12 VAC and 18 VAC. Because that particular unit had been modified, those observations should not be stretched into a definitive factory wiring diagram or monitor input specification. They are still valuable component-level evidence from a real survivor.</p><p>That kind of survivor evidence matters for Falcon because so much of the company's record is mediated through litigation. A physical Falcon-8 reminds us that Falcon and Falcon International were not abstractions in court files. They designed, sourced, branded, marketed, and sold equipment that operators could place on a bench and use.</p><h2 id="failure-in-1984">Failure in 1984</h2><p>Falcon's operating story ends abruptly. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/falcon/failure-report.jpg" alt="Game Machine No.238, June 15, 1984, p.26: title and continuation of the Falcon failure report, original text strips reflowed into two balanced columns for readability. © アミューズメント通信社 (Amusement Press)." width="1008" height="995" loading="lazy"></button><figcaption>Game Machine No.238, June 15, 1984, p.26: title and continuation of the Falcon failure report, original text strips reflowed into two balanced columns for readability. © アミューズメント通信社 (Amusement Press). <a class="src-tag" href="#source-1">[1]</a></figcaption></figure><p><em>Game Machine</em> No.238, dated June 15, 1984, reported that Falcon had suffered dishonored bills on May 10 and “went bankrupt” in the business sense used by the trade report. The article said the company had been established in August 1981 and gave debt at roughly ¥2 billion. It described the office as effectively abandoned and discussed companies associated with Falcon, including Kyoei, Kagaya, and “Eagles.” It also referred to an earlier company associated with Falcon's principal that had itself failed, but did not name that predecessor.</p><p>This source is the strongest anchor for Falcon's practical endpoint. It does not provide a formal court-ordered dissolution date, so the history must distinguish <strong>business failure on May 10, 1984</strong> from a legal dissolution that remains unknown.</p><p>The article's mention of related companies is historically important but easy to overread. Kyoei is independently documented as a separate entity closely intertwined with Falcon. Kagaya remains unresolved. “Eagles” is especially tempting because a later company named Eagle appears in the Inoue patent trail. But no period bridge has been found proving that the 1984 “Eagles” and the later 株式会社イーグル are the same legal company.</p><p>The same caution applies to the unnamed pre-Falcon bankrupt company. Its existence in the trade report is a real lead, not an invitation to select a plausible earlier employer from a list of same-era game firms. Repeated searches have not recovered the name from an independent source class.</p><h2 id="what-happened-after-falcon-wing-eagle-and-the-limits-of-continuity">What happened after Falcon? Wing, Eagle, and the limits of continuity</h2><p>The post-Falcon story contains strong continuity clues and weak legal linkage. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p><p>A current Japanese company, <strong>株式会社ウイング / Wing Co., Ltd.</strong>, is firmly identifiable at a Suginami address under corporate number 5011301000815. Current company/registry-derived sources identify <strong>井上治雄</strong> as representative and connect the company to the amusement business. More importantly, a U.S. federal case, <em>Omni Video Games, Inc. v. Wing Co., Ltd.</em>, places <strong>Haruo Inoue</strong> as a Wing officer or agent who executed a distributorship agreement on Wing's behalf on September 14, 1985 concerning a video game manufactured by Wing.</p><p>That is a powerful chronological clue. Falcon had failed in May 1984; by September 1985 a Haruo Inoue was acting for another Japanese game manufacturer, Wing. Later patent records explicitly connect Haruo Inoue with the Japanese name 井上治雄. A poorly sourced modern Japanese page claims Wing was established June 18, 1984 and was Falcon's successor, but the research has not found a primary or registry-grade source that independently proves either the exact formation date or the succession statement.</p><p>The distinction between <strong>continuity</strong> and <strong>succession</strong> is crucial. Personnel continuity is plausible and increasingly well supported. Industry continuity is clear: the 1990 criminal judgment says Falcon's principal remained in the same game-machine industry at the time of sentencing. Wing's 1985 activity provides a concrete later company in that industry with a Haruo Inoue. But a court or corporate record saying “Wing succeeded Falcon,” acquired Falcon, changed its name from Falcon, or assumed Falcon's legal identity has not surfaced.</p><p>Eagle adds another layer. Patent records show <strong>井上治雄 / Haruo Inoue</strong> inventing gaming equipment for 株式会社イーグル by at least September 5, 1990. Later Eagle records continue through the 1990s. A preserved 1989 game, <em>New Lucky 8 Lines</em> set W-4, is attributed in current preservation metadata to Eagle and described as licensed by Wing. That creates a concrete product-level Wing↔Eagle relationship by 1989, earlier than the recovered 1990 Eagle patent anchor.</p><p>Later assignment history around an Inoue invention also documents transfers and licensing involving Eagle, IGT, and Dragon. This is genuine evidence of business and intellectual-property relationships. It is not evidence that Eagle was simply Falcon renamed, nor that Dragon was simply Eagle renamed. Corporate succession, common ownership, licensing, assignment, and personnel overlap are different legal facts.</p><p>For the Falcon history, the responsible conclusion is therefore modest but meaningful: <strong>the evidence points toward a continuing Inoue-centered amusement-industry network after Falcon, involving Wing and later Eagle, but the legal chain from Falcon to those entities remains unproved.</strong></p><h2 id="leads-outside-the-fourteen-family-count">Leads outside the fourteen-family count</h2><p>A disciplined company catalog needs an exclusion register as much as an inclusion list. Several Falcon leads are interesting enough to preserve but not strong enough to inflate the output count. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p><h3 id="the-unidentified-galaga-family-counterfeit">The unidentified Galaga-family counterfeit</h3><p>The 1990 judgment includes testimony that around June 1982 Kyoei's principal asked Falcon's principal to arrange counterfeit boards for “Galaga and the like.” That is primary evidence of a Falcon/Kyoei <em>Galaga</em>-related copying request, but the exact commercial title, board identity, surviving ROM set, and market branding have not been recovered. It remains evidence of activity, not a named catalog family. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p><h3 id="the-elevator-action-board-lead">The Elevator Action board lead</h3><p>Collector material has circulated an <em>Elevator Action</em> clone board attributed to Falcon. The evidence has not reached the project's threshold for a Falcon title family. Without stronger board provenance, markings, period documentation, or a dump tied to the hardware, it remains a lead only. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p><h3 id="puckman-and-ms-pac-man-boards">Puckman and Ms. Pac-Man boards</h3><p>Falcon-attributed <em>Puckman</em> and <em>Ms. Pac-Man</em> PCBs have been reported by collectors. These could represent additional undocumented Falcon copying activity, but the present evidence is not strong enough to count them as Falcon product families. Physical board documentation with clear markings and provenance would be the most useful next step. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p><h3 id="witch-card">Witch Card</h3><p>A <em>Witch Card</em> variant survives on an original Falcon PCB marked “831 1.1 MADE IN JAPAN,” the same general board family associated with 1983 <em>Falcons Wild</em>. That is strong evidence that Falcon hardware was reused for later software. MAME dates the <em>Witch Card</em> software only as 199?, however. It would be a serious historical error to use that software date as proof Falcon remained an operating company into the 1990s. The title is therefore excluded from Falcon's corporate output count while retained as hardware-afterlife evidence. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p><h3 id="koipyuta-koipyuta-2">Koipyuta / Koipyuta 2</h3><p>An old Japanese fan list attributes <em>Koipyuta</em> and <em>Koipyuta 2</em> to Falcon and describes them as elusive works. Targeted searches have not recovered period <em>Game Machine</em> coverage, a flyer, manual, board, ROM dump, or independent Falcon attribution. With only a single weak secondary trail, both titles remain outside the count. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p><h3 id="the-predators-falconun-false-positive">The Predators / falconun false positive</h3><p>This lead is not merely weak; it has been resolved against Falcon. MAME temporarily cataloged unidentified hardware as an “unknown Falcon gambling machine,” creating an attractive same-name clue. The machine was later identified as <em>The Predators</em>, a 1986 Williams / Q Video System prototype, and promoted to working status in MAME 0.288. It has nothing to do with the Japanese <em>Crazy Kong</em> Falcon and should be removed completely from Falcon research rather than left as a mysterious possibility. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p><h3 id="congorilla">Congorilla</h3><p>Older lists sometimes attach Falcon to <em>Congorilla</em>, but stronger preservation evidence places it within the larger <em>Crazy Kong</em> derivative/alternate-title ecosystem and associates it with Orca. It is not counted as a separate Falcon family without new evidence. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p><h2 id="what-falcon-was-and-what-it-was-not">What Falcon was — and what it was not</h2><p>After assembling the evidence, several broad conclusions are possible without oversimplifying the company. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p><p>Falcon was unquestionably involved in copying. The litigation record around <em>Crazy Kong</em> and the criminal record around <em>Donkey Kong Jr.</em> are too detailed to soften into euphemism. The later judgment documents technical and logistical participation inside a substantial unauthorized-board operation.</p><p>But “bootlegger” alone is still an incomplete company description. Falcon had enough engineering capability to modify software, design boards, prepare production masters, source parts, and manage subcontract manufacturing. It produced or used identifiable Falcon-branded hardware. It participated in rights and licensing relationships, however contentious some became. Period trade press directly credits Falcon as developer of <em>Top Roller</em>. Its American representative marketed games and dedicated test equipment. Even the titles that remain ambiguous — <em>Dorodon</em>, <em>Yamato</em>, <em>Flipper Jack</em> — show Falcon functioning in several layers of the arcade supply chain rather than one.</p><p>Falcon was also short-lived. The safe corporate span is not a decade-long lineage but approximately August 1981 through May 10, 1984. That short duration makes the breadth of the surviving evidence more striking. Within less than three years, the Falcon name appears in Nintendo litigation, copied-board production, technical service advertising, original or semi-original games, mahjong and poker hardware, U.S. sales material, trade shows, and an operator test device.</p><p>The company's history also illustrates how messy the early-1980s arcade business could be. Licensing language, board manufacture, distribution, software authorship, copyright claims, and cabinet sales did not always line up neatly under one corporate name. Modern databases often demand one “manufacturer” field; Falcon's surviving record repeatedly refuses to fit into it.</p><h2 id="the-unresolved-questions-that-still-matter">The unresolved questions that still matter</h2><p>Most remaining Falcon questions are not broad “find more stuff” questions. They are narrow archival problems where one strong document could change the interpretation. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p><p>The highest-value missing item is the original 1981 Nintendo/Falcon/Kyoei manufacturing agreement or an equivalent court exhibit. That could resolve whether rights flowed directly from Nintendo to Falcon, through Kyoei to Falcon, or through a more complex arrangement than later summaries preserve.</p><p>A second gap is the office chronology of Haruo Inoue. The newly examined March 1983 apology establishes the spelling 井上治雄. A historical corporate registry extract or authenticated company record could clarify why some contemporary reports call him former president and others continue to identify him as president.</p><p>The Falcon-to-Wing question also remains open. The present evidence is strong enough to justify asking, but not strong enough to state succession. Current Wing is therefore a legitimate future outreach target if direct contact is authorized: a company archive, old registration record, founder history, or surviving catalog could settle a question that web searching has reached diminishing returns on.</p><p>Falcon International still needs a registry-grade U.S. record. Texas web searches have not recovered a reliable corporate filing for the 1983 Dallas amusement operation. An archival Texas Secretary of State record request may be more productive than further general web searches.</p><p>The February 1, 1983 <em>Play Meter</em> advertisement establishes Falcon-8's promotion date and feature list. Surviving units may still preserve serial plates, original internal labels, manuals, packaging, or sales paperwork. A factory service manual remains a valuable preservation target.</p><p>Finally, a few game-level questions are best answered through preservation rather than corporate research: dumping and documenting a Falcon FJB-00 <em>Jump Bug</em> board; locating a surviving <em>Burble</em> or <em>Friday</em> board for direct comparison; identifying the unnamed <em>Galaga</em>-family counterfeit; and documenting any authentic Falcon <em>Puckman</em>, <em>Ms. Pac-Man</em>, or <em>Elevator Action</em> boards.</p><p>None of those gaps prevents publication. They are better presented as invitations for future evidence than as excuses to hold the company history indefinitely.</p><h2 id="a-short-life-with-a-long-shadow">A short life with a long shadow</h2><p>Falcon existed, as far as the strongest period evidence currently shows, for less than three years. Yet its footprint extends far beyond what that brief life would suggest. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p><p>It sits inside one of the defining copyright battles of the first arcade boom. Its <em>Crazy Kong</em> hardware became common enough to acquire a service-market identity of its own. Its relationship with Kyoei offers a rare look at how nominally separate companies could share personnel, sales functions, engineering, and subcontract manufacturing. Its later criminal record preserves technical details that would otherwise have vanished. Its catalog ranges from obvious copies to reskins, hybrid products, Falcon-branded poker hardware, regionally handled games, and at least one directly documented development project for Jaleco. Its Dallas representative carried the Falcon name into the American operator market and sold a specialized test machine that still survives in collectors' hands.</p><p>And then Falcon disappeared into a fog of related companies, overlapping personnel and incomplete records.</p><p>That final ambiguity is not a failure of the history. It is part of the history. Arcade companies of the early 1980s were often small, fast-moving, lightly documented, and built around personal networks more than the clean corporate structures historians wish they had left behind. Falcon's surviving evidence is unusually rich precisely because litigation, copied-board cases, trade advertising, and preservation all captured different pieces of the operation.</p><p>Put together carefully, those pieces show something more interesting than either a notorious pirate or a forgotten developer. They show a short-lived company operating in the unstable middle ground of the early video-game business — where a firm could hold manufacturing rights one month, exceed them the next, engineer copied hardware, develop a game for another publisher, sell branded boards, and build a trans-Pacific sales presence before collapsing under debt.</p><p>Falcon's story is messy. That is why it deserves to be told with the mess intact.</p><h2 id="arcade-output-and-associated-products">Arcade output and associated products</h2><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Title / family</th><th scope="col">Date</th><th scope="col">Classification</th><th scope="col">Evidence and relationship</th></tr></thead><tbody><tr><td>Crazy Kong / Crazy Kong Part II</td><td>1981</td><td>Kyoei/Falcon manufacture; disputed rights route</td><td>One family; direct Nintendo agreement in U.S. court, conflicting Kyoei route in Japanese press. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></td></tr><tr><td>Frog</td><td>1981</td><td>Falcon bootleg</td><td>Frogger-derived; technical preservation attribution. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></td></tr><tr><td>Silver Land</td><td>1981</td><td>Falcon hack</td><td>River Patrol derivative, Falcon title credit. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></td></tr><tr><td>Jin</td><td>1982</td><td>Falcon product / Defender-related</td><td>Falcon 1982 title credit and Defender-family hardware; licensing unresolved. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></td></tr><tr><td>Royal Mahjong</td><td>1982</td><td>Falcon bootleg</td><td>FRM-03 hardware; version v1.01. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></td></tr><tr><td>Crazy Junior / Crazy Kong Jr.</td><td>1982</td><td>Unauthorized manufacture</td><td>Court documents counterfeit Donkey Kong Jr. boards; separate collector title-name evidence. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a><a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></td></tr><tr><td>Dorodon</td><td>1982 / 1983</td><td>Copyright claimant / associated hardware</td><td>U.S. copyright claim; UPL development and license chain uncertain. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></td></tr><tr><td>Burble</td><td>1983</td><td>Falcon International offering</td><td>Likely Friday derivative/rename; actual February ad, ROM-level identity unverified. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></td></tr><tr><td>Yamato</td><td>1983</td><td>Regional distribution / rights</td><td>Falcon International promotion; E.L.S. development evidence, Sega regional identity. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>Falcons Wild – World Wide Poker</td><td>1983</td><td>Falcon hardware</td><td>Falcon-branded 8311 hardware; originality of game design not established. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></td></tr><tr><td>Jump Bug</td><td>early 1980s, qualified</td><td>Falcon FJB-00 hardware</td><td>Physical board evidence, specific ROM mapping unresolved. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></td></tr><tr><td>Challenge Girl</td><td>1984?</td><td>Falcon bootleg</td><td>Original by Paradise Denshi; FRM-03/SK-1B; exact bootleg date unresolved. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></td></tr><tr><td>Top Roller</td><td>1983</td><td>Falcon developer; Jaleco rights/release</td><td>Released August 23, board offer August 29; trade report confirms both roles. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></td></tr><tr><td>Flipper Jack</td><td>1983?</td><td>Falcon-marked hardware</td><td>Jackson commercial credit; exact Falcon role unresolved. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a><a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></td></tr></tbody></table></div><h2 id="sources">Sources and archival references</h2><p id="source-1"><strong>1. Game Machine No.238, June 15, 1984, p.26: business failure, establishment date, reported debt and related companies.</strong> <a href="https://onitama.tv/gamemachine/pdf/19840615p.pdf#page=14" target="_blank" rel="noopener">View source</a></p><p id="source-2"><strong>2. Game Machine No.194, August 15, 1982, p.26: Nintendo preliminary injunction and direct licensing account.</strong> <a href="https://onitama.tv/gamemachine/pdf/19820815p.pdf#page=14" target="_blank" rel="noopener">View source</a></p><p id="source-3"><strong>3. Game Machine No.202, December 1, 1982, p.26: Nintendo claim, rights-chain conflict and damages.</strong> <a href="https://onitama.tv/gamemachine/pdf/19821201p.pdf#page=14" target="_blank" rel="noopener">View source</a></p><p id="source-4"><strong>4. Osaka District Court, Sakai Branch, March 29, 1990: Falcon/Kyoei corporate structure, copied Donkey Kong Jr. boards and testimony.</strong> <a href="https://jucc.sakura.ne.jp/precedent/precedent-1990-03-29.html" target="_blank" rel="noopener">View source</a></p><p id="source-5"><strong>5. Game Machine No.207, March 1, 1983, p.30: police action and early criminal copyright enforcement.</strong> <a href="https://onitama.tv/gamemachine/pdf/19830301p.pdf#page=16" target="_blank" rel="noopener">View source</a></p><p id="source-6"><strong>6. Game Machine No.213, June 1, 1983, p.30: criminal defendant report naming Falcon and Kyoei.</strong> <a href="https://onitama.tv/gamemachine/pdf/19830601p.pdf#page=16" target="_blank" rel="noopener">View source</a></p><p id="source-7"><strong>7. Game Machine No.209, April 1, 1983, p.7: original Falcon company apology dated March 7, signed by Inoue Haruo (井上治雄).</strong> <a href="https://onitama.tv/gamemachine/pdf/19830401p.pdf#page=4" target="_blank" rel="noopener">View source</a></p><p id="source-8"><strong>8. Game Machine No.221, October 1, 1983, p.23: Top Roller release, Falcon development, Jaleco rights, controls and prices.</strong> <a href="https://onitama.tv/gamemachine/pdf/19831001p.pdf#page=12" target="_blank" rel="noopener">View source</a></p><p id="source-9"><strong>9. MAME preservation driver cclimber.cpp: Crazy Kong, Silver Land, Yamato and Top Roller hardware and game sets.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/nichibutsu/cclimber.cpp" target="_blank" rel="noopener">View source</a></p><p id="source-10"><strong>10. Arcade PCB Fever, Crazy Kong Part 2 by Falcon: photographed surviving board.</strong> <a href="https://arcadepcbfever.blogspot.com/2019/08/crazy-kong-part-2-by-falcon.html" target="_blank" rel="noopener">View source</a></p><p id="source-11"><strong>11. Star Tech Journal, August 1982, Vol.4 No.6, p.2: Linear Electronics Crazy Kong service ad.</strong> <a href="https://elibrary.arcade-museum.com/magazines/stj/1982-August-4-6/star-tech-journal--1982-08--4-6-002.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-12"><strong>12. Star Tech Journal, September 1982, Vol.4 No.7, p.2: Linear Electronics Falcon 01/02 service-market terminology.</strong> <a href="https://elibrary.arcade-museum.com/magazines/stj/1982-September-4-7/star-tech-journal--1982-09--4-7-002.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-13"><strong>13. Play Meter, Vol.9 No.2, February 1, 1983, scan leaves n100–101: Falcon-8 original ad and adjacent Burble/Yamato ad. Gaming Alexandria scan.</strong> <a href="https://archive.org/details/play-meter-volume-9-number-2-february-1st-1983/page/n100/mode/1up" target="_blank" rel="noopener">View source 1</a> · <a href="https://archive.org/details/play-meter-volume-9-number-2-february-1st-1983/page/n101/mode/1up" target="_blank" rel="noopener">View source 2</a></p><p id="source-14"><strong>14. Cash Box, March 19, 1983, scan page 46: AOE directory naming Falcon International booth and test equipment.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/CB-1983-03-19.pdf#page=46" target="_blank" rel="noopener">View source</a></p><p id="source-15"><strong>15. Game Machine No.198, October 15, 1982, p.30: original UPL catalog including Friday.</strong> <a href="https://onitama.tv/gamemachine/pdf/19821015p.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-16"><strong>16. Game Machine No.199, November 1, 1982, p.13: Friday at the amusement machine show.</strong> <a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf" target="_blank" rel="noopener">View source</a></p><p id="source-17"><strong>17. MAME Williams driver: Jin, Defender-derived game hardware and preserved credits.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/williams/williams.cpp" target="_blank" rel="noopener">View source</a></p><p id="source-18"><strong>18. MAME goldnpkr.cpp: Falcon World Wide Poker and later board reuse.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/goldnpkr.cpp" target="_blank" rel="noopener">View source</a></p><p id="source-19"><strong>19. Omni Video Games, Inc. v. Wing Co., Ltd., 754 F.Supp.261 (D.R.I. 1991): Wing and Haruo Inoue in 1985.</strong> <a href="https://law.justia.com/cases/federal/district-courts/FSupp/754/261/2353701/" target="_blank" rel="noopener">View source</a></p><p id="source-20"><strong>20. J-GLOBAL Eagle patent (1990) and later patent record identifying Inoue; modern corporate record of Wing.</strong> <a href="https://jglobal.jst.go.jp/en/public/201103078822357442" target="_blank" rel="noopener">View source 1</a> · <a href="https://patents.google.com/patent/US6062979A/en" target="_blank" rel="noopener">View source 2</a> · <a href="https://cnavi.g-search.or.jp/detail/5011301000815.html" target="_blank" rel="noopener">View source 3</a></p><p id="source-21"><strong>21. Amusement Press retrospective records discussing Falcon principal and later business context.</strong> <a href="https://www.ampress.co.jp/backnumber/bn2000.04.15.html" target="_blank" rel="noopener">View source 1</a> · <a href="https://www.ampress.co.jp/backnumber/bn2003.02.15.htm" target="_blank" rel="noopener">View source 2</a> · <a href="https://www.ampress.co.jp/backnumber/bn2020.04.15.htm" target="_blank" rel="noopener">View source 3</a></p><p id="source-22"><strong>22. MAME Royal Mahjong / Challenge Girl preservation driver: FRM-03 board and bootleg game definitions.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/dynax/royalmah.cpp" target="_blank" rel="noopener">View source</a></p><p id="source-23"><strong>23. MAME Galaxian driver: Frog (Falcon bootleg) game definition and inputs.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/galaxian.cpp" target="_blank" rel="noopener">View source</a></p><p id="source-24"><strong>24. U.S. Copyright Office, Dorodon PAU000489163, effective March 29, 1983; MAME Lady Bug driver with Falcon association.</strong> <a href="https://publicrecords.copyright.gov/detailed-record/8316908" target="_blank" rel="noopener">View source 1</a> · <a href="https://github.com/mamedev/mame/blob/master/src/mame/universal/ladybug.cpp" target="_blank" rel="noopener">View source 2</a></p><p id="source-25"><strong>25. Game Developer Research Institute, E.L.S. developer attribution (retrospective).</strong> <a href="https://gdri.smspower.org/wiki/index.php/E.L.S." target="_blank" rel="noopener">View source</a></p><p id="source-26"><strong>26. Collector documentation of Falcon-marked FJB-00 Jump Bug boards; research only, no owner photos reproduced.</strong> <a href="https://forums.arcade-museum.com/threads/jump-bug-pcb-from-falcon.517268/" target="_blank" rel="noopener">View source 1</a> · <a href="https://forums.arcade-museum.com/threads/jump-bug-pcb-fjb-00.467773/" target="_blank" rel="noopener">View source 2</a></p><p id="source-27"><strong>27. Takai Shokai Japanese vintage-board inventory, Challenge Girl original attribution.</strong> <a href="https://takaishokai.jp/stocklist.htm" target="_blank" rel="noopener">View source</a></p><p id="source-28"><strong>28. MAME Flipper Jack driver and discussion: Jackson credited, Falcon mark documented.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/flipjack.cpp" target="_blank" rel="noopener">View source 1</a> · <a href="https://github.com/mamedev/mame/issues/14753" target="_blank" rel="noopener">View source 2</a></p><p id="source-29"><strong>29. Dallas/Fort Worth period directory scans used to establish multiple tenants at 1127 Conveyor Lane.</strong> <a href="https://texashistory.unt.edu/ark:/67531/metapth1763619/m1/1439/" target="_blank" rel="noopener">View source 1</a> · <a href="https://texashistory.unt.edu/ark:/67531/metapth1763619/m1/1557/" target="_blank" rel="noopener">View source 2</a> · <a href="https://texashistory.unt.edu/ark:/67531/metapth1763620/m1/76/" target="_blank" rel="noopener">View source 3</a></p><p id="source-30"><strong>30. Arcade Italia preservation listing: Frog (Falcon bootleg).</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=frogf" target="_blank" rel="noopener">View source</a></p><p id="source-31"><strong>31. Arcade Italia preservation listing: Silver Land (Falcon) title and gameplay screenshots.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=silvland" target="_blank" rel="noopener">View source</a></p><p id="source-32"><strong>32. Arcade Italia preservation listing: Jin title and gameplay screenshots.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=jin" target="_blank" rel="noopener">View source</a></p><p id="source-33"><strong>33. Arcade Italia preservation listing: Royal Mahjong Falcon bootleg.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=royalmah" target="_blank" rel="noopener">View source</a></p><p id="source-34"><strong>34. Arcade Italia preservation listing: Dorodon title and gameplay.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=dorodon" target="_blank" rel="noopener">View source</a></p><p id="source-35"><strong>35. Arcade Flyer Archive: Burble / Yamato period Falcon International promotional material.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2500" target="_blank" rel="noopener">View source</a></p><p id="source-36"><strong>36. Arcade Italia preservation listing: Yamato (Sega set) title and gameplay; context for regional credits.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=yamato" target="_blank" rel="noopener">View source</a></p><p id="source-37"><strong>37. Arcade Italia preservation listing: Falcon World Wide Poker software set and title-screen credits.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=falcnwldd" target="_blank" rel="noopener">View source</a></p><p id="source-38"><strong>38. Arcade Italia preservation listing: generic Jump Bug bootleg. Falcon FJB-00 mapping unproven.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=jumpbugb" target="_blank" rel="noopener">View source</a></p><p id="source-39"><strong>39. Arcade Italia preservation listing: Challenge Girl, currently incomplete emulation.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=chalgirl" target="_blank" rel="noopener">View source</a></p><p id="source-40"><strong>40. Arcade Italia preservation listing: Top Roller, title and gameplay.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=toprollr" target="_blank" rel="noopener">View source</a></p><p id="source-41"><strong>41. Arcade Italia preservation listing: Flipper Jack gameplay, title and board image.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=flipjack" target="_blank" rel="noopener">View source</a></p><p id="source-42"><strong>42. Falcon-8 collector technical discussion, altered survivor; owner photos research-only.</strong> <a href="https://forums.arcade-museum.com/threads/help-identifying-7-toei-monitor-from-falcon-8-video-simulator.551443/" target="_blank" rel="noopener">View source</a></p><p id="source-43"><strong>43. Collector research leads for Falcon-marked boards, not verified manufacturer attribution.</strong> <a href="https://forums.arcade-museum.com/threads/falcon-pcb-info.686/" target="_blank" rel="noopener">View source 1</a> · <a href="https://forums.arcade-museum.com/threads/fs-arcade-pcbs.78143/" target="_blank" rel="noopener">View source 2</a></p><p id="source-44"><strong>44. Falcon preservation and attribution research, GDRI overview.</strong> <a href="https://gdri.smspower.org/wiki/index.php/Falcon" target="_blank" rel="noopener">View source</a></p><p id="source-45"><strong>45. MAME project technical preservation source, hardware and ROM definitions.</strong> <a href="https://github.com/mamedev/mame" target="_blank" rel="noopener">View source</a></p><p id="source-46"><strong>46. Nintendo of America, Inc. v. Elcon Industries, Inc., 564 F.Supp.937 (E.D. Mich. 1982): the direct Japan-only Falcon manufacturing agreement and termination.</strong> <a href="https://law.justia.com/cases/federal/district-courts/FSupp/564/937/1407344/" target="_blank" rel="noopener">View source</a></p><p id="source-47"><strong>47. Arcade Italia, Crazy Kong and Crazy Kong Part II: preserved title screens, gameplay and art.</strong> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=ckong" target="_blank" rel="noopener">View source 1</a> · <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=ckongpt2" target="_blank" rel="noopener">View source 2</a></p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Falcon · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
