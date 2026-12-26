@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Zilec Electronics Limited | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The British electronics company behind Enigma II, Blue Print and Saturn teamed with AW Electronics and Zenitone, licensed games worldwide, and developed later quiz and conversion titles. Original trade papers, cabinet and gameplay images, and London Gazette notices trace its history.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/zilec.html">
+<meta property="og:title" content="Zilec Electronics Limited | Arcade Side B">
+<meta property="og:description" content="The British electronics company behind Enigma II, Blue Print and Saturn teamed with AW Electronics and Zenitone, licensed games worldwide, and developed later quiz and conversion titles. Original trade papers, cabinet and gameplay images, and London Gazette notices trace its history.">
+<meta property="og:url" content="https://arcadesideb.com/zilec.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Zilec Electronics Limited", "description": "The British electronics company behind Enigma II, Blue Print and Saturn teamed with AW Electronics and Zenitone, licensed games worldwide, and developed later quiz and conversion titles. Original trade papers, cabinet and gameplay images, and London Gazette notices trace its history.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/zilec.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/zilec/enigma-flyer-back.jpg"], "datePublished": "2026-12-26", "dateModified": "2026-12-26"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.zilec-logo{max-width:310px;margin:12px 0 0}.zilec-logo img{max-height:130px;width:100%;image-rendering:pixelated}.zilec-logo figcaption{font-size:11px;line-height:1.4}.company-mark:after{display:none}.zilec-facts{padding-left:1.2em;line-height:1.6}.zilec-facts li{margin-bottom:.4em}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Zilec Electronics Limited</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Zilec Electronics Limited</h1>
+<p class="deck">The British electronics company behind Enigma II, Blue Print and Saturn teamed with AW Electronics and Zenitone, licensed games worldwide, and developed later quiz and conversion titles. Original trade papers, cabinet and gameplay images, and London Gazette notices trace its history.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 26, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-and-historical-snapshot">Technical and historical snapshot</a><a href="#a-british-manufacturer-in-an-international-business">A British manufacturer in an international business</a><a href="#from-associated-leisure-to-burton-upon-trent">From Associated Leisure to Burton-upon-Trent</a><a href="#the-early-space-games-familiar-hardware-unfamiliar-program">The early space games: familiar hardware, unfamiliar program</a><a href="#a-collaboration-that-became-the-pit">A collaboration that became The Pit</a><a href="#japan-leisure-and-the-international-licensing-network">Japan Leisure and the international licensing network</a><a href="#ultimate-and-the-next-chapter-of-the-british-team">Ultimate and the next chapter of the British team</a><a href="#from-action-games-to-quiz-machines">From action games to quiz machines</a><a href="#then-what-happened-to-the-company">Then what happened to the company?</a><a href="#the-role-aware-game-catalog">The role-aware game catalog</a><a href="#sources">Sources</a></nav><div class="sidebar-note">Burton-upon-Trent, England · documented by 1981 · arcade engineering, original games and international licensing.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Zilec Electronics company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Zilec Electronics Limited</div><div class="wordmark">ZILEC ELECTRONICS<span>Burton-upon-Trent, Staffordshire, England</span></div><figure class="inline-archive-figure zilec-logo"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/zilec-mark.png" alt="Source-derived angular Zilec Electronics logo from the surviving 1981 title screen. Not an independently recovered printed stationery design." width="131" height="18" loading="eager"></button><figcaption>Source-derived angular Zilec Electronics logo from the surviving 1981 title screen. Not an independently recovered printed stationery design. Credit: 1981 Phantoms II game-screen mark, exact crop of LaunchBox capture. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">By 1981</span><span class="snapshot-note">Documented October 1981 licensing agreement; earlier programs and reported June 1981 introduction.</span></div><div class="snapshot-cell"><span class="snapshot-label">End</span><span class="snapshot-value">1990 winding-up</span><span class="snapshot-note">Creditors’ liquidation resolved May 25, 1990; final meetings announced February 1994.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">11 documented families</span><span class="snapshot-note">Ten firm-related titles plus early Vortex; separate earlier/ACG leads and regional versions.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Developer and electronics engineer</span><span class="snapshot-note">Original games, collaborative licensing, board conversions and international distribution.</span></div></div></section><div class="public-note">Regional licenses, commercial collaborations and the later ACG team all have a place in the story; they are not interchangeable company credits.</div><h2 id="technical-and-historical-snapshot">Technical and historical snapshot</h2>
+<ul class="zilec-facts"><li><strong>Company:</strong> Zilec Electronics Limited of Burton-upon-Trent, Staffordshire, England; company number 1502579, formerly Millersdene. Exact incorporation date not established.</li><li><strong>Documented activity:</strong> Video-game trading by 1981, later documented electronic engineering and creditor activity through 1987; creditors&#x27; voluntary winding-up resolved May 25, 1990; final meetings announced for February 21, 1994.</li><li><strong>People:</strong> Managing director Norman Parker; Dave Swift named as co-founder in historical research, with D. J. Swift signing the later liquidation notices; Christopher and Timothy Stamper and John Lathbury participated in the early design team.</li><li><strong>Representative games:</strong> Vortex, Enigma II / Phantoms II, The Pit (in partnership with AW Electronics), Check Man (with Zenitone), Blue Print, Grasspin, Saturn, Wizz Quiz, Cash Quiz, Merlin&#x27;s Money Maze and Reaktor.</li><li><strong>International partners:</strong> Game Plan, Centuri, Bally Midway, Japan Leisure / Jaleco, Taito, Konami and Zenitone; distinct arrangements rather than a single manufacturing organization.</li><li><strong>Hardware:</strong> Different 8080- and Z80-based arcade architectures, including modified Space Invaders and Galaxian hardware, Zilec&#x27;s own development work, and later Konami-board conversions.</li><li><strong>Identifying mark:</strong> Angular ZILEC ELECTRONICS lettering visible on preserved 1981 Enigma II and Phantoms II title screens. No original company stationery or registered company emblem located.</li></ul>
+<h2 id="a-british-manufacturer-in-an-international-business">A British manufacturer in an international business</h2>
+<p>In October 1981, Cash Box published the photograph of a rather handsome upright video game called Enigma II. The game was going into production at Game Plan in Addison, Illinois, but the agreement that made it possible had a distinctly British side. Darrel McCollough, president of Game Plan, had concluded an exclusive North American manufacturing and distribution deal with Norman Parker of Zilec Electronics Limited in Staffordshire. Just below its illustrated marquee the cabinet contained a 19-inch color monitor, a joystick and separate controls for shooting and thrust. The American manufacturer was offering a game created thousands of miles from its own production floor. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/cashbox-enigma.jpg" alt="Original report identifies the British developer and exclusive US/Canadian manufacturing and distribution arrangement; the right column shows Game Plan’s actual Enigma II upright." width="849" height="1030" loading="lazy"></button><figcaption>Original report identifies the British developer and exclusive US/Canadian manufacturing and distribution arrangement; the right column shows Game Plan’s actual Enigma II upright. Credit: Cash Box, October 24, 1981, p.33; World Radio History. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure>
+<p>What makes that little announcement interesting is the identity of the English business. Modern game lists often attach an American or Japanese manufacturer&#x27;s name to Zilec&#x27;s games because those were the firms that sold the finished machines in their territories. Follow the British name through the original paperwork, though, and quite a distinctive company emerges. Its games reached Japan through Japan Leisure, the United States through Game Plan, Centuri and Bally Midway, and a later generation of arcade operators through arrangements involving Zenitone and Konami. A surprising number of different cabinets and genres can be connected to an engineering concern in Burton-upon-Trent. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<p>The early creative team has acquired a reputation of its own because several members went on to create Ultimate Play the Game and Rare. That is a useful clue for looking up names, not a substitute for researching the original business. Zilec was producing and licensing games before those later companies became famous. Conversely, the careers of Christopher and Timothy Stamper and John Lathbury cannot be used to assign all of their later work to Zilec. The surviving documents give us a much better approach: identify the people, trace the dated agreements and read the names actually printed on the games. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/enigma-title.png" alt="Color title and point menu of the Game Plan version. The angular red Zilec Electronics mark is directly below the large GAME PLAN name." width="245" height="281" loading="lazy"></button><figcaption>Color title and point menu of the Game Plan version. The angular red Zilec Electronics mark is directly below the large GAME PLAN name. Credit: LaunchBox Games Database, community title-screen capture. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<h2 id="from-associated-leisure-to-burton-upon-trent">From Associated Leisure to Burton-upon-Trent</h2>
+<p>Alan Meades&#x27; history of the British arcade, Arcade Britannia, identifies Norman Parker and Dave Swift, both with electronics backgrounds, as the former Associated Leisure staff behind the creation of Zilec. Parker recruited people with practical experience of coin-operated equipment. A July 1985 feature in Commodore User, which interviewed Parker while Ultimate was already established, recounts Christopher Stamper, Timothy Stamper and John Lathbury leaving Associated Leisure for the new business and becoming directors. It is useful testimony from a participant in the original venture rather than a simple database inference from game credits. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p>
+<p>The exact legal creation date is harder to settle. Some preserved programs are dated 1980 and a questionable earlier attribution goes back to 1979. Those dates refer to games or surviving software, not necessarily the registration of the limited company. A United States trademark index records a claim of first use of the name Enigma II on May 23, 1981 and commercial use on June 15, 1981. The filing was made December 1 of that year. Meades&#x27; account refers to a June 1981 unveiling of Enigma II, drawing on a British Coin Slot report. The original Coin Slot issue has not been recovered here, nor has the original American trademark certificate, so those very early dates deserve to remain attributed to the sources that supply them. The October 1981 Cash Box announcement is contemporary, direct and quite unambiguous about the existence of Zilec Electronics Limited. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>An American trade directory preserved in the March 1, 1982 issue of Play Meter identifies its address as Trent Industrial Estate, Wetmore Road, Burton-on-Trent, Staffordshire. Parker is the managing director and the products are described simply as video games. The page itself carries a 1981 footer, although the issue cover and contents explicitly place the edition in 1982. It is possible that an older directory page was reused or a footer was left unchanged. The address and Parker&#x27;s position are useful evidence either way; the footer should not be used as proof that Zilec was listed in an independently located March 1981 issue. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/directory.jpg" alt="Zilec&#x27;s directory entry gives the Trent Industrial Estate address and Norman Parker as managing director. The bottom footer says 1981 despite the archived issue cover and masthead dating it 1982." width="1485" height="1821" loading="lazy"></button><figcaption>Zilec&#x27;s directory entry gives the Trent Industrial Estate address and Norman Parker as managing director. The bottom footer says 1981 despite the archived issue cover and masthead dating it 1982. Credit: Play Meter, issue March 1, 1982, p.140; International Arcade Museum eLibrary. Editorial highlighting added; untouched original preserved. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>The legal company reappears in the London Gazette many years later. A creditors&#x27; notice gives its company number as 1502579, the predecessor name as Millersdene and its activity as electronic engineering. This is an unusually important piece of the historical puzzle: it identifies the legal entity rather than depending upon a game title-screen spelling. An earlier notice records Zilec at Hawkins Lane in Burton-upon-Trent in December 1987, while the 1981 and 1982 documents put it on Wetmore Road. The records establish the two addresses in their respective periods without telling us the precise date or circumstances of any move. The company number does not provide an independently verified incorporation date. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/gazette-company.jpg" alt="The liquidation appointment entry gives the official number 1502579, the former name Millersdene, the business description Electronic Engineers and the creditors’ liquidation." width="1179" height="1735" loading="lazy"></button><figcaption>The liquidation appointment entry gives the official number 1502579, the former name Millersdene, the business description Electronic Engineers and the creditors’ liquidation. Credit: The London Gazette, original public notice. Editorial highlighting added; untouched original preserved. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></figcaption></figure>
+<p>An idea of what the early development workshop was like comes from two people who actually worked with it. In Retro Gamer, Len Parks remembered his duties at Zilec from 1980 to 1982: repairing hardware, adapting equipment and designing printed circuit boards. He also recalled being involved in suggesting the name Enigma. Andy Walker of AW Electronics remembered his first encounter with Parker at an early 1982 trade show and his subsequent visit to the Wetmore Road operation. Walker was impressed with both the practical facilities and the company&#x27;s contacts in the United States. These accounts give a much fuller sense of what Zilec did than does the solitary word developer in a game list. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<p>The design work was closely linked to the existing machines of the arcade business. A manufacturer could put a new game into service without arranging a completely different cabinet production line if a developer could make its program run on familiar hardware. To do that took more than changing a few shapes on the screen. It required matching memory, processor and display arrangements, wiring inputs and addressing a machine&#x27;s sound and timing characteristics. The surviving Zilec games are spread across multiple architectures. That pattern makes sense for people who came from repair and conversion work, rather than a company committed to one permanent proprietary board system. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<h2 id="the-early-space-games-familiar-hardware-unfamiliar-program">The early space games: familiar hardware, unfamiliar program</h2>
+<h3 id="vortex-1980">Vortex, 1980</h3>
+<p>Vortex is one of the earliest preserved games associated with Zilec. The modern MAME source identifies it as a 1980 Zilec Electronics game using an encrypted version of an Intel 8080-based Space Invaders platform. A player familiar with the original Invaders board might expect the game to consist of orderly rows of descending enemies and a ship constrained to the lower screen. In Vortex the vessel is able to turn and move in much more of the display, making it closer in broad design to an Asteroids-style space contest. A rotating ship is guided with a two-way control, while one action button serves both firing and thrust functions depending on how it is used. The surviving hardware record is important because this is not merely an image of a different spaceship placed into the Invaders program. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<p>The development history is less secure than the software attribution. Stuart Campbell&#x27;s published investigation into the early work of Ultimate&#x27;s founders describes researchers identifying credits embedded in a number of their arcade programs, including Vortex. Retro Gamer&#x27;s later reporting supports that connection and puts the work into the wider context of the Zilec team. It is possible to identify a group of creators through such evidence without assigning the individual visual design of every object or the programming of every routine to a named person. No original Vortex sales flyer or securely identified factory cabinet has emerged from the documents examined here. Its dated software and emulation documentation are a much firmer foundation than an illustration of an unverified modern marquee. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<p>There is a neighboring 1979 entry in the same preservation source, Space Phantoms, described as an Ozma Wars derivative associated with the name Zilec Games. It is flagged as a possible bootleg by the MAME developers. The resemblance of its company name to the Zilec of 1981 is interesting, but the name does not prove legal identity, authorization by the original creator or that the later limited company was operating in 1979. Space Phantoms is best retained as a related lead rather than presented as the first confirmed original Zilec Electronics title. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<h3 id="enigma-ii-1981">Enigma II, 1981</h3>
+<p>A much clearer early milestone is Enigma II. Meades describes the game as one of Zilec&#x27;s first ambitious arcade creations and reports its June 1981 unveiling. Period sources from the United States establish its licensing and how the operator bought it. Game Plan&#x27;s original sales sheet shows three blue upright cabinets on the front and a color photograph of one machine on the reverse. The name is printed along the marquee, Game Plan’s branding appears on the sides, and a small printed licensing statement identifies Zilec Electronics Limited. The English designer and American manufacturer were not interchangeable identities. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/enigma-flyer-front.jpg" alt="Three drawn Enigma II uprights stand in a dramatic science-fiction layout. American Game Plan artwork documents the licensed presentation, not a photograph of three British-built machines." width="850" height="1095" loading="lazy"></button><figcaption>Three drawn Enigma II uprights stand in a dramatic science-fiction layout. American Game Plan artwork documents the licensed presentation, not a photograph of three British-built machines. Credit: Game Plan, 1981, original sales flyer, International Arcade Museum / The Arcade Flyer Archive. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/enigma-flyer-back.jpg" alt="Color illustration of the licensed upright and its controls, with the printed Zilec Electronics license statement and selectable game features." width="850" height="1095" loading="lazy"></button><figcaption>Color illustration of the licensed upright and its controls, with the printed Zilec Electronics license statement and selectable game features. Credit: Game Plan, 1981, original sales flyer, The Arcade Flyer Archive. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure>
+<p>The original manual is even better than the flyer for understanding the game itself. This was a substantial multi-screen shooter. A normal game started with a number of ships determined by operator settings, a full fuel supply and a first screen of either sixteen or thirty-two enemies. The player moved the ship left and right with the joystick and could fire upwards or thrust away from the bottom of the screen. Some alien bombs fell straight down; others were laid on the ground, where subsequent bombs could set them off. Maneuvering above a ground bomb was possible, but the thrust mechanism consumed fuel, so simply avoiding the most dangerous square never came without a cost. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/enigma-manual.jpg" alt="The original game description and operator-selectable settings detail starting alien count, number of ships and different loss conditions." width="1105" height="1430" loading="lazy"></button><figcaption>The original game description and operator-selectable settings detail starting alien count, number of ships and different loss conditions. Credit: Game Plan Enigma II factory operating manual, Internet Arcade Museum. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></figcaption></figure>
+<p>The rules contained an unusual penalty for shooting rapidly: the distance traveled by the shots was reduced, and the fuel supply fell faster. This makes the seemingly routine act of destroying the first wave of invaders into a matter of timing and endurance. All the initial enemies had to be destroyed by gunfire. Colliding with one of the attackers took away a ship without removing that particular enemy permanently. A bomb dropped by an alien was not a target that could simply be shot out of the air. It had to be avoided. The large number of different loss conditions made the controls more interesting than they might appear on the cabinet. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>When the first group was defeated, the second screen introduced sixteen large insect-like creatures. Hit one and a sizeable bomb fell from it, with a winged attacker released as well. The new enemy could swoop toward the player&#x27;s ship and add to the hazards on the bottom of the display. The manual specifically warns that rapid shooting consumes more fuel; here the player has reason to make especially deliberate shots. When a ship is lost the remaining fuel and appropriate surviving aliens are restored to the display for the next attempt, rather than treating a collision as a successful elimination of the threat. The later sequences include different shapes, a large target and an exact docking maneuver at a mothership. A missed docking port costs a ship. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/enigma-game.png" alt="A later action screen with irregularly placed aliens, the ship near the bottom and the remaining multicolored fuel strip. Modern game capture, not a period photograph." width="245" height="281" loading="lazy"></button><figcaption>A later action screen with irregularly placed aliens, the ship near the bottom and the remaining multicolored fuel strip. Modern game capture, not a period photograph. Credit: LaunchBox Games Database community capture. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<p>The game was built around a combination of familiar invasion-game imagery, movement above the bottom boundary, resource management and the need to replenish the player&#x27;s fuel. A game that uses the same joystick for steering away from aliens and lining up a delicate docking maneuver makes the operator&#x27;s choice of difficulty particularly consequential. Game Plan advertised skill levels from one to six and a choice of three, four, five or six ships. Its manual described a reset routine that cleared credit and scores and a sequence of demonstration screens with scoring information. The original rules provide an understanding of the game that goes beyond the limited detail of a conventional screenshot. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>The surviving boards introduce a complication. MAME identifies the 1981 Game Plan Enigma II as a dedicated two-Z80 implementation, while the 1981 Phantoms II set runs on Space Invaders hardware. A separate surviving Enigma II program on Space Invaders hardware carries a 1984 date; the emulator&#x27;s documentation acknowledges uncertainty about the origin of that conversion. The 1984 version should not be treated as conclusive proof of a fresh commercial release from Zilec in that year, and a stamped date by itself does not settle whether a board was authorized. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/phantoms-title.png" alt="Monochrome Phantoms II point menu, with the same angular developer mark at the bottom but no prominent Game Plan branding. This is a surviving program variant." width="245" height="281" loading="lazy"></button><figcaption>Monochrome Phantoms II point menu, with the same angular developer mark at the bottom but no prominent Game Plan branding. This is a surviving program variant. Credit: LaunchBox Games Database community capture. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<p>Phantoms II displays the same outline of a large spaceship and essentially the same type of point list, but the surviving image is monochrome and places a Zilec Electronics mark at the bottom without the Game Plan logo. The Game Plan title screen uses bright colored enemies and prominent red branding. Their relationship is clear enough in the preservation record to group them together as a commercial family while noting the differing hardware, titles and presentation. It is also a rare chance to see the developer&#x27;s own original-looking on-screen mark, rather than having to guess at the identity of a corporate logo. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/enigma-cabinet.png" alt="Blue-and-orange Game Plan-style cabinet with logo, coin door and marquee. Exact specimen and restoration status not established; compare the original flyer." width="138" height="281" loading="lazy"></button><figcaption>Blue-and-orange Game Plan-style cabinet with logo, coin door and marquee. Exact specimen and restoration status not established; compare the original flyer. Credit: LaunchBox Games Database, community cabinet image; photographer not identified. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<p>The surviving upright photographs show a blue cabinet with orange Game Plan graphics and an unusually deep dark monitor area. They agree with the contemporary sales illustration in their broad identity, although the provenance of individual photographed examples and any restoration work are not documented in the community image listing. No exact factory dimensions for this cabinet have yet been recovered, so the verified 19-inch display is a monitor specification, not a cabinet measurement. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p>
+<h2 id="a-collaboration-that-became-the-pit">A collaboration that became The Pit</h2>
+<p>The early partnership with AW Electronics represents a different kind of Zilec activity. Andy Walker had developed video game equipment of his own in Bridlington, with Tony Gibson, and in the early 1980s was experimenting with a system that could present more than one game. Individual maze or shooting games could be sold in purpose-built hardware, but each separate machine tied an operator to a fixed investment. A video-game jukebox, as Walker described the concept, would have allowed an operator to exchange games more easily. His encounter with Parker led to cooperation with the technically established Zilec workshop and its agent Joel Hochberg in the United States. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p>
+<p>Walker recalled having developed bitmapped game hardware, rather than the sprite-oriented system he encountered at Zilec. The developers had been using Intertec SuperBrain computers in their work; he subsequently obtained two of these machines for his own company. The recollections are unusually tangible details of what small arcade-development businesses used at the time. It was one thing to work on a prototype of an underground maze game on a company&#x27;s own equipment and quite another to get that design into a form that could be manufactured overseas. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<p>In Walker&#x27;s account Hochberg established a path to Centuri in Miami. Zilec&#x27;s rights in Britain included an adaptation that would run on Galaxian hardware, which Walker attributed to Christopher Stamper. The American game, marketed by Centuri, retains a program relationship to the British original while its release and hardware arrangements were distinct. A Japanese version appeared from Taito. MAME records distinguish the regional sets and hardware derivatives; they are useful for laying out the game&#x27;s family rather than treating every database entry as a separate Zilec release. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/pit-flyer-front.jpg" alt="A three-quarter photograph of the Centuri upright and the large vertical title anchor the original American sales sheet." width="1128" height="850" loading="lazy"></button><figcaption>A three-quarter photograph of the Centuri upright and the large vertical title anchor the original American sales sheet. Credit: Centuri, 1982, original American flyer, The Arcade Flyer Archive. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure>
+<p>The original Centuri flyer expressly credits a license from AW Electronics–Zilec Electronics. That contemporary printed wording provides strong evidence for the commercial collaboration. It does not say that the entire game was created by Zilec or that Centuri&#x27;s factory wrote the original design. Andy Walker&#x27;s direct account of its beginnings and the license statement complement each other in a way that a modern database credit cannot. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<p>The Pit appeared in the American market during 1982. Centuri&#x27;s actual annual report offers an astonishing indication of its relative success. The manufacturer sold seven new arcade games that fiscal year, among them Round-Up, D-Day, Loco-Motion, Tunnel Hunt and Swimmer. In its report it identified The Pit as the best-selling game, accounting for 21 percent of all its video-game sales. The aggregate production figure for its 1982 video business was 8,682 units; a separate narrative gave an approximate figure of 8,700 and approximately $14 million in sales. Those are company-wide figures, not the number of Pit machines manufactured, so the percentage cannot reliably be used to derive an individual unit count. Nonetheless, for a group of British engineers to have contributed the leading seller for an American manufacturer in 1982 was a notable commercial accomplishment. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/centuri-annual.jpg" alt="The company’s own report names The Pit as the fiscal-year leader, accounting for 21% of all video-game sales. The machine count and dollar figure refer to its collective video output." width="640" height="178" loading="lazy"></button><figcaption>The company’s own report names The Pit as the fiscal-year leader, accounting for 21% of all video-game sales. The machine count and dollar figure refer to its collective video output. Credit: Centuri 1982 annual report excerpt, preserved by Keith Smith. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></figcaption></figure>
+<p>The game is distinctive even among the large number of underground action games that appeared around the period. The screen opens on a cutaway of a cavern, with a protective structure above it and the player&#x27;s spacecraft landing to the left. The astronaut must tunnel through the earth and reach the treasure chamber near the bottom. Movement opens paths through the rock; loosening the large boulders puts the explorer at risk of being crushed. Blue crystals in the existing passages encourage diversion from the shortest possible route, a temptation which the game&#x27;s time pressure makes dangerous. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/pit-manual-game.jpg" alt="The operator’s gameplay description introduces the explorer, underground treasure, falling rocks and enemy explorers." width="1148" height="1485" loading="lazy"></button><figcaption>The operator’s gameplay description introduces the explorer, underground treasure, falling rocks and enemy explorers. Credit: Centuri, The Pit original factory service manual, International Arcade Museum. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></figcaption></figure>
+<p>Another spacecraft lands to the right of the shelter. Its occupants descend after the astronaut while their ship bombards the shelter and eventually threatens the player&#x27;s own craft. Shooting at the approaching enemy explorers is restricted to the left or right. Dispatching one gives only a temporary respite because another is sent immediately into the cave. This design prevents the sensible tactic of clearing all enemies before tackling the difficult part of the map. The pressure is continuous. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p>Reaching the treasure is only the middle of the adventure. The chamber has a ceiling of rocks that will come down upon the explorer. Even after the astronaut gets out he must make a viable upward route and negotiate the narrow crossing near the base ship. The floor of the Pit begins opening when the explorer enters it. A slow player can be dropped into the hazardous bottom; a player who goes so far out of the way gathering crystals that the shelter or the spacecraft is destroyed also fails. In other words, the hazards are not all enemies or objects moving on a fixed maze. The terrain itself is part of the opposition. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p>The scoring instructions emphasize the objective: a blue crystal is worth 1,000 points, the treasure 2,000 and successfully recrossing the Pit and boarding the ship 10,000. There is an intriguing discrepancy between two original Centuri pieces of documentation. Its flyer gives 100 points for a shot enemy, whereas its service manual lists 200. Both agree on the much more valuable rewards for completing the journey. The printed difference might reflect a change or a simple publishing error; without matching each document to a surviving program revision there is no way to say which. The manual lists operator choices including faster and slower play, long and short time, three or four explorers, and alternate cabinet orientation. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/pit-flyer-back.jpg" alt="Reverse of the American flyer carries the AW Electronics–Zilec license credit, game scoring and exact upright shipping dimensions." width="1120" height="850" loading="lazy"></button><figcaption>Reverse of the American flyer carries the AW Electronics–Zilec license credit, game scoring and exact upright shipping dimensions. Credit: Centuri, 1982, original flyer reverse, The Arcade Flyer Archive. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure>
+<p>The American upright has a particularly useful set of preserved factory specifications. Centuri&#x27;s flyer gives its height as 70¾ inches, width as 25½ and depth as 30; the stated shipping weight is 310 pounds. In metric terms the cabinet is approximately 179.7 cm tall, 64.8 cm wide and 76.2 cm deep. These are printed dimensions for the American upright, not a reconstruction of the smaller British or Japanese cabinet form. The factory manual also shows the front arrangement and control positioning. Both documents matter to a collector trying to identify an original cabinet or work out its floor space. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/pit-cab-drawing.jpg" alt="Original factory front-view drawing for the American upright, showing the marquee, display, control and coin-door sections; useful alongside the printed dimensions." width="1148" height="1485" loading="lazy"></button><figcaption>Original factory front-view drawing for the American upright, showing the marquee, display, control and coin-door sections; useful alongside the printed dimensions. Credit: Centuri, The Pit factory manual, International Arcade Museum. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></figcaption></figure>
+<p>The resemblance between The Pit and the Namco digging game Dig Dug has generated a considerable amount of discussion. Walker&#x27;s retrospective story recounts showing a prototype to Japanese visitors and later hearing of Atari&#x27;s objection to its similarities with Dig Dug; the company historian and other interviews provide further details of the recollection. Those accounts make the launch-era history interesting, but they are not a judicial determination of copying. Both games also have substantially different objectives and danger patterns. In The Pit the expedition to a particular treasure, the hazard of the return crossing and the bombardment of the escape vehicle link the whole screen into one mission. Those characteristics are present in Centuri&#x27;s original manual without any need to resolve the dispute over inspiration. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<h3 id="an-arcade-game-outside-the-arcade-zackman">An arcade game outside the arcade: Zackman</h3>
+<p>There is a curious physical afterlife of The Pit. Bandai manufactured a portable fluorescent-display game in Japan called Zackman. An original box explicitly bears the English words The Pit next to its Japanese and English titles. The silver and black tabletop device is pictured on the reverse, along with an explanation of the layout and controls. It has the kind of built-in illuminated display that could not reproduce a CRT&#x27;s free-form graphics, so the underground scene was represented through fixed display elements and an overlay. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/zackman-box.jpg" alt="Surviving Japanese box with the subtitle THE PIT printed alongside Zackman and a picture of the silver tabletop device. The label establishes the title relationship, not the exact date." width="500" height="735" loading="lazy"></button><figcaption>Surviving Japanese box with the subtitle THE PIT printed alongside Zackman and a picture of the silver tabletop device. The label establishes the title relationship, not the exact date. Credit: Handheld Empire, Bandai Zackman collector photography. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></figcaption></figure>
+<p>MAME&#x27;s handheld preservation source independently describes Zackman as licensed from or based upon Zilec&#x27;s The Pit and identifies a Hitachi HD38820A49 microcontroller with a Futaba fluorescent display. It documents a Tandy release in the United States as well as the Bandai version. Some collection records give 1982 and the emulation source uses 1983; the photographs examined do not settle the exact release date. The small rear label on one surviving unit is too blurred to read a license statement. A description of the licensed relationship therefore relies on the preservation documentation and the explicit original packaging, not a merely assumed transcription of the label. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/zackman-unit.jpg" alt="Bandai’s compact fluorescent-display adaptation of the arcade game, with its own screen window and control panel." width="450" height="450" loading="lazy"></button><figcaption>Bandai’s compact fluorescent-display adaptation of the arcade game, with its own screen window and control panel. Credit: Electronic Plastic, Bandai Zackman collection photograph. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></figcaption></figure>
+<p>This was a later physical adaptation rather than another British coin-operated cabinet. It demonstrates how the underlying game idea traveled across several kinds of hardware, and why the Zilec company&#x27;s output ought to be described in terms of documented roles. AW Electronics and Zilec developed and marketed the computer game, Centuri and Taito issued regional arcade versions, and Bandai made a handheld interpretation. Each is a historical artifact worth recognizing on its own terms.</p>
+<h2 id="japan-leisure-and-the-international-licensing-network">Japan Leisure and the international licensing network</h2>
+<p>The Japanese trade reports supply important evidence for understanding what Zilec was doing with its games beyond Britain. In December 1982 Play Meter printed an account of a Japanese trade exhibition which describes the British origin of Blue Print and the fact that Japan Leisure had obtained manufacturing rights for its local market. It also describes the United States license to Bally Midway. That was a noteworthy arrangement at a time when many American operators were accustomed to buying games developed in Japan and manufactured by an American licensee. In this instance the originating design was British and Japan was one of its export markets. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<p>The same trade report explicitly describes Check Man as a game jointly designed by Zenitone and Zilec and states that Japan Leisure had acquired its licensing rights. The two titles appearing together in the Japanese company&#x27;s stand are significant because neither depends on retrospective program-credit discoveries alone. Here is a contemporary trade writer who had actually seen the machines and who named the companies responsible for the arrangements. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/playmeter-license.jpg" alt="The lower right column expressly names Zilec as Blue Print’s originating designer and both licensees, then identifies Check Man as jointly designed with Zenitone." width="1563" height="1900" loading="lazy"></button><figcaption>The lower right column expressly names Zilec as Blue Print’s originating designer and both licensees, then identifies Check Man as jointly designed with Zenitone. Credit: Play Meter, December 15, 1982, p.48; International Arcade Museum eLibrary. Editorial highlighting added; untouched original preserved. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></figcaption></figure>
+<p>The collaboration with Zenitone had its own roots in the British coin-machine industry. Meades&#x27; account describes Zenitone&#x27;s international distribution partnership with Zilec, whose contacts gave it access to American and Japanese markets. Good games by smaller British developers were not automatically able to cross the oceans merely because the code had been finished. Agreements with manufacturers, a commercially viable display, controls, documentation and attractive sales materials all affected whether they reached the arcades. Zilec&#x27;s international partners supplied different parts of that commercial equation. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p>
+<h3 id="check-man-1982">Check Man, 1982</h3>
+<p>The original Japan Leisure sales flyer for Check Man is splendidly direct about what made the game unusual. It depicts a blue checkerboard of tiles strewn with skulls and little bombs. The title is printed across it in vivid orange, and a determined square-faced character wearing a red hat is being pursued by large red shoes. One inset shows the actual playfield. It is recognizably a maze game, but there is no conventional maze of permanent walls. Each move consumes part of the route. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/checkman-front.jpg" alt="Orange CHECK MAN lettering over the blue checkered playfield, red shoes, numbered bombs and skulls; actual playfield image inset." width="850" height="1193" loading="lazy"></button><figcaption>Orange CHECK MAN lettering over the blue checkered playfield, red shoes, numbered bombs and skulls; actual playfield image inset. Credit: Japan Leisure, 1982, original Japanese flyer, Dphower / The Arcade Flyer Archive. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></figcaption></figure>
+<p>The reverse of the flyer actually explains the rules using small diagrams instead of relying on this comic illustration. The lever guides the character up, down, left and right. Once a square has been crossed it disappears, which means the player cannot simply run back the same way. The buttons can shift the row of tiles left or right to restore a usable path or displace a dangerous obstacle. One diagram illustrates the possibility of trapping a pursuing shoe by getting rid of the surrounding tiles. This is a maze where the player can intentionally change the environment, but a carelessly chosen route will also reduce the player&#x27;s own options. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/checkman-back.jpg" alt="Original diagrams show shifting square rows, intercepting bombs, trapping the pursuing shoe and moving on after collecting five bombs." width="850" height="1193" loading="lazy"></button><figcaption>Original diagrams show shifting square rows, intercepting bombs, trapping the pursuing shoe and moving on after collecting five bombs. Credit: Japan Leisure, 1982, original flyer reverse, Dphower / TAFA. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></figcaption></figure>
+<p>Not every skull on the grid is a bomb at the same time. A skull is a hazard in its own right; timed bombs must be collected before they explode, and warning sounds accompany a low counter. When the displayed time reaches zero, the bomb flies at the character and detonates. The flyer says that clearing five timed bombs leads to the next pattern; the yellow flags are opportunities for additional points. A successful path involves looking far enough ahead to keep the remaining route useful and taking account of the position of the pursuing red shoes. A flag that is easy to reach now may be on the route one needs to use later. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/checkman-game.png" alt="The yellow checkerboard has lost a horizontal strip of squares, while the blue copyright line names Zilec-Zenitone." width="245" height="281" loading="lazy"></button><figcaption>The yellow checkerboard has lost a horizontal strip of squares, while the blue copyright line names Zilec-Zenitone. Credit: LaunchBox Games Database, community gameplay capture. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></figcaption></figure>
+<p>The September 1, 1982 Game Machine advertisement gives a specific Japanese introduction date of August 23. An earlier advertisement in the August 15 issue shows the game was already being promoted in print. Some later release lists use June 1982 for Japan. The actual August announcement deserves priority for the stated introduction date, while leaving open the possibility of an earlier preview or preliminary showing. Japan Leisure was advertising the game with its JALECO logo before the company adopted that abbreviation as its legal name the following year. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/checkman-launch.jpg" alt="Japan Leisure’s illustrated advertisement gives the August 23 introduction date and shows the pursuing shoes and actual game screen." width="1600" height="859" loading="lazy"></button><figcaption>Japan Leisure’s illustrated advertisement gives the August 23 introduction date and shows the pursuing shoes and actual game screen. Credit: Game Machine no.195, September 1, 1982, p.7; Amusement Press / Onitama archive. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></figcaption></figure>
+<p>The title screen of the preserved English-language version explicitly credits Zilec-Zenitone with a 1982 copyright line. MAME identifies the Japanese set separately as a Jaleco license on Galaxian-family hardware. The paired copyright and Japanese advertising are particularly persuasive evidence of the relationship: the game is not merely attributed to a Japanese company because someone found a JALECO flyer, nor merely to Zilec because the game later became known to readers of Ultimate histories. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/checkman-title.png" alt="Check Man spelled out in small colored squares above the actual ©1982 ZILEC-ZENITONE credit." width="245" height="281" loading="lazy"></button><figcaption>Check Man spelled out in small colored squares above the actual ©1982 ZILEC-ZENITONE credit. Credit: LaunchBox Games Database, community title-screen capture. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></figcaption></figure>
+<p>The design also offers a worthwhile contrast to the popular games of early 1982. Instead of hiding enemies in a complex scrolling environment, Check Man builds its tension out of a single screen in which the consequences of almost every move are visible. Each vanished square is a reminder of how the player has altered the level. The buttons provide ways to change the grid without installing a larger control arrangement or providing a complicated inventory screen. That economy of controls and the way one action affects the next are among the qualities that make the original arcade designs of the British group particularly appealing.</p>
+<h3 id="blue-print-1982">Blue Print, 1982</h3>
+<p>Blue Print provides another example of a game whose maze is only the beginning of its design. The little character J.J. navigates a neighborhood of ten houses while a giant creature pursues a woman across the strip at the very top of the screen. His task is to assemble eight machine parts on the plan shown beneath the maze. The complete contraption is the means of rescuing her. With just a joystick and a FAST button, the player has to remember where the parts have been found, transport them and deal with interruptions that gradually eat into the available time. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/blue-flyer-us.jpg" alt="American comic artwork puts the characters and the actual maze screen at the center of the Blue Print advertisement." width="850" height="1151" loading="lazy"></button><figcaption>American comic artwork puts the characters and the actual maze screen at the center of the Blue Print advertisement. Credit: Bally Midway, 1982, original US flyer; The Arcade Flyer Archive / ASB source archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>The American and Japanese promotions give the game rather different personalities. Bally Midway&#x27;s American flyer uses names such as Daisy Damsel and Ollie Ogre and surrounds the neighborhood with colorful comic artwork. Its factory manual calls the saboteur who emerges from a pit Weird Willie, whereas the flyer calls him Sneaky Pete. The Japanese Japan Leisure flyer reinforces the visual comedy with different elongated illustrations and the English lettering BLUE THE PRINT. The Japanese release was a licensed local product rather than a new original program by the Japanese company. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/blue-flyer-jp.jpg" alt="The Japanese sales sheet uses its own painted artwork and the lettering BLUE THE PRINT." width="952" height="1335" loading="lazy"></button><figcaption>The Japanese sales sheet uses its own painted artwork and the lettering BLUE THE PRINT. Credit: Japan Leisure, 1982, original Japanese flyer; TAFA / ASB source archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>The difficulty of J.J.&#x27;s project becomes apparent when a house that had already yielded a machine part is entered again. Such a visit can produce a bomb instead, which must be brought to the disposal pit on the lower right. If the bomb is allowed to explode or if J.J. is caught, time is lost while the pursuit continues above. Willie can interfere with completed parts. A player who manages to assemble the entire device still needs to reach the start position on the lower left and aim the machine once it begins firing. Misjudging that final stage is as disastrous as spending too much time in the maze.</p>
+<p>The scoring rules in the 1982 Midway manual are telling. A delivered part is worth 1,000 points, disposal of a bomb 50, and returning the pit saboteur 100. The reward for shooting the ogre varies with the encounter. The much higher reward for completing the steps of the construction job draws the player repeatedly through the neighborhood, rather than allowing him to make a comfortable score by avoiding the work. The game offers operator options for the number of initial lives, bonus threshold and difficulty level, and the game can alternate two players with separate saved racks. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/blue-manual.jpg" alt="Factory diagram depicts J.J., the upper chase, the machine blueprint, start position, the disposal pit and running gauge." width="1198" height="630" loading="lazy"></button><figcaption>Factory diagram depicts J.J., the upper chase, the machine blueprint, start position, the disposal pit and running gauge. Credit: Bally Midway 1982, factory operating manual; ASB source archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>The game was promoted in the United States by September 1982, with a dated Bally Midway factory manual and the September 18 Cash Box advertisement. The Japanese launch report places its introduction in early October, with an 18-inch table sold for ¥580,000; it supplies an actual cabinet photograph and a game-screen reproduction. The two date trails are complementary. Neither can be taken indiscriminately as the date of the earliest gameplay test anywhere in the world. The December Play Meter report is particularly valuable because it directly identifies the original British designer and both licensing arrangements. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/blue-jp-launch.jpg" alt="Japanese early-October launch report with an actual 18-inch tabletop cabinet and ¥580,000 price." width="1600" height="727" loading="lazy"></button><figcaption>Japanese early-October launch report with an actual 18-inch tabletop cabinet and ¥580,000 price. Credit: Game Machine no.199, November 1, 1982, p.26; Amusement Press / ASB source archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>A technician&#x27;s service notice printed in Star Tech Journal in November 1982 illustrates how much care the game required even after reaching the market. It records two program self-test patterns and specifically identifies the revised version with falling flowerpots. These are actual service records by which an arcade technician could identify a difference in programs. They do not on their own indicate which preserved Japanese or American set corresponds to each diagnostic result. A separate British arcade review described the unusual machine assembly objective, and a Japanese retrospective published about a year later praised its imaginative concept but noted how difficult it was to encounter the game in the Tokyo-area game centers surveyed. The written record is far from the same thing as a nationwide count of sales or sightings. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/blue-service.jpg" alt="Two diagnostic signatures from the original service bulletin; the second program is specifically described as including falling flowerpots." width="911" height="379" loading="lazy"></button><figcaption>Two diagnostic signatures from the original service bulletin; the second program is specifically described as including falling flowerpots. Credit: Star Tech Journal, November 1982, Bally Midway service notice; ASB source archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>The original American game was offered in three cabinet forms. The Midway sales flyer identifies the full-size upright as 24⅝ inches wide, 34⅜ inches deep and 68 inches high, the mini as 20 by 24 by 61 inches, and the cocktail as 22 by 32 by 29 inches. The original designs are useful examples of how one game could be fitted to very different kinds of location. The Japanese 18-inch table was another presentation of the same game, but its dimensions are not implied by the American cocktail specifications. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<p>The hardware documentation describes two Z80 processors and two AY-3-8910 sound devices in the related arcade family. MAME separates the Midway and Japan Leisure programs and recognizes related Zilec/Jaleco titles sharing hardware, including Grasspin and Saturn. A shared board design does not establish that the gameplay, graphics and regional distribution of each of those games was identical. It is evidence of reuse of the equipment on which the developers were able to work. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<p>The home adaptations expand the licensing trail even further. CBS Electronics advertised Atari cartridges for Blue Print; the actual Atari 5200 manual credits the Solitare Group for programming. The Commodore 64 edition provides a further distinct implementation, adjusting details of the gameplay and even the names used for its characters. These versions are interesting evidence after the original arcade release, but the home program assignments should not be confused with the team responsible for Zilec&#x27;s coin-operated design. The original arcade game, its regional licenses and subsequent adaptations are explored in the companion <a href="blue-print.html">Blue Print history</a>. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<h3 id="saturn-1983">Saturn, 1983</h3>
+<p>A Japanese launch report for Saturn provides especially specific information. The September 15, 1983 issue of Game Machine explicitly describes the title as originating with England&#x27;s Zilec Electronics and being licensed to Jaleco. It gives August 3 as the introduction date and ¥93,000 as the board-only price. Most intriguingly, the article shows a small Japanese tabletop cabinet as well as an in-game image. The price relates to the circuit board, not to the complete tabletop cabinet pictured in the article. The neighboring medal machine report on the newspaper page is unrelated to Saturn and gives its own specifications; those should not be assigned to the video game. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/saturn-launch.jpg" alt="The article’s headline associates the 1983 Saturn with English Zilec Electronics under Japanese Jaleco license and pictures the tabletop cabinet and ringed planet playfield." width="1066" height="1017" loading="lazy"></button><figcaption>The article’s headline associates the 1983 Saturn with English Zilec Electronics under Japanese Jaleco license and pictures the tabletop cabinet and ringed planet playfield. Credit: Game Machine no.220, September 15, 1983, p.14; Amusement Press / Onitama. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></figcaption></figure>
+<p>The original Japanese color flyer is a small masterpiece of dramatic science-fiction imagery. A silver spacecraft hurtles diagonally across a dark field of planets and stars, with a glowing planet at the bottom and a richly colored space station above. In contrast to that carefully painted artwork, the actual game screens show circular blue and green planetary forms on a black background and small fast-moving space fighters. The flyer supplies a useful account of how the game was meant to be played, consistent with the more detailed trade report. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/saturn-flyer.jpg" alt="Painted silver starfighter across a starfield, actual screenshots of a ringed planet and a blue world, and the printed explanation of firing and movement." width="850" height="1196" loading="lazy"></button><figcaption>Painted silver starfighter across a starfield, actual screenshots of a ringed planet and a blue world, and the printed explanation of firing and movement. Credit: Jaleco, 1983, original Japanese flyer, Dphower / TAFA. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></figcaption></figure>
+<p>The lever controls the player&#x27;s fighter in eight directions. One button produces a narrow beam and can be held to fire continuously; the other produces a pair of forward missiles. Enemy ships approach from several directions, with particularly persistent followers and a higher-scoring mothership among the targets described by the original reporter. The character of the movement changes as the successive worlds are reached. In the first two patterns the main fighter stays in the lower area of the playfield. A later version of the craft is smaller and capable of traveling across the full field. The Game Machine writer describes about ten patterns and a normal end to the game after the loss of three ships, with an opportunity to gain an extra ship at an unspecified score. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p>
+<p>This was not the earlier SNK game associated with the name Saturn, nor a title related to Sega&#x27;s later console. The Japanese Zilec title has the Japanese Jaleco logo, the specific 1983 launch report and an unmistakable ringed-planet motif. MAME lists it under the short name saturnzi and places it alongside Blue Print in the same hardware driver. That distinction allows the original flyer and cabinet photograph to be connected to the right software, instead of merely matching a very common astronomical name. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<p>Andy Walker remembered seeing a Zilec game in development during his early visit to Wetmore Road which still carried a temporary name, an abbreviation for a game without a name. He later associated that development with Saturn. This is a retrospective recollection of early work, not proof of a publicly marketed different title. It does, though, place the game in the active British workshop and adds a human detail to the later Japanese exhibition and launch records. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<h3 id="grasspin-1983">Grasspin, 1983</h3>
+<p>Among the Zilec/Jaleco-related programs, Grasspin is perhaps the most elusive. The preserved title screen displays a broad yellow-and-blue block-letter title above a ranked list of names and the ©1983 JALECO LTD credit. The playfield is made up of narrow vertical channels bounded by green strips, and a character moves between highly stylized objects. Modern MAME identifies the game as Zilec Electronics / Jaleco and lists imperfect graphics. Those details are enough to establish the title and associated developer while preserving the limitations of the visual reconstruction. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/grasspin-title.jpg" alt="The yellow-and-blue title and high-score table with ©1983 JALECO LTD; modern capture of a preserved program, not a period print." width="278" height="281" loading="lazy"></button><figcaption>The yellow-and-blue title and high-score table with ©1983 JALECO LTD; modern capture of a preserved program, not a period print. Credit: LaunchBox Games Database, community game-screen reproduction. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/grasspin-game.jpg" alt="The dark playing area shows narrow green-bordered vertical channels and colorful game objects; current emulation has imperfect graphics." width="288" height="281" loading="lazy"></button><figcaption>The dark playing area shows narrow green-bordered vertical channels and colorful game objects; current emulation has imperfect graphics. Credit: LaunchBox Games Database, community game-screen reproduction. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></figcaption></figure>
+<p>The surviving hardware family connects it to Blue Print and Saturn, and the reported program-credit investigation connects the title to the Stamper and Lathbury design team. Original cabinet advertising, a contemporary launch report and a definitive set of operating instructions have not yet been identified. The strange green-bordered layout deserves an illustration, but the model for how it looked cannot be obtained by making up a cabinet design or enlarging a modern fan-made marquee. The available game-screen reproductions document the surviving program as it now appears; they are not evidence of what the entire Japanese machine looked like. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<h3 id="dingo-1983-and-the-departure-of-the-designers">Dingo, 1983, and the departure of the designers</h3>
+<p>The May 15, 1983 Game Machine issue advertises Dingo as a new arrival alongside Chameleon, a different game associated with the Japanese distributor. In the picture the world is full of fruit; Big Ted the koala is pursued by the dingoes who want to spoil his harvest. The combined advertisement provided a single commercial presentation by Jaleco, not proof that both titles had the same British developer. It was repeated in the June 15 issue. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/dingo-ad.jpg" alt="Jaleco combines its Chameleon and new Dingo promotions on a single page; the lower-right panel depicts fruit and Dingo alongside Chameleon. Shared advertising is not proof of a common developer." width="1600" height="1157" loading="lazy"></button><figcaption>Jaleco combines its Chameleon and new Dingo promotions on a single page; the lower-right panel depicts fruit and Dingo alongside Chameleon. Shared advertising is not proof of a common developer. Credit: Game Machine no.212, May 15, 1983, p.23; Amusement Press / Onitama. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></figcaption></figure>
+<p>The preserved arcade title screen displays the colorful fruit and point values: a melon 100, strawberry 150, lemon 200, blackberry 250, tomato 300, raspberry 350 and black currant 400. At the bottom appears the JALECO name alongside the ©1983 A.C.G. credit. The gameplay image carries over the colorful rows of fruit. The actual picture and point menu reinforce the agricultural premise of the advertisement and distinguish it from the maze of houses and mechanical parts in Blue Print. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/dingo-title.png" alt="Printed on-screen fruit scoring chart, JALECO logo and ©1983 A.C.G. credit identify the later studio’s arcade title." width="210" height="281" loading="lazy"></button><figcaption>Printed on-screen fruit scoring chart, JALECO logo and ©1983 A.C.G. credit identify the later studio’s arcade title. Credit: LaunchBox Games Database, modern game capture. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></figcaption></figure>
+<p>Dingo&#x27;s present-day preservation record identifies Ashby Computers and Graphics Ltd as the developer, including a Jaleco-licensed version and an alternative encrypted set which is not currently working in the emulator. The association with the team that had worked at Zilec is well established; the company credit in the surviving game is ACG. Consequently Dingo belongs here in the history of the designers&#x27; transition, without silently changing the copyright on the game or treating all ACG products as original Zilec commercial releases. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/dingo-game.png" alt="Rows of colorful melons, tomatoes and other fruit establish the screen layout of Dingo, with A.C.G. credited along the bottom." width="210" height="281" loading="lazy"></button><figcaption>Rows of colorful melons, tomatoes and other fruit establish the screen layout of Dingo, with A.C.G. credited along the bottom. Credit: LaunchBox Games Database, modern game capture. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></figcaption></figure>
+<h2 id="ultimate-and-the-next-chapter-of-the-british-team">Ultimate and the next chapter of the British team</h2>
+<p>In an August 9, 1983 interview with Candice Goodwin for Home Computing Weekly, Timothy Stamper spoke about the move from arcade design into home computer software. Three of Ultimate&#x27;s four directors had come straight from arcade-game design, he explained, and had spent about two and a half years working on games for the United States and Japan. Increasingly expensive equipment and the investment needed to compete with the major arcade companies helped prompt a shift toward the home computer market. The trio made a couple more arcade games, sold them to Japan and used the proceeds to establish Ultimate in November of the previous year, according to the article. The report does not identify those two games, so the date alone is not sufficient reason to name them. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/ultimate-1983.jpg" alt="Candice Goodwin’s period Ultimate interview with Timothy Stamper, storyboard collage and the portrait of Carole Ward. The storyboard’s original caption does not name Zog." width="1344" height="1900" loading="lazy"></button><figcaption>Candice Goodwin’s period Ultimate interview with Timothy Stamper, storyboard collage and the portrait of Carole Ward. The storyboard’s original caption does not name Zog. Credit: Home Computing Weekly no.23, August 9, 1983, p.33; Internet Archive. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>The same magazine page has a photograph of Carole Ward, identified as Ultimate&#x27;s graphics specialist and co-director, and a fascinating photograph of game storyboards. The drawings include a circular space scene that some later writers have associated with the unreleased shooter Zog. The printed caption in the original article simply says that the material includes storyboards used in the design stage of Ultimate&#x27;s games. It does not identify that design by name or demonstrate that it was a finished, distributed Zilec arcade game. The picture deserves attention, but the distinction between an idea, a prototype and a commercially available machine matters. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p>
+<p>The magazine&#x27;s discussion of the team&#x27;s development system shows the value of the earlier arcade experience. Rather than creating every home program directly on a Spectrum, the developers could use an advanced development setup to make changes quickly and run them on the target machine. It was an expensive investment for a new small home-game publisher. The software engineers Christopher Stamper and John Lathbury, Timothy Stamper and graphic-design graduate Carole Ward could combine programming, artwork and practical knowledge of what would fit the display and sell to the public. The new firm&#x27;s first Spectrum releases demonstrated how valuable that experience had been. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>A retrospective statement in the July 1985 Commodore User feature claimed that Gyruss was among the arcade projects the team had worked on. Konami designer Yoshiki Okamoto and composer Masahiro Inoue specifically disputed the Stampers&#x27; involvement in Gyruss in interviews much later. Those direct counter-statements make the older credit unsafe to repeat as settled history. The established Zilec titles, by contrast, have identifiable commercial licensing records and program-credit evidence of their own. One disputed entry in an old magazine feature does not invalidate the verified ones, but it does make it essential to evaluate them separately. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<h2 id="from-action-games-to-quiz-machines">From action games to quiz machines</h2>
+<p>The legal notices demonstrate that the departure of the early designers did not bring Zilec itself to an immediate end. There are surviving games credited to Zilec and Zenitone in 1985 and 1986 and a later conversion credited to Zilec in 1987. This is an intriguing extension of the company history because the most familiar early products were character action games and space shooters. By the middle of the decade, the shared company credit appears on games in a rather different part of the arcade business. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<h3 id="wizz-quiz-1985">Wizz Quiz, 1985</h3>
+<p>An original Konami sales flyer from 1985 advertises Wizz Quiz as a retrofit that would convert an existing Track &amp; Field circuit board with the installation of a sub-board. The original action-based sports competition was being exchanged for a contest of general knowledge. An illustrated wizard dominates the page, his wand casting a starburst across the names of five question categories: television and movies, sports, music, history and general knowledge. The subtitle, wizard character and different premise were all specific to the quiz game rather than remnants of Track &amp; Field&#x27;s athletic artwork. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/wizz-flyer.jpg" alt="A cartoon wizard and category titles surround Konami’s description of a quiz kit intended to convert existing Track &amp; Field boards." width="850" height="1102" loading="lazy"></button><figcaption>A cartoon wizard and category titles surround Konami’s description of a quiz kit intended to convert existing Track &amp; Field boards. Credit: Konami, 1985, original US flyer, Dphower / TAFA. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure>
+<p>The sales pitch emphasized simultaneous interaction. The two players attempted the same questions and tried to answer before the timer ran out, creating a direct competitive contest where many trivia machines would instead invite one player to finish a question before the next player had a turn. Animated wizards wore dunce caps when their player answered incorrectly. The kit included the sub-board, side decals, a control-panel overlay and buttons, a plexiglass header and instructions. Konami advertised the ability to add a broader question selection in the future. The promotional claim is evidence of a plan to update the system; it does not establish that every possible planned question pack was actually issued. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<p>There is also a contemporary American report from Cash Box in February 1986 that quotes Konami president Ben Har-El and reiterates the kit arrangement. The June 1986 issue of Play Meter advertises Wizz Quiz too, demonstrating that the 1985 title remained commercially promoted into the following year. Neither period report provides a verified sales total, so it is not possible to measure whether the retrofit proved more or less successful than the athletic game whose hardware it reused. <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a> <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/wizz-report.jpg" alt="The original February 1986 trade report names the game and details the conversion kit, five quiz categories and simultaneous competition; the product photograph shows an upright presentation." width="776" height="578" loading="lazy"></button><figcaption>The original February 1986 trade report names the game and details the conversion kit, five quiz categories and simultaneous competition; the product photograph shows an upright presentation. Credit: Cash Box, February 8, 1986, p.38; World Radio History. <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></figcaption></figure>
+<p>MAME lists two surviving versions as Wizz Quiz (Konami version), with a Zilec-Zenitone Konami license credit, and Wizz Quiz (version 4), with the joint Zilec-Zenitone credit. The historical alternate short name appearing as Whiz Quiz in older records is associated with the same preservation lineage. It should not be counted as a completely separate product merely because a database uses a different spelling. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<p>The fact that a new kit could share an existing conventional video arcade game&#x27;s hardware explains the commercial significance of titles such as Wizz Quiz. Instead of buying a completely new trivia terminal, an operator could adapt one already in service. The old cabinet would still need changes to its graphics and controls, but the display and board investment were not necessarily lost. This was a later version of the kind of practical conversion opportunity that the people at Zilec understood well.</p>
+<h3 id="cash-quiz-1986">Cash Quiz, 1986</h3>
+<p>Another preserved game of the period has a different name and a different set of question categories. The title screen of Cash Quiz has tall red and yellow lettering, two cartoon figures and an explanation that it is a test of knowledge with cash prizes. At the bottom of that actual screen the authorship is explicit: ©1986 ZILEC-ZENITONE. A separate question-selection screen lists categories such as soaps, motoring, sport, pop music, Coronation Street, general knowledge and a combined soccer and cricket selection. This provides a strikingly British cultural context for the question bank. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/cashquiz-title.png" alt="The title screen explicitly credits ©1986 ZILEC-ZENITONE and identifies Cash Quiz as a knowledge game with cash prizes; imperfect graphics in the surviving emulation are not a missing photograph." width="321" height="281" loading="lazy"></button><figcaption>The title screen explicitly credits ©1986 ZILEC-ZENITONE and identifies Cash Quiz as a knowledge game with cash prizes; imperfect graphics in the surviving emulation are not a missing photograph. Credit: LaunchBox Games Database, modern game capture. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/cashquiz-select.png" alt="The question menu shows a limited selection time and British-specific categories including Coronation Street and soccer/cricket." width="321" height="281" loading="lazy"></button><figcaption>The question menu shows a limited selection time and British-specific categories including Coronation Street and soccer/cricket. Credit: LaunchBox Games Database, modern game capture. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></figcaption></figure>
+<p>The program provides a selection window, in the captured screen fourteen seconds, and the question itself is presented with several lettered choices. The screenshot illustrates a pop-music question and the small prize field at screen bottom. The physical game configurations and actual payout conditions have not been established from an original British sales brochure or operator&#x27;s manual. The software is useful evidence of the premise and question categories, but is not sufficient proof of the particular machine in which the program was fitted or the way in which an arcade operated it. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></p>
+<p>MAME documents Cash Quiz as a distinct 1986 title from Zilec-Zenitone functioning on a configuration related to the Konami Ping Pong source. Its emulation is marked with imperfect graphics, with one graphics component absent in the preservation record. This makes the credit text and category display more useful than trying to name every small sprite from the sometimes incomplete in-game screen. The driver records separate inputs for each player&#x27;s A, B and C selections and control inputs named Set and Select. That helps explain the menu design without requiring an invented drawing of the physical control panel. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<h3 id="merlin-s-money-maze-1986">Merlin&#x27;s Money Maze, 1986</h3>
+<p>Merlin&#x27;s Money Maze is an especially curious later game. Its preserved title screen has a colorful, fantastical logo and is unmistakably credited to Zilec and Zenitone, with a date of 1986. The main playfield captured in the preservation image contrasts with this elaborate title: a large rectangular red maze occupies most of the screen, rows of coin symbols are shown along the top and an exit is marked at the lower edge. It is a maze rather than a multiple-choice quiz, yet the theme of money and the presence of the later partnership credit put it into the same broad historical context as Cash Quiz. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/merlin-title.png" alt="The colorful Merlin’s Money Maze title and original 1986 ZILEC AND ZENITONE on-screen credit." width="245" height="281" loading="lazy"></button><figcaption>The colorful Merlin’s Money Maze title and original 1986 ZILEC AND ZENITONE on-screen credit. Credit: LaunchBox Games Database, community game capture. <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/merlin-game.png" alt="Large red rectangular maze, coin icons across the top and an EXIT label bottom right. A program capture, not a photograph of the physical machine." width="245" height="281" loading="lazy"></button><figcaption>Large red rectangular maze, coin icons across the top and an EXIT label bottom right. A program capture, not a photograph of the physical machine. Credit: LaunchBox Games Database, community game capture. <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></figcaption></figure>
+<p>The official driver records coin inputs for several denominations in pence, four-way character movement, and a number of connections associated with managing the machine. It also notes uncertainty over the precise processor and audio frequencies of the Zilec games, referring to a Merlin PCB photograph of a different Coinmaster configuration. The presence of more than one board configuration in the preservation trail is a reason to avoid declaring a definitive cabinet type. No actual cabinet photograph or reliable factory instructions were recovered, and the game screen does not give an adequate basis to recreate the machine&#x27;s external appearance. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<p>The precise relationship between the electronics in different physical machines and the emulated set remains an interesting question. The title and the on-screen date are clear. A confirmed manufacturer plate, an original board photograph, or commercial documentation with a description of the physical cabinet would be especially valuable for documenting it further. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></p>
+<h3 id="reaktor-1987">Reaktor, 1987</h3>
+<p>Reaktor, spelled with a K, is distinct from the famous 1982 Gottlieb game Reactor. The preserved Zilec title screen explicitly shows ©1987 ZILEC and an attract display referring to ten pence per game. The gameplay screen could hardly be more different from the company&#x27;s quiz titles. It shows a striking field of colored bricks and objects at the upper end of a dark star-filled display, a ball moving through the play area and a paddle at the lower end. As the objects are hit, openings appear in the brick formations. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a> <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/reaktor-title.png" alt="The attract display states 10p per game and ©1987 ZILEC, identifying this title separately from Gottlieb’s Reactor." width="245" height="281" loading="lazy"></button><figcaption>The attract display states 10p per game and ©1987 ZILEC, identifying this title separately from Gottlieb’s Reactor. Credit: LaunchBox Games Database, community game capture. <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/reaktor-game.png" alt="A vertical starfield, rows of patterned bricks, a ball and the paddle near the bottom of the display show the game’s breakout-like design." width="245" height="281" loading="lazy"></button><figcaption>A vertical starfield, rows of patterned bricks, a ball and the paddle near the bottom of the display show the game’s breakout-like design. Credit: LaunchBox Games Database, community game capture. <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></figcaption></figure>
+<p>The official MAME source identifies Reaktor as a Track &amp; Field conversion, sets a vertical orientation, and records controls that appear to be shared by alternating players. It documents joystick directions and a button rather than assuming a paddle controller simply because the gameplay resembles a breakout game. That is a useful technical detail with practical relevance to a collector finding an unknown board or describing a conversion. A vertically oriented block game created from hardware designed for a famous horizontal sports title is an impressive illustration of the versatility of arcade boards. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<p>Reaktor is also valuable as one of the latest original Zilec game credits currently identified. The December 1987 creditor petition in the London Gazette separately documents the legal company&#x27;s continuing existence at the Hawkins Lane address. This places a verifiable corporate record in the same year as the game. It cannot prove that the petition was associated with the game or that the exact surviving board came from that building, but it helps connect the later software evidence to a company that was still operating well after the departure of its celebrated early team. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<h2 id="then-what-happened-to-the-company">Then what happened to the company?</h2>
+<p>The company appears in a different kind of primary evidence in the years after the final game credits. In January 1988 the London Gazette published a notice concerning a winding-up petition for ABC Vending Limited, of Sunderland. The petition, presented on December 8, 1987, named Zilec Electronics Limited, of Hawkins Lane in Burton-upon-Trent, as a claimant creditor. It was scheduled to be heard in February at Preston District Registry. We do not know the underlying nature of the debt or what happened at the hearing; the notice does establish the legal company and its address at the time. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/gazette-address.jpg" alt="The company is identified as a claimant creditor in the petition concerning ABC Vending, with the 1987 Hawkins Lane address. The notice does not record the result of the petition." width="1168" height="1733" loading="lazy"></button><figcaption>The company is identified as a claimant creditor in the petition concerning ABC Vending, with the 1987 Hawkins Lane address. The notice does not record the result of the petition. Credit: The London Gazette, original public notice. Editorial highlighting added; untouched original preserved. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure>
+<p>A notice published on May 16, 1990 announced that a meeting of Zilec&#x27;s creditors was to be held at the Pennine Hotel in Derby on May 25 under the Insolvency Act 1986. It was signed by D. J. Swift on behalf of the board. On June 13 the Gazette printed the actual extraordinary resolution adopted on May 25, which records that the members considered it impossible to carry on the business because of its liabilities and elected a voluntary winding-up. Stephen J. Taylor of Cumberland House, Nottingham, was appointed liquidator. <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/gazette-winding.jpg" alt="The resolution to wind up the company voluntarily on May 25, 1990, with Stephen J. Taylor appointed liquidator. The notice is signed D. J. Swift." width="1179" height="1737" loading="lazy"></button><figcaption>The resolution to wind up the company voluntarily on May 25, 1990, with Stephen J. Taylor appointed liquidator. The notice is signed D. J. Swift. Credit: The London Gazette, original public notice. Editorial highlighting added; untouched original preserved. <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></figcaption></figure>
+<p>The accompanying appointment notice identifies the company&#x27;s previous name, Millersdene, and company number 1502579. The description of its business at that point was electronic engineers. The later June notice asked creditors to provide details of their claims by August 25, 1990. These dates establish that the legal organization went into creditors&#x27; liquidation, rather than a claim that a particular arcade game had been its last product or that it ceased operation on the day the resolution appeared in print. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a></p>
+<p>On February 1, 1994 the Gazette announced final meetings of the members and creditors for February 21 at the Nottingham offices of Cork Gully. The purpose was to lay the liquidator&#x27;s account before them describing the winding-up and disposal of the company&#x27;s property. It is the last specific contemporary legal record identified in the present research. The notice does not prove the meetings took place without adjournment, or establish the exact later legal date on which the company was dissolved. <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zilec/gazette-final.jpg" alt="February 1994 notice announcing final members’ and creditors’ meetings for February 21. It is an announcement, not a certified dissolution date." width="1162" height="1737" loading="lazy"></button><figcaption>February 1994 notice announcing final members’ and creditors’ meetings for February 21. It is an announcement, not a certified dissolution date. Credit: The London Gazette, original public notice. Editorial highlighting added; untouched original preserved. <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a></figcaption></figure>
+<p>The record of Zilec&#x27;s corporate existence therefore spans more years than some short summaries of the early Stamper team might suggest. Its documented operating life extends beyond its first burst of arcade game design, and the legal wind-up did not occur until the 1990s. An original formation document would further improve the picture, as would dated commercial advertisements between the 1987 titles and the 1990 creditors&#x27; meeting. Until then the known sequence can be described without making the unresolved dates artificially precise.</p>
+<h2 id="the-role-aware-game-catalog">The role-aware game catalog</h2>
+<p>The following table groups regional licenses and identifiable modifications into families. It differentiates documented products from earlier attributed software and titles belonging to the later Ashby Computers and Graphics team. It is not a count of original programs, individual PCB revisions or production quantities.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable game catalog"><table><thead><tr><th scope="col">Date</th><th scope="col">Title or family</th><th scope="col">Connection and evidence</th></tr></thead><tbody><tr><td>1979?</td><td>Space Phantoms</td><td>Related lead only: preserved Ozma Wars derivative associated with Zilec Games; uncertain authorization and corporate identity. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></td></tr><tr><td>1980</td><td>Vortex</td><td>Attributed to Zilec Electronics in modern preservation source; reported early team code credit. Original commercial paperwork still needed. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></td></tr><tr><td>1981</td><td>Enigma II / Phantoms II</td><td>British design; original Game Plan North America manufacturing/distribution agreement; dedicated and Space Invaders hardware versions; later dated conversion qualified. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></td></tr><tr><td>1982</td><td>The Pit</td><td>AW Electronics design and Zilec collaboration; Centuri and Taito regional release, UK conversion related to Galaxian; Bandai handheld separate. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>1982</td><td>Check Man</td><td>Joint Zilec-Zenitone design; Japan Leisure manufacture/license directly documented, original Japanese ad and flyer. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></td></tr><tr><td>1982</td><td>Blue Print</td><td>Zilec original design; Bally Midway US and Japan Leisure Japanese licenses directly documented. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></td></tr><tr><td>1983</td><td>Grasspin</td><td>Zilec/Jaleco preservation credit, reported early team connection; no original cabinet or release-day record yet. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></td></tr><tr><td>1983</td><td>Saturn</td><td>Direct original Japanese launch report names British Zilec license; August 3, ¥93,000 board only. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></td></tr><tr><td>1983</td><td>Dingo</td><td>Associated later ACG team work, Japanese Jaleco license; credited ACG, not a separately proven original Zilec release. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></td></tr><tr><td>1985</td><td>Wizz Quiz</td><td>Zilec-Zenitone and Konami version; original conversion kit flyer, marketed into 1986. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></td></tr><tr><td>1986</td><td>Cash Quiz</td><td>Zilec-Zenitone title credit; Type B version 5, imperfect emulation. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></td></tr><tr><td>1986</td><td>Merlin&#x27;s Money Maze</td><td>Zilec and Zenitone ©1986 credit, preserved maze program; original commercial documentation needed. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></td></tr><tr><td>1987</td><td>Reaktor</td><td>Zilec ©1987 credit; Track &amp; Field conversion, not Gottlieb Reactor. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a> <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></td></tr></tbody></table></div>
+<h3 id="unresolved-and-secondary-relationships">Unresolved and secondary relationships</h3>
+<p>The MAME Blue Print family includes a preservation entry for an unknown game bearing the Zilec Electronics / Exodis attribution, represented by incomplete surviving graphic data. The original program name, development stage and release status are unresolved. It does not constitute an additional confirmed commercial product. The reported Zog design is another unresolved lead from the later design team&#x27;s storyboards rather than a proven production game. There is no basis to count either as a released Zilec game in addition to the confirmed families. <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p>
+<p>For a collector, the distinction has practical value. A colorful Blue Print upright with American Bally Midway artwork is a different historical artifact from a Japanese table with the JALECO name. The preserved Phantoms II title screen and an American Game Plan Enigma II cabinet can both tell us something about the English team&#x27;s designs without being the same hardware. A later Zilec or Zenitone credit on an unidentified conversion board may instead belong to the quiz period. Recording cabinet forms, actual marks and board changes is a useful part of the history in its own right.</p>
+<p>The record is incomplete, but enough has survived to identify a British company whose early creations genuinely traveled. Enigma II reached the American market through Game Plan; the collaboration behind The Pit produced Centuri&#x27;s best-selling video title in fiscal 1982; Check Man and Blue Print went to Japan through Japan Leisure; and Saturn, advertised in Japan the following year, was expressly described as an English license. The subsequent quiz titles and the 1987 Reaktor program show a company and related design partnership continuing to work with established game platforms after the earlier designers had begun their new venture. The Gazette notices then document a rather more ordinary conclusion to an extraordinary little arcade history. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<h2 id="sources">Sources &amp; research notes</h2>
+<p id="source-1">1. Cash Box Oct24 1981 printed p33 Enigma II agreement, cabinet photo. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1981/CB-1981-10-24.pdf#page=33" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-2">2. Original Game Plan Enigma II flyer and manual. <a href="https://flyers.arcade-museum.com/videogames/show/1715" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-3">3. Play Meter December15 1982 printed p48 Blue Print and Checkman Japan licenses. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-12-15/PlayMeter-1982-12-15-046.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-4">4. Centuri The Pit original printed flyer, scores licensing dimensions. <a href="https://flyers.arcade-museum.com/videogames/show/2209" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-5">5. Game Machine Sep15 1983 no220 printed p14 Saturn Aug3 date and ¥93k PCB. <a href="https://onitama.tv/gamemachine/pdf/19830915p.pdf#page=8" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-6">6. Konami Wizz Quiz 1985 flyer, Dphower IAM. <a href="https://flyers.arcade-museum.com/videogames/show/1307" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-7">7. Alan Meades, Arcade Britannia (MIT Press, 2022), p.170, English arcade development. <a href="https://unglueit-files.s3.amazonaws.com/ebf/9b296840c4804664b82c3a50921d7e49.pdf#page=184" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-8">8. Commodore User July1985 #22 pp20–21, Parker oral history, actual earlier BP002 archive. <a href="https://archive.org/details/Commodore_User_Magazine_Issue_022/page/n19" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-9">9. Retro Gamer #250 A Rare Celebration, Andy Walker and Len Parks interviews. <a href="https://pocketmags.com/us/retro-gamer-magazine/issue-250/articles/a-rare-celebration" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-10">10. Home Computing Weekly 9 Aug 1983 no23 p33 contemporaneous interview and storyboards. <a href="https://archive.org/details/home-computing-weekly-023/page/n32" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-11">11. ENIGMA II trademark record, serial 73339717, Trademarkia registry index. <a href="https://www.trademarkia.com/enigma-ii-73339717" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-12">12. Play Meter March1 1982 directory p140 year footer anomaly, cover and issue masthead. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-03-01/PlayMeter-1982-03-01-140.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-13">13. London Gazette 18 Jan 1988 no51200 p560 original PDF, petitioner and address. <a href="https://www.thegazette.co.uk/London/issue/51200/page/560" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-14">14. London Gazette 13 June 1990 no52168 p10502 company number, previous name, liquidation. <a href="https://www.thegazette.co.uk/London/issue/52168/page/10502" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-15">15. Official MAME enigma2.cpp. <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/enigma2.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-16">16. Official MAME galaxian.cpp. <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/galaxian.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-17">17. Official MAME blueprnt.cpp for Blue Print, Grasspin, Saturn and unresolved Exodis. <a href="https://github.com/mamedev/mame/blob/master/src/mame/jaleco/blueprnt.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-18">18. Official MAME midw8080/8080bw.cpp Vortex and Space Phantoms. <a href="https://github.com/mamedev/mame/blob/master/src/mame/midw8080/8080bw.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-19">19. System 16, Taito 8080-based hardware / Vortex controls. <a href="https://www.system16.com/hardware.php?id=629" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-20">20. Stuart Campbell Secret History of Ultimate (reported code credit research). <a href="https://wingsoverscotland.com/the-secret-history-of-ultimate/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-21">21. Game Plan manual. <a href="https://www.arcade-museum.com/manuals-videogames/E/EnigmaII.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-22">22. LaunchBox Games Database, Enigma II and Phantoms II title and gameplay captures, cabinet image. <a href="https://gamesdb.launchbox-app.com/games/details/36093-enigma-ii" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-23">23. Retro Video Gamer Andy Rixon interview. <a href="https://www.retrovideogamer.co.uk/rvg-interviews-andy-rixon/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-24">24. Alan Meades, Arcade Britannia, pp.176–178, The Pit and international licensing. <a href="https://unglueit-files.s3.amazonaws.com/ebf/9b296840c4804664b82c3a50921d7e49.pdf#page=190" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-25">25. MAME roundup.cpp. <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/roundup.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-26">26. Centuri 1982 annual report excerpt, via Keith Smith, The Golden Age Arcade Historian. <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4mpEp7rl9_tgOLQWFFMQrdbiVPu51nXUJyOfgSqfpfasKBP39FO4ZtXzq1eELr1gGx0C-1dBRVyCdiGjpRrepWU227TDMw6QYIXWVnQNq6Dx9WloJ8Zf1Udpio3QBk4q9SM8tyfazNi6J/s640/1982-games.GIF" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-27">27. Centuri service manual. <a href="https://www.arcade-museum.com/manuals-videogames/T/The-Pit.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-28">28. Actual Japanese Bandai Zackman unit and box; Electronic Plastic collection. <a href="https://www.electronicplastic.com/game/?company=bandai&amp;id=119&amp;skip=12" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-29">29. Handheld Empire Zackman collector photos; individual image URLs preserved in download log. <a href="https://handheldempire.com/game.jsp?game=366&amp;position=475" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-30">30. Official MAME handheld/hh_hmcs40.cpp Bandai Zackman. <a href="https://github.com/mamedev/mame/blob/master/src/mame/handheld/hh_hmcs40.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-31">31. Japan Leisure Check Man 1982 original flyer front/reverse, Dphower IAM. <a href="https://flyers.arcade-museum.com/videogames/show/4069" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-32">32. Game Machine Sep1 1982 printed p7 Check Man Aug23 date. <a href="https://onitama.tv/gamemachine/pdf/19820901p.pdf#page=4" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-33">33. Check Man original Game Machine Aug15 1982 p19 prelaunch ad. <a href="https://onitama.tv/gamemachine/pdf/19820815p.pdf#page=10" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-34">34. Check Man native-size title and gameplay captures, LaunchBox community. <a href="https://gamesdb.launchbox-app.com/games/details/28854-check-man" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-35">35. Arcade Side B, Blue Print game history and original US/Japanese flyers, manuals, trade and service reports. <a href="https://arcadesideb.com/blue-print.html" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-36">36. Jaleco Saturn 1983 original flyer, Dphower IAM. <a href="https://flyers.arcade-museum.com/videogames/show/895" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-37">37. Grasspin title/gameplay screenshots, LaunchBox community. <a href="https://gamesdb.launchbox-app.com/games/details/36551-grasspin" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-38">38. Original Game Machine May15 1983 p23 Dingo and Chameleon ad. <a href="https://onitama.tv/gamemachine/pdf/19830515p.pdf#page=12" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-39">39. Game Machine June15 1983 p25 repeated ad. <a href="https://onitama.tv/gamemachine/pdf/19830615p.pdf#page=13" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-40">40. LaunchBox Games Database, Dingo title/gameplay captures. <a href="https://gamesdb.launchbox-app.com/games/details/35911-dingo" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-41">41. Jack Yarwood direct Konami staff counter-testimony and later Zog attribution. <a href="https://www.timeextension.com/news/2022/08/flashback-did-the-stamper-brothers-really-work-on-gyruss" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-42">42. Time Extension 2022 Okamoto/Inoue interview. <a href="https://www.timeextension.com/news/2022/08/flashback-did-the-stamper-brothers-really-work-on-gyruss" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-43">43. Official MAME konami/trackfld.cpp Wizz Quiz (1985). <a href="https://github.com/mamedev/mame/blob/master/src/mame/konami/trackfld.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-44">44. MAME, Konami Ping Pong hardware source, Cash Quiz and Merlin’s Money Maze. <a href="https://github.com/mamedev/mame/blob/master/src/mame/konami/pingpong.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-45">45. MAME, Track &amp; Field hardware source, Wizz Quiz and Reaktor. <a href="https://github.com/mamedev/mame/blob/master/src/mame/konami/trackfld.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-46">46. Cash Box Feb8 1986 product report p38, US commercial kit. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1986/CB-1986-02-08.pdf#page=38" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-47">47. Play Meter June15 1986 p75 Wizz Quiz advertising. <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-June-15/75" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-48">48. Cash Quiz specific title/category/game captures, LaunchBox community. <a href="https://gamesdb.launchbox-app.com/games/details/35431-cash-quiz" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-49">49. LaunchBox Games Database, Merlin’s Money Maze title/gameplay captures. <a href="https://gamesdb.launchbox-app.com/games/details/37600-merlins-money-maze" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-50">50. LaunchBox Games Database, Reaktor title/gameplay captures. <a href="https://gamesdb.launchbox-app.com/games/details/38494-reaktor" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-51">51. London Gazette 16 May 1990 no52140 p9249 original meeting notice. <a href="https://www.thegazette.co.uk/London/issue/52140/page/9249" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-52">52. London Gazette 13 June 1990 no52168 p10496 original voluntary liquidation resolution. <a href="https://www.thegazette.co.uk/London/issue/52168/page/10496" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-53">53. London Gazette 13 June 1990 no52168 p10516 creditor claims. <a href="https://www.thegazette.co.uk/London/issue/52168/page/10516" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-54">54. London Gazette 1 Feb 1994 no53575 p1565 final meetings notice. <a href="https://www.thegazette.co.uk/London/issue/53575/page/1565" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-55">55. Unknown Zilec game same official Blue Print driver. <a href="https://github.com/mamedev/mame/blob/master/src/mame/jaleco/blueprnt.cpp" rel="noopener" target="_blank">View source.</a></p>
+<h2>Help preserve this history</h2><p>Do you have an original Zilec board, cabinet photograph, flyer, British trade-magazine material or documentation for the later quiz and conversion titles? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Zilec">Contribute information</a>. Original materials and provenance are welcome.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Zilec Electronics Limited · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 26, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
