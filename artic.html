@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Artic Electronics &amp; ATW | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The Taiwanese arcade manufacturer behind Mars, Devil Fish, Mr. Kougar and New Sinbad 7, with original cabinet designs, trade records and newly documented programming credits.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/artic.html">
+<meta property="og:title" content="Artic Electronics &amp; ATW | Arcade Side B">
+<meta property="og:description" content="The Taiwanese arcade manufacturer behind Mars, Devil Fish, Mr. Kougar and New Sinbad 7, with original cabinet designs, trade records and newly documented programming credits.">
+<meta property="og:url" content="https://arcadesideb.com/artic.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Artic Electronics & ATW", "description": "The Taiwanese arcade manufacturer behind Mars, Devil Fish, Mr. Kougar and New Sinbad 7, with original cabinet designs, trade records and newly documented programming credits.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/artic.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/artic/mars-flyer.jpg"], "datePublished": "2026-12-26", "dateModified": "2026-12-26"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.artic-logo{max-width:340px;margin:12px 0 0}.artic-logo img{max-height:130px;width:100%;object-fit:contain}.artic-logo figcaption{font-size:11px;line-height:1.4}.company-mark:after{display:none}.artic-facts{padding-left:1.2em;line-height:1.6}.artic-facts li{margin-bottom:.4em}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Artic Electronics &amp; ATW</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Artic Electronics &amp; ATW</h1><p class="deck">The Taiwanese arcade manufacturer behind Mars, Devil Fish, Mr. Kougar and New Sinbad 7, with original cabinet designs, trade records and newly documented programming credits.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 26, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#from-artic-to-atw">From Artic to ATW</a><a href="#the-first-documented-cabinet-system">The first documented cabinet system</a><a href="#the-galaxian-trade-investigation-1980-1981">The Galaxian trade investigation, 1980–1981</a><a href="#red-ufo-and-the-american-distributor-trail">Red UFO and the American distributor trail</a><a href="#mars-an-artic-branded-original-design">Mars, an Artic-branded original design</a><a href="#when-the-name-mars-became-a-trademark-problem">When the name Mars became a trademark problem</a><a href="#devil-fish-a-maze-populated-by-a-dog-and-sea-creatures">Devil Fish, a maze populated by a dog and sea creatures</a><a href="#atw-and-the-division-between-taiwanese-author-and-american-claimant">ATW, and the division between Taiwanese author and American claimant</a><a href="#new-sinbad-7">New Sinbad 7</a><a href="#mr-kougar">Mr. Kougar</a><a href="#a-factory-s-cabinet-catalogue">A factory&#x27;s cabinet catalogue</a><a href="#polar-explorer-advertised-but-not-playable-in-the-known-catalog">Polar Explorer, advertised but not playable in the known catalog</a><a href="#fishing-bird-and-the-exhibition-record">Fishing Bird and the exhibition record</a><a href="#demon-castle-the-knight-and-the-witch">Demon Castle, the knight and the witch</a><a href="#the-six-games-that-distributors-could-still-price">The six games that distributors could still price</a><a href="#later-activity-the-limits-of-the-record-and-preservation">Later activity, the limits of the record, and preservation</a><a href="#chronology">Chronology</a><a href="#role-aware-catalog">Role-aware game and hardware catalog</a><a href="#sources">Sources &amp; research notes</a></nav><div class="sidebar-note">Taiwan · by 1980 · six commercial game families, cabinet systems and international distribution.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Artic and ATW company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Artic Electronics Co., Ltd. / ATW Inc. / ATW USA Inc.</div><div class="wordmark">ARTIC / ATW<span>Kaohsiung, Taiwan · Winchester and Woburn, Massachusetts, USA</span></div><figure class="inline-archive-figure artic-logo"><button type="button" class="image-enlarge" aria-label="Enlarge original Artic logo"><img src="assets/artic/mark.png" alt="Original red ARTIC wordmark cropped from the 1981 Mars flyer" width="257" height="61" loading="eager"></button><figcaption>Original red ARTIC wordmark from the 1981 Mars sales literature; a source crop, not a reconstruction. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">Documented by 1980</span><span class="snapshot-note">Earliest firm government record; legal founding date unknown.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">1984 documented</span><span class="snapshot-note">Trademark records continue through 1991; closure date unknown.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">Six core commercial game families</span><span class="snapshot-note">Separate derivative and associated titles, preview, and interchangeable platforms.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Developer and equipment manufacturer</span><span class="snapshot-note">Taiwanese design and cabinet manufacture, American distribution and copyright claimant.</span></div></div></section><div class="public-note">Six documented commercial offerings include two with no identified preserved program. The catalog separates original product lines, derivatives, previews and cabinet systems.</div><h2 id="from-artic-to-atw">From Artic to ATW</h2>
+<p>The Artic Electronics name survives on a 1981 Mars title screen, in the small print of colorful sales flyers, and in a U.S. trade investigation that places the business in the arcade industry earlier than many modern lists suggest. The company&#x27;s subsequent ATW brand appears on a different group of documents: American trademark filings, cabinet brochures, a 1982 prize-seeking maze game called New Sinbad 7, and an extraordinarily helpful copyright registration naming a programmer of Mr. Kougar. Together they allow the story of a relatively obscure Taiwanese manufacturer to be reconstructed without mistaking every game that runs on compatible circuitry for one of its designs.</p>
+<p>Artic sold both machines and the electronics that went inside them. Its surviving advertising proceeds from interchangeable game furniture to an ambitious two-joystick space shooter, a maze game in which a dog feeds sea creatures, a platform game featuring a jumping animal, and an Arabian adventure built around the player finding a key. Later trade announcements describe an Arctic explorer and a knight defending himself against a witch&#x27;s minions. Some of these programs survive in emulation; some titles are still known mainly through paper. The difference between a product advertised to operators and a program that can actually be played today runs throughout this history.</p>
+<p>The earliest firm date found for the business is October 6, 1980, when the United States International Trade Commission added Artic Electronics Co., Ltd. to an investigation involving imported video games. A pair of flyers for a system called Max Magic is also cataloged as 1980 material. Neither establishes exactly when the company was incorporated. Its principal manufacturing identity was Taiwanese, with Kaohsiung addresses printed on products and a Taipei office mentioned in early literature. By 1982, Artic was using ATW in its American marketing; an American corporation named ATW USA Inc. is specifically identified as the U.S. branch in a Devil Fish brochure. American records later describe ATW Inc. as the employer behind game programs and ATW USA Inc. as the copyright claimant. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<p>The business is not to be confused with Artic Computing, the British home-computer software publisher, or with the similarly named American respondent Artic International in separate early arcade copyright litigation. The Taiwanese company&#x27;s commercial and legal records need to be read on their own terms. The period names and addresses are meaningful evidence; the similarity of spelling is not.</p>
+<h2 id="the-first-documented-cabinet-system">The first documented cabinet system</h2>
+<p>The original Max Magic brochures illustrate what Artic already understood about the economics of a coin-operated game. A large wooden machine was a considerable investment. Its monitor, power supply, coin doors and controls might remain useful long after players had tired of the program in its memory. The operator&#x27;s problem was to change the attraction without paying for all that equipment a second time. Artic offered a solution based on interchangeable electronics.</p>
+<p>One Max Magic brochure features a blue upright with a dark monitor bezel and a contrasting illustrated side panel. The second displays a woodgrain upright, a table model and screen illustrations. These are three alternatives in the same broad system, not evidence of three distinct game programs. The copy describes replacing a plug-in memory board measuring eight by five inches to change games. A set of nine small display pictures suggests the range of play the cabinet could accommodate. Among them, the title of Space Invaders Part II and the Artic name are visible. The precise identity and provenance of every pictured program cannot be inferred from those tiny images alone. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/max-magic-blue.jpg" alt="Original Max Magic flyer, cataloged circa 1980, shows a blue upright with an illustrated side panel and matching control surround. International Arcade Museum flyer archive." width="850" height="1200" loading="lazy"></button><figcaption>Original Max Magic flyer, cataloged circa 1980, shows a blue upright with an illustrated side panel and matching control surround. International Arcade Museum flyer archive. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/max-magic-memory.jpg" alt="The reverse of the Max Magic sheet describes the interchangeable plug-in memory board and illustrates nine displays, including an Artic-marked Space Invaders Part II. International Arcade Museum flyer archive." width="850" height="1200" loading="lazy"></button><figcaption>The reverse of the Max Magic sheet describes the interchangeable plug-in memory board and illustrates nine displays, including an Artic-marked Space Invaders Part II. International Arcade Museum flyer archive. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/max-magic-wood.jpg" alt="Alternate Max Magic literature shows a narrower woodgrain upright and the Artic name, preserving a second cabinet treatment. International Arcade Museum flyer archive." width="850" height="1200" loading="lazy"></button><figcaption>Alternate Max Magic literature shows a narrower woodgrain upright and the Artic name, preserving a second cabinet treatment. International Arcade Museum flyer archive. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/max-magic-table.jpg" alt="The companion page shows the low tabletop configuration and early Kaohsiung and Taipei contacts. International Arcade Museum flyer archive." width="850" height="1200" loading="lazy"></button><figcaption>The companion page shows the low tabletop configuration and early Kaohsiung and Taipei contacts. International Arcade Museum flyer archive. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>A cabinet that could accommodate an assortment of games was attractive both to the Taiwanese manufacturer and the overseas distributor ordering machines. A shipment with a common cabinet, common power and video equipment, and changeable game electronics was a different proposition from importing a dedicated new cabinet for each title. The operator could also move an unpopular machine to a new location, or change its software and decoration. But the sales literature was describing a physical system, not necessarily a universally compatible arcade interface in the later JAMMA sense. Artic&#x27;s claim concerns the company&#x27;s own plug-in memory package. Different game controls, board connectors and video circuits could still require changes.</p>
+<p>The address on the early brochures is 2, Lane 69, Kan Shan Heng Street, Li Tsu Nei, Chien Chen District, Kaohsiung. A Taipei office is listed at 37, Section 2, Chung Hsiao East Road. In the context of Taiwanese manufacturing, the coexistence of a production-site address and another commercial address is more informative than an isolated database company name. The original printed addresses identify the business that wanted overseas operators to inquire about machines, spares and support. They do not provide a company charter, a factory headcount or a photograph of the full production line. Those are still missing. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<h2 id="the-galaxian-trade-investigation-1980-1981">The Galaxian trade investigation, 1980–1981</h2>
+<p>The early commercial picture also has a genuinely consequential legal dimension. In 1980, Midway Manufacturing, the American licensee of Namco&#x27;s Galaxian, was pursuing imported games and parts. The October 16 issue of the Federal Register records a motion to add Artic Electronics Co., Ltd. and others to International Trade Commission investigation 337-TA-87, effective October 6. The document was issued October 8. This is a contemporary federal record, rather than a retrospective catalog&#x27;s estimate of the company&#x27;s founding year. It places Artic squarely in a commercial dispute over an internationally successful game. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/federal-register.jpg" alt="Federal Register, October 16, 1980, p. 68809: a notice of the U.S. International Trade Commission adding Artic Electronics Co., Ltd. to investigation 337-TA-87 effective October 6. The relevant line is lightly highlighted for legibility." width="691" height="942" loading="lazy"></button><figcaption>Federal Register, October 16, 1980, p. 68809: a notice of the U.S. International Trade Commission adding Artic Electronics Co., Ltd. to investigation 337-TA-87 effective October 6. The relevant line is lightly highlighted for legibility. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></figcaption></figure>
+<p>The Commission&#x27;s published decision, USITC Publication 1160, describes an Artic-manufactured Galaxian machine sold in the United States by Chens International. The cabinet bore a recognizable version of the Galaxian name, including the curved lettering and the star above the I. The colors were not identical to Midway&#x27;s. The attract display used forms of the word Galaxian, including Galaxip and Galaxians, rather than a completely unrelated title. These observations matter because they refer to actual evidence presented in an administrative investigation, not merely to a generic circuit-board family that historians now group together. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<p>The issue was both a trademark and a copyright one. The final findings covered the Artic Galaxian&#x27;s copyright infringement and common-law trademark infringement associated with Artic and Chens. The Commission&#x27;s order excluded the relevant infringing equipment, including covered game kits and components, and imposed a conditional bond of 54 percent of the import&#x27;s cost, insurance and freight value during presidential review. That figure was not a penalty paid by every arcade operator; it was part of a particular import-remedy process. The record does not establish a damages judgment against the manufacturer in a private civil action. The Commission also notes that the named respondents did not participate in the fact-finding, which puts the evidence and findings in their proper procedural context. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/galaxian-trade.jpg" alt="USITC Publication 1160, p. 10, describes the Artic-manufactured Galaxian sold by Chens International, including its cabinet lettering and attract display." width="1324" height="1700" loading="lazy"></button><figcaption>USITC Publication 1160, p. 10, describes the Artic-manufactured Galaxian sold by Chens International, including its cabinet lettering and attract display. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/galaxian-origin.jpg" alt="The Commission&#x27;s report, p. 12, distinguishes the manufacturer-identification allegation from the other infringements because Artic&#x27;s name appeared on the machine and instructions." width="1319" height="1700" loading="lazy"></button><figcaption>The Commission&#x27;s report, p. 12, distinguishes the manufacturer-identification allegation from the other infringements because Artic&#x27;s name appeared on the machine and instructions. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/galaxian-findings.jpg" alt="USITC Publication 1160, p. 32, records findings concerning the Artic Galaxian and related trademark infringement." width="1327" height="1700" loading="lazy"></button><figcaption>USITC Publication 1160, p. 32, records findings concerning the Artic Galaxian and related trademark infringement. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></figcaption></figure>
+<p>In an intriguing distinction, the Commission did not find that Artic and Chens had falsely designated the manufacturer. The Artic name was explicit in the attract display, on cabinet sides and in the Japanese-language instructional material. The contested similarity lay in the game identity and protected program, not in a failure to identify Artic as the company supplying that particular machine. Even an openly marked machine could raise the other intellectual-property issues. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<p>The current MAME catalog includes a Galaxian bootleg named Galaxian (Artic System), usually indexed under 1979. The developer source calls the entry a bootleg. It is useful corroboration that an Artic-associated variant survives, but there is no established chain of custody linking that particular dumped board to the cabinet evaluated by the Commission in 1980–1981. The two records are different kinds of evidence: a period report about a specific commercial import, and a modern technical description of a preserved program. It would be tempting to merge them into one precise object; the evidence does not support doing so. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>The legal dispute predates the firm&#x27;s distinctly branded Mars and the ATW marketing material. It shows the industry&#x27;s fierce competition for popular machines as well as the international character of the market. An operator in the United States bought a game sold by an American importer, manufactured in Taiwan and closely following a Japanese game design. Meanwhile, the authorization to sell that design in the United States belonged to another American company. The manufacturer, copyright owner, regional licensee and seller were four roles that could fall to different enterprises. That is a useful warning against relying on a single manufacturer field in an arcade database.</p>
+<h2 id="red-ufo-and-the-american-distributor-trail">Red UFO and the American distributor trail</h2>
+<p>The unusual title Defend the Terra Attack on the Red UFO is another example of a preserved game for which the attribution is less certain than the title. It is a fixed shooter in which rows of small enemies protect a much larger red spacecraft. As the escorts are destroyed, the larger target visibly breaks apart. The preserved title screen includes an enemy score guide, but does not clearly name Artic as the designer. MAME indexes Red UFO&#x27;s parent entry under Artic and 1981 while its technical commentary raises the question of originality. A separate retrospective listing attributes a Japanese release to Uko. The relationship between those regional credits is unresolved. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/red-ufo-title.png" alt="Red UFO title and score display. The screen itself does not identify a manufacturer. Preserved-game screenshot, LaunchBox community archive." width="224" height="256" loading="lazy"></button><figcaption>Red UFO title and score display. The screen itself does not identify a manufacturer. Preserved-game screenshot, LaunchBox community archive. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/red-ufo-action.png" alt="In play, the large red spacecraft is surrounded by its smaller escorts; its appearance changes as the formation is attacked. LaunchBox community archive." width="224" height="256" loading="lazy"></button><figcaption>In play, the large red spacecraft is surrounded by its smaller escorts; its appearance changes as the formation is attacked. LaunchBox community archive. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></figcaption></figure>
+<p>There is, however, tangible evidence of a commercial route in America. A colorful 1981 Omni flyer advertises Super Star, a cabinet platform with interchangeable memory. Its three named attractions are Piranha, Red UFO and Spiders. Each appears in a cabinet illustration or photograph; the flyer supplies Omni&#x27;s address at 66 Illinois Avenue in Warwick, Rhode Island. Artic&#x27;s own Mars flyer also lists Glak-Omni among its licensed American distributors. It is reasonable to connect the businesses as part of the distribution landscape, but not to conclude that Artic wrote all three programs advertised in the Omni flyer, or that the exact Red UFO version shown there is the set preserved by MAME. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/omni-super-star.jpg" alt="Omni&#x27;s Super Star advertisement names Piranha, Red UFO and Spiders on interchangeable equipment, and gives a Warwick, Rhode Island contact address. International Arcade Museum flyer archive." width="850" height="1096" loading="lazy"></button><figcaption>Omni&#x27;s Super Star advertisement names Piranha, Red UFO and Spiders on interchangeable equipment, and gives a Warwick, Rhode Island contact address. International Arcade Museum flyer archive. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></figcaption></figure>
+<p>Historian Keith Smith&#x27;s research into Omni, Glak, Eagle and Magic Electronics offers useful background to these interconnected American operators and manufacturers, including the Artic relationship. His history is particularly valuable for seeing why a machine&#x27;s label may name a distributor rather than the originator of the software. The suggestion that the ATW name may have been chosen to avoid confusion with another Artic goes beyond what the surviving corporate records presently establish. A documented brand transition is one thing; a documented reason for it is another. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p>
+<p>Super Star is accordingly recorded here as an associated cabinet platform, not a newly identified Artic-authored video game. Red UFO occupies a separate associated-title entry. This preserves the significant evidence of trade without inflating the count of original games. The association could grow stronger if a distributor agreement, board identified by original paperwork, or contemporary Artic advertisement naming the game is recovered.</p>
+<h2 id="mars-an-artic-branded-original-design">Mars, an Artic-branded original design</h2>
+<p>Mars had an imposing visual identity. Artic&#x27;s original American flyer gives the company&#x27;s 1981 copyright and lays out a space combat game in which the player&#x27;s ship crosses varied terrain and attacks installations on the ground and enemy craft in the air. The screen and the illustrated promotional material are unmistakably different from the Galaxian pursuit that had put Artic in the government record. The player isn&#x27;t restricted to a horizontal row at the bottom of a fixed formation of aliens. The landscape moves and the ship has independent movement and firing controls. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-flyer.jpg" alt="American Mars advertisement with Artic&#x27;s copyright and distributor information; the twin-stick game and its illustrated space-combat premise are emphasized. International Arcade Museum flyer archive." width="803" height="1103" loading="lazy"></button><figcaption>American Mars advertisement with Artic&#x27;s copyright and distributor information; the twin-stick game and its illustrated space-combat premise are emphasized. International Arcade Museum flyer archive. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-title.png" alt="Original Mars title screen, displaying Artic Electronics and the 1981 copyright. LaunchBox community archive." width="224" height="256" loading="lazy"></button><figcaption>Original Mars title screen, displaying Artic Electronics and the 1981 copyright. LaunchBox community archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-action.png" alt="The scrolling surface and spacecraft of Mars show how the player must negotiate ground installations while firing at attackers. LaunchBox community archive." width="224" height="256" loading="lazy"></button><figcaption>The scrolling surface and spacecraft of Mars show how the player must negotiate ground installations while firing at attackers. LaunchBox community archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>There are two eight-way joysticks. The left operates the ship&#x27;s movement, while the right directs its gunfire. The original control description does not require a separate fire button. This arrangement makes it possible to move in one direction and shoot in another. An enemy can be pursued at an angle or shot while the ship moves away from danger, rather than forcing the player to point the ship at every target. It is a distinctive two-stick implementation; an operator converting a conventional joystick-and-button cabinet would have to make room for the second control. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<p>The attack on the surface is not purely a matter of running up points. The fuel supply has to be replenished by destroying particular ground installations, especially oil tanks. The player therefore has to choose a course that brings useful targets into range. Passing an opportunity to refuel can be more consequential than letting an ordinary enemy escape. The flyer describes a spinning UFO that can only be attacked through four exposed windows. Moving into a favorable position is part of the challenge. An extra ship is awarded at ten thousand points, as stated in the printed sales literature. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-scores.png" alt="Mars score ranking table displays the initial 10,000-point high-score values; the flyer separately describes the extra-ship threshold. LaunchBox community archive." width="224" height="256" loading="lazy"></button><figcaption>Mars score ranking table displays the initial 10,000-point high-score values; the flyer separately describes the extra-ship threshold. LaunchBox community archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-panel.jpg" alt="Photographed Mars control panel with two joysticks and colorful artwork. The left stick moves the ship and the right stick fires. LaunchBox community archive." width="1251" height="238" loading="lazy"></button><figcaption>Photographed Mars control panel with two joysticks and colorful artwork. The left stick moves the ship and the right stick fires. LaunchBox community archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>The original cabinet forms are especially well documented. An alternate European-language sales sheet lists the standard MR-AG1A, compact MN-WG1A and tabletop TB-WG1B. The full-height cabinet is 58 by 78 by 174.5 centimeters and weighs 87 kilograms. The smaller upright measures 55.5 by 66 by 155 centimeters and is stated to weigh 86 kilograms. The table is 73 by 68.5 by 58 centimeters at 65 kilograms. The listed weights are surprisingly close for the two uprights, but they are the figures the manufacturer printed; there is no advantage in adjusting them to match a modern expectation. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<p>For an American collector these translate to approximately 22.8 inches wide, 30.7 deep and 68.7 high for the standard cabinet; 21.9 by 26.0 by 61.0 for the mini; and 28.7 by 27.0 by 22.8 inches for the tabletop. The weights are approximately 192, 190 and 143 pounds. These measurements document the complete exterior form, not a set of cutting templates. Panel thicknesses, cabinet internal bracing, exact monitor mounting and the profiles of curved or beveled pieces would require additional physical measurements. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-dimensions.jpg" alt="Original alternate Mars sheet, with model codes, dimensions and weights for the three cabinet forms; this copy bears an Eastern Micro Electronics sticker. International Arcade Museum flyer archive." width="850" height="1215" loading="lazy"></button><figcaption>Original alternate Mars sheet, with model codes, dimensions and weights for the three cabinet forms; this copy bears an Eastern Micro Electronics sticker. International Arcade Museum flyer archive. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-cabinet.png" alt="Small surviving photograph of a woodgrain Mars upright with title signage. LaunchBox community archive; the individual cabinet&#x27;s ownership history is not established." width="169" height="320" loading="lazy"></button><figcaption>Small surviving photograph of a woodgrain Mars upright with title signage. LaunchBox community archive; the individual cabinet&#x27;s ownership history is not established. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-board.jpg" alt="Photographed electronic assembly associated with Mars, showing the populated board and edge connections. LaunchBox community archive." width="850" height="626" loading="lazy"></button><figcaption>Photographed electronic assembly associated with Mars, showing the populated board and edge connections. LaunchBox community archive. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>A photographed surviving electronic assembly and panel give stronger physical context to the advertising. The company name is associated with the board design in a technical reference maintained by Outerworld Arcade, which records the board connectors and color video connections. MAME&#x27;s source preserves how the Mars hardware fits into the family of early color games derived from Galaxian and Scramble-era circuit architectures. These similarities are useful for repair and preservation, but the presence of related processors or display circuits does not reduce every game on them to a copy of the same software. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<p>Mars&#x27;s American flyer is simultaneously a distribution directory. Associated Coin Amusement in Oakland, Dana Gregg &amp; Co., Eastern Micro Electronics in Somerset, New Jersey, the Warwick Glak-Omni operation, and Imperial Games in Provo, Utah, appear among the licensed distributors. That breadth of sales outlets is part of the history, not simply advertising decoration. It shows the routes by which a Taiwanese machine could reach an American operator without making the American importer its designer. Original alternate flyer copies also survive with stickers identifying Eastern Micro Electronics and ATW. The overprinted panels are especially valuable: they are physical evidence that printed product literature continued circulating while the business used a different commercial identity. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-atw-sticker.jpg" alt="An alternate original Mars flyer over-sticker names ATW Inc. and ATW USA Inc., preserving the transition in commercial branding. International Arcade Museum flyer archive." width="850" height="1210" loading="lazy"></button><figcaption>An alternate original Mars flyer over-sticker names ATW Inc. and ATW USA Inc., preserving the transition in commercial branding. International Arcade Museum flyer archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<h2 id="when-the-name-mars-became-a-trademark-problem">When the name Mars became a trademark problem</h2>
+<p>A later trademark proceeding was distinctly different from the Galaxian import dispute. This time Artic wanted to register its own game&#x27;s name. The public trademark entry reports an application on November 16, 1981, with first use declared as October 19 of that year. The company was identified in Kaohsiung. The obstacle was not that its space shooter copied another game called Mars. There was already a MARS mark associated with change-making machines found in the coin-operated environment. The Trademark Trial and Appeal Board upheld the registration refusal in November 1983. The application was abandoned in February 1984. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/mars-ttab.jpg" alt="A later U.S. trademark appeal decision cites the 1983 Artic Electronics MARS ruling, noting confusion with change-making equipment in arcades." width="1314" height="1700" loading="lazy"></button><figcaption>A later U.S. trademark appeal decision cites the 1983 Artic Electronics MARS ruling, noting confusion with change-making equipment in arcades. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure>
+<p>A later published decision of the U.S. Patent and Trademark Office cites In re Artic Electronics Co., 220 USPQ 836, as an example. The decision explains the significance of where the products were encountered: arcade games and coin-changing machines could both be seen by an arcade visitor. Even if purchasing operators knew the distinction, the broader consuming public might encounter the same mark on equipment in the same setting and assume an association. A name that was quite natural for a space shooter therefore met an obstacle with origins in the ordinary business of arcade change machines. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<p>The registration history does not establish that the game was removed from arcades because of the refusal, nor does it determine the date of the last sale. An original 1981 game and its cabinet materials are independently documented. The later decision provides an unusual illustration of how trade marks operated in the industry, just as the earlier Commission record shows the import and game-protection disputes of the time.</p>
+<p>A different Artic game name was more successful in registration proceedings. Devil Fish was filed in March 1982, with an asserted first use that month; registration followed on August 30, 1983. Its registration was eventually canceled in November 1989. The later cancellation of a trademark is not a documentary shortcut to the date the company shut down. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<h2 id="devil-fish-a-maze-populated-by-a-dog-and-sea-creatures">Devil Fish, a maze populated by a dog and sea creatures</h2>
+<p>The original Devil Fish artwork depicts a rather improbable underwater chase. The protagonist is a dog called Sea Dog, opposed by hungry marine creatures. The player&#x27;s objective is not the direct consumption of the pursuers that a Pac-Man player might expect. Instead, Sea Dog uses bait to change their size and behavior, arranging them so that they can be caught. The game uses a four-way joystick and a button to drop bait fish. This creates an odd combination of maze traversal and manipulation of enemy movement. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/devil-fish-flyer.jpg" alt="Original Devil Fish flyer identifies Sea Dog, its bait-based play and the U.S. branch as ATW USA Inc. International Arcade Museum flyer archive." width="850" height="1133" loading="lazy"></button><figcaption>Original Devil Fish flyer identifies Sea Dog, its bait-based play and the U.S. branch as ATW USA Inc. International Arcade Museum flyer archive. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/devil-fish-report.jpg" alt="Play Meter, April 1, 1982, p. 53: the new-product report records the British ATE exhibition and North American availability beside a woodgrain cabinet photograph." width="1385" height="1800" loading="lazy"></button><figcaption>Play Meter, April 1, 1982, p. 53: the new-product report records the British ATE exhibition and North American availability beside a woodgrain cabinet photograph. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/devil-fish-title.png" alt="Devil Fish&#x27;s title and score table include the original Artic name and graduated values for the enemy figures. LaunchBox community archive." width="224" height="256" loading="lazy"></button><figcaption>Devil Fish&#x27;s title and score table include the original Artic name and graduated values for the enemy figures. LaunchBox community archive. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/devil-fish-action.png" alt="The dog navigates narrow passages and feeds the pursuing marine creatures, changing their size. LaunchBox community archive." width="224" height="256" loading="lazy"></button><figcaption>The dog navigates narrow passages and feeds the pursuing marine creatures, changing their size. LaunchBox community archive. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></figcaption></figure>
+<p>In the preserved game, feeding the enemies makes them larger; luring them into a narrow route can trap them. The tiny pieces of the picture the player can uncover from the little houses give a separate visual objective to the maze. It is an arcade room in which the player&#x27;s position, the shape of the corridors and the behavior of the pursuers all matter. The score table begins at 100 and 150 points for the first pair of values, then rises through 150/200, 200/250 and 300/350. These are visible game-screen figures, rather than a modern invented scoring formula. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p>
+<p>The title was attracting international attention early in 1982. An April 1 Play Meter report describes its appearance at the British Amusement Trades Exhibition and says it was now available to North American operators. It illustrates a compact woodgrain upright with a distinctive title at the top and a small side decoration. The account is more specific than the later used-machine guide, which lists the release as May 1982. The latter may reflect the distributor&#x27;s own sales dates, retrospective convention or another stage of the product&#x27;s circulation. It is not enough to displace the actual April announcement of North American availability. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<p>One surviving Artic flyer lists ATW USA Inc. as the American branch, at the P.O. Box 640 address in Winchester, Massachusetts. The Artic-branded game wasn&#x27;t merely followed by a later unrelated title from a company coincidentally using the ATW initials. The connection is present in the original advertising itself. The pattern is also visible in the Mars over-stickers, whose continued use suggests old sales material was brought forward into the newer distribution arrangement. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p>
+<p>Devil Fish presents a preservation issue of its own. There are documented Mars-hardware and Galaxian-hardware editions in the current MAME source, and a separate bootleg tied to Nuova Videotron. The programs share the recognizable game, but the circuit-board implementation and particular credits differ. Some retrospective catalogs describe one as a Vision bootleg; the modern manufacturer fields are not sufficient evidence to make that other attribution definitive. The actual title screen names Artic, and the contemporary flyer and launch report are clear about the marketed design. The identities of every board variant nevertheless deserve their own investigation. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/devil-fish-maze.png" alt="Another preserved maze layout shows the importance of the available routes and small houses in pursuit and capture. LaunchBox community archive." width="224" height="256" loading="lazy"></button><figcaption>Another preserved maze layout shows the importance of the available routes and small houses in pursuit and capture. LaunchBox community archive. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/devil-fish-board.jpg" alt="A photographed circuit board associated with Devil Fish, illustrating the physical electronics behind its preserved program. LaunchBox community archive." width="1445" height="1079" loading="lazy"></button><figcaption>A photographed circuit board associated with Devil Fish, illustrating the physical electronics behind its preserved program. LaunchBox community archive. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></figcaption></figure>
+<p>The change from Mars to Devil Fish is instructive. The former demanded two joysticks for precise movement and shooting, while the latter provided one joystick and a bait button and required a quite different way of thinking. A flexible range of cabinet forms could accommodate such varied attractions, but game design still determined the control panel configuration. The company&#x27;s catalogue should not be understood simply as variations of a fixed shooter.</p>
+<h2 id="atw-and-the-division-between-taiwanese-author-and-american-claimant">ATW, and the division between Taiwanese author and American claimant</h2>
+<p>The ATW brand is documented in two independent reproductions of U.S. trademark data. The application for the ATW word mark, filed August 2, 1983, declares first use on May 24, 1982. It was registered September 18, 1984, as number 1,296,459. The registration was canceled in February 1991. The date asserted for first use is valuable as an anchor in the business&#x27;s branding history, with the caveat that it is the applicant&#x27;s declaration. It is not an incorporation record or a precise date when the Taiwanese company ceased using Artic. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p>The visual history bears out the overlap of the two identities. Original Mars advertising still names Artic but a later sticker identifies ATW Inc. and ATW USA Inc. An early Devil Fish sales flyer explicitly uses the Artic title and gives the American ATW branch. By the time of the February 15, 1983 Play Meter exhibitor list, ATW USA Inc. is being identified in the American amusement-show directory. A Woburn address appears in New Sinbad 7 and Polar Explorer literature. This is the tangible sequence rather than a guess about a corporate consolidation. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p>
+<p>The Taiwanese factory is also identified in later advertising. The Polar Explorer flyer gives 50 Chin 5th Road, N.E.P.Z., Kaohsiung 813, alongside 460 Wildwood Avenue, Woburn, Massachusetts 01801. The former corporate address had been in another part of Kaohsiung. The appearance of a new manufacturing address and the contemporary reference to a new ATW factory establish meaningful changes during the period; the documents do not provide the lease, plant opening date or legal relationship between every entity. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p>
+<p>Another important source is two sets of copyright registrations. U.S. Copyright Office catalog records reproduced in an independent public MARC data mirror distinguish the authors of the game works from the American company claiming them. New Sinbad 7&#x27;s audiovisual work, PA0000170901, and source-program printout, TX0001081937, were registered January 4, 1983. The records name a July 25, 1982 publication in Taiwan. ATW Inc. appears as author or employer-for-hire and ATW USA Inc. as claimant. The audiovisual work was deposited on videocassette with a one-page description; the text registration identifies a program printout. <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<p>Two similar records exist for Mr. Kougar: PA0000170902 and TX0001081938, registered December 8, 1982. They likewise give July 25, 1982, as the recorded Taiwanese publication date. One entry uses a spelled-out form of the name, Mister Kougar. The source-program entry identifies C. M. Chiang as an author along with ATW Inc., and ATW USA Inc. as claimant. Until this evidence emerged, it was possible to describe the publisher and manufacturer, but not to put an individual name beside the software. It does not identify Chiang as the sole game designer or reveal the full given names. It is, nevertheless, a specific and historically valuable programming credit. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<p>The recorded publication date is not automatically the date of the first paying customers playing either game. Copyright registration records describe the works and the metadata submitted for them. Contemporary exhibition dates and selling literature establish their own different points on the timeline. The records here are government-derived catalog entries made available by a third-party mirror; the original deposit materials have not been examined. A surviving source-program printout or deposited videotape could be invaluable for identifying the earliest version of each title.</p>
+<h2 id="new-sinbad-7">New Sinbad 7</h2>
+<p>The title New Sinbad 7 evokes a storybook adventure, and its original colorful art makes that impression emphatic. It is not Sega&#x27;s Sindbad Mystery, an entirely separate arcade maze game. ATW&#x27;s Sinbad navigates a twisting maze in search of a key, reaches a gate and then confronts a different sort of challenge in the next portion of the game. Enemies can be shot. The player&#x27;s progress is organized into seven successive rounds, with the difficulty increasing along the way. The December 1, 1982 Play Meter description mentions the key and a golden gate, a timed journey into a nest of Virons, and a reward after completing the seven rounds. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/sinbad-flyer.jpg" alt="Original New Sinbad 7 flyer, copyrighted 1982, names ATW and shows the title art and three cabinet configurations. International Arcade Museum flyer archive." width="850" height="1134" loading="lazy"></button><figcaption>Original New Sinbad 7 flyer, copyrighted 1982, names ATW and shows the title art and three cabinet configurations. International Arcade Museum flyer archive. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/sinbad-cabinet.jpg" alt="Detail of the upright pictured in Play Meter&#x27;s December 1, 1982 new-product report, showing the joystick, illustrated marquee and oval side decoration." width="365" height="660" loading="lazy"></button><figcaption>Detail of the upright pictured in Play Meter&#x27;s December 1, 1982 new-product report, showing the joystick, illustrated marquee and oval side decoration. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></figcaption></figure>
+<p>The player uses an eight-way joystick and a fire button, a relatively modest equipment requirement compared with the twin-stick Mars. The combination of a maze objective, enemy combat, a changing screen layout and the seven-stage premise is what gives the game its particular character. Contemporary copy treats the theme as an adventure, rather than merely another shooter. Even the complete cabinet follows that artistic theme: the illustrated top panel and oval side artwork of the standard upright are visible in a period trade photograph.</p>
+<p>It was marketed in three cabinet models. The original 1982 factory flyer names the table TB, mini-upright MN and standard upright SB, and a December new-products item explicitly describes these complete versions. The historical timeline has become firmer through the copyright records. In addition to the July 1982 recorded Taiwanese publication, the trademark application filed September 27 asserts first use of the SINBAD 7 mark on September 20. The original flyer carries a 1982 copyright. A November American amusement-show preview, a December product report and a 1984 guide listing November 1982 provide distinct corroborating points for the American commercial chronology. The January 4, 1983 registrations mark the subsequent U.S. copyright recording, not an initial game release in 1983. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a> <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<p>There are two recognizable surviving program sets, labeled 1982 and 1983 by the respective title/copyright screens. Both depict the same underlying idea, but the preserved code and artwork differences are significant enough to warrant a side-by-side comparison. The MAME parent is the 1983 set, while the alternate set is 1982. The parent relationship in an emulator&#x27;s file structure does not mean that its contents are the original commercial release. The driver notes an interrupt routine feature in the later set that raises a possible bootleg question, and an empty socket U78 in the earlier dump was filled using data from the other set. Neither issue should be concealed by describing both as pristine original factory boards. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p>
+<p>The maintained driver records a vertical picture, the underlying Scramble-style hardware with modifications to its memory arrangement and graphics, and a palette with character colors, stars and bullets. It also documents operator adjustments for three or five lives, coinage and cabinet orientation, with an unidentified toggle tentatively described as difficulty. That last description is a question in the preservation source rather than a definitive factory setting. The original cabinet brochure and printed product article furnish the commercial context that technical source code cannot replace.</p>
+<p>The full gameplay, cabinet art and version comparison are covered in the separate <a href="new-sinbad-7.html">New Sinbad 7</a> history.</p>
+<h2 id="mr-kougar">Mr. Kougar</h2>
+<p>A name on the title screen is sometimes the start and sometimes the entirety of a game&#x27;s historical record. Mr. Kougar&#x27;s story is unusual because we can now compare a distinctly 1982 paper trail, a 1983 exhibition and two surviving programs from 1983 and 1984. Its original flyer was copyrighted in 1982. The trademark application for MR KOUGAR was filed November 1 of that year. The registration records establish both the recorded Taiwan publication date and C. M. Chiang&#x27;s authorship credit on the source program. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<p>Once on the screen, Mr. Kougar is a vertical collection platform game. The player guides the character around the suspended pathways, gathering dots and clearing the stage while avoiding the enemies. Eggs offer a special temporary advantage when collected. Different editions use visibly different character and platform graphics, and their special animated rewards are not identical. One of the delightful oddities is a German bootleg bearing a copyright date of 1954. It is a joke or bogus credit in the preservation record, not evidence of a mid-century electronic arcade game. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<p>The presence of Mr. Kougar at ATW&#x27;s spring Chicago AOE booth is firmly documented. The show took place March 25–27, 1983, and the May 15 report identifies it among ATW&#x27;s products alongside Polar Explorer, Fishing Bird and New Sinbad 7. Masumi Akagi&#x27;s arcade reference directory lists the title in June 1983. The registration in December 1982 establishes that the work already existed in the United States copyright system by then. The 1983 trade and reference listings are evidence of later commercial presentation and the published catalog date, not the only evidence of when the game was created. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<p>The preserved variants mentioned above should not be merged based on their dates or company names. A different date, new platform art and changed characters are all independently observable features. The fact that the applications and registrations use a commercial title in 1982 does not yet establish that any of the preserved sets is byte-for-byte identical to the initial deposited program. The source deposit is a valuable future preservation lead.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/mr-kougar/flyer.jpg" alt="Original Mr. Kougar sales flyer copyrighted 1982, preserved in the separate game history. The pictured title design is printed flyer artwork." width="1280" height="1808" loading="lazy"></button><figcaption>Original Mr. Kougar sales flyer copyrighted 1982, preserved in the separate game history. The pictured title design is printed flyer artwork. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/mr-kougar/early-play.png" alt="Preserved 1983 Mr. Kougar gameplay with the earlier character and platform graphics. See the game history for preservation source provenance." width="224" height="256" loading="lazy"></button><figcaption>Preserved 1983 Mr. Kougar gameplay with the earlier character and platform graphics. See the game history for preservation source provenance. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/mr-kougar/late-play.png" alt="The preserved 1984 program presents different character and platform artwork, as illustrated in the game history." width="224" height="256" loading="lazy"></button><figcaption>The preserved 1984 program presents different character and platform artwork, as illustrated in the game history. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></figcaption></figure>
+<p>The full <a href="mr-kougar.html">Mr. Kougar</a> history treats the platform mechanics and differences between the two dated official-looking screens and the unusual bootleg. It also records the original flyer art at the top of the article as such, rather than presenting a reproduction of the flyer title as a verified physical marquee.</p>
+<h2 id="a-factory-s-cabinet-catalogue">A factory&#x27;s cabinet catalogue</h2>
+<p>One of the richest objects surviving from the ATW period is a four-page brochure showing ten different cabinet styles. The company was not offering only the two familiar shapes of tall upright and squat cocktail table. It supplied a range of outlines, decorative treatments and sizes that could be fitted to games selected by the buyer. There are two distinct tabletop models, and several compact or full-size upright forms with different cabinet angles and front panel arrangements. The photographs and dimension schedules have practical historical value for anyone restoring or identifying an anonymous Taiwanese cabinet. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/brochure-1.jpg" alt="Original ATW factory catalog cover announces its manufacturing and equipment range. International Arcade Museum flyer archive." width="850" height="1203" loading="lazy"></button><figcaption>Original ATW factory catalog cover announces its manufacturing and equipment range. International Arcade Museum flyer archive. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/brochure-2.jpg" alt="ATW factory specification matrix gives model-by-model dimensions and equipment choices. International Arcade Museum flyer archive." width="850" height="1203" loading="lazy"></button><figcaption>ATW factory specification matrix gives model-by-model dimensions and equipment choices. International Arcade Museum flyer archive. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/brochure-3.jpg" alt="ATW cabinet catalog documents multiple upright body profiles and two tabletop forms. International Arcade Museum flyer archive." width="850" height="1203" loading="lazy"></button><figcaption>ATW cabinet catalog documents multiple upright body profiles and two tabletop forms. International Arcade Museum flyer archive. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/brochure-4.jpg" alt="ATW&#x27;s catalog includes examples of decorative side-art treatments, monitors and circuit assemblies. International Arcade Museum flyer archive." width="850" height="1203" loading="lazy"></button><figcaption>ATW&#x27;s catalog includes examples of decorative side-art treatments, monitors and circuit assemblies. International Arcade Museum flyer archive. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure>
+<p>The model codes TB, MN and SB are especially useful because the same abbreviations also appear in New Sinbad 7&#x27;s own illustrated advertisement. The general brochure states 33⅞ by 28 by 27 inches for the TB table, 22 by 26 by 61⅛ for the MN miniature cabinet and 25 by 32 by 69⅜ for the SB standard upright. The game-specific New Sinbad sheet appears to give somewhat different tabletop and standard cabinet heights. Those differences may reflect the fitted cabinet, variations in how the measurement was taken or a revision. The contemporary paperwork is preserved rather than silently normalizing both records to a common set of dimensions. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p>
+<p>This catalog explains why a lower, narrower woodgrain cabinet bearing a Devil Fish marquee is not an odd afterthought. Compact models belonged to the manufacturer&#x27;s business. A location with little floor space or a neighborhood bar might be a better customer for a mini or cocktail model than for a tall stand-up game. The standard upright, in contrast, gave the company more room for an illustrated marquee and side decoration. The attraction of the catalog was choice at purchase; the buyer was not limited to a single furniture design supplied with each game.</p>
+<p>The 1983 trade-show account explicitly stated that buyers could choose their cabinets and equipment fittings. This is good evidence for the range of configurations surviving games might be found in later. It means that the wooden shell alone cannot be used to prove which title a particular machine originally played. A board and original control panel, matching period paperwork and identifying cabinet features taken together are stronger than a painted side or generic coin door in isolation. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<p>For the collector interested in cabinet construction, the published brochures provide exterior widths, depths and heights along with genuine photographs or factory illustrations. They do not establish the exact cut patterns, joinery, plywood type, hidden mounting positions or wiring. A restoration or reconstruction should distinguish those verified factory measurements from modern engineering decisions. Mars&#x27;s earlier model numbers and measurements are separately preserved in the preceding section; the later ATW brochure describes its own range and does not retroactively replace the 1981 dimensions.</p>
+<h2 id="polar-explorer-advertised-but-not-playable-in-the-known-catalog">Polar Explorer, advertised but not playable in the known catalog</h2>
+<p>Polar Explorer survives in a handsome original flyer bearing the ATW USA name and a 1983 copyright. It shows a small explorer in a fur-lined coat leaping among icy surfaces, holding a club and encountering fantastic creatures. The artwork gives the impression of a pursuit through a frozen landscape, rather different from a screen of descending spaceships. The game was one of the titles ATW presented at the 1983 spring show, and the September 1984 distributors&#x27; guide lists it with a March 1983 date. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/polar-explorer.jpg" alt="Original Polar Explorer flyer bearing a 1983 copyright, with an explorer on the ice and both Taiwanese and Massachusetts contact addresses. Scan preserved via IMDb." width="1000" height="1399" loading="lazy"></button><figcaption>Original Polar Explorer flyer bearing a 1983 copyright, with an explorer on the ice and both Taiwanese and Massachusetts contact addresses. Scan preserved via IMDb. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<p>Those pieces establish that ATW actually promoted a product by that name. The original copyright is particularly helpful because a later catalog has been reported to give 1982. The 1983 flyer, spring show report and March date in the price guide agree; there is no equivalent contemporary 1982 release document in hand. A copyright date alone does not prove the game could be played on any given day, but the three records make 1983 the strongest presently supported commercial year.</p>
+<p>The artwork depicts a club, snow and unusual creatures, but not a clear view of an actual gameplay screen or instructional diagram. Consequently, there is no verified precise control scheme, scoring chart or completed description of the objective. It is reasonable to describe the advertised theme; it would be misleading to write an invented walkthrough from the painted figures alone. The current MAME game list has no identifiable ATW Polar Explorer entry. That leaves its preserved-program status unresolved, not an assertion that every board ever made has been destroyed. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<p>The commercial flyer is one of the sources showing the Woburn and Kaohsiung addresses together. Even if the exact software remains elusive, its documentation advances the company&#x27;s business chronology. It is also a reason to take seemingly minor material in an operator&#x27;s archive seriously. A paper folder might identify a forgotten machine that an emulation list cannot yet tell us anything about.</p>
+<h2 id="fishing-bird-and-the-exhibition-record">Fishing Bird and the exhibition record</h2>
+<p>Fishing Bird is named among four ATW titles in the May 15, 1983 Play Meter account of the spring exhibition. The other three are individually supported by flyers, preserved game sets, or multiple contemporary commercial reports. The Fishing Bird name is therefore real in the company&#x27;s trade-show context. It is not merely a remembered item on an online forum. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/atw-show.jpg" alt="Play Meter, May 15, 1983, p. 57: ATW&#x27;s spring exhibition lineup includes Fishing Bird, Polar Explorer, Mr. Kougar and New Sinbad 7." width="1362" height="1800" loading="lazy"></button><figcaption>Play Meter, May 15, 1983, p. 57: ATW&#x27;s spring exhibition lineup includes Fishing Bird, Polar Explorer, Mr. Kougar and New Sinbad 7. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></figcaption></figure>
+<p>Unfortunately, the brief account does not supply a clear standalone cabinet illustration, instructions or a separate price listing for Fishing Bird. The September 1984 price-guide entries for ATW do not include it. No identifiable matching program is present in the current MAME list. None of those absences can establish that no units were produced: a previewed title might have changed name, sold in small numbers, or never progressed beyond demonstration. The surviving trade coverage does not settle which happened here. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<p>Fishing Bird belongs in a documented preview category, separate from the six principal offerings. A completed product advertisement, operations manual, labeled cabinet or manufacturer correspondence could change that classification. Until then, keeping the preview visible is more useful than either dropping the name entirely or inflating the commercial catalog.</p>
+<h2 id="demon-castle-the-knight-and-the-witch">Demon Castle, the knight and the witch</h2>
+<p>A September 1, 1983 Play Meter new-product notice is a rare glimpse of a title not identifiable in the current MAME program catalog. It is Demon Castle, which ATW&#x27;s contemporary report describes as a game from the Taiwanese designer and manufacturer. The illustration shows a woodgrain upright with a purpose-made marquee and side decoration. Whatever happened to the software afterward, this is evidence of a tangible machine being promoted to operators. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/demon-castle-report.jpg" alt="Play Meter, September 1, 1983, p. 110: the announcement describes the knight, torches, witch and princess, and shows the actual arcade cabinet." width="1342" height="1800" loading="lazy"></button><figcaption>Play Meter, September 1, 1983, p. 110: the announcement describes the knight, torches, witch and princess, and shows the actual arcade cabinet. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/demon-castle-cabinet.jpg" alt="Detail of the Demon Castle cabinet in the same report: woodgrain sides, a small side graphic and a distinct marquee, useful evidence for identifying a survivor." width="371" height="745" loading="lazy"></button><figcaption>Detail of the Demon Castle cabinet in the same report: woodgrain sides, a small side graphic and a distinct marquee, useful evidence for identifying a survivor. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></figcaption></figure>
+<p>Unlike Polar Explorer, the accompanying article provides enough description to establish the broad premise of actual play. The knight must gather torches on the castle ramparts, fight the enemies sent by an evil witch and try to rescue a princess. The witch can move the princess to another, better defended position, and the rescue has to continue. This is a particularly vivid example of the early fantasy-action imagination before later games made elaborate action and adventure themes familiar in arcades. The description should not be extrapolated into exact controls, precise enemy behavior or a stage-by-stage map. Those details await further evidence.</p>
+<p>The following year, the distributors&#x27; used-equipment list names Demon Castle under ATW and gives the date August 1983, consistent with the September report. Its guide prices were higher than the other five listed ATW games. At the time an as-is machine was valued at $545 and a reconditioned one at $795. These figures are estimates in a price directory, not invoices of actual purchases or a stated original factory list price. They nevertheless help place the game in the actual business interests of distributors. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<p>The title is easy to confuse with other similarly themed arcade games, especially Konami&#x27;s Haunted Castle (whose Japanese title uses Demon Castle Dracula) or Toaplan&#x27;s Demon&#x27;s World. Neither is the ATW machine here. The current MAME driver names and listings do not identify the 1983 ATW Demon Castle under that title. It would be premature to claim that the game was preserved under a particular alternative filename without corroborating information. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<p>This is one of the instances where preserving trade-paper images alongside circuit-board data makes a real difference. A cabinet photograph helps identify a machine even if the original board is gone. A title on a price guide connects it to an actual distribution category. The press description supplies a glimpse of gameplay. If an unknown board eventually surfaces, those three independently preserved records give historians something against which its output can be compared.</p>
+<h2 id="the-six-games-that-distributors-could-still-price">The six games that distributors could still price</h2>
+<p>The September 1984 Distributors Research Associates guide lists six ATW titles together. It is a particularly useful commercial snapshot because it identifies the manufacturer heading and distinguishes an as-is sale from a reconditioned sale. Mars and Mr. Kougar both appear at $270/$420, New Sinbad 7 at $285/$430, Devil Fish at $250/$400, Polar Explorer at $315/$465, and Demon Castle at $545/$795. The prices demonstrate the guide writer&#x27;s contemporary estimate of relative market value, not lifetime total sales. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/artic/price-guide.jpg" alt="Distributors Research Associates, September 1984, p. 11: six ATW titles are listed with dates and separate as-is and reconditioned selling estimates." width="1029" height="661" loading="lazy"></button><figcaption>Distributors Research Associates, September 1984, p. 11: six ATW titles are listed with dates and separate as-is and reconditioned selling estimates. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></figcaption></figure>
+<p>For perspective, those 1984 dollar amounts correspond approximately to $870/$1,360 for Mars and Mr. Kougar, $920/$1,390 for New Sinbad 7, $810/$1,290 for Devil Fish, $1,020/$1,500 for Polar Explorer, and $1,760/$2,570 for Demon Castle in late-2026 dollars. They are rounded estimates of purchasing power rather than modern collector-market valuations. Cabinet and board rarity can make the latter very different indeed.</p>
+<p>The guide is also an imperfect chronology. For example, it dates Mars to November 1982 despite the original Artic 1981 copyright and trademark declaration. Devil Fish&#x27;s May 1982 listing follows an April new-products notice. Mr. Kougar is dated November 1982, earlier than the March 1983 show preview but consistent with evidence that the title was already in circulation in legal and promotional material. These entries are useful precisely because they preserve the catalog&#x27;s contemporary commercial recollection, not because they settle the entire release timeline at once.</p>
+<p>The remarkable part is that the better known preserved programs and the much harder-to-find advertised games appear beside one another. The guide gives Demon Castle and Polar Explorer the same commercial treatment as the machines that still have well-known programs. A modern list based entirely on working ROM sets would fail to reproduce this contemporary view of ATW&#x27;s range.</p>
+<h2 id="later-activity-the-limits-of-the-record-and-preservation">Later activity, the limits of the record, and preservation</h2>
+<p>The ATW trademark registration in September 1984 follows the period in which the six games appear in the used-machine guide. It represents continued legal identity in the United States, but does not supply a comprehensive picture of the factory&#x27;s subsequent operations. The individual Devil Fish and Sinbad registrations were canceled in 1989 and 1990; the ATW registration in 1991. These are dates in the history of intellectual-property registrations, not a confirmed corporate dissolution sequence.</p>
+<p>No exact incorporation date, complete management roster, factory personnel list, financial statement, verified output quantity or closure date has been established from the surviving material examined here. Similarly, the reason for the shift from the Artic label to ATW must remain distinct from its documentation. It is understandable to look for a connection to the Galaxian case or a similarly named business, but no corporate announcement establishes that motive.</p>
+<p>There are additional names occasionally linked to Artic or ATW in retrospective material: Racing A, Mayday, Scramble and Witches Way. The latter has been connected tentatively to Shine in collecting discussions. These are potentially useful search leads, not sufficient proof of distinct original Artic games. A machine could be built around an existing title, offered as a conversion, or assembled with a third-party board. The present evidence does not justify a separate entry in the company&#x27;s verified original-game count for these names.</p>
+<p>Six commercial game families are securely documented through Artic or ATW material and supporting reports: Mars, Devil Fish, New Sinbad 7, Mr. Kougar, Polar Explorer and Demon Castle. The Galaxian derivative has a clearly documented separate commercial history, as well as a possibly related preserved version. Red UFO has a genuine Artic association in preservation records, with uncertain original development or regional licensing. Fishing Bird is a documented show preview. Max Magic and Omni&#x27;s Super Star are commercial cabinet systems rather than independent video-game programs. Keeping these categories distinct yields a useful catalog without pretending to know more than the sources establish.</p>
+<p>The remaining research leads are unusually tangible. For Mr. Kougar and New Sinbad 7, the recorded U.S. copyright deposits are identifiable by number and material type. A printout and video deposit could aid the study of the original version rather than a later emulated copy. For Polar Explorer and Demon Castle, surviving marked physical boards, cabinet instructions or original photographs could make the difference between a paper-only commercial history and a recovered game. For Fishing Bird, another trade notice or a catalog could help determine whether the product left the demonstration stage.</p>
+<p>Artic&#x27;s legacy lies in the relationships between these surviving pieces. A Taiwanese conversion supplier was publicly named in an American legal proceeding, then advertised a flexible range of game cabinets, had original games marketed in Europe and America, registered works developed in Taiwan with an American claimant and showed several unusual designs to coin-operated amusement buyers. Its story is not adequately represented by a list of six ROM filenames. The original advertising and legal evidence give us an industry, its manufacturing and commercial arrangements, and the beginnings of a more personal account of the people who made the games. C. M. Chiang is a particularly welcome addition to that picture. The other names, and several of the games themselves, remain to be found.</p>
+<h2 id="chronology">Chronology</h2><div class="table-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Documented event</th></tr></thead><tbody><tr><td>By October 6, 1980</td><td>Artic Electronics named as an added respondent in USITC import investigation 337-TA-87. Max Magic literature is cataloged to approximately 1980.</td></tr><tr><td>June 1981</td><td>USITC issues its decision and order concerning Galaxian imports.</td></tr><tr><td>October 19, 1981</td><td>Declared first use of Mars mark. Original Mars flyer carries 1981 copyright.</td></tr><tr><td>March–April 1982</td><td>Devil Fish trademark first-use declaration and April 1 trade report of British exhibition and North American availability.</td></tr><tr><td>May 24, 1982</td><td>Declared first use of ATW mark.</td></tr><tr><td>July 25, 1982</td><td>Recorded Taiwanese publication of New Sinbad 7 and Mr. Kougar in later U.S. copyright catalog records. Not verified arcade-floor launch dates.</td></tr><tr><td>September 20–27, 1982</td><td>Declared first use and trademark filing of Sinbad 7.</td></tr><tr><td>November–December 1982</td><td>Mr. Kougar trademark filing November 1; AMOA coverage and New Sinbad 7 December 1 product announcement; Mr. Kougar copyright registrations December 8.</td></tr><tr><td>January 4, 1983</td><td>New Sinbad 7 audiovisual and source-program copyright registrations.</td></tr><tr><td>March 25–27, 1983</td><td>ATW spring AOE exhibition; May 15 report names Mr. Kougar, New Sinbad 7, Polar Explorer and Fishing Bird.</td></tr><tr><td>August–September 1983</td><td>Demon Castle listed for August in later guide; September 1 contemporary product report. Devil Fish trademark registered August 30.</td></tr><tr><td>November 1983</td><td>MARS trademark refusal upheld by TTAB.</td></tr><tr><td>September 1984</td><td>Six ATW games in used-equipment guide; ATW word mark registered September 18.</td></tr><tr><td>1989–1991</td><td>Devil Fish, Sinbad 7 and ATW registrations canceled; corporate end date unknown.</td></tr></tbody></table></div>
+<h2 id="role-aware-catalog">Role-aware game and hardware catalog</h2><p>Six principal marketed game families, with derivative and associated games, previewed games and cabinet platforms listed separately.</p><div class="table-scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Recorded period</th><th scope="col">Role and evidence</th><th scope="col">Count decision</th></tr></thead><tbody><tr><td>Max Magic</td><td>c.1980 archive-dated original flyers</td><td>Artic multi-game interchangeable cabinet system; 9 display images not named separately, 8×5 memory board</td><td>Hardware platform, not a unique game</td></tr><tr><td>Artic Galaxian / Galaxian Artic System</td><td>1979 MAME; documented Oct1980/June1981</td><td>Artic manufactured Galaxian derivative, Chens US sales; USITC explicit findings. Current galartic probably related but exact court exhibit not proven.</td><td>One derivative family, distinct from original-design core</td></tr><tr><td>Defend the Terra Attack on the Red UFO</td><td>1981</td><td>MAME Artic parent (originality questioned); Uko Japanese attribution; Omni US Super Star flyer advertises Red UFO, exact version uncertain</td><td>Associated title, developer/licensing unverified</td></tr><tr><td>Mars</td><td>1981</td><td>Explicit original design and copyright Artic, three cabinet variants and five US licensed distributors; declared October19 first use</td><td>Core original commercial game</td></tr><tr><td>Devil Fish</td><td>1982</td><td>Artic flyer and April1 trade report, British ATE debut, NA availability, trademark and preserved title attribution; two hardware variants + distinct bootleg</td><td>Core commercial game</td></tr><tr><td>New Sinbad 7</td><td>1982</td><td>ATW author named in Taiwanese July25 recorded publication date and separate US claimant; trademark declared Sep20 first use, filed Sep27, Nov trade preview, Dec1 new product; programs 1982/83</td><td>Core commercial game</td></tr><tr><td>Mr. Kougar</td><td>1982 documentation; 1983/84 preserved programs</td><td>Copyright record lists July25 1982 Taiwanese publication, C. M. Chiang source-program author, filed trademark Nov1 1982, 1983 AOE and preserved versions; 1984 later program</td><td>Core commercial game</td></tr><tr><td>Polar Explorer</td><td>1983</td><td>Actual flyer ©1983, spring show, 1984 guide with Mar83 date and used prices; program not identified in MAME</td><td>Core advertised commercial offering, preservation unknown</td></tr><tr><td>Demon Castle</td><td>1983</td><td>Actual Sep1 new product story and cabinet, guide Aug83; program not identified</td><td>Core commercial offering; preserved program unknown</td></tr><tr><td>Fishing Bird</td><td>1983</td><td>May15 trade-show report confirms preview, no further program or sales evidence</td><td>Documented preview, separate from core</td></tr><tr><td>Super Star</td><td>1981</td><td>Omni commercial interchangeable cabinet system, names Piranha, Red UFO, Spiders; Artic cabinet/collector association not proof of game title or authorship</td><td>Hardware/distributor context; no unique game</td></tr><tr><td>Witches Way</td><td>1982/83 lead</td><td>Retrospective forum possible Shine license, no corroborating source in current evidence</td><td>Unresolved; exclude counted catalog</td></tr><tr><td>Racing A / Mayday / Scramble</td><td>1980-83 leads</td><td>Retrospective lists/cabinet conversions only, not verified distinct Artic production</td><td>Unresolved; exclude counted catalog</td></tr></tbody></table></div>
+<h2 id="sources">Sources &amp; research notes</h2><p id="source-1"><strong>1.</strong> Play Meter Feb15 1983 PDF p43: AOE exhibitor directory ATW USA Inc, as of Jan1 1983. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-02-15/PlayMeter-1983-02-15-043.pdf" target="_blank" rel="noopener">View source.</a></p><p id="source-2"><strong>2.</strong> USPTO later TTAB decision p9 cites 1983 MARS refusal, primary government later opinion. <a href="https://ttab-reading-room.uspto.gov/cms/rest/legal-proceeding/76463530/decision/EXA_10.pdf" target="_blank" rel="noopener">View source.</a></p><p id="source-3"><strong>3.</strong> MARS trademark mirror, serial 73337354, underlying government original not yet retrieved. <a href="https://www.trademarkelite.com/trademark/trademark-detail/73337354/MARS" target="_blank" rel="noopener">View source.</a></p><p id="source-4"><strong>4.</strong> DEVIL FISH trademark mirror, serial 73354933, reg1249935. <a href="https://www.trademarkelite.com/trademark/trademark-detail/73354933/DEVIL-FISH" target="_blank" rel="noopener">View source.</a></p><p id="source-5"><strong>5.</strong> Mars board pinout, photographed/observed marking described. <a href="https://www.outerworldarcade.com/mars/mars_pinout.html" target="_blank" rel="noopener">View source.</a></p><p id="source-6"><strong>6.</strong> ATW factory brochure and game history, existing evidence NS001. <a href="https://flyers.arcade-museum.com/videogames/show/1643" target="_blank" rel="noopener">View source.</a></p><p id="source-7"><strong>7.</strong> Omni licensing and possible name distinction, retrospective lead. <a href="https://allincolorforaquarter.blogspot.com/2014/01/the-tangled-history-of.html" target="_blank" rel="noopener">View source.</a></p><p id="source-8"><strong>8.</strong> ATW Taiwan September 1982 chassis label, collector evidence lead. <a href="https://forums.arcade-museum.com/threads/atw-arctic-chassis-info.106710/" target="_blank" rel="noopener">View source.</a></p><p id="source-9"><strong>9.</strong> TAFA Max Magic 1980 archive-dated blue upright flyer front/back. <a href="https://flyers.arcade-museum.com/videogames/show/3626" target="_blank" rel="noopener">View source.</a></p><p id="source-10"><strong>10.</strong> TAFA Max Magic alternate woodgrain upright and table front/back. <a href="https://flyers.arcade-museum.com/videogames/show/3627" target="_blank" rel="noopener">View source.</a></p><p id="source-11"><strong>11.</strong> TAFA Mars US original copyright 1981, distributor list and controls. <a href="https://flyers.arcade-museum.com/videogames/show/614" target="_blank" rel="noopener">View source.</a></p><p id="source-12"><strong>12.</strong> TAFA Mars EU front/back ATW address over-sticker. <a href="https://flyers.arcade-museum.com/videogames/show/615" target="_blank" rel="noopener">View source.</a></p><p id="source-13"><strong>13.</strong> TAFA Mars EU alternate Eastern Micro Electronics over-sticker, dimensions. <a href="https://flyers.arcade-museum.com/videogames/show/5112" target="_blank" rel="noopener">View source.</a></p><p id="source-14"><strong>14.</strong> TAFA Devil Fish flyer with US branch detail. <a href="https://flyers.arcade-museum.com/videogames/show/280" target="_blank" rel="noopener">View source.</a></p><p id="source-15"><strong>15.</strong> Play Meter April 1 1982 printed p53 actual cabinet and new product, British ATE debut, NA availability. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-04-01/PlayMeter-1982-04-01-055.pdf" target="_blank" rel="noopener">View source.</a></p><p id="source-16"><strong>16.</strong> Play Meter Sep1 1983 p110 Demon Castle primary commercial release announcement and photo. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-09-01/PlayMeter-1983-09-01-110.pdf" target="_blank" rel="noopener">View source.</a></p><p id="source-17"><strong>17.</strong> Distributors Research Associates Sep1984 price list p11 (PDF16), prior archive NS001. <a href="https://o.pinside.com/c/18/e5/c18e5f9736622a3447d41c5120848acd3e56a67f.pdf#page=16" target="_blank" rel="noopener">View source.</a></p><p id="source-18"><strong>18.</strong> Official MAME maintained driver list, no ROMs. <a href="https://raw.githubusercontent.com/mamedev/mame/master/src/mame/mame.lst" target="_blank" rel="noopener">View source.</a></p><p id="source-19"><strong>19.</strong> Federal Register Oct 16 1980 p68809, motion adding Artic Electronics effective Oct6, original extracted PDF page193. <a href="https://www.govinfo.gov/content/pkg/FR-1980-10-16/pdf/FR-1980-10-16.pdf#page=193" target="_blank" rel="noopener">View source.</a></p><p id="source-20"><strong>20.</strong> USITC Pub 1160 337-TA-87 order June25 1981 (pp10,12,32) Artic Galaxian and Chens distribution, trademark/copyright findings. <a href="https://www.usitc.gov/publications/337/pub1160.pdf" target="_blank" rel="noopener">View source.</a></p><p id="source-21"><strong>21.</strong> Official MAME galaxian.cpp manufacturer and revision assertions, source code only. <a href="https://raw.githubusercontent.com/mamedev/mame/master/src/mame/galaxian/galaxian.cpp" target="_blank" rel="noopener">View source.</a></p><p id="source-22"><strong>22.</strong> Polar Explorer actual flyer scan ©1983, IMDb copy, not physical cabinet. <a href="https://www.imdb.com/es/title/tt2243481/" target="_blank" rel="noopener">View source.</a></p><p id="source-23"><strong>23.</strong> Actual Polar Explorer flyer image file. <a href="https://m.media-amazon.com/images/M/MV5BYWI0OWZmZDItYzA4Ni00ZDQyLWJjMDItZWY4Nzg1OGY4ZmEyXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg" target="_blank" rel="noopener">View source.</a></p><p id="source-24"><strong>24.</strong> Super Star original control panel collector image lead, not yet recovered/inspected. <a href="https://www.flickr.com/photos/10707024%40N04/54877625357/" target="_blank" rel="noopener">View source.</a></p><p id="source-25"><strong>25.</strong> Red UFO retrospective Uko attribution, distinguish from MAME data. <a href="https://www.arcade-history.com/game/613/" target="_blank" rel="noopener">View source.</a></p><p id="source-26"><strong>26.</strong> ATW US word mark declared first use May24 1982, registered 1984; mirrored public record. <a href="https://www.trademarkia.com/atw-73437478" target="_blank" rel="noopener">View source.</a></p><p id="source-27"><strong>27.</strong> ATW brand corroborating public trademark data. <a href="https://trademarks.justia.com/734/37/atw-73437478.html" target="_blank" rel="noopener">View source.</a></p><p id="source-28"><strong>28.</strong> SINBAD 7 declared first use and application dates, public trademark mirror. <a href="https://furm.com/trademarks/sinbad-7-73390052" target="_blank" rel="noopener">View source.</a></p><p id="source-29"><strong>29.</strong> MR KOUGAR trademark filing and abandonment, public trademark mirror. <a href="https://uspto.report/TM/73401431/" target="_blank" rel="noopener">View source.</a></p><p id="source-30"><strong>30.</strong> New Sinbad 7 audiovisual copyright PA0000170901, public MARC dataset mirror. <a href="https://uspto.report/copyright/uncategorized/PA0000170901" target="_blank" rel="noopener">View source.</a></p><p id="source-31"><strong>31.</strong> New Sinbad 7 source program TX0001081937, public MARC dataset mirror. <a href="https://uspto.report/copyright/uncategorized/TX0001081937" target="_blank" rel="noopener">View source.</a></p><p id="source-32"><strong>32.</strong> Mister Kougar audiovisual copyright PA0000170902, public MARC dataset mirror. <a href="https://uspto.report/copyright/uncategorized/PA0000170902" target="_blank" rel="noopener">View source.</a></p><p id="source-33"><strong>33.</strong> Mister Kougar source program TX0001081938 naming C. M. Chiang, public MARC dataset mirror. <a href="https://uspto.report/copyright/registration/TX0001081938" target="_blank" rel="noopener">View source.</a></p><p id="source-34"><strong>34.</strong> Omni Super Star original advertisement showing 3 games and interchangeable cabinet. <a href="https://flyers.arcade-museum.com/videogames/show/3851" target="_blank" rel="noopener">View source.</a></p><p id="source-35"><strong>35.</strong> Mars community photo and screenshots. <a href="https://gamesdb.launchbox-app.com/games/images/37522-mars" target="_blank" rel="noopener">View source.</a></p><p id="source-36"><strong>36.</strong> Devil Fish community screen and cabinet images. <a href="https://gamesdb.launchbox-app.com/games/images/28868-devil-fish" target="_blank" rel="noopener">View source.</a></p><p id="source-37"><strong>37.</strong> Red UFO title and gameplay images. <a href="https://gamesdb.launchbox-app.com/games/images/26032-defend-the-terra-attack-on-the-red-ufo" target="_blank" rel="noopener">View source.</a></p><p id="source-38"><strong>38.</strong> Play Meter, December 1, 1982, p. 69: New Sinbad 7 product introduction and cabinet photograph. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-12-01/PlayMeter-1982-12-01-069.pdf" target="_blank" rel="noopener">View source.</a></p><p id="source-39"><strong>39.</strong> Original New Sinbad 7 1982 factory sales flyer. <a href="https://flyers.arcade-museum.com/videogames/show/683" target="_blank" rel="noopener">View source.</a></p><p id="source-40"><strong>40.</strong> Play Meter, December 15, 1982, printed p. 69: Chicago AMOA preview. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-12-15/PlayMeter-1982-12-15-067.pdf" target="_blank" rel="noopener">View source.</a></p><p id="source-41"><strong>41.</strong> MAME official Scramble driver source: New Sinbad and Mr. Kougar sets and hardware. <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/scramble.cpp" target="_blank" rel="noopener">View source.</a></p><p id="source-42"><strong>42.</strong> Arcade Side B, Mr. Kougar: original flyer, game versions, Akagi and contemporary exhibition sources. <a href="https://arcadesideb.com/mr-kougar.html" target="_blank" rel="noopener">View source.</a></p><p id="source-43"><strong>43.</strong> Play Meter, May 15, 1983, p. 57: ATW AOE exhibition report. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-05-15/PlayMeter-1983-05-15-057.pdf" target="_blank" rel="noopener">View source.</a></p>
+<h2>Help preserve this history</h2><p>Have an original Artic or ATW board, cabinet, manual, or documentation of the people behind the games? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Artic%20ATW">Contribute information</a>. Original material and provenance are welcome.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Artic Electronics &amp; ATW · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 26, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
