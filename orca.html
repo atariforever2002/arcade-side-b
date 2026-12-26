@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Orca Corporation | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Tokyo’s Orca Corporation developed River Patrol, Funky Bee, Springer, Espial and other arcade board games. Period flyers, corporate notices, surviving circuit boards and developer interviews trace its 1978–1983 history.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/orca.html">
+<meta property="og:title" content="Orca Corporation | Arcade Side B">
+<meta property="og:description" content="Tokyo’s Orca Corporation developed River Patrol, Funky Bee, Springer, Espial and other arcade board games. Period flyers, corporate notices, surviving circuit boards and developer interviews trace its 1978–1983 history.">
+<meta property="og:url" content="https://arcadesideb.com/orca.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Orca Corporation", "description": "Tokyo’s Orca Corporation developed River Patrol, Funky Bee, Springer, Espial and other arcade board games. Period flyers, corporate notices, surviving circuit boards and developer interviews trace its 1978–1983 history.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/orca.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/orca/sky-lancer-flyer.jpg"], "datePublished": "2026-12-26", "dateModified": "2026-12-26"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.orca-logo{max-width:310px;margin:12px 0 0}.orca-logo img{max-height:130px;width:auto}.orca-logo figcaption{font-size:11px;line-height:1.4}.company-mark:after{display:none}.orca-facts{padding-left:1.2em;line-height:1.6}.orca-facts li{margin-bottom:.4em}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Orca Corporation</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Orca Corporation</h1>
+<p class="deck">Tokyo’s Orca Corporation developed River Patrol, Funky Bee, Springer, Espial and other arcade board games. Period flyers, corporate notices, surviving circuit boards and developer interviews trace its 1978–1983 history.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 26, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-and-historical-snapshot">Technical and historical snapshot</a><a href="#the-whale-in-the-arcade">The whale in the arcade</a><a href="#a-tokyo-circuit-board-company-1978-1981">A Tokyo circuit-board company, 1978–1981</a><a href="#1981-river-patrol-and-the-percussor">1981: River Patrol and The Percussor</a><a href="#the-bounty-a-game-with-a-market-outside-japan">The Bounty: a game with a market outside Japan</a><a href="#the-1982-summer-releases">The 1982 summer releases</a><a href="#selling-the-board-assembling-the-arcade">Selling the board, assembling the arcade</a><a href="#spring-1983-spaceships-a-tree-and-a-racing-game">Spring 1983: spaceships, a tree and a racing game</a><a href="#espial-and-the-space-game-business">Espial and the space-game business</a><a href="#the-penta-dispute-and-the-collapse">The Penta dispute and the collapse</a><a href="#the-american-home-game-rights-announcement">The American home-game rights announcement</a><a href="#reading-the-surviving-boards">Reading the surviving boards</a><a href="#the-developers-after-orca">The developers after Orca</a><a href="#the-orca-catalog-sorted-by-evidence-rather-than-by-emulator-set">The Orca catalog, sorted by evidence rather than by emulator set</a><a href="#sources">Sources</a></nav><div class="sidebar-note">Tokyo, Japan · December 1978–June 1983 · original and licensed arcade circuit boards.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Orca company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">株式会社オルカ / Orca Corporation</div><div class="wordmark">ORCA<span>Shinagawa and Shinjuku, Tokyo, Japan</span></div><figure class="inline-archive-figure orca-logo"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/orca-registered-mark.png" alt="Orca’s distinctive whale silhouette from U.S. trademark serial 73307966, filed in 1981 and registered in 1982. The drawing is the actual registry image, not a recreated logo." width="260" height="240" loading="eager"></button><figcaption>Orca’s distinctive whale silhouette from U.S. trademark serial 73307966, filed in 1981 and registered in 1982. The drawing is the actual registry image, not a recreated logo. Credit: U.S. Patent and Trademark Office, design mark image. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">December 1978</span><span class="snapshot-note">Foundation documented in the August 1983 closure report.</span></div><div class="snapshot-cell"><span class="snapshot-label">Corporate failure</span><span class="snapshot-value">June 20, 1983</span><span class="snapshot-note">Reported liabilities approximately ¥1.3 billion.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">16 cataloged titles</span><span class="snapshot-note">Includes qualified Slalom and Mogu Chan; three separately documented preview/unreleased projects.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Developer and board maker</span><span class="snapshot-note">Original designs, licensed manufacture, board sales and overseas licensing.</span></div></div></section><div class="public-note">Orca’s original games, authorized manufacture, unauthorized copies and related board families are distinct parts of its history.</div><h2 id="technical-and-historical-snapshot">Technical and historical snapshot</h2>
+<ul class="orca-facts"><li><strong>Company:</strong> Orca Corporation (株式会社オルカ), Tokyo, Japan.</li><li><strong>Founded:</strong> December 1978, as reported in Game Machine&#x27;s contemporary closure notice.</li><li><strong>Failure:</strong> June 20, 1983; approximately ¥1.3 billion in liabilities reported.</li><li><strong>Commercial activity:</strong> arcade video game circuit-board manufacture, original game development, licensed manufacture, distribution through Japanese and overseas partners.</li><li><strong>Original-game milestone:</strong> River Patrol, summer 1981.</li><li><strong>Representative hardware:</strong> Z80-based systems with AY-family sound chips; several distinct board architectures, including the physical OVG-51E and OVG-40C family.</li><li><strong>Identifying emblem:</strong> registered whale silhouette; an actual version appears on a surviving Marine Boy circuit board and on the original Sky Lancer sales flyer.</li><li><strong>People:</strong> 岡本栄 (identified as vice president and subsequently president), 吉田史郎 (identified as president in one 1982 notice), 戸津猛 (identified as representative director and president in 1983); former developers include Masahiro Yuge, Tatsuya Uemura and Kenichi Takano.</li><li><strong>Known catalog:</strong> 16 distinct documented original, exhibited or commercial titles in the principal catalog below, including two qualified entries; three other preview or unreleased projects, and separately identified licensed and copy-related associations.</li></ul>
+<h2 id="the-whale-in-the-arcade">The whale in the arcade</h2>
+<p>For two days in July 1982, Orca occupied a meeting room in the Century Hyatt Hotel in Shinjuku with seven of its own video games. The photograph published in the August 15 issue of Game Machine shows people gathered around the installations. Its short report identifies this as the firm&#x27;s first private exhibition and looks back to the summer of 1981, when River Patrol began its run of original games. At the hotel were an aircraft game, a second river game, a game called Slalom, a caterpillar maze, a remarkably industrious bee and a rabbit that jumped between clouds. These were the products of a supplier whose principal business was still selling circuit boards, although it intended to sell complete machines as well. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/first-private-show.jpg" alt="Visitors examine game installations in the Century Hyatt Hotel, Shinjuku, during Orca’s first private exhibition on July 13, 1982. The newspaper’s caption gives the date; the report covers July 13–14." width="669" height="487" loading="lazy"></button><figcaption>Visitors examine game installations in the Century Hyatt Hotel, Shinjuku, during Orca’s first private exhibition on July 13, 1982. The newspaper’s caption gives the date; the report covers July 13–14. Credit: Game Machine, 1982-08-15, printed p. 5; Amusement Press archive. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></figcaption></figure>
+<p>Less than a year after that exhibition, Orca failed. The date was June 20, 1983, according to a trade report that appeared on August 15. It was an extraordinary interval for a small company: several of the space games associated with the final months still appeared in the subsequent trade charts, and former employees went on making games after the name disappeared from the office. Orca had operated for about four and a half years. The surviving games reveal a much wider operation than the brief corporate existence might suggest. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<p>The whale on the circuit board is often the most direct introduction to the company. An arcade game might carry the name of Orca, Thunderbolt, ESCO, Sega or a foreign kit company even when the underlying program came from the same designers. Conversely, a machine with an Orca board or a game in the same emulation driver might have been a licensed adaptation or a copy of another company&#x27;s work. That distinction matters more here than it does with many famous single-brand arcade manufacturers. The board, the screen, the advertising and the contemporary record sometimes tell different parts of the same story.</p>
+<h2 id="a-tokyo-circuit-board-company-1978-1981">A Tokyo circuit-board company, 1978–1981</h2>
+<p>The most securely dated account of the company&#x27;s beginning comes from the report of its end. Game Machine&#x27;s August 1983 article identifies December 1978 as its foundation and describes it as a maker of circuit boards for video games. The issue identifies the headquarters as Shinjuku. It is tempting to place the beginning in 1981 because that year appears on the first surviving original releases, but the later corporate report gives a considerably earlier date. December 1978 and the summer of 1981 describe different events: the establishment of the business and its entry into the original video game market. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p>
+<p>Orca&#x27;s address was different in the January 1981 issue, where Namco gave its premises as 2-24-12 Kamiosaki in Shinagawa. A subsequent American trademark filing also identifies its owner in Shinagawa. By the spring of 1983, the company was operating out of the Shinjuku NS Building in Nishi-Shinjuku; later advertising identifies the seventh floor. Tokyo addresses provide a way to match the business across Japanese notices and export literature. There is as yet no original lease, registration amendment or contemporary relocation announcement that fixes the month of its move. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p>
+<p>The trademark itself is unusually well documented. The United States Patent and Trademark Office preserves the original drawing under serial number 73307966. Registry metadata records an application on April 29, 1981, an asserted first commercial use on November 30, 1980, registration number 1216906 on November 16, 1982, and cancellation on April 25, 1989 under Section 8. The designated product was electronic amusement apparatus with a video display. A second application, serial 73308226, addressed the typeset word ORCA; the registry records its abandonment on January 31, 1983. These are U.S. trademark records, and cancellation or abandonment there does not say what happened to the company&#x27;s Japanese rights, let alone to the rights in individual games. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<p>The black silhouette in the registry drawing and the pale-blue insignia on the Sky Lancer flyer are actual versions of the emblem. The latter is a useful check on the black-and-white archival evidence: the whale really did appear as part of the company&#x27;s colored print identity. On Marine Boy, the artist went further and incorporated the outline into the decorative traces on the board. In the absence of much surviving Japanese corporate stationery, the mark on its own work is a surprisingly helpful identifier. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a></p>
+<p>The names of executives also occur on three different kinds of record. Namco&#x27;s early licensing announcement identifies 岡本栄 as Orca&#x27;s vice president. The River Patrol product report in February 1982 and the exhibition account that August call him president. An April 1982 item about The Bounty, however, gives 吉田史郎 as president. By March 1983 the joint settlement notice named 戸津猛 as representative director; the July space-game report and the August closure item use the same latter name. These findings establish the printed identifications without establishing a complete sequence of appointments. An original corporate register would be particularly valuable for resolving the apparently inconsistent 1982 reports. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<h3 id="pac-man-and-rally-x-two-different-agreements">Pac-Man and Rally-X: two different agreements</h3>
+<p>The company&#x27;s early trade history involves both unauthorized games and authorized manufacture. In the first double issue of Game Machine for 1981, one of Namco&#x27;s notices identified three firms, including Orca, which had acknowledged copying Pac-Man without permission and given written assurances. Namco dated that notice December 1980. Kyoei and Towa Sangyo were the other two named businesses. Orca&#x27;s address appears beside its name, so there is very little ambiguity about which company Namco meant. The source is a corporate notice about an acknowledgment and assurances; it is not a judicial finding, nor does it identify the specific set of arcade ROMs then in circulation. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/namco-pacman-notice.jpg" alt="Namco’s notice dated December 1980, printed in the January 1981 combined issue. It names Orca among three firms that acknowledged unauthorized imitation of Pac-Man and provided written assurances. The relevant names are in the left-center columns." width="1245" height="613" loading="lazy"></button><figcaption>Namco’s notice dated December 1980, printed in the January 1981 combined issue. It names Orca among three firms that acknowledged unauthorized imitation of Pac-Man and provided written assurances. The relevant names are in the left-center columns. Credit: Game Machine, 1981-01-01, printed p. 10; Amusement Press archive. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure>
+<p>Two pages later, the same double issue reports new manufacturing arrangements. Sigma, Irem and Apollo received new domestic Pac-Man manufacturing permission alongside firms that already held it. Taito, Sega Enterprises, Orca and Nankai Leisure Service were named in a separate grant covering Rally-X. Rally-X was therefore a legitimately licensed manufacturing product for Orca. Nothing in that paragraph extends the grant to Pac-Man. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/rally-x-grant.jpg" alt="The separate domestic licensing report in the same issue: Orca is listed among the four firms authorized to manufacture Rally-X. The announcement discusses Pac-Man separately." width="600" height="469" loading="lazy"></button><figcaption>The separate domestic licensing report in the same issue: Orca is listed among the four firms authorized to manufacture Rally-X. The announcement discusses Pac-Man separately. Credit: Game Machine, 1981-01-01, printed p. 12; Amusement Press archive. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure>
+<p>There is a surviving paradox in the record. Modern MAME sources identify two Orca bootleg sets of Ms. Pac-Man II, and an Orca version of Crazy Kong. These are useful evidence of actual program preservation and are separate titles from the games in Namco&#x27;s 1980 notice. Yet the examined preservation records do not identify a distinct Orca Rally-X dump. The absence of one is irrelevant to the existence of the original licensing grant. A game can be documented as authorized production even without a surviving, identifiable example of the board. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a> <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a></p>
+<p>What the trade records show is a firm dealing in several ways with the popular video games of the period: manufacturing by agreement in one instance and acknowledging unauthorized imitation in another. It makes little sense to assign the same legal or development status to every program bearing an Orca attribution. To work out what it actually developed, one needs to follow the individual products.</p>
+<h3 id="janputer-and-the-sale-of-a-trademark">Janputer and the sale of a trademark</h3>
+<p>The July 15, 1981 issue of Game Machine introduces an altogether different transaction. A Japanese TV game called Janputer had been developed by Sanritsu Giken around the end of 1980 and put on sale in March 1981. However, the reproduced trademark notice in the report identifies Stanley Electric as the original applicant for JANPUTER on July 9, 1975. The mark had been published on December 2, 1977 under Japanese class 9. It therefore preceded the newly marketed TV game by several years. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/janputer-trademark.jpg" alt="The trade paper reproduced Stanley Electric’s Japanese JANPUTER trademark publication, showing its 1975 application and 1977 public notice. The document concerns trademark rights, not authorship of an arcade program." width="453" height="662" loading="lazy"></button><figcaption>The trade paper reproduced Stanley Electric’s Japanese JANPUTER trademark publication, showing its 1975 application and 1977 public notice. The document concerns trademark rights, not authorship of an arcade program. Credit: Game Machine, 1981-07-15, printed p. 4; Amusement Press archive. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></figcaption></figure>
+<p>Orca obtained a partial transfer of the rights in the mark in relation to amusement equipment and commercial TV games. The trade article describes the transaction as published in the ministry gazette on May 14; it subsequently describes rights transferred to GGI during June, with a nonexclusive right of use going back to Orca. The report discusses the controversy within the industry and the involvement of the trade association. What the document establishes is an attempt to exercise and transfer the rights in a name, not the identity of the programmers who made Sanritsu Giken&#x27;s game or the ownership of its code. Modern preserved arcade programs called Janputer are associated with other companies; they are not automatically examples of an Orca original. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<p>GGI&#x27;s president is identified as 小栗武夫. Two years later he appears again in one of the best-documented arrangements for an Orca-developed space game, Espial. The similar pattern of buying and transferring commercial rights is notable, although the assets being transferred were different. In the case of Janputer, the valuable object in the record is the trademark itself. In the case of Espial, the evidence identifies rights to manufacture and market a newly developed program. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<h2 id="1981-river-patrol-and-the-percussor">1981: River Patrol and The Percussor</h2>
+<p>The earliest original catalog can be approached with unusual confidence. Game Machine&#x27;s August 1982 exhibition report says that Orca began introducing its own board games with River Patrol the previous summer, and describes the seven games at the hotel as a group beginning with it. An original title screen identifies it as an Orca game, copyright 1981. The date is consistent across the company account and the surviving program. A contemporary product article dated February 15, 1982 supplies the gameplay description and the board price. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/river-patrol-title.png" alt="The River Patrol title screen displays the 1981 Orca copyright and whale mark. The colored gauges on the left indicate the boat’s remaining journey and accumulating water." width="256" height="224" loading="lazy"></button><figcaption>The River Patrol title screen displays the 1981 Orca copyright and whale mark. The colored gauges on the left indicate the boat’s remaining journey and accumulating water. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a></figcaption></figure>
+<p>River Patrol has a remarkably gentle premise for a game from this era, although playing it is anything but gentle. The player pilots a small rescue boat upriver and collects people struggling in the current. The damaged hull is slowly filling with water. The boat must reach the dam before it sinks. Steering and propulsion are separate: the original Japanese description indicates that the boat motors upriver while the button is pressed and otherwise drifts downstream. The player needs to judge not only the path through the obstacles but the angle of an approach to the people in the river. A swimmer approached head-on can be killed; a diagonal pickup is the better maneuver. Consecutive rescues build their value by 100 points, as far as 1,000. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<p>Game Machine&#x27;s account calls attention to two gauges on the left of the display, one for the progress of the trip and another for the accumulation of water. Whirlpools, crocodiles and collisions with objects impede the boat. Remaining capacity at the end of the stage is rewarded. The report describes three boats, adjustable, with additional craft awarded at a specified score, but does not give a fixed setting for that threshold. The arrangement gives experienced players a reason to improve their route even after they can reliably finish a pattern. They can take longer to collect people and build a sequence, at a cost in the time left before the water gauge fills. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/river-patrol-table.jpg" alt="The original River Patrol product report depicts a contemporary rectangular table cabinet and a game screen below it. The text priced the PCB alone at ¥45,000; the photograph does not itself identify the cabinet builder." width="374" height="460" loading="lazy"></button><figcaption>The original River Patrol product report depicts a contemporary rectangular table cabinet and a game screen below it. The text priced the PCB alone at ¥45,000; the photograph does not itself identify the cabinet builder. Credit: Game Machine, 1982-02-15, printed p. 20; Amusement Press archive. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure>
+<p>The photo at the head of the February product report has a particular value for collectors. It shows a rectangular dark table cabinet and the displayed waterway. This is a record of a contemporary installation rather than an artist&#x27;s conception. The same report prices River Patrol at ¥45,000 for the board. Because the price applies expressly to the board, it should never be attached to the pictured complete table as an original cabinet price. Nor can the photograph establish that Orca cut the cabinet woodwork. The company itself explained the board-only strategy later in the year. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p>
+<p>The game survives in protected and unprotected Japanese program sets. The MAME source in the Crazy Climber driver family identifies both as River Patrol by Orca and contains distinct initialization for the protected version. A related alternative called Silver Land has Falcon attribution and is cataloged as a modified version. It is not an additional Orca original, even though the visual arrangement and the underlying program explain its relationship. For a collector establishing what is in a working cabinet, the two different names matter: they can signal a very different program or commercial package on a board with closely related technology. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<p>The Percussor followed. The title frame is explicit about the date, 1981, and the Orca copyright; the red whale is part of that screen. Orca still had the game on display in July 1982, but no contemporary launch announcement in the assembled record fixes its first month. Its original date rests on the surviving title and the company&#x27;s contemporary retrospective. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/percussor-title.png" alt="The Percussor’s original title screen shows the 1981 Orca copyright and a red whale emblem." width="224" height="256" loading="lazy"></button><figcaption>The Percussor’s original title screen shows the 1981 Orca copyright and a red whale emblem. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/percussor-gameplay.png" alt="An aircraft flies over ground emplacements in The Percussor. Speed and fuel indicators at the foot of the screen make this a different sort of combat game from a static invader formation." width="224" height="256" loading="lazy"></button><figcaption>An aircraft flies over ground emplacements in The Percussor. Speed and fuel indicators at the foot of the screen make this a different sort of combat game from a static invader formation. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></figcaption></figure>
+<p>Here the careful progress of a rescue boat gave way to an aircraft, ground emplacements and weapon fire. One of its surviving screens makes both speed and fuel visible directly at the bottom. The current preservation driver describes an eight-way control and two buttons. That combination of aircraft motion, resource indication and ground targets is an indication of the direction of Orca&#x27;s next few games, although The Percussor was based on a different board family from River Patrol. The title&#x27;s relatively low modern visibility also means that it is worth resisting the common urge to describe every similar screen as a modification of another game. Actual code places The Percussor in the family subsequently associated with Zodiack and The Bounty. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></p>
+<h2 id="the-bounty-a-game-with-a-market-outside-japan">The Bounty: a game with a market outside Japan</h2>
+<p>A major step toward foreign distribution came early in 1982. At the NAO Amusement Expo, held March 1–2 at the Hotel Pacific in Shinagawa, Sigma showed a new arcade game called The Bounty. The Japanese report calls the game an Orca development, while the English report makes clear that Sigma was presenting it under license and regards it as an outgrowth of River Patrol. The photograph of the Sigma stand does not individually label the machines; the report accompanying the photograph is the identification of the new game. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/bounty-sigma-show.jpg" alt="Sigma’s stand at the March 1982 NAO show, pictured beneath a headline naming Orca-developed The Bounty. The photograph documents exhibition context rather than establishing which cabinet is the Bounty." width="548" height="388" loading="lazy"></button><figcaption>Sigma’s stand at the March 1982 NAO show, pictured beneath a headline naming Orca-developed The Bounty. The photograph documents exhibition context rather than establishing which cabinet is the Bounty. Credit: Game Machine, 1982-03-15, printed p. 2; Amusement Press archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>On April 1 Game Machine reported that Orca had granted Sigma exclusive foreign sales rights to The Bounty. Orca would handle domestic board sales; Sigma intended to develop overseas markets, including through license arrangements. This is a particularly useful account because it identifies the kind and territorial extent of the agreement. Sigma was not simply a name in a database beside Orca&#x27;s, and Orca had not necessarily given up all rights in the game. The records also place the game in a public show by March, earlier than some later catalog launch dates. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/bounty-gameplay.png" alt="The Bounty’s river has islands, mines and enemy craft. The colored gauges and screen framing recall River Patrol, while shooting and fuel management distinguish it." width="256" height="224" loading="lazy"></button><figcaption>The Bounty’s river has islands, mines and enemy craft. The colored gauges and screen framing recall River Patrol, while shooting and fuel management distinguish it. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-57" aria-label="Source 57">[57]</a></figcaption></figure>
+<p>The surviving screen explains why the period writer drew the connection to River Patrol. Water, islands, scrolling obstacles and boats are recognizable elements. There are enemy craft, mines and weapons in place of the original rescue mission, and the player&#x27;s fuel gauge gives the voyage an additional resource to manage. The gameplay is based on combat. MAME models the controls as eight-way with two buttons; its documented set list includes two versions of The Bounty, the second of which does not yet work in the current preservation driver. The program is held in the Zodiack hardware family and not simply in the same emulator family as River Patrol. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-57" aria-label="Source 57">[57]</a></p>
+<p>Identifying a game by its graphical resemblance alone would miss how much the company changed in making The Bounty. It retained the river, the changing foreground and the problem of controlling progress, but used a different hardware path and a different mode of interaction. The new commercial arrangement likewise separated domestic board sales from the exploitation of the game abroad. It is one of the clearest examples of what an arcade title&#x27;s multiple company names actually signify.</p>
+<h2 id="the-1982-summer-releases">The 1982 summer releases</h2>
+<p>For three games developed in the middle of 1982, surviving period articles give a succession of almost month-by-month dates and prices. Looper arrived in mid-June at ¥80,000 for a board, Funky Bee was introduced early in July at ¥79,000, and Springer came in the middle of July at ¥98,000. These are original trade prices, not modern valuations; all three refer to the circuit board rather than to a supplied complete cabinet. The different concepts share a taste for creatures moving through a continuous obstacle course, but each asks the player to learn quite different rules. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<h3 id="looper-changes">Looper / Changes</h3>
+<p>Looper&#x27;s caterpillar travels around the branches of trees laid out as a maze. It eats the available dots and fruits while avoiding other insects that emerge from their houses overhead. The rhinoceros beetle can obstruct the pathway. Birds swoop through the maze, imposing dangers that are hard to handle with the same methods as the crawling bugs. Collecting fruit temporarily gives the caterpillar a stronger form in which it can collide with smaller enemies, though the bird remains dangerous. Finishing the gathering task leads to metamorphosis. The Japanese launch report describes a four-way control; it also explains that the routes change at marked trees and that changing the pathways can make enemies fall. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/looper-table-screen.jpg" alt="Looper’s July 1982 product announcement includes a dark-bodied table cabinet and maze screen. The original report gives mid-June introduction and ¥80,000 for the board." width="357" height="482" loading="lazy"></button><figcaption>Looper’s July 1982 product announcement includes a dark-bodied table cabinet and maze screen. The original report gives mid-June introduction and ¥80,000 for the board. Credit: Game Machine, 1982-07-15, printed p. 24; Amusement Press archive. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></figcaption></figure>
+<p>In the July 1982 photograph, the dark rectangular cabinet and screen share space with the account of the maze. Look closely at the maze lines: the routes themselves can be shifted as part of the game. The obstacle is not merely the location of another sprite. The player must learn how the branching routes will change and how to use that movement to send an enemy tumbling out of the way.</p>
+<p>An American flyer issued by Eastern Micro Electronics in Somerset, New Jersey, is particularly welcome because it places the title Looper alongside the regional title Changes. The company&#x27;s 1982 advertisement illustrates the caterpillar and the branches, and the reverse includes example screens and the details of the influence the changeable routes have on play. It describes a strawberry power-up and confirms that the bird cannot be dispatched by using the empowered caterpillar against it. Pests falling in sequence can yield 400, 800, 1,600 and 3,200 points according to the flyer. There is also a flower bonus. This was a real American arcade marketing identity, not simply a new title attached in recent years to the same program. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/changes-flyer.jpg" alt="Eastern Micro Electronics’ 1982 American Changes flyer uses Looper in its headline. The caterpillar and branch-shaped maze visually link the regional title to Orca’s Japanese game." width="850" height="1221" loading="lazy"></button><figcaption>Eastern Micro Electronics’ 1982 American Changes flyer uses Looper in its headline. The caterpillar and branch-shaped maze visually link the regional title to Orca’s Japanese game. Credit: Eastern Micro Electronics; Dphower collection, The Arcade Flyer Archive. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<p>In MAME&#x27;s Marine Boy family, Changes and the specifically licensed Eastern Micro version are separately preserved alongside Looper. Some sets have eight-way control definitions, where the original Japanese report speaks of a four-way lever. The routes in the maze explain why a period writer might describe it as four-way movement even if the modern input definition accepts other directions. There is insufficient evidence to settle whether a physical control modification accompanied the particular overseas package. Keeping the description and the input record separate is more useful to restoration work than claiming a uniform joystick fitting for all surviving installations. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<h3 id="funky-bee">Funky Bee</h3>
+<p>The title Funky Bee really does describe the arcade game&#x27;s unusual hero. A bee collects honey from flowers and tries to return to a hive through five patterns. The original account in the August 1, 1982 issue gives an eight-way lever and a shot button. Moving upward increases the bee&#x27;s speed; moving downward slows it. Flowers are targets for collection, not enemies. The enemies are dragonflies, beetles, wasps, spiders, mantises and physical obstructions: trees, houses, rocks and fire. Some of the hostile insects shoot. In later scenery the route crosses rivers and sea. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/funky-bee-screen.jpg" alt="The early August 1982 Japanese product report illustrates a Funky Bee screen with honeycomb-shaped hive and surrounding hazards. The original board-only price was ¥79,000." width="228" height="275" loading="lazy"></button><figcaption>The early August 1982 Japanese product report illustrates a Funky Bee screen with honeycomb-shaped hive and surrounding hazards. The original board-only price was ¥79,000. Credit: Game Machine, 1982-08-01, printed p. 19; Amusement Press archive. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></figcaption></figure>
+<p>The large six-sided hive offers a recognizably different goal from the courses up the river in the earlier titles. Arriving there produces a bonus related to the quantity of honey collected, while collisions with something other than the flowers cost a life. As described in the launch report, a game ends when three bees have been lost and additional bees can be earned at a score threshold. The original early-July board price of ¥79,000 was just ¥1,000 below Looper. The pricing evidence shows that both were being marketed at much the same level even though they involved different gameplay and board families.</p>
+<p>Modern code preserves Funky Bee beside Sky Lancer. Both make use of a single Z80 processor and an AY-3-8912 sound-chip arrangement in the emulation model. The association is more useful than a superficial resemblance in the pictures: the bee and the spaceship belong to the same family of boards despite the radically different imagery. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<h3 id="springer">Springer</h3>
+<p>Springer gave the company another completely different arcade mascot. A rabbit jumps onto a sequence of small clouds in the direction of the sun. The platforms may move or disappear and some are very narrow. Collecting vegetables and eggs raises the score, while unattended eggs may hatch into dangerous monsters. The period report tells players to watch for crows dropping things and for flames and other enemies, and points out that the rabbit can kick to deal with certain hazards. A carrot is particularly valuable. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/springer-flyer.jpg" alt="Nicole Manufacturing’s colorful Springer flyer presents the rabbit, clouds, sun and dragon. The flyer belongs to the American distribution story, not evidence of a cabinet manufactured in Japan by Orca." width="850" height="1115" loading="lazy"></button><figcaption>Nicole Manufacturing’s colorful Springer flyer presents the rabbit, clouds, sun and dragon. The flyer belongs to the American distribution story, not evidence of a cabinet manufactured in Japan by Orca. Credit: Nicole Manufacturing; Dphower collection, The Arcade Flyer Archive. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></figcaption></figure>
+<p>Nicole Manufacturing&#x27;s Springer literature from Altoona, Pennsylvania, is much more colorful than the small black-and-white Japanese newspaper pictures. There is a cheerful rabbit, the sun, a dragon and cloud-filled sky on the front; on the reverse, several actual screens illustrate the patterns and risks. The American instructions explain some of the same details as the Japanese report, including dangerous eggs and the shifting or vanishing footholds. The flyer is Nicole&#x27;s advertising for its video game system, identifying an overseas vendor rather than supplying proof of an Orca cabinet factory. A second authentic advertisement from Brand Conversions pictures the game installed in a black upright cabinet and promotes the possibility of conversion to future titles. That American upright is an authentic commercial representation, but its precise relationship to the cabinets that appeared at the Japanese hotel cannot be assumed. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p>
+<p>Orca&#x27;s own original report provides the date and ¥98,000 board price; the two American flyers show distinct marketing channels. Even in domestic Japanese trade coverage, distribution extended beyond the manufacturer. The November 1, 1982 exhibition report lists Springer among the products shown by Kyushu Trading at the 20th Amusement Machine Show. It is a reminder of the danger of using the name on an exhibition photograph or advertisement as the sole attribution for the game. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/springer-funky-screens.jpg" alt="The English-language Game Machine account pairs the actual Funky Bee and Springer screen photographs and explains their themes. These were among the six subsequent original designs shown with River Patrol." width="393" height="386" loading="lazy"></button><figcaption>The English-language Game Machine account pairs the actual Funky Bee and Springer screen photographs and explains their themes. These were among the six subsequent original designs shown with River Patrol. Credit: Game Machine, 1982-09-01, printed p. 26; Amusement Press archive. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure>
+<p>The English September 1982 report provides a rare opportunity to see both Springer and Funky Bee together in contemporary screen photographs. The contrast is clear: the bee collects things while crossing a world of insects, and the rabbit&#x27;s ascent is governed by tiny moving footholds in the sky. Both came from the same board supplier, were exhibited together and could be offered by the same sales channel. They were quite distinct games.</p>
+<h3 id="slalom">Slalom</h3>
+<p>The July 1982 hotel report supplies an original-program name that has proved harder to establish on a surviving arcade machine. Slalom was listed among the seven games shown over the two days. The company presented it with its other original boards, and the Japanese and English reports are consistent in referring to the title. In contrast with Looper, Funky Bee and Springer, the assembly of period sources does not supply an independently confirmed arcade board price or a matching preserved program. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<p>A Sega SG-1000 game called Space Slalom from 1983 has an Orca association in the home-game record. It is an interesting lead, but the similarity of the title does not establish its relationship to the arcade Slalom. Until there is a game screen, flyer or original board that makes the link more certain, the arcade title belongs in the documented exhibition catalog, with commercial release and exact program identity qualified. <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></p>
+<h2 id="selling-the-board-assembling-the-arcade">Selling the board, assembling the arcade</h2>
+<p>The company&#x27;s July exhibition report explicitly says that Orca&#x27;s own designs were then distributed as boards, with a plan to expand into complete machines. Among the sales channels named in the original and English accounts were Sigma, Namco and GM Shoji. These firms were neither interchangeable nor simply part of an Orca factory chain. Earlier reports show the specific arrangement for Bounty with Sigma, and the later career of Springer includes more than one foreign conversion advertiser. The practical effect is that a title developed by Orca could appear in different cabinets under different distributors&#x27; names. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p>
+<p>A seven-title kit brochure from Venture Line in Phoenix, Arizona, is a particularly clear commercial example. It advertises Xargon, Sky Lancer, Jubilee, Sky Bumper, Ponpoko, Super Rider and Moguchan. Its contents include the game board, power supply, wiring harness, isolation and power transformer, control switches and joystick, along with artwork for the control surface, the overhead header and the sides. It specifies a 90-day warranty. Such an assortment gives the operator much of what is needed to install a new title in an existing machine, without having to purchase a Japanese-made cabinet for every new game. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/venture-line-kits.jpg" alt="Venture Line’s arcade-kit promotion pictures seven conversion titles and describes board, power, harness, controls and artwork supplied in the package. Its grouping is not a list of seven verified Orca developments." width="850" height="1095" loading="lazy"></button><figcaption>Venture Line’s arcade-kit promotion pictures seven conversion titles and describes board, power, harness, controls and artwork supplied in the package. Its grouping is not a list of seven verified Orca developments. Credit: Venture Line; Dphower collection, The Arcade Flyer Archive. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></figcaption></figure>
+<p>Nothing in that brochure says all seven were the work of Orca. There are two tempting sources of erroneous extra entries in an Orca catalog: titles promoted alongside established Orca games and titles sharing a modern hardware driver. A distributor carrying many boards could promote the assortment in one advertising design without their sharing any developer. Sky Bumper is a striking case. A Venture Line leaflet advertises it with Moguchan, but the existing driver attributes Sky Bumper to Venture Line with a different architecture associated with Looping. Its bouncing paths and destructive yellow blocks are authentic mechanics of that game; its graphic proximity to an Orca-associated title does not prove Orca developed it. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></p>
+<p>Mogu Chan has a stronger claim to a place in the catalog. Venture Line&#x27;s original blue leaflet celebrates a little fruit-collecting creature escaping through tunnels while goggle-wearing Mole Men pursue it. A flashing green heart temporarily paralyzes the pursuers. The advertisement shows a kit cabinet representation and an actual game screen, and identifies that commercial spelling of Moguchan. In the preserved game source, a program string is the basis for the attribution to Orca under license to Eastern Commerce, Inc.; the other recorded set has bootleg uncertainty and incorrect colors. Eastern Commerce should not automatically be equated with Eastern Micro Electronics, the Changes vendor, because the surviving names are distinct. Commercially, the game is real. The exact underlying development and licensing arrangement needs more contemporary records. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/moguchan-flyer.jpg" alt="Venture Line’s blue Moguchan conversion leaflet describes fruit collecting, mole-men, tunnels and temporary paralysis from a flashing heart. A kit cabinet drawing and game screen are marketing illustrations." width="850" height="1095" loading="lazy"></button><figcaption>Venture Line’s blue Moguchan conversion leaflet describes fruit collecting, mole-men, tunnels and temporary paralysis from a flashing heart. A kit cabinet drawing and game screen are marketing illustrations. Credit: Venture Line; Dphower collection, The Arcade Flyer Archive. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></figcaption></figure>
+<h3 id="marine-boy-and-a-board-that-survived">Marine Boy and a board that survived</h3>
+<p>Marine Boy&#x27;s title screen carries an Orca copyright from 1982. Masahiro Yuge later remembered working on the game at Orca, with its large amount of blue on the screen tiring his eyes. He had arrived to work in game development and was learning the techniques of arcade sound programming. Rather than relying exclusively on modern title lists, the history of Marine Boy can draw on his description and particularly strong physical evidence. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/marine-boy-board.png" alt="This surviving Marine Boy PCB photograph reveals the OVG-51E marking, ©1982 Orca Corporation, and the whale embedded among stylized traces. The handwritten Marine Boy label and paired boards are also visible." width="1194" height="849" loading="lazy"></button><figcaption>This surviving Marine Boy PCB photograph reveals the OVG-51E marking, ©1982 Orca Corporation, and the whale embedded among stylized traces. The handwritten Marine Boy label and paired boards are also visible. Credit: LaunchBox Games Database community board photograph. <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a></figcaption></figure>
+<p>A surviving board has the marking OVG-51E, the year 1982 and the corporate name printed directly on it. There is an Orca whale and its name as part of a design among stylized circuit tracks. A handwritten Marine Boy label remains on the board, which is pictured with a second board. The emblem and copyright line are valuable because they cannot easily be confused with a distributor&#x27;s cabinet marquee, or with the name assigned by a collector database to a box of anonymous boards. The assembly itself carries the branding.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/marine-boy-gameplay.png" alt="A Marine Boy diver traverses the blue sea among other sprites while the oxygen gauge and score occupy the right-hand panel. Masahiro Yuge recalled the screen’s blue expanse while developing it." width="256" height="224" loading="lazy"></button><figcaption>A Marine Boy diver traverses the blue sea among other sprites while the oxygen gauge and score occupy the right-hand panel. Masahiro Yuge recalled the screen’s blue expanse while developing it. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a></figcaption></figure>
+<p>Marine Boy is an underwater game, with the player navigating a diver through the blue screen, among other figures and obstacles. An oxygen gauge is visible on the right, immediately reminding the player that moving through the water is a matter of time and resources, not merely clearing a field of targets. In that sense there is a distant echo of River Patrol&#x27;s water gauge, though the movement is different and the two games are on different hardware. The title&#x27;s exact month of introduction remains open. The board, screen copyright and recollections establish its place in Orca&#x27;s 1982 work.</p>
+<p>Yuge&#x27;s particular memories about learning to work within the sound resources of the board are worth distinguishing from specifications found in twenty-first century emulation. He recalled searching for a way to create an accompaniment and melody and experimenting with the driver. Modern source models an AY-family sound device with multiple channels; the recollection describes the resources he had available and the musical arrangement he was trying to produce. It should not be converted into a mistaken assertion that the circuit board contained a single-channel sound chip. The programmer&#x27;s account gives an insight into the process of learning his trade, while the actual board source and chip model describe the hardware. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<h2 id="spring-1983-spaceships-a-tree-and-a-racing-game">Spring 1983: spaceships, a tree and a racing game</h2>
+<p>Orca entered 1983 with more original work in the pipeline. The March 15 issue of Game Machine announced the spring NAO exhibition and identified Net Wars among the planned exhibits of Sigma. In April the paper described the exhibits of Sega Enterprises and ESCO Trading at their shared stand. Three reference exhibits were credited to Orca: Big Newton, Net Wars and Zodiack. Sigma also presented Net Wars. This is one of the most helpful pieces of company history because it names the developer and the exhibitors separately, and it identifies a title that otherwise has a particularly faint arcade trail. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/netwars-big-newton-exhibit.jpg" alt="The spring 1983 exhibition report identifies Big Newton, Net Wars and Zodiack as Orca-developed reference exhibits at the Sega/ESCO presentation. Big Newton’s tree-and-fruit theme is documented here even without a verified surviving arcade board." width="316" height="256" loading="lazy"></button><figcaption>The spring 1983 exhibition report identifies Big Newton, Net Wars and Zodiack as Orca-developed reference exhibits at the Sega/ESCO presentation. Big Newton’s tree-and-fruit theme is documented here even without a verified surviving arcade board. Credit: Game Machine, 1983-04-15, printed p. 8; Amusement Press archive. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></figcaption></figure>
+<p>Net Wars is quite a different experience from the scrolling space shooters featured in Orca&#x27;s new-game report later that year. The action takes place on a network of straight routes around the center of the screen, occupied by hostile craft and a central emblem. The player moves and fires along the grid; the diagonally marked barriers and the counter of enemies at the top help explain what is taking place. Current preservation code identifies a four-way input and one button. The fixed field makes movement a calculation of paths, while Espial, its later hardware relative, requires continuous flight over hostile territory. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/net-wars-title.png" alt="Net Wars explicitly identifies ESCO Trading and licensing by Orca on its 1983 title screen. This is visible licensing evidence, distinct from general database attribution." width="224" height="256" loading="lazy"></button><figcaption>Net Wars explicitly identifies ESCO Trading and licensing by Orca on its 1983 title screen. This is visible licensing evidence, distinct from general database attribution. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a></figcaption></figure>
+<p>The title screen expressly identifies ESCO Trading Co., Inc. as the named commercial party and displays licensing by Orca Corporation with the year 1983. That title frame is an especially good witness to the March and April trade reports. Orca developed the game, a Japanese show distributor could present it under its own banner, and ESCO&#x27;s licensing credit appeared on the screen. All three details fit together. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/net-wars-gameplay.png" alt="The gridded paths on the Net Wars field enclose spacecraft and a central emblem, with an enemy counter at the top. Its layout is not the scrolling ground-attack game seen in Espial, despite hardware kinship." width="224" height="256" loading="lazy"></button><figcaption>The gridded paths on the Net Wars field enclose spacecraft and a central emblem, with an enemy counter at the top. Its layout is not the scrolling ground-attack game seen in Espial, despite hardware kinship. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a></figcaption></figure>
+<p>Big Newton sounds closer to some of the earlier insect and animal games. Its goal, as described in the original April report, was to knock fruit out of the branches before the enemy cut through the trunks of the trees. The source identifies its presence at the Sega/ESCO stand as a reference exhibit and identifies it as an Orca development. That modest description is a useful record of a game that has not yet been established as a surviving working arcade program. There is no confirmed commercial price or exact launch date in that report. The exhibit may have been a demonstration or an intended future model; one should not invent a cabinet shape, detailed controls or a later distribution agreement to complete the story. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<p>The same spring show produced evidence of a second obscure title, Super Crush. Game Machine records Kyushu Trading&#x27;s demonstration of a car game with that name, in table and upright formats. The account describes attacking the cars ahead by crashing into them from the rear and sending them flying, with an explosion. The paper does not specifically name Orca as its developer in this paragraph, but a home-entertainment rights announcement the following January names the game among four Orca properties acquired by Tigervision. These are two separate pieces of evidence: the game was definitely exhibited in Japan and subsequently treated as part of an Orca licensing package. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/super-crush-exhibit.jpg" alt="The same spring-show report says Kyushu Trading exhibited Super Crush in upright and table forms and describes crashing into opponents from behind. The arcade program’s survival and exact retail date remain unconfirmed." width="307" height="286" loading="lazy"></button><figcaption>The same spring-show report says Kyushu Trading exhibited Super Crush in upright and table forms and describes crashing into opponents from behind. The arcade program’s survival and exact retail date remain unconfirmed. Credit: Game Machine, 1983-04-15, printed p. 8; Amusement Press archive. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></figcaption></figure>
+<p>The two cabinet formats documented at the spring show do not establish who built them. They do establish that the product was conceived as arcade equipment rather than only as a prospective home game. No surviving identified board or a dated factory brochure has yet confirmed the software identity. The other car titles in contemporary catalogs provide some leads, but a name or a broad description of a collision game is not adequate to equate it with any particular preserved program. The actual trade account is more reliable evidence than speculative links based on similar words in a database.</p>
+<h2 id="espial-and-the-space-game-business">Espial and the space-game business</h2>
+<p>By the opening of the summer, Orca was involved in another important transaction with GGI. In the June 15 issue of Game Machine, a notice dated to the end of May announced GGI&#x27;s exclusive acquisition of the rights to the new game Espial. GGI described its right to manufacture, sell and rent the title and warned against unauthorized manufacture or sale. This is more specific than a distributor&#x27;s advertisement. Indeed, the subsequent original product report described GGI as having received the relevant rights from Orca in full. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/espial-ggi-notice.jpg" alt="GGI’s announcement dated the end of May 1983 claims exclusive rights to Espial for manufacture, sale and rental. It was published on June 15, before the July report of Orca’s three space games." width="680" height="626" loading="lazy"></button><figcaption>GGI’s announcement dated the end of May 1983 claims exclusive rights to Espial for manufacture, sale and rental. It was published on June 15, before the July report of Orca’s three space games. Credit: Game Machine, 1983-06-15, printed p. 13; Amusement Press archive. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></figcaption></figure>
+<p>Espial is a vertically scrolling game of flight over enemy bases and territory. The player uses two different modes of attack: a beam against the airborne enemy and bombs dropped toward ground targets. The period report describes the aiming indicator for the ground attack and a dark area through which fire can illuminate the route. A blinking target at the center offers an especially high-value objective. The fighter is controlled with an eight-way lever and two buttons. Three losses end play and the operator can award an additional fighter when the set score is reached. The suggested board price given in the July 15 Japanese article was ¥93,000. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>Game Machine&#x27;s ratings let us follow the title across several months. Espial entered the July 1 table video-game chart at second place with a rating of 6.44. By August 1 it stood sixth, with a score of 6.00, then dropped to twelfth at 5.20 on August 15 and thirteenth at 5.20 on September 1. It appears under GGI and Orca/GGI in the respective contemporary records. These charts tell us something about the progress of the game in the trade rather than about the number of circuit boards sold. The ratings demonstrate that it enjoyed a significant presence on the Japanese table-game market. Its distribution kept going even after the corporate failure of the company that developed it. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/three-1983-games.jpg" alt="A July 1983 product report shows Zodiack and Sky Lancer screenshots, alongside Espial’s screen and a table enclosure. The report distinguishes GGI’s Espial rights and gives board operator prices for all three." width="575" height="530" loading="lazy"></button><figcaption>A July 1983 product report shows Zodiack and Sky Lancer screenshots, alongside Espial’s screen and a table enclosure. The report distinguishes GGI’s Espial rights and gives board operator prices for all three. Credit: Game Machine, 1983-07-15, printed p. 29; Amusement Press archive. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></figcaption></figure>
+<p>The drawings, screens and cabinet photograph in the July article put several different games side by side. Espial is shown in a table enclosure with a separate screen photograph; the screens of Zodiack and Sky Lancer are printed above. The account distinguishes Orca&#x27;s two other games from Espial&#x27;s GGI rights. It assigns ¥98,000 to each of those other boards, so the GGI game was advertised ¥5,000 cheaper. The photographs are especially useful in showing that three contemporary games of this format could have quite different modes of play.</p>
+<p>Espial itself survives in several versions associated in modern preservation with Orca and Thunderbolt. Programs have European and Japanese designations as well as a Nova Apparate licensed version; the attribution of one set to the United States is uncertain in the code. The regional distinction is a reason to leave the precise U.S. arcade release circumstances open while acknowledging what survives. The 1984 home rights announcement demonstrates American commercial interest, but it cannot settle the distribution history of an individual arcade board. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p>
+<h3 id="sky-lancer">Sky Lancer</h3>
+<p>Sky Lancer appeared in the operator ratings even before the July product announcement. In the June 15 table chart it was sixteenth with a rating of 5.00; the July 1 chart lists it tied for seventeenth at 4.66. It is named with Orca in those records. Unlike a bare retrospective list of release years, these are actual indications that the arcade trade was already dealing with the game by the middle of June. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/sky-lancer-flyer.jpg" alt="The 1983 Sky Lancer flyer bears Orca’s pale-blue whale emblem and corporate name below its spacecraft artwork. The actual color print complements the black trademark drawing." width="850" height="1214" loading="lazy"></button><figcaption>The 1983 Sky Lancer flyer bears Orca’s pale-blue whale emblem and corporate name below its spacecraft artwork. The actual color print complements the black trademark drawing. Credit: Orca Corporation; Indiana Jones collection, The Arcade Flyer Archive. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></figcaption></figure>
+<p>The original sales flyer has an unusually splendid spacecraft painting, with the whale emblem and Orca corporate name in blue toward the bottom. The reverse prints Orca&#x27;s Tokyo office address on the seventh floor of the Shinjuku NS Building, its telephone and telex details. It also includes examples of the screen, instructions, electrical information and support for upright or cocktail operation. The leaflet gives a 5-volt, 5-amp and a 12-volt, 1-amp supply specification and an 8-ohm, 2-watt speaker. This is documentation of what Orca offered to the arcade trade in 1983. It is not a modern cabinet wiring guide or a guarantee that every surviving conversion left the factory with identical parts. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p>The game itself begins with the fighter launching from a mothership. Movement through the enemy field takes it toward the next mothership; the original Japanese report describes changing direction and the boundaries of the movement as part of the course. The beam is particularly valuable when it strikes several targets. Arriving at the next destination gives the stage a definite sense of progress, and the report gives three ships with an option for extras at a score threshold. The Japanese account describes an eight-way lever, where parts of the export text emphasize the left-right steering. The preserved source records Funky Bee and Sky Lancer using related video hardware with a single Z80 CPU. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<p>Venture Line also presented Sky Lancer as a conversion kit, and the preserved game includes an ESCO licensed set. There is considerable evidence for its international commercial history. It is the combination of the color Orca leaflet, the Japanese product report, the regional kit brochure and the actual set notes that gives the most coherent picture. It would be unduly restrictive to limit Sky Lancer&#x27;s history to the name found on just one game screen.</p>
+<h3 id="zodiack">Zodiack</h3>
+<p>As early as the spring show, Zodiack was on display as one of the three developments credited to Orca at the joint Sega and ESCO exhibit. The July product article supplies its board price and descriptions of the stages. Later export literature from ESCO Trading gives a much fuller description of the player craft, the course and the hostile base. ESCO&#x27;s name appears on that printed sales document and in the current regional preservation attribution. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/zodiack-flyer.jpg" alt="ESCO Trading’s blue Zodiack flyer illustrates the fighter, the enemy base and return to the mothership, names the scoring and bonus craft system, and lists the board’s electrical requirements." width="850" height="1248" loading="lazy"></button><figcaption>ESCO Trading’s blue Zodiack flyer illustrates the fighter, the enemy base and return to the mothership, names the scoring and bonus craft system, and lists the board’s electrical requirements. Credit: ESCO Trading Co.; Indiana Jones collection, The Arcade Flyer Archive. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></figcaption></figure>
+<p>The ESCO instructions name the fighter ZOGRAM and its weapon the CRAVIT beam. Eight openings, called MITIOHRO, surround the enemy GOKE base. A change of color and the deployment of fighters provide the opportunity to approach and blast these openings. The player must subsequently return to a mothership named BATTLESTAR-ASAT; a more precise landing near the center brings a greater reward. ESCO&#x27;s point and bonus-ship information specifies extra ships at 20,000 and 50,000. Those are published values for that version, and should not be generalized to every operator-adjusted game. The leaflet also provides board electrical requirements for its upright and cocktail installations. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p>
+<p>Game Machine describes a sequence of three patterns, with upward firing in the initial part giving way to sixteen-direction firing, making the approach to the enemy base a different task from the earlier flying sections. The return to one&#x27;s own ship is a test of maneuvering rather than of simple continued fire at waves of enemies. The original Japanese operator price was ¥98,000 for the board, the same as Sky Lancer. Although both were presented as space games at about the same time, Zodiack&#x27;s hardware family stretches back to The Percussor and The Bounty, whereas Sky Lancer has the closer technical relationship to Funky Bee. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<h3 id="dog-fight">Dog Fight</h3>
+<p>A further 1983 game, Dog Fight, survives under the Thunderbolt copyright displayed on its title frame. It is documented in the Zodiack family and there is also a separately preserved Orca prototype in the Vastar-related hardware source. This is the Dog Fight of 1983, not the similarly named Acrobatic Dog-Fight released by Technos Japan in 1984. The surviving title and the prototype evidence tie it to the company and its commercial circle, but the exact date of the original sale has not been established in the contemporary trade reports recovered here. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a> <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/dog-fight-title.png" alt="Dog Fight carries a 1983 Thunderbolt copyright. The title is distinct from Technos Japan’s later Acrobatic Dog-Fight and from the separately preserved Orca prototype." width="224" height="256" loading="lazy"></button><figcaption>Dog Fight carries a 1983 Thunderbolt copyright. The title is distinct from Technos Japan’s later Acrobatic Dog-Fight and from the separately preserved Orca prototype. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a></figcaption></figure>
+<p>Prototype and production versions merit separate preservation even when the title is counted once in a company catalog. The earlier version can contain different graphics or circuitry and may reflect a stage in the game&#x27;s development that no paying arcade visitor experienced. The existence of two different hardware paths for Dog Fight ought to caution against deducing the original manufacturing arrangement from a title screen alone. The current preservation records note imperfect colors on the prototype; this technical limitation should remain distinct from the way a working original board looked.</p>
+<h2 id="the-penta-dispute-and-the-collapse">The Penta dispute and the collapse</h2>
+<p>During the same months that Orca was being credited with original new products, it was also involved in a published settlement over another company&#x27;s game. A notice in Game Machine dated March 1983 and published on May 1 identifies Green Bee Shoji as an Orca subsidiary. It states that Green Bee manufactured and sold boards called PENTA along with printed instruction sheets, infringing Sega&#x27;s PENGO game and accompanying instructions. Orca and Green Bee reached an amicable settlement with Sega and apologized for the damage and inconvenience. The notice expresses their intention to cooperate against further copies. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/penta-notice.jpg" alt="A notice dated March 1983 and printed May 1 records settlement of Sega’s PENGO dispute with Orca and its subsidiary Green Bee, which made and sold PENTA boards and instructions. The signatories and business addresses are visible." width="1194" height="552" loading="lazy"></button><figcaption>A notice dated March 1983 and printed May 1 records settlement of Sega’s PENGO dispute with Orca and its subsidiary Green Bee, which made and sold PENTA boards and instructions. The signatories and business addresses are visible. Credit: Game Machine, 1983-05-01, printed p. 10; Amusement Press archive. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></figcaption></figure>
+<p>The signatories were Orca&#x27;s representative director 戸津猛, Sega&#x27;s Hayao Nakayama, and Green Bee&#x27;s representative 清本吉行. The notice places the Orca business in the same Shinjuku NS Building recorded in its later export leaflet; Green Bee is given a separate Nishi-Gotanda, Shinagawa address. The document identifies a subsidiary and the actual infringing product, making it stronger evidence than a collector&#x27;s later general recollection. Modern MAME source identifies Penta with Green Bee (also rendered Grinbee), and the contemporary settlement corroborates that identification. One should keep it distinct from the Pac-Man episode more than two years earlier. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></p>
+<p>There is no need to infer a piracy lawsuit as the cause of Orca&#x27;s business failure. The contemporary closure notice identifies a different and quite concrete set of financial problems. It reports that the company had accumulated bad receivables from T.I.M. and Tokyo Project during the preceding year. The first dishonored payment was recorded on May 10, 1983, followed by a second on June 20. The paper reports June 20 as the date the company failed. Total liabilities were estimated at about 1.3 billion yen. The source attributed the financial information to a private credit agency. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/orca-bankruptcy.jpg" alt="The heading of Game Machine’s August 1983 notice announcing Orca’s failure on June 20. The full article also records the December 1978 founding, earlier dishonored payment and reported liabilities." width="259" height="479" loading="lazy"></button><figcaption>The heading of Game Machine’s August 1983 notice announcing Orca’s failure on June 20. The full article also records the December 1978 founding, earlier dishonored payment and reported liabilities. Credit: Game Machine, 1983-08-15, printed p. 6; Amusement Press archive. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure>
+<p>The dates explain a seeming anomaly in the history. GGI&#x27;s Espial notice had been prepared at the end of May, after the first dishonored payment but before the reported failure. The June chart appearances and the July announcement are likewise not contradictory to the August report. A circuit board is a commercial product that can remain in the operator&#x27;s machines, at a distributor, or in a partner&#x27;s sales catalog after the development business becomes insolvent. The rights GGI had announced to the game help explain how it could continue to have a commercial existence through the summer.</p>
+<p>The bankruptcy report says there was a plan to establish a new company to continue the business. It does not give sufficient information to establish a registered legal succession, the disposition of all its assets or even the date that a new legal entity began trading. Later interviews do identify continued work by Orca personnel at Crux. These are compatible accounts without being proof of the same corporate transaction. The registered names, assets and staff of the subsequent operations merit separate treatment.</p>
+<h3 id="hopper-robo-the-sega-release-after-june">Hopper Robo: the Sega release after June</h3>
+<p>Hopper Robo makes the apparent overlap of the dates particularly tangible. The September 1 issue of Game Machine names Sega Enterprises and gives August 1, 1983, as the release date for Hopper Robo. It gives ¥98,000 as the PCB price. That is six weeks after the reported failure of Orca. Masahiro Yuge, in his much later interview about the time he spent at Orca, remembered working on the game there. The available evidence therefore supports Orca development involvement and a Sega commercial launch, not the reappearance of Orca as a solvent manufacturer. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/hopper-robo-flyer.png" alt="Sega’s original 1983 Hopper Robo flyer features its four platforms-and-boxes patterns. Sega made the commercial release; Masahiro Yuge recalled his involvement at Orca." width="1280" height="1658" loading="lazy"></button><figcaption>Sega’s original 1983 Hopper Robo flyer features its four platforms-and-boxes patterns. Sega made the commercial release; Masahiro Yuge recalled his involvement at Orca. Credit: Sega Enterprises, SG8307-era flyer scan via LaunchBox Games Database. <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a></figcaption></figure>
+<p>Four patterns are pictured on Sega&#x27;s wonderful original flyer. In each, the robot climbs or jumps around suspended structures and tries to carry numbered boxes away, preferably in order. The game demands attention to how enemies use the same platforms and spaces. Green robots throw hammers, red robots fire a beam and spring hazards fall through the paths the robot might otherwise take. The first pattern has a seesaw, the second uses a trampoline, the third has gears across the route and the fourth features a large clock and a rotating ride. The design progresses by changing the shape and hazards of the room, rather than increasing the speed of a single unchanged maze. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/hopper-robo-flyer-back.jpg" alt="The reverse of Sega’s Hopper Robo flyer explains avoiding enemy robots and using jumps, falling boxes and seesaws to defeat them. Its points table distinguishes ordinary boxes, numbered sequences and enemy attacks." width="1280" height="1658" loading="lazy"></button><figcaption>The reverse of Sega’s Hopper Robo flyer explains avoiding enemy robots and using jumps, falling boxes and seesaws to defeat them. Its points table distinguishes ordinary boxes, numbered sequences and enemy attacks. Credit: Sega Enterprises, SG8307 ©1983 flyer scan via LaunchBox Games Database. <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a></figcaption></figure>
+<p>The reverse gives some surprisingly concrete rewards. An ordinary box pays 400 points. Consecutively numbered boxes earn a rising sequence up to 3,200 points. Jumping and squashing an opponent pays 500, striking an enemy with a falling box earns 1,000 and using a seesaw to hurl off an enemy yields 1,500. Remaining energy provides a bonus on completing the room. The Japanese report says all eight boxes have to be cleared, and time running out costs the robot; after three losses, play ends, subject to the additional robot available at a set score. The flyer is a period account of the Sega game with its original commercial branding. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a></p>
+<p>Hopper Robo&#x27;s board belongs in the Marine Boy group in current preservation, with the title credited to Sega. Some of the specific graphics and screen routines differ across the members of that family. There is no contradiction in finding a Sega title on a board architecture used by a company whose name does not appear on the title screen. In this instance the author&#x27;s retrospective account supports that technical association with Orca. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p>
+<h3 id="vastar-also-remembered-as-buster">Vastar, also remembered as Buster</h3>
+<p>Another example of work surviving the failure is Vastar. Tatsuya Uemura recalled Kenichi Takano working on the game when he joined the staff. In the later developers&#x27; recollections its Japanese name was Buster. The preserved arcade title has the year 1983 and the Sesame Japan name; MAME describes Sesame Japan as a brand of Fujikousan and identifies Orca as the developer. The title screen&#x27;s commercial name differs from that of the game development business, just as it does in Hopper Robo, though the rights arrangement need not have been identical. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/vastar-title.png" alt="Vastar’s 1983 title credits Sesame Japan, while the former Orca developers later identified Orca as the development team. The game’s futuristic premise is visible on the original screen." width="224" height="256" loading="lazy"></button><figcaption>Vastar’s 1983 title credits Sesame Japan, while the former Orca developers later identified Orca as the development team. The game’s futuristic premise is visible on the original screen. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a></figcaption></figure>
+<p>The Vastar robot moves through side-scrolling terrain with buildings, trees and other scenery, attacking enemies on a ruined futuristic world. The title presents a science-fiction scenario set in the year 2956. On the playfield the energy gauge relates to its shield, one of the features that a player must learn to manage. It is a visually quite distinctive development. In the emulation source, the screen is physically defined with a rotated raster despite the direction of travel depicted during play. The game survives in four recorded program sets, and the current driver models the machine as a dual-Z80 design with AY sound. A December 1983 date is often assigned to it in later lists; the contemporary launch issue needed to fix that particular month has not been found in the assembled original evidence. The title copyright and developer memories securely establish the year. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a> <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/vastar-gameplay.jpg" alt="The Vastar robot flies past trees and landscape features. The upper energy gauge is central to the shield mechanic, separating it from Orca’s earlier, simpler board games." width="233" height="266" loading="lazy"></button><figcaption>The Vastar robot flies past trees and landscape features. The upper energy gauge is central to the shield mechanic, separating it from Orca’s earlier, simpler board games. Credit: LaunchBox Games Database community screenshot. <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a></figcaption></figure>
+<p>There is also an instructive pitfall in the readily circulated Vastar art. Two versions of a purported flyer share the same underlying design, with the sharper one visibly giving an Illinois telephone number in the 847 area code. According to the numbering authority&#x27;s 1995 planning letter, that area code was introduced January 20, 1996. The phone number shows that this image cannot be an unaltered original advertisement from 1983. That does not necessarily tell us when the underlying art was created or by whom. It does mean that the reproduced material cannot substantiate a 1983 address or cabinet model. The actual preserved title and gameplay screens are used here instead. <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p>
+<h2 id="the-american-home-game-rights-announcement">The American home-game rights announcement</h2>
+<p>By January 1984 there was still interest in selling Orca&#x27;s work, this time to home players. Electronic Games reported that Tigervision obtained rights for four of the company&#x27;s arcade games: Espial, Sky Lancer, Super Crush and Changes. The reported rights covered home video games, computers and standalone electronic games worldwide. The announcement anticipated releases during the middle of 1984 and mentioned the older Springer and River Patrol home adaptations as prior business. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/orca/tiger-home-rights.jpg" alt="Electronic Games reported Tigervision plans for four Orca titles in January 1984, including Espial, Sky Lancer, Super Crush and Changes, while referring to previous Springer and River Patrol ports. This was an announcement, not proof all four shipped." width="127" height="109" loading="lazy"></button><figcaption>Electronic Games reported Tigervision plans for four Orca titles in January 1984, including Espial, Sky Lancer, Super Crush and Changes, while referring to previous Springer and River Patrol ports. This was an announcement, not proof all four shipped. Credit: Electronic Games, January 1984, p. 14. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></figcaption></figure>
+<p>The report helps connect several otherwise distant parts of the catalog. It places the obscure Super Crush name beside more securely documented original arcade titles. It also describes Espial&#x27;s position in the Japanese rankings, consistent with the surviving trade charts. Changes uses the American title that Eastern Micro had printed on its earlier leaflet. No claim need be made that all four announced conversions shipped or that the original Orca management directed the deal in 1984. The announcement establishes prospective rights and plans; the individual releases require their own original boxes, manuals and distribution records. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p>
+<h2 id="reading-the-surviving-boards">Reading the surviving boards</h2>
+<p>There was no single platform common to all the arcade games of Orca Corporation. The hardware is easiest to understand in groups. Modern preservation source provides six useful families, with a shared tendency toward Z80 processors and General Instrument AY-family sound. The clock figures given here are the values in the contemporary emulator model, not independently measured values from every surviving original board. Different sets may have different board stacks or program revisions.</p>
+<p>River Patrol belongs to the Crazy Climber source family in current MAME. It has separate protected and unprotected program sets. The Falcon-attributed Silver Land variant appears there too, as does an Orca bootleg of Crazy Kong. Their proximity in the source is a statement about similar machinery and program preservation rather than a blanket assertion of common ownership. The code documents specific initialization for the protected River Patrol version, a reminder that the preservation of the game involves understanding the circuitry and software protection rather than simply retaining a name. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<p>The Zodiack family is more visibly an Orca hardware specialty. It includes The Percussor, The Bounty, Mogu Chan, Zodiack and Dog Fight. Current code describes a three-level assembly, with an OVG20C sound board, OVG30C CPU board and OVG40C video board. It refers to an epoxy-covered CPU PACKII on the preserved equipment. The dual Z80 model runs at 3.072 MHz, derived from 18.432 MHz divided by six, with an AY-3-8910 at 1.536 MHz. The separate OVG-40C video implementation in MAME accounts for shared tile, sprite and bullet behavior. This is unusually helpful information for collectors trying to identify boards whose paper labels may have been lost. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></p>
+<p>Marine Boy, Changes, Looper, Springer and Hopper Robo fall within the Marine Boy model. Here the driver uses a single Z80 at around 3 MHz and an AY-3-8910 at 1.5 MHz, with a nominal 60 Hz refresh. It documents differences in drawing, orientation and graphics handling between titles. The surviving OVG-51E Marine Boy board is physical evidence of the company&#x27;s production, including its emblem. The related preservation group contains other games, among them Eastern Micro&#x27;s Hoccer, Sigma&#x27;s Battle Cruiser M-12 and Wanted. Their inclusion does not demonstrate that the Marine Boy developers authored those later titles, even if those games can be studied together at the level of hardware. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a></p>
+<p>Funky Bee and Sky Lancer form a smaller related pair. The model uses a Z80 at 3.072 MHz, AY-3-8912 at about 1.5 MHz and 60 Hz refresh. The source records provision for a second sound chip that is unused in the observed arrangement. The Sky Lancer chip identification is based on hardware evidence. Thus the shared game-board architecture joins two games whose visible themes and objectives are quite different, while their Japanese prices were separated by almost twenty thousand yen. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>Espial and Net Wars use the same dual-processor preservation family despite having different control layouts and patterns of play. The model runs the two Z80s at 3 MHz, an AY-3-8910 at 1.5 MHz and a nominal refresh around 59 Hz. Net Wars uses four-way movement and one button compared with Espial&#x27;s eight-way movement and two attacks. Those specific input distinctions are important when identifying authentic control panels or conversion artwork. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<p>Vastar and the Dog Fight prototype provide a further dual-Z80 architecture, modeled at 3.072 MHz with AY sound at 1.536 MHz. The Vastar source records the raster rate at approximately 60.58 Hz and describes the OVG-34C and OVG-40C hardware on a related prototype variant. These labels show a relationship to the earlier board development without equating the prototype physical assembly with every commercial set. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a> <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></p>
+<p>Older collector notes also contain useful physical clues such as board numbers for Moon Cresta and other reported clone associations. The list archived at Mike&#x27;s Arcade is dated 1999, names several games and refers generally to Orca&#x27;s Z80 designs. Some of its release dates conflict with direct contemporary evidence: River Patrol is dated to 1983 there despite the 1981 copyright and the original company exhibition chronology. The notes also place Sky Lancer in 1982 although trade sources place its introduction in 1983. The appropriate way to use that material is to preserve and investigate the board-number clues without replacing the original dated reports. Battle Cross is another uncertain older attribution, with a competing Omori association; it does not enter the main list of confirmed original work. <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<h2 id="the-developers-after-orca">The developers after Orca</h2>
+<p>The most detailed personal accounts of the work inside Orca come from 2012 interviews with Masahiro Yuge and Tatsuya Uemura. They remember learning game development in a business very unlike the later image of Toaplan at its height. Yuge answered a large recruitment notice seeking people for hardware and programming, and only after a period of training did he realize that the firm&#x27;s specialist output was games. He had played pinball, Space Invaders and Galaxian; his existing interest in the piano was a reason he was put onto sound work. Marine Boy became his first sound project. He also recalled work connected to Hopper Robo, Net Wars, Looper and Buster, with some uncertainty about the exact assignments in the intervening years. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p>
+<p>Uemura had experience of the recording studio and came to the business expecting to work on computer sound. The training instead involved learning programming. He remembered the company taking up approximately half the seventh floor of the Shinjuku NS Building; when the firm went away its name disappeared from the lift lobby after he had been there for about a week. Kenichi Takano, whom he remembered working on Vastar, explained what had happened. There is an intriguing agreement between that remembered office layout and the seventh-floor address printed in the contemporary Sky Lancer advertisement. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p>Another group of inexperienced recruits was learning by making a game called Taichi. Uemura describes it continuing at Crux and going through a location test, but never reaching a commercial release. Gyrodine was being developed around the same period. Staff did not simply stop making games at the earlier corporate failure, and, when that subsequent operation itself failed during the work on Repulse, the developers completed the game anyway. These recollections give a real human continuity to the surviving boards. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<p>Both Yuge and Uemura had separate paths to Toaplan. Yuge spent time with an MSX developer before he was recruited by Kiyomoto. Uemura worked through the completion of Repulse. Other colleagues including Ohta, Nozawa and Takano were recruited, and the group came together around the completion of Performan and the work on Tiger Heli. Yuge explicitly distinguished the already existing Toa Kikaku company from Orca as a legal successor. Uemura&#x27;s description of Crux as a continuation of Orca is an account of the people and the working operation, not documentary proof that Toaplan inherited Orca&#x27;s full assets, liabilities and rights. An apparent surname link between the Green Bee signatory and a later recruiter needs stronger evidence than the same family name. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<p>Gyrodine and Repulse are therefore important in the story of the people at Orca, but belong under Crux and their own documented license arrangements in a product history. The preservation driver identifies Gyrodine in 1984 and Repulse in 1985, including distinct licensed forms. It explicitly notes the failure during the latter game&#x27;s development. The best-supported continuation is the work of the designers: the sound programmer learning with Marine Boy, the developer of Vastar, and the team finishing a game when the business around it had failed. <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<h2 id="the-orca-catalog-sorted-by-evidence-rather-than-by-emulator-set">The Orca catalog, sorted by evidence rather than by emulator set</h2>
+<p>This register groups games by the kind of evidence that ties them to Orca. The year refers to the earliest verified or reasonably documented game activity, not to incorporation. A separate title or materially distinct game counts once; regional labels, program revisions and prototype versions are not counted twice. Board operator prices are nominal period yen; not converted to present values. Titles with no independently established release are distinguished from shipped games. Hardware driver grouping is not proof of development.</p>
+<h3 id="documented-original-development-and-licensed-commercial-releases">Documented original development and licensed commercial releases</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable game catalog"><table><thead><tr><th scope="col">Game / regional identity</th><th scope="col">Dating and company role</th><th scope="col">Evidence and technical note</th></tr></thead><tbody><tr><td>River Patrol / リバーパトロール</td><td>1981, summer per contemporary retrospective; Orca original.</td><td>Feb 15 1982 report confirms ¥45,000 PCB-only, rescue rules and table image; actual 1981 title copyright; protected/unprotected Japanese sets. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a> <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a></td></tr><tr><td>The Percussor / パーカッサー</td><td>1981, Orca original; public July 1982 retrospective.</td><td>1981 title copyright, Zodiack-family model with two buttons and speed/fuel gauge. Exact first month unverified. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></td></tr><tr><td>The Bounty / バウンティ</td><td>1982, Orca-developed follow-on to River Patrol; Sigma exclusive foreign rights.</td><td>March 1–2 public showing and April announcement; shooter/river gameplay, 8-way and two buttons, one MAME set not working. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-57" aria-label="Source 57">[57]</a></td></tr><tr><td>Slalom / スラローム</td><td>1982, Orca original documented by July private exhibition.</td><td>One of six subsequent games in period reports; no confirmed surviving arcade set. Possible Sega Space Slalom home association, not demonstrated identical arcade program. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></td></tr><tr><td>Looper / ルーパー / Changes</td><td>1982, released mid-June, Orca; Eastern Micro Electronics licensed U.S. Changes version.</td><td>¥80,000 PCB-only, original table/game image and regional caterpillar flyer; MAME groups Looper/Changes and EME version. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></td></tr><tr><td>Funky Bee / ファンキービー</td><td>1982, early July Orca release.</td><td>¥79,000 PCB-only, five patterns, contemporary screen and paired expo photo; Z80/AY8912 model. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></td></tr><tr><td>Springer / スプリンガー</td><td>1982, mid-July Orca release and marketing through several international partners.</td><td>¥98,000 PCB-only; rabbit/cloud rules; Nicole and Brand Conversions literature, Kyushu Trading trade show. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></td></tr><tr><td>Marine Boy</td><td>1982, Orca; Yuge remembers development and sound work.</td><td>Actual title ©1982 Orca, surviving OVG-51E PCB with whale trace emblem, marine gameplay. Exact release month remains unconfirmed from contemporary original report. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a></td></tr><tr><td>Net Wars / ネット・ウォーズ</td><td>1983, Orca-developed; Sigma preview, ESCO licensor relationship shown on game screen.</td><td>March and April expo evidence; title screen expressly says ESCO licensed by Orca; current MAME 4-way/one button. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a></td></tr><tr><td>Espial / イスパイアル</td><td>1983, Orca/Thunderbolt development and GGI acquisition of rights.</td><td>May-end rights notice; July ¥93,000 PCB; four preserved regional versions, one US attribution questioned; contemporary chart. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></td></tr><tr><td>Zodiack / ゾディアック</td><td>1983, Orca development; ESCO commercial export license.</td><td>April reference exhibit then July report, ¥98,000 PCB; ESCO original flyer with bonus thresholds and landing rules. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></td></tr><tr><td>Sky Lancer / スカイランサー</td><td>1983, Orca developed and sold; ESCO licensed set and Venture Line conversion market.</td><td>June 15 ranked 16th; July prices ¥98,000 PCB; original Orca blue emblem flyer. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a> <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></td></tr><tr><td>Hopper Robo / ホッパーロボ</td><td>1983, developed with Orca staff; Sega release August 1.</td><td>Sep 1 trade report ¥98,000 PCB, four patterns; genuine Sega leaflet and copyright; Yuge first-person recollection of work at Orca. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a></td></tr><tr><td>Dog Fight / Dogfight (Thunderbolt)</td><td>1983, Orca/Thunderbolt preservation attribution.</td><td>Actual ©1983 Thunderbolt title frame; Zodiack family working set and separate Orca prototype on Vastar-like hardware. No exact original launch date confirmed; not Technos&#x27; 1984 Acrobatic Dog-Fight. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a> <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a></td></tr><tr><td>Vastar / バスター (Buster)</td><td>1983, Orca-developed according to Uemura; released under Sesame Japan/Fujikousan brand.</td><td>Four MAME sets, actual Sesame Japan title and shield energy; Takano and Yuge recollections. Exact December launch date not confirmed by contemporary report in this archive, so state 1983 only. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a> <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a></td></tr><tr><td>Mogu Chan / Moguchan</td><td>1982 attribution, Orca-associated code/license and Venture Line marketing.</td><td>MAME reports Eastern Commerce license from program string, with bootleg uncertainty and wrong colors; original Venture Line conversion leaflet describes play. Do not equate Eastern Commerce with Eastern Micro. Treat as confirmed title with qualified developer/license detail. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></td></tr></tbody></table></div>
+<h3 id="documented-previews-and-projects-with-release-or-preservation-unresolved">Documented previews and projects with release or preservation unresolved</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable game catalog"><table><thead><tr><th scope="col">Game</th><th scope="col">Documented evidence</th><th scope="col">Limit</th></tr></thead><tbody><tr><td>Big Newton / ビッグニュートン</td><td>April 1983 Game Machine explicitly names Orca development and Sega/ESCO reference exhibit.</td><td>Tree and fruit concept described; no verified commercial launch, priced board, cabinet identity or working dump. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></td></tr><tr><td>Super Crush / スーパークラッシュ</td><td>Spring 1983 Kyushu Trading demonstration in table/upright forms; Jan 1984 Tigervision announcement explicitly lists it among four Orca licenses.</td><td>Commercial launch and surviving board/ROM not established by these sources; no inferred equivalence with Launcher Z. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></td></tr><tr><td>Taichi</td><td>Uemura recollects new Orca hires&#x27; training project, continued at Crux and location tested.</td><td>Unreleased according to interview; not commercial catalog. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></td></tr></tbody></table></div>
+<h3 id="licensed-manufacture-unauthorized-copies-and-hardware-associations-not-additional-original-games">Licensed manufacture, unauthorized copies and hardware associations (not additional original games)</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable game catalog"><table><thead><tr><th scope="col">Subject</th><th scope="col">Verified or reported relationship</th></tr></thead><tbody><tr><td>Rally-X</td><td>Namco explicitly granted Orca domestic manufacturing permission, Jan 1/15 1981 p12. No separately identified Orca-dumped set in current examined MAME driver. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></td></tr><tr><td>Pac-Man</td><td>Namco Dec 1980 notice acknowledges unauthorized imitation and written assurance by three firms, including Orca; report does not identify an exact program revision. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Crazy Kong (Orca bootleg)</td><td>MAME ckongo explicitly Orca bootleg, distinct from Falcon/Kyoei releases. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></td></tr><tr><td>Ms. Pac-Man II</td><td>Two distinct MAME sets labeled Orca bootlegs; not identified with Namco&#x27;s 1980 Pac-Man notice. <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a></td></tr><tr><td>Penta (PENGO copy)</td><td>MAME and joint March 1983 Sega/Orca/Green Bee settlement corroborate Green Bee subsidiary manufacturing and sale of infringing board plus instruction sheet. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></td></tr><tr><td>Janputer</td><td>Orca obtained partial trademark rights from Stanley then transferred to GGI with a nonexclusive license back. Distinct from coding or copying Sanritsu Giken&#x27;s TV game. No specific Orca set established. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></td></tr><tr><td>Moon Cresta, Phoenix, Crazy Climber</td><td>Older collector/historical reports suggest clone associations; no verified exact original Orca development or specific board identity in this archive. Moon Cresta OVG-082 collector claim merits independent verification. <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a></td></tr><tr><td>Sky Bumper</td><td>Venture Line marketed it next to Moguchan. MAME attributes Venture Line and uses Looping architecture, so Orca developer assertion unproven. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></td></tr><tr><td>Hoccer; Battle Cruiser M-12; Wanted</td><td>EME and Sigma titles grouped in the Marine Boy hardware driver; no blanket attribution to Orca. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></td></tr><tr><td>Ponpoko, Super Rider, Jubilee, Xargon</td><td>Venture Line promotion groups these with Orca-related products; not evidence Orca developed each. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></td></tr><tr><td>Battle Cross</td><td>Older collector list includes Orca, but attribution also associated with Omori. Not counted as verified Orca development. <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a></td></tr><tr><td>Silver Land</td><td>Falcon hack of River Patrol as identified by current MAME; not an original Orca release. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></td></tr><tr><td>Gyrodine, Repulse, later Toaplan</td><td>Crux and later Toaplan-related personnel/companies; development continuity, not original Orca releases. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></td></tr></tbody></table></div>
+<p><strong>Count:</strong> 16 distinct released/exhibited original development or commercial associations in the main table, including the explicitly qualified Slalom and Mogu Chan entries. Three separately documented development/exhibition projects with commercial status unresolved or canceled; 13 side associations above are historical context, not a product count. The exact number of manufactured cabinets, boards and regional revisions is unknown.</p>
+<h2 id="sources">Sources &amp; research notes</h2>
+<p id="source-1">1. Game Machine #157 1981 Jan 1/15, printed p. 10 — Namco notice dated Dec 1980, Orca and unauthorized Pac-Man acknowledgment. <a href="https://onitama.tv/gamemachine/pdf/19810101p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-2">2. Game Machine #157 1981 Jan 1/15, printed p. 12 — Rally-X permission for Orca, vice president Okamoto. <a href="https://onitama.tv/gamemachine/pdf/19810101p.pdf#page=7" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-3">3. Game Machine #169 1981-07-15, printed p. 4 — Janputer trademark controversy. <a href="https://onitama.tv/gamemachine/pdf/19810715p.pdf#page=3" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-4">4. Game Machine #182 1982-02-15, printed p. 20 — River Patrol board price, rules, cabinet/screen. <a href="https://onitama.tv/gamemachine/pdf/19820215p.pdf#page=11" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-5">5. Game Machine #194 1982-08-15, printed p. 5 — First private show photo and product strategy. <a href="https://onitama.tv/gamemachine/pdf/19820815p.pdf#page=3" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-6">6. Game Machine #195 1982-09-01, printed p. 26 — English show report, paired screenshots, distributors. <a href="https://onitama.tv/gamemachine/pdf/19820901p.pdf#page=14" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-7">7. Game Machine #211 1983-05-01, printed p. 10 — PENGO/PENTA settlement, March 1983 notice. <a href="https://onitama.tv/gamemachine/pdf/19830501p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-8">8. Game Machine #217 1983-08-01, printed p. 29 — Espial #6 table video rating 6.00. <a href="https://onitama.tv/gamemachine/pdf/19830801p.pdf#page=15" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-9">9. Game Machine #218 1983-08-15, printed p. 6 — Failure June20, founding Dec1978, bad debts. <a href="https://onitama.tv/gamemachine/pdf/19830815p.pdf#page=4" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-10">10. Game Machine #218 1983-08-15, printed p. 27 — Espial #12 rating 5.20. <a href="https://onitama.tv/gamemachine/pdf/19830815p.pdf#page=14" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-11">11. Game Machine #219 1983-09-01, printed p. 29 — Espial #13 rating 5.20. <a href="https://onitama.tv/gamemachine/pdf/19830901p.pdf#page=15" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-12">12. Game Machine #184 p2 Sigma exhibition photo, Bounty. <a href="https://onitama.tv/gamemachine/pdf/19820315p.pdf#page=2" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-13">13. Game Machine #184 p26 English NAO report. <a href="https://onitama.tv/gamemachine/pdf/19820315p.pdf#page=14" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-14">14. Game Machine #185 p4 Bounty exclusive export rights. <a href="https://onitama.tv/gamemachine/pdf/19820401p.pdf#page=3" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-15">15. Game Machine #192 p24 Looper mid-June ¥80k. <a href="https://onitama.tv/gamemachine/pdf/19820715p.pdf#page=13" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-16">16. Game Machine #193 p19 Funky Bee early July ¥79k. <a href="https://onitama.tv/gamemachine/pdf/19820801p.pdf#page=10" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-17">17. Game Machine #194 p12 Springer mid-July ¥98k. <a href="https://onitama.tv/gamemachine/pdf/19820815p.pdf#page=7" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-18">18. Game Machine #214 p13 GGI May notice Espial rights. <a href="https://onitama.tv/gamemachine/pdf/19830615p.pdf#page=7" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-19">19. Game Machine #214 p27 Sky Lancer chart. <a href="https://onitama.tv/gamemachine/pdf/19830615p.pdf#page=14" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-20">20. Game Machine #215 p29 Espial and Sky Lancer chart. <a href="https://onitama.tv/gamemachine/pdf/19830701p.pdf#page=15" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-21">21. Game Machine #216 p29 trio release actual product photo/report and price. <a href="https://onitama.tv/gamemachine/pdf/19830715p.pdf#page=15" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-22">22. Changes regional flyer, Eastern Micro. <a href="https://flyers.arcade-museum.com/arcades/show/1652" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-23">23. Springer Brand Conversions upright. <a href="https://flyers.arcade-museum.com/videogames/show/2336" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-24">24. Springer Nicole both pages. <a href="https://flyers.arcade-museum.com/videogames/show/3359" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-25">25. Moguchan/Sky Bumper Venture Line. <a href="https://flyers.arcade-museum.com/videogames/show/4366" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-26">26. Venture Line conversion kit. <a href="https://flyers.arcade-museum.com/videogames/show/4364" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-27">27. Sky Lancer Orca original both sides. <a href="https://flyers.arcade-museum.com/videogames/show/947" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-28">28. Zodiack ESCO export flyer. <a href="https://flyers.arcade-museum.com/videogames/show/1335" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-29">29. USPTO actual registered mark drawing. <a href="https://tsdr.uspto.gov/img/73307966/large" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-30">30. Registry mirror serial 73307966. <a href="https://www.trademarkelite.com/trademark/trademark-detail/73307966/mark" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-31">31. Registry mirror typeset ORCA. <a href="https://www.trademarkelite.com/trademark/trademark-detail/73308226/ORCA" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-32">32. 2012 Yuge interview. <a href="https://shmuplations.com/toaplan-yuge/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-33">33. 2012 Uemura interview. <a href="https://shmuplations.com/toaplan-uemura/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-34">34. 2012 joint interview. <a href="https://shmuplations.com/toaplan-chronicle/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-35">35. Game Machine #199 p9 Kyushu Trading at 20th AM Show; Springer listed. <a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=5" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-36">36. Game Machine #208 p7 NAO preview Sigma Orca Net Wars. <a href="https://onitama.tv/gamemachine/pdf/19830315p.pdf#page=4" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-37">37. Game Machine #210 p8 three Orca reference games and Super Crush exhibit. <a href="https://onitama.tv/gamemachine/pdf/19830415p.pdf#page=5" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-38">38. Game Machine #219 p22 Sega Hopper Robo Aug1 ¥98k. <a href="https://onitama.tv/gamemachine/pdf/19830901p.pdf#page=12" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-39">39. Electronic Games Jan1984 p14 Tigervision four new licenses. <a href="https://vtda.org/pubs/Electronic_Games%28Reese%29/Electronic_Games_Issue_23_Vol_02_11_1984_Jan.pdf#page=14" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-40">40. River Patrol, Silver Land, Crazy Kong Orca bootleg. <a href="https://github.com/mamedev/mame/blob/master/src/mame/nichibutsu/cclimber.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-41">41. Percussor/Bounty/Mogu Chan/Zodiack/Dog Fight hardware. <a href="https://github.com/mamedev/mame/blob/master/src/mame/orca/zodiack.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-42">42. Marine Boy/Changes/Looper/Springer/Hopper Robo and adjacent hardware. <a href="https://github.com/mamedev/mame/blob/master/src/mame/orca/marineb.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-43">43. Funky Bee/Sky Lancer ESCO. <a href="https://github.com/mamedev/mame/blob/master/src/mame/orca/funkybee.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-44">44. Espial regional sets incl Nova; Net Wars. <a href="https://github.com/mamedev/mame/blob/master/src/mame/orca/espial.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-45">45. Vastar Sesame/Fujikousan; prototype Dog Fight. <a href="https://github.com/mamedev/mame/blob/master/src/mame/orca/vastar.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-46">46. shared Orca OVG-40C device. <a href="https://github.com/mamedev/mame/blob/master/src/mame/orca/orca40c.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-47">47. Ms Pac-Man II Orca bootlegs. <a href="https://github.com/mamedev/mame/blob/master/src/mame/pacman/pacman.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-48">48. Penta Green Bee bootleg. <a href="https://github.com/mamedev/mame/blob/master/src/mame/pacman/pengo.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-49">49. Crux games separate. <a href="https://github.com/mamedev/mame/blob/master/src/mame/orca/kyugo.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-50">50. Sky Bumper Venture Line, different hardware. <a href="https://github.com/mamedev/mame/blob/master/src/mame/videogames/looping.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-51">51. Mike’s Arcade, Orca board list (1999); collector notes and hardware identifications. <a href="https://www.mikesarcade.com/cgi-bin/spies.cgi?action=url&amp;page=OrcaBoardList.txt&amp;type=info" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-52">52. LaunchBox Games Database, The Percussor — title and gameplay images. <a href="https://gamesdb.launchbox-app.com/games/images/39613-the-percussor" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-53">53. LaunchBox Games Database, Marine Boy — circuit board, title and gameplay images. <a href="https://gamesdb.launchbox-app.com/games/images/30640-marine-boy" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-54">54. LaunchBox Games Database, Hopper Robo — two-sided Sega sales flyer, title and gameplay. <a href="https://gamesdb.launchbox-app.com/games/images/36775-hopper-robo" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-55">55. LaunchBox Games Database, Vastar — title and gameplay images. <a href="https://gamesdb.launchbox-app.com/games/images/39946-vastar" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-56">56. LaunchBox Games Database, Net Wars — title and gameplay images. <a href="https://gamesdb.launchbox-app.com/games/images/32927-net-wars" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-57">57. LaunchBox Games Database, The Bounty — title and gameplay images. <a href="https://gamesdb.launchbox-app.com/games/images/39552-the-bounty" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-58">58. LaunchBox Games Database, Dog Fight — title and gameplay images. <a href="https://gamesdb.launchbox-app.com/games/images/35933-dog-fight" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-59">59. LaunchBox Games Database, River Patrol — title and gameplay images. <a href="https://gamesdb.launchbox-app.com/games/images/38580-river-patrol" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-60">60. North American Numbering Plan Administration planning letter IL-95-07-015 (1995), introduction of area code 847. <a href="https://www.nanpa.com/sites/default/files/planning_letters/IL-95-07-015.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-61">61. SMS Power!, Space Slalom (Sega SG-1000) — home-game record. <a href="https://www.smspower.org/Games/SpaceSlalom-SG" rel="noopener" target="_blank">View source.</a></p>
+<h2>Help preserve this history</h2><p>Have a documented Orca cabinet, board, flyer or firsthand information about Slalom, Big Newton or Super Crush? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Orca">Contribute information</a>. Original materials and provenance are welcome.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Orca Corporation · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 26, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
