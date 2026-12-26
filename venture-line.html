@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Venture Line, Inc. | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Arizona’s Venture Line pioneered multi-game conversion equipment from 1975, created Space Force, and licensed Looping, Spiders, Ponpoko, Espial and other arcade products. Original flyers, cabinets and trade sources document the company and its later Hustle identity.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/venture-line.html">
+<meta property="og:title" content="Venture Line, Inc. | Arcade Side B">
+<meta property="og:description" content="Arizona’s Venture Line pioneered multi-game conversion equipment from 1975, created Space Force, and licensed Looping, Spiders, Ponpoko, Espial and other arcade products. Original flyers, cabinets and trade sources document the company and its later Hustle identity.">
+<meta property="og:url" content="https://arcadesideb.com/venture-line.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Venture Line, Inc.", "description": "Arizona’s Venture Line pioneered multi-game conversion equipment from 1975, created Space Force, and licensed Looping, Spiders, Ponpoko, Espial and other arcade products. Original flyers, cabinets and trade sources document the company and its later Hustle identity.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/venture-line.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/venture-line/kit-parade.jpg"], "datePublished": "2026-12-26", "dateModified": "2026-12-26"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.venture-line-logo{max-width:310px;margin:12px 0 0}.venture-line-logo img{max-height:130px;width:auto}.venture-line-logo figcaption{font-size:11px;line-height:1.4}.company-mark:after{display:none}.venture-line-facts{padding-left:1.2em;line-height:1.6}.venture-line-facts li{margin-bottom:.4em}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Venture Line, Inc.</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Venture Line, Inc.</h1>
+<p class="deck">Arizona’s Venture Line pioneered multi-game conversion equipment from 1975, created Space Force, and licensed Looping, Spiders, Ponpoko, Espial and other arcade products. Original flyers, cabinets and trade sources document the company and its later Hustle identity.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 26, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-and-historical-snapshot">Technical and historical snapshot</a><a href="#a-business-built-around-the-second-life-of-a-game">A business built around the second life of a game</a><a href="#tempe-and-the-first-conversion-boards-1975-1977">Tempe and the first conversion boards, 1975–1977</a><a href="#the-broader-1970s-catalog">The broader 1970s catalog</a><a href="#space-force-an-in-house-color-game">Space Force, an in-house color game</a><a href="#the-legal-record-and-the-boundaries-of-attribution">The legal record and the boundaries of attribution</a><a href="#change-a-game-the-1981-conversion-family">Change-A-Game: the 1981 conversion family</a><a href="#looping-parma-germany-and-the-arizona-distributor">Looping: Parma, Germany and the Arizona distributor</a><a href="#1983-the-kit-parade">1983: the kit parade</a><a href="#golden-cup-and-the-later-catalog">Golden Cup and the later catalog</a><a href="#phoenix-hustle-and-the-end-of-the-venture-line-name">Phoenix, Hustle and the end of the Venture Line name</a><a href="#identifying-the-machines-now">Identifying the machines now</a><a href="#documented-commercial-catalog">Documented commercial catalog</a><a href="#sources">Sources</a></nav><div class="sidebar-note">Tempe and Phoenix, Arizona · operating by 1975 · original games and licensed conversion kits.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Venture Line company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Venture Line, Inc.</div><div class="wordmark">VENTURE LINE<span>Tempe and Phoenix, Arizona, USA</span></div><figure class="inline-archive-figure venture-line-logo"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/venture-line-mark.png" alt="The original angled Venture Line wordmark, printed in magenta on the 1981 catalog. The isolated source artwork preserves the genuine lettering, rather than a new logo design." width="792" height="192" loading="eager"></button><figcaption>The original angled Venture Line wordmark, printed in magenta on the 1981 catalog. The isolated source artwork preserves the genuine lettering, rather than a new logo design. Credit: Venture Line, 1981 Change-A-Game catalog; Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">By 1975</span><span class="snapshot-note">President’s 1977 trade interview confirms conversion equipment production since 1975.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later identity</span><span class="snapshot-value">Hustle of Arizona</span><span class="snapshot-note">Explicit successor name in August 1989 directory; exact legal transition date unverified.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">28 catalog entries</span><span class="snapshot-note">Includes two multi-game products, licensed conversions, pinball and qualified titles; not 28 original programs.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Developer and conversion supplier</span><span class="snapshot-note">Original Space Force, imported licenses, boards and cabinet retrofit kits.</span></div></div></section><div class="public-note">Venture Line’s original titles, licensed manufacture, conversion offers and related board sets are distinct historical categories.</div><h2 id="technical-and-historical-snapshot">Technical and historical snapshot</h2>
+<ul class="venture-line-facts"><li><strong>Company:</strong> Venture Line, Inc., Arizona, United States; later trade directories identify Hustle of Arizona as the successor name.</li><li><strong>Activity:</strong> Conversion equipment in production by 1975, documented directly by its president in 1977; directory listing as Venture Line through 1986, successor listing in 1989.</li><li><strong>Locations:</strong> 2618 West First Street and subsequently 2207 South 48th Street, Suite H, Tempe; later 3731 East La Salle, Phoenix.</li><li><strong>Principal executive:</strong> Joe York, president, with period directory listings identifying other executives and engineering staff.</li><li><strong>Representative products:</strong> 6 Pac multi-game systems, Space Force, the Change-A-Game family, and licensed conversion kits including Looping, Spiders, Ponpoko and Espial.</li><li><strong>Hardware:</strong> Multiple unrelated circuit-board architectures; representative preserved Space Force system is Intel 8085A based and Looping uses Texas Instruments TMS9995 hardware. Venture Line was neither a single-platform developer nor simply a cabinet sticker.</li><li><strong>Identifying mark:</strong> Angled Venture Line lettering, including the magenta version printed on the 1981 catalog cover.</li><li><strong>Evidence boundaries:</strong> Distinguish original designs, authorized manufacture, marketed conversions, related preserved board sets and unresolved titles. Catalog entries are not production counts.</li></ul>
+<h2 id="a-business-built-around-the-second-life-of-a-game">A business built around the second life of a game</h2>
+<p>There is a good photograph in the March 1986 issue of Play Meter of a cabinet for an extraordinary space game called Xargon. Its name is printed in broad lettering across the marquee, and a rectangular graphic is attached to the light-colored cabinet side. There is another photograph of the same cabinet in the June 1983 trade press. That earlier report actually tells us something about the game: its last battle station defended the entrance to the capital city of the fictional planet Xargon. The surviving documents are remarkably specific for a game about which relatively little is known today. No independently identified working arcade program for that particular title was established in the records examined for this history. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<p>The cabinet belongs to a group advertised by Venture Line, a business that had been selling conversions since the age of black-and-white ball-and-paddle games. By the time Xargon appeared, one of the company&#x27;s characteristic sales illustrations showed seven markedly similar upright cabinets, each displaying different artwork and a different game. The operator could replace the circuit board, the game-specific wiring and controls and the graphics rather than buying an entirely different piece of furniture. The name above the monitor might be new, but the wooden structure could be earning its keep for the second or third time. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/kit-parade.jpg" alt="Seven conversions arrayed together: the marquees run from Xargon at left to Moguchan at right, while substantially similar cabinets demonstrate the practical premise of Venture Line’s conversion business." width="850" height="1095" loading="lazy"></button><figcaption>Seven conversions arrayed together: the marquees run from Xargon at left to Moguchan at right, while substantially similar cabinets demonstrate the practical premise of Venture Line’s conversion business. Credit: Venture Line original kit leaflet; Arcade Flyer Archive. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></figcaption></figure>
+<p>That distinction explains much about Venture Line&#x27;s surviving legacy. There are original programs associated with the firm, most demonstrably Space Force. There are games made under licenses from Japanese and European developers. There are games whose surviving board sets have a different recorded license from the American sales literature. There are also cabinet photographs and names in catalogs for games that are not readily identifiable in modern emulation. These are different kinds of historical evidence, and each has to be read on its own terms. Some of the company&#x27;s most interesting material is the physical paperwork for turning an old game into a new one, an activity generally less visible in arcade histories than the development of a new hit title.</p>
+<h2 id="tempe-and-the-first-conversion-boards-1975-1977">Tempe and the first conversion boards, 1975–1977</h2>
+<p>The earliest securely grounded date for the business comes from a short interview with company president Joe York in the June 20, 1977 Play Meter Update. He said Venture Line had been making conversion equipment since 1975. That was a first-hand statement made while the business was still quite young. It is stronger evidence for its existence in that year than a later list of arcade software release dates. Arcade historian Keith Smith has also identified April 15, 1975 as a reported Arizona incorporation date and described York&#x27;s previous work in engineering at Motorola. The corporate registration itself was not recovered for this account, so the exact legal date and career particulars should remain attributed to that secondary research. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p>
+<p>An August 1976 industry directory gives more concrete identifying details. The Billboard International Disco Sourcebook lists Venture Line at 2618 West First Street, Tempe, Arizona, with Joe York as president and electronic amusement games as its business. An adjacent similarly named firm, Venture Technology, was in Illinois under a different executive. They must not be confused merely because they shared the word Venture. There is an interesting lesson in that small directory entry. It provides a way to distinguish an Arizona company whose later game credits might carry little more than its name from other vaguely similar businesses appearing in coin-machine listings. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/billboard-1976.jpg" alt="The original directory places Venture Line at its West First Street address in Tempe and names Joe York; the adjacent Illinois Venture Technology entry belongs to a different firm." width="524" height="149" loading="lazy"></button><figcaption>The original directory places Venture Line at its West First Street address in Tempe and names Joe York; the adjacent Illinois Venture Technology entry belongs to a different firm. Credit: Billboard International Disco Sourcebook, August 1976, p. D-44. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure>
+<p>In the interview York described the commercial situation at the time he entered the conversion business. Operators had bought a very large number of Pong-like video games. An individual machine represented a considerable investment, and after a first wave of interest the market for a particular game could cool while its video display, cabinet and coin mechanism still had years of usefulness. York saw a business in changing what the machine did. His recollection that no conversion equipment was available when the company began expresses how he understood the opportunity; it should not be turned into an unsupported claim that Venture Line was the world&#x27;s first firm ever to adapt an arcade machine. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<p>Consider what an operator had actually bought in 1975. A substantial portion of the capital was tied up in a cabinet, monitor, power supply, coin door and hardware that need not be replaced merely because the program or logic had become unpopular. In a ball-and-paddle machine the control layout also lent itself to more than one variation. An entire new game was one answer to declining revenue. Another was to offer a convincing group of new variations at the cost of a logic assembly, a control change and a new presentation. The retrofit company could exploit the fact that the original machine remained physically intact.</p>
+<p>This was not quite the later standardized video game cartridge market. The relationship between the replacement board and a given cabinet actually mattered. Different suppliers used different control conventions, power requirements and connections. York explained that Venture Line would prepare a connecting cable to correspond to an operator&#x27;s wiring diagram and the appropriate plug arrangements. The sales proposition was to make the change without cutting or soldering the customer&#x27;s existing wiring. If that worked as intended, there was a practical benefit even beyond saving installation time: the original configuration could remain recoverable, instead of a cabinet being irreversibly rewired for every new game. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<h3 id="six-games-in-one-cabinet">Six games in one cabinet</h3>
+<p>The October 1976 Play Meter advertisement for the 6 Pac is an excellent early document of the concept. A circuit board is pictured rather than a lavish new cabinet. The advertising describes several configurations of player controls, including potentiometer-based movement and joysticks, and identifies the number of players the machine could accommodate. Slam buttons and handicap adjustments are among the features. In a period in which the majority of new video games were comparatively simple to describe, Venture Line was selling breadth of play as well as replacement hardware. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/six-pac-ad.jpg" alt="The 6 Pac retrofit advertisement shows the actual circuit board surrounded by the six game modes and operator control options." width="711" height="981" loading="lazy"></button><figcaption>The 6 Pac retrofit advertisement shows the actual circuit board surrounded by the six game modes and operator control options. Credit: Play Meter, October 1976, p. 39. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure>
+<p>The earlier of the two six-mode groups was advertised with variations of tennis, hockey and other paddle or ball activities. Its printed names included Hot Shot, Ricochet, Pro Hockey, Tournament Tennis, Bumper Pool and Super Soccer. A separate two-sided Logic Boards flyer uses slightly different spelling for some sports, including Super Socker, and shortens Tournament Tennis to Tennis. They are useful differences in period naming rather than evidence of additional distinct releases. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p>
+<p>The second group offered Pin Ball, Tennis, Hand Ball, Triple Hit, Crazy Ball and Clean Sweep. One name, Tennis, appears in both groups. These were two six-mode products with twelve mode positions and eleven distinct printed mode names if variant spellings are normalized. Counting every mode as a separately sold, dedicated arcade cabinet would exaggerate the company&#x27;s output. On the other hand, there is no reason to erase them from the catalog: the actual circuit-board flyers establish that those game options existed as commercial offers. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/logic-boards-front.jpg" alt="The company’s original logic-board flyer names both six-mode game groups alongside the dedicated card and brick games; the small diagrams illustrate its early electronic products." width="1100" height="850" loading="lazy"></button><figcaption>The company’s original logic-board flyer names both six-mode game groups alongside the dedicated card and brick games; the small diagrams illustrate its early electronic products. Credit: Venture Line Logic Boards flyer, Arcade Flyer Archive. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></figcaption></figure>
+<p>York&#x27;s account explains how the player met that selection. A coin was inserted before a mode could be chosen with a pushbutton, and the attract display alternated among the available games. An operator could therefore show the range of the cabinet to passing players without requiring a second cabinet or a separate demonstration device. The two 6 Pac products were said to be interchangeable with one another, so replacing a board was not just a theoretical feature of the company&#x27;s marketing; it was part of the design of this particular product line. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<p>The subsequent Logic Boards flyer also names Space War, Tank and Stunt Cycle among additional new-game offerings. Descriptions of rockets, asteroids and a guided projectile appear in the leaflet. The presence of a generic name like Tank is not evidence that it was the same software as any currently preserved game from another manufacturer called Tank. Those names belong in a separate list of early offers rather than in a definite roster of surviving Venture Line originals. The artwork and wording of a multi-game board flyer are unusually useful in this respect: they are direct evidence of what the manufacturer offered, but cannot establish a modern program identity for every label. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/logic-boards-back.jpg" alt="The reverse of the early brochure shows the cocktail cabinet and the company’s offer of boards, complete games, cables and other conversion-related equipment." width="607" height="850" loading="lazy"></button><figcaption>The reverse of the early brochure shows the cocktail cabinet and the company’s offer of boards, complete games, cables and other conversion-related equipment. Credit: Venture Line Logic Boards flyer reverse, Arcade Flyer Archive. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></figcaption></figure>
+<h3 id="card-games-on-a-video-display">Card games on a video display</h3>
+<p>The same early literature includes Casino and Ace High, two products that demonstrate how far the company&#x27;s replacement business extended beyond sports. Casino implemented blackjack for one to four players. Its control descriptions included the decisions a player expected in the card game, such as whether to take another card or remain with the dealt total. The advertisement laid out rules for a natural twenty-one, a bust and a push. That record is considerably more substantial than a bare title listing, although it does not certify the behavior of any particular surviving circuit board.</p>
+<p>Ace High accommodated two to four players in a version of five-card stud. The printed instructions described visible and concealed cards and the decisions to bet, call, raise or fold. The physical arrangement was relevant: a multi-player tabletop game with this sort of interface had to make sense from the positions at which people actually stood or sat. York described the game in the 1977 report, so the flyer and contemporary interview reinforce one another. Neither document establishes a cash-payout mechanism, legal classification or original sales total; they describe electronic card play and its operating controls. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p>
+<p>For a company that made equipment for other cabinets, this kind of product had advantages. Video card displays replaced the need for mechanically dealt cards and allowed a range of games to be implemented electronically. But a game with bet, call and fold decisions needed a different panel than a paddle game. Venture Line&#x27;s advertisements therefore illustrated more than the logic assembly. A successful conversion had to include the material that made the logic intelligible to the player. That same problem would recur in a much more visually elaborate form in its later color-video kits.</p>
+<h2 id="the-broader-1970s-catalog">The broader 1970s catalog</h2>
+<p>One of the best illustrated surviving flyers in the early range is for Break Away. It presents conventional upright and table configurations together with the logic and connecting hardware. The one- or two-player game used rows of bricks, with different scores on different rows and an automatic increase in speed. Operators were offered adjustments affecting price, number of serves and the possibility of awarding a free game. The title itself and the family of play are substantiated by York&#x27;s interview and the dedicated sales sheet. The source does not determine whether its circuitry was identical to another manufacturer&#x27;s version of the brick-breaking game. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/break-away.jpg" alt="Break Away’s upright and table forms, screen illustration, control arrangement and conversion wiring were presented together in the original sales sheet." width="850" height="1100" loading="lazy"></button><figcaption>Break Away’s upright and table forms, screen illustration, control arrangement and conversion wiring were presented together in the original sales sheet. Credit: Venture Line Break Away flyer, Arcade Flyer Archive. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></figcaption></figure>
+<p>The flyer is dated to the mid-1970s in the archive, and the address printed there is the later 2207 South 48th Street in Tempe. A January 1979 trade listing establishes that address independently. The June 1977 interview confirms that Breakaway was already being offered by then; an absence of a dated copyright on the flyer is no obstacle to establishing that basic chronology. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p>
+<p>Acrobat, documented by another original flyer, is a fine example of how an early product is more memorable once one can see its panel and cabinet artwork. The player launched acrobats toward three rows of balloons and had to judge the landing for each successive jump. Difficulty increased with speed, and the operator could choose three, five, seven or nine jumps. Both single and two-player play were advertised, together with a daily record score. The scoring graphic on the flyer includes a broad range of rewards and a bonus. The imagery evokes another familiar 1977 game, Exidy&#x27;s Circus, but the examined original Venture Line material does not contain a licensing agreement. Resemblance and a later database attribution are not a substitute for one. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/acrobat.jpg" alt="The original Acrobat sheet depicts the panel and balloon-jumping action, upright and table options, and the board conversion equipment." width="850" height="1093" loading="lazy"></button><figcaption>The original Acrobat sheet depicts the panel and balloon-jumping action, upright and table options, and the board conversion equipment. Credit: Venture Line Acrobat flyer, Arcade Flyer Archive. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></figcaption></figure>
+<p>Super Bowling took a different approach to a physical sport. Its panel offered separate decisions for the bowler&#x27;s position, the speed of the delivery and the direction of hook. The game is depicted in upright and table forms and could be configured for one or two players. The source does not identify an original designer or a specific release day. What it does provide is a clear picture of the control concept, how players interacted with the display and which commercial family it belonged to. An operator who already had a cabinet might need a new panel to turn it into something recognizably like a bowling game. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/super-bowling.jpg" alt="Super Bowling shows the bowler’s controls and a pair of cabinet arrangements; the game was sold as a conversion with a distinctive button layout." width="850" height="1093" loading="lazy"></button><figcaption>Super Bowling shows the bowler’s controls and a pair of cabinet arrangements; the game was sold as a conversion with a distinctive button layout. Credit: Venture Line Super Bowling flyer, Arcade Flyer Archive. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></figcaption></figure>
+<p>At this point Venture Line was not confined to a rectangular video display. Its 1978 Joker&#x27;s Wild brochure depicts a low four-player cocktail pinball machine. The top is covered with glass and the playfield and control surfaces sit low enough for seated play. Its factory dimensions were 28 inches wide, 38 inches long and 26 inches high, genuinely useful measurements for anyone identifying or documenting a survivor. The flyer specifies a Formica-covered cabinet, an imported playfield with three polyurethane coats and a microprocessor-controlled score system with four fluorescent displays. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/jokers-wild.jpg" alt="A low, glass-topped cocktail pinball cabinet with four fluorescent score displays. The printed factory dimensions and sound/ball settings make this a valuable surviving product reference." width="850" height="1111" loading="lazy"></button><figcaption>A low, glass-topped cocktail pinball cabinet with four fluorescent score displays. The printed factory dimensions and sound/ball settings make this a valuable surviving product reference. Credit: Venture Line Joker’s Wild flyer, Arcade Flyer Archive. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></figcaption></figure>
+<p>The operator had a choice between conventional scoring chimes and adjustable electronic sound. Other settings included three- or five-ball operation, match and free-game arrangements, and an extra-ball option at 250,000 points and at additional 200,000-point intervals. The brochure describes independent flippers and a self-test arrangement. These features demonstrate that the company was merchandising an actual computerized pinball product rather than merely using pinball as a theme in a video game. The firm names two further offers, 5 Card Draw and a digital-readout game called Reaction, in the same printed material. The exact construction, release status and relation to other cocktail pinball manufacturers of these two offers is not settled. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p>
+<p>There are collector leads connecting the form of these machines to comparable Mirco tabletop equipment. That is worth investigating with original playfield markings or manufacturing records, but the documentation recovered so far does not prove a shared manufacturer or a connection between any particular Mirco and Venture Line machine. The flyer itself has more than enough value without attaching a speculative pedigree to it. Its dimensions, feature list and image make Joker&#x27;s Wild one of the best-documented early non-video products in the company&#x27;s historical record.</p>
+<p>In January 1979 Venture Line was listed at 2207 South 48th Street, Suite H, Tempe. This is a relatively modest piece of evidence, but it joins the period advertisements with the later Phoenix address and allows the firm&#x27;s chronology to be traced independently of game databases. The address on a surviving invoice or circuit-board label may well be more useful in identifying an early product than the year assigned to its ROM. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/tempe-1979.jpg" alt="Venture Line’s 48th Street address appears in the directory after its earlier West First Street listing; only the applicable company entry is marked." width="470" height="187" loading="lazy"></button><figcaption>Venture Line’s 48th Street address appears in the directory after its earlier West First Street listing; only the applicable company entry is marked. Credit: Play Meter, January 1979, directory p. 66 PDF scan. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure>
+<h2 id="space-force-an-in-house-color-game">Space Force, an in-house color game</h2>
+<p>The turn of the decade brought a distinct set of challenges. A manufacturer of conversion equipment no longer dealt primarily in variations on black-and-white paddle games. Color arcade games had much more individualized controls, artwork and software. A new board could change the sound, the display orientation and the player&#x27;s controls. The company could either devise its own games or acquire the rights to distribute the work of specialist developers. Venture Line did both.</p>
+<p>Space Force is the strongest direct evidence in the surviving 1981 catalog of an original game from the Arizona manufacturer. Unlike adjacent titles, whose descriptions cite licenses from Universal, Sigma, Game Plan and Irem, its sales sheet expressly describes the title as a product created and engineered by Venture Line. This is a much firmer basis for describing it as an original than the company name attached to an unexamined game list. MAME preserves a Space Force board set under a 1980 date; the American trademark record claims commercial use beginning March 15, 1981. Those dates are capable of describing different milestones, and the commercial-use claim should not silently displace the program&#x27;s earlier preservation date. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/space-force-catalog.jpg" alt="The Space Force screenshot depicts the launch area and space opposition. The nearby product label expressly credits Venture Line’s own engineering, unlike the licensed games on this page." width="334" height="203" loading="lazy"></button><figcaption>The Space Force screenshot depicts the launch area and space opposition. The nearby product label expressly credits Venture Line’s own engineering, unlike the licensed games on this page. Credit: Venture Line Change-A-Game catalog, 1981, Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>The catalog presents a space combat game in which the player leaves Earth and encounters a field of tumbling meteors. It is one of several contemporaneous space games that drew on the vocabulary established by Asteroids, although the availability of a raster color display, a different processor design and individual game conventions meant that each could have a rather different physical experience. Exact relationships between the companies behind these titles have been the subject of historical research. The available records let us identify a shared board family, a commercial Venture Line product and a documented title mark. They do not let us infer a specific transfer agreement from similarities in the games.</p>
+<h3 id="inside-the-surviving-board-family">Inside the surviving board family</h3>
+<p>The official MAME driver for Space Force describes a hardware system with an Intel 8085A processor running from a 6.144 MHz clock and an Intel 8035 sound processor configured at 3.072 MHz. Three SN76496 chips are represented at 768 kHz. The raw display timing in the driver gives a 384-by-264 raster with a 256-by-224 visible area, before the cabinet image is turned to its upright viewing orientation. The resulting frame rate in that model is approximately 60.61 Hz. The preservation notes explicitly qualify some of the clock and video assumptions; the software&#x27;s configuration is not a factory service manual. The observed crystal is better evidence than a calculated timing value that may subsequently be refined. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>The settings documented for the preserved first set include two to five lives and coinage options with a free-play setting. The game uses a two-way movement device and two buttons; the software definitions should not be treated as a verbatim original operator instruction card. MAME also documents cabinet selection in that set, whereas related sets have no working cocktail selection in the driver. A collector interested in recreating a specific physical cabinet needs to know the distinction between an original control panel, a control declared in an emulator and a convenient modern mapping. Their labels may agree on some points and disagree on others.</p>
+<p>The driver groups four preserved identities: Space Force, a second set attributed to Elcon with the copy status questioned, Meteoroids credited to Venture Line in 1981, and the Amusement World game Meteors. The Amusement World title is configured in a horizontal viewing orientation, whereas the Venture Line and second Space Force sets use a rotated display. That is materially useful technical evidence. It cautions against putting a photograph or screen image of one of them under the name of another simply because they share a driver. The current driver notes unresolved sound, sprite and starfield behavior. In particular, an emulator limitation is not proof that a feature was absent in the original arcade program. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<h3 id="a-title-that-reached-the-home">A title that reached the home</h3>
+<p>Venture Line&#x27;s investment in its original title extended beyond the arcade cabinet. The American application for the coin-operated Space Force mark, filed June 19, 1981, resulted in registration 1251214 on September 13, 1983. The registration was canceled on January 25, 1990 under Section 8. A second application, serial 73403366, concerned non-coin-operated apparatus and cartridges; it asserted first use in September 1982, was filed in November and was later abandoned in 1984. The records examined were detailed public reproductions of the trademark registry. Both concern rights in the title as a mark, and neither cancellation nor abandonment fixes a date when every game right or business activity ended. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<p>The home connection is independently documented in Entex&#x27;s 1982 Adventure Vision literature. The catalog page at the back of the Turtles manual lists Space Force as product number 6078, available through an order coupon at eighteen dollars including postage and handling. Its rights statement expressly identifies Venture Line as licensor of Space Force, separately from Konami&#x27;s Super Cobra. This is unusually persuasive evidence that the firm&#x27;s role extended to the licensing of the arcade concept for a small home platform. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/entex-space-force.jpg" alt="The small-font historical rights line explicitly identifies Venture Line as licensor of the Space Force home cartridge, separately from Konami’s Super Cobra." width="795" height="59" loading="lazy"></button><figcaption>The small-font historical rights line explicitly identifies Venture Line as licensor of the Space Force home cartridge, separately from Konami’s Super Cobra. Credit: Entex Adventure Vision Turtles manual, 1982, p. 6. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<p>Adventure Vision used an unusual self-contained display arrangement; the home game was necessarily an adaptation to a completely different machine. It is not a preserved example of the original Venture Line arcade board running in a living room. Its importance to the company history is the contemporaneous licensing credit. The home trademark application and the order coupon make sense together, without requiring us to assume that a game program or trademark came with every component of the earlier arcade business.</p>
+<h2 id="the-legal-record-and-the-boundaries-of-attribution">The legal record and the boundaries of attribution</h2>
+<p>Venture Line appears in a major 1981 Nebraska federal court case involving several unauthorized arcade games. Contemporary Play Meter coverage in July reported the litigation and identified a number of suppliers and operators. The opinion in Midway Manufacturing Co. v. Dirkschneider provides a far more precise basis for understanding the Arizona firm&#x27;s role than the original report alone. It is especially important to distinguish allegations in an industry news item from findings made with respect to parties properly before the court. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<p>The court described Venture Line as a supplier of printed circuit boards rather than a manufacturer of entire games at the time covered by its findings. Soo Valley Distributing was among the businesses purchasing circuit boards from a variety of suppliers, including Venture Line, and A-1 Machines obtained machines assembled by Soo Valley. A footnote specifically distinguishes a variant of Mighty Mouth using Venture Line boards from the more closely matching version of that game described in the main findings. The judge nevertheless considered that variant similar to Midway&#x27;s Pac-Man. This is a particular recorded transaction and a particular game association, not authority for assigning every sample in the lawsuit to the same supplier. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<p>Perhaps the most significant qualification for a history of Venture Line is in the first footnote. The court had no personal jurisdiction over the Arizona firm and did not include it among the defendants for the purpose of that opinion. A historical summary saying that Venture Line was convicted or that a judgment in the opinion was entered against it would be misleading. The July trade report can be understood in light of the much more carefully delimited court findings. The decision addressed the remaining parties and the rights in the games at issue. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<p>This record also prevents two oversimplifications. First, Venture Line cannot be placed solely in an original-game developer category merely because it made Space Force. Its principal commercial activity at the time included the supply of boards for conversion and assembly. Second, it cannot be placed entirely in the unauthorized-copy category merely because a board from it was involved in a case. The later original company catalogs identify actual license relationships, and several are corroborated by independent contemporary notices. Those contracts and the record of a disputed board are all part of the same company&#x27;s history. One is not proof of the legal status of every other product.</p>
+<p>A separate court dispute, Atari v. Amusement World, concerned the horizontal game Meteors. In November 1981 the Maryland federal court found that the audiovisual aspects of a video game could qualify for copyright protection but held that Amusement World&#x27;s particular game was not substantially similar in protectable expression to Atari&#x27;s Asteroids. The court found for Amusement World and its proprietor. Venture Line was not a party to that case. The official National Archives historical account and actual court opinion preserve the distinction. MAME&#x27;s technical grouping of Meteors and the Venture Line board family is a reason to compare their hardware, not evidence that the Arizona business participated in the litigation or that the court adjudicated its game. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>These episodes are worth preserving because the early arcade industry dealt simultaneously in relatively interchangeable hardware, ideas recognizable from earlier hits, new creative expression and rights granted for particular territories or products. The legal records are unusually good at telling the historian who was involved in a given dispute and what question was decided. They are much less useful if their details are reduced to a generalized accusation attached to a manufacturer&#x27;s entire catalog.</p>
+<h2 id="change-a-game-the-1981-conversion-family">Change-A-Game: the 1981 conversion family</h2>
+<p>A particularly appealing artifact is Venture Line&#x27;s eight-page color catalog for 1981. Its pale gray-blue cover carries repeated angled magenta lettering, in much the same form as the black lettering on its business stationery. The company had settled on an unmistakable visual identity. Inside, the illustrations of cabinets and game screens are set against black space dotted with stars; the letter and economic explanation use comparatively restrained typography. The combination looks very much like a manufacturer making its case to a distributor at a trade show, rather than a publisher addressing an individual home-game buyer. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/catalog-cover.jpg" alt="The cover establishes the repeated original magenta lettering and pale slate background used in Venture Line’s corporate presentation." width="850" height="1097" loading="lazy"></button><figcaption>The cover establishes the repeated original magenta lettering and pale slate background used in Venture Line’s corporate presentation. Credit: Venture Line Change-A-Game catalog, 1981, Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>Joe York&#x27;s signed letter inside the catalog gives AMOA members a detailed account of what the company thought was wrong with the economics of new video games. It claimed an eight-year business history and more than one thousand customers. The catalog is dated 1981; reading the eight years literally would put the beginning before the contemporary 1977 statement covering the production of conversion equipment since 1975. The figures are useful evidence of the company&#x27;s promotional claims, not confirmation of an earlier corporate registration. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<p>The system name Change-A-Game expressed a concrete arrangement of parts. The company advertised a game conversion costing less than $1,000, accomplished by swapping the logic board, control panel, plastic marquee and game artwork. Its advertised Uni-Cabinetry provided the physical framework. Pressure-sensitive decals that could be removed were an intentional feature, allowing an operator to give a renewed machine a distinct appearance rather than merely taping a new name above the original panel. A player walking into an arcade was meant to see the newly installed game: the visual identity mattered commercially as well as technically. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/catalog-letter.jpg" alt="The selected paragraph in Joe York’s operator letter explains the sub-$1,000 changeover and the removable cabinet graphics." width="578" height="145" loading="lazy"></button><figcaption>The selected paragraph in Joe York’s operator letter explains the sub-$1,000 changeover and the removable cabinet graphics. Credit: Venture Line Change-A-Game catalog, 1981, signed letter, Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>To illustrate the financial argument, the brochure used a hypothetical newly purchased machine costing $3,000 before financing charges and a location arrangement splitting the receipts equally between two parties. If a popular game eventually lost its drawing power, a new conversion was advertised as an alternative to selling the old one for an unfavorable used-equipment price. The company estimated that more than 700,000 games were already on location and that over sixty percent of new equipment sold through distributors was financed. Those numbers are part of Venture Line&#x27;s own sales argument; they have not been independently checked against a period market census. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<p>It is nevertheless a remarkably clear explanation of why the physical reuse of a cabinet meant something to the arcade industry. An operator might be able to compete for the latest popular software without tying up the same sum of money in an entire new machine each time. From the manufacturer&#x27;s standpoint, selling a lower-cost replacement system might encourage repeated orders from a customer who otherwise needed to wait for the return on an expensive cabinet. From the distributor&#x27;s standpoint, servicing a recognizable framework reduced the need to support a completely novel physical machine on every order. The actual savings would depend on the condition of the equipment, the cost of labor and the commercial success of the new game.</p>
+<p>The warranty page draws a useful boundary between the circuit-board business and the sale of finished machines. Boards and parts were advertised with a ninety-day warranty against defects; television monitors included in supplied games had a thirty-day separate period. The text describes repair, replacement or credit at the seller&#x27;s choice, subject to the equipment&#x27;s return and examination and the usual excluded causes of failure. Whatever the actual repair experience of its customers, Venture Line was selling a continuing service relationship as well as a new logic assembly. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/catalog-warranty.jpg" alt="The first paragraph of the period warranty distinguishes a ninety-day circuit-board and parts period from the thirty-day monitor period." width="700" height="119" loading="lazy"></button><figcaption>The first paragraph of the period warranty distinguishes a ninety-day circuit-board and parts period from the thirty-day monitor period. Credit: Venture Line Change-A-Game catalog, 1981, warranty excerpt, Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<h3 id="spiders-an-unusually-well-documented-agreement">Spiders: an unusually well-documented agreement</h3>
+<p>Spiders is one of the few Venture Line conversions for which an original Japanese licensing announcement, an American trade report and the company&#x27;s own illustrated commercial catalog can be compared directly. Game Machine&#x27;s October 1, 1981 English news pages report a statement from Sigma executive vice president T. Hagiwara. They identify Venture Line, led by Joe York, as the exclusive production and distribution licensee for the game in the United States outside a specified group of six New England states, and refer to Canada in the grant. Jatre USA, led by Takeuchi in California, was to cooperate through its sales network. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/sigma-license.jpg" alt="The crucial section of the Sigma licensing notice names Venture Line, six New England exceptions, Canada and Jatre USA’s sales cooperation. The wording places Canada after the closing parenthesis." width="808" height="1486" loading="lazy"></button><figcaption>The crucial section of the Sigma licensing notice names Venture Line, six New England exceptions, Canada and Jatre USA’s sales cooperation. The wording places Canada after the closing parenthesis. Credit: Game Machine, no. 174, October 1, 1981, printed p. 24; Amusement Press archive. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></figcaption></figure>
+<p>The six states specified were Maine, Connecticut, New Hampshire, Rhode Island, Vermont and Massachusetts. A November 15 American report identifies the same six but explicitly adds Canada to the excluded territory. In the Japanese report, the placement of the closing parentheses makes Canada read as an additional territory within the grant; in the American report it falls among the exclusions. It is possible that the terms changed or that one of the reports was worded incorrectly. The original license contract has not been recovered, so Canada&#x27;s exact status cannot be determined from these conflicting contemporary reports alone. They do agree on the main U.S. grant and the named group of exceptions. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/spiders-us-report.jpg" alt="The American report identifies the same New England exceptions but expressly includes Canada in the exclusions. The conflicting lines are marked." width="455" height="532" loading="lazy"></button><figcaption>The American report identifies the same New England exceptions but expressly includes Canada in the exclusions. The conflicting lines are marked. Credit: Play Meter, November 15, 1981, p. 35. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure>
+<p>Sigma&#x27;s announcement also dealt with the existing circulation of boards. It asserted U.S. copyright registration and threatened enforcement against infringement, while addressing games acquired from other suppliers before September 10 that could be supported by evidence of acquisition. Subsequent genuine products were to carry an identifying license seal from Sigma and its licensee. This provides an informative parallel with other early-1980s manufacturers&#x27; attempts to make a licensed circuit board recognizable to an operator. It does not provide a photograph or identifying example of the particular seal; recovering one would be a valuable step in the physical history of the game. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></p>
+<p>The Venture Line catalog&#x27;s Spiders illustration depicts an upright with a large spider on the white side of the cabinet, yellow marquee, dark panel and monitor surround. A separate small photograph shows a wood-grain table version with a 19-inch monitor. Its screens show the large purple spider image at the beginning of the attack pattern, the smaller attackers and webs, and a moment of respite when a spider princess appears after the first three waves. The American manufacturing credit explicitly identifies a Sigma license. The colors, forms of cabinet and visual objectives survive together in this individual page; it is substantially better evidence than a modern composite thumbnail. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/spiders-catalog.jpg" alt="Spiders’ original American advertising shows a white-sided upright with spider art, the opening attack screen and an alternate table cabinet." width="850" height="1102" loading="lazy"></button><figcaption>Spiders’ original American advertising shows a white-sided upright with spider art, the opening attack screen and an alternate table cabinet. Credit: Venture Line Change-A-Game catalog, 1981, Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>A full cabinet illustration and a named license for Spiders are useful reminders of the ambiguity in the expression “a Venture Line game.” An operator buying it from Venture Line received a commercial Venture Line product. The Japanese original was Sigma&#x27;s game. Jatre USA was involved in the licensed American distribution work, yet neither Jatre&#x27;s cooperation nor Venture Line&#x27;s production arrangement proves that one of them had originally designed the game. A well-documented cabinet can preserve several distinct contributions.</p>
+<h3 id="universal-game-plan-sigma-and-irem">Universal, Game Plan, Sigma and Irem</h3>
+<p>Cosmic Avenger is featured on another individually designed page of the Change-A-Game catalog. Its conspicuously red title lettering contrasts with a small two-player cocktail cabinet whose control surfaces are arranged at opposite ends. The screen illustrations follow the spacecraft from an alien landscape and ground-based opposition to the appearance of pursuing missiles and an undersea section. The printed credit specifies manufacture under license from Universal USA. This establishes the American marketing relationship, not ownership by Venture Line of the original scrolling game design. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/cosmic-avenger.jpg" alt="Cosmic Avenger’s illustrated cocktail cabinet and landscape-to-undersea screens appear in the original Universal USA licensed product promotion." width="850" height="1111" loading="lazy"></button><figcaption>Cosmic Avenger’s illustrated cocktail cabinet and landscape-to-undersea screens appear in the original Universal USA licensed product promotion. Credit: Venture Line Change-A-Game catalog, 1981, Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>Three Universal-associated products are confirmed in the catalog. Devil Zone places its player in command of a spaceport, repelling successive groups of attackers with a rapid-fire weapon; Space Panic is a strategic platform game in which the player traps and destroys monsters before the oxygen supply is exhausted. The respective screen illustrations appear with the Universal USA license credits. Space Panic is worth emphasizing because the list accompanying an online copy of the catalog omits it, despite the actual printed page showing the title, screens and agreement. The physical source adds a real product to the record. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<p>Game Plan appears as licensor of Tank Battalion, depicted with a maze of brick walls. The company&#x27;s other tank game, R2D Tank, is explicitly attributed to Sigma. It was promoted as a revised form of Red Tank. Nothing in the catalog says that it was a second name for Tank Battalion, and their different license credits are a strong reason to keep them distinct. Both used the language of armored conflict and battlefield maneuvering, but they belonged to different documented commercial relationships. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/tank-and-panic.jpg" alt="Tank Battalion, R2D Tank and Space Panic appear together with the original Game Plan, Sigma and Universal credits. The maze, tank title art and ladder screens illustrate three distinct products." width="818" height="397" loading="lazy"></button><figcaption>Tank Battalion, R2D Tank and Space Panic appear together with the original Game Plan, Sigma and Universal credits. The maze, tank title art and ladder screens illustrate three distinct products. Credit: Venture Line Change-A-Game catalog, 1981, Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>Irem Corporation&#x27;s agreement is printed under Space Battles, in the plural. The illustrated game was advertised as having four different patterns, with opposition both in the air and on the ground. Its title and preserved license label are sufficient to count it in the company&#x27;s sales catalog. Without additional region-specific program material, however, it would be unwise to merge it automatically with every other arcade title called Space Battle or Space Battles, or to assume the exact Japanese program used. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/space-battles-devil.jpg" alt="Two separately cropped sections of the same catalog: Devil Zone shows a geometric space attack, while Space Battles has aerial and terrestrial opposition and an Irem license credit." width="338" height="682" loading="lazy"></button><figcaption>Two separately cropped sections of the same catalog: Devil Zone shows a geometric space attack, while Space Battles has aerial and terrestrial opposition and an Irem license credit. Credit: Venture Line Change-A-Game catalog, 1981, Arcade Flyer Archive. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>Taken together, the eight Change-A-Game titles comprise Spiders, Cosmic Avenger, Devil Zone, Space Force, Tank Battalion, R2D Tank, Space Panic and Space Battles. Seven of those have named licensing credits in the original material; Space Force is identified as an original engineering product. This compact group is an unusually useful snapshot of the conversion firm&#x27;s commercial approach. Several names would be familiar to an arcade player who knew the Japanese originals. Most would not immediately evoke Venture Line, despite the contemporaneous printed evidence that the company offered them for its cabinet system.</p>
+<h2 id="looping-parma-germany-and-the-arizona-distributor">Looping: Parma, Germany and the Arizona distributor</h2>
+<p>One of the company&#x27;s more ambitious licensed games was Looping. Its upright looked like a celebration of early aviation, with a long illustrated side panel featuring curved flight paths, balloons and aircraft. Its printed material includes an image of the game in a Change-A-Game cabinet and the mechanics of fitting the controls, marquee and board to a reused cabinet. The program itself was unusually sophisticated, with synthesized speech and a tiny plane capable of changing direction in flight. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/looping-flyer.jpg" alt="The yellow airborne title and illustrated cabinet side identify the American Change-A-Game version of Looping; the flyer depicts the flying challenge and cabinet form." width="850" height="1123" loading="lazy"></button><figcaption>The yellow airborne title and illustrated cabinet side identify the American Change-A-Game version of Looping; the flyer depicts the flying challenge and cabinet form. Credit: Venture Line Looping flyer, Arcade Flyer Archive. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure>
+<p>The origin of the game can be traced much more exactly than is possible for most of Venture Line&#x27;s products. The MAME project preserves a historical account and an interview with Giorgio Ugozzoli, one of the original designers. The account identifies Video Games GmbH as the European company and Venture Line as its licensed American manufacturer and distributor. Ugozzoli, born in Parma in 1946, had spent time working in Argentina and returned to Italy in 1976. His flying experience included gliders and aircraft, and the flight of the plane in Looping was a subject in which he took a particular interest. A Texas Instruments connection resulted in his involvement with the German games company after the earlier Super Tank project. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<p>Ugozzoli described the three-board construction in some detail. The video and power supply components drew on existing German equipment, while he worked on the graphics and processor design. A team of three recent Parma graduates, identified in the interview by the first names Marco, Pietro and Silvio, developed software. The team used a translator from Pascal to assembly language, although the more time-critical flight and firing behavior was implemented directly in assembly. Development equipment included a TI 990/4 system and an in-circuit emulator. The account gives an overall development interval of about eight months. It is important testimony about the development of a game that subsequently bore a different company&#x27;s name on American sales material. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<p>The designers also worked on synthesized speech with Texas Instruments in Nice. Ugozzoli recalled Giorgio Morosi&#x27;s support for this portion of the work and a speech library from which the team could assemble the necessary words. Additional members of the group worked on sound, quality control and assembly. The interview remembers Mario, Luigi and Alma in these respective capacities. This is a much richer record than a generic developer credit. The names occur in the context of collective work, and neither the interview nor the American advertising suggests that Venture Line&#x27;s Arizona staff were themselves responsible for the initial European software design. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/looping-cabinet.jpg" alt="The photographed surviving Looping cabinet has a colorful flight-themed marquee, rainbow-striped monitor surround and a joystick and yellow-button panel; the actual cabinet photograph is credited to the MAME historical page." width="300" height="400" loading="lazy"></button><figcaption>The photographed surviving Looping cabinet has a colorful flight-themed marquee, rainbow-striped monitor surround and a joystick and yellow-button panel; the actual cabinet photograph is credited to the MAME historical page. Credit: MAME Project Looping historical page. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></figcaption></figure>
+<p>The game was exhibited in several European cities, including London, Frankfurt, Paris and Rome. There was an Italian assembly enterprise, AMTEC Srl, in which several participants were shareholders; later production proceeded in Germany. Ugozzoli estimated that about five hundred installations would have been required to break even, but did not remember the total production. This was a recollection of a commercial threshold, not a surviving factory serial-number record. He also recalled an important revision adding a final stage and the possibility of a secret inversion of the joystick controls. The actual code for the latter was no longer remembered. The names on some high-score lists were another point of uncertainty between early and standard machines. The interviewer and the programmer made clear the limits of what could be reconstructed decades later. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<h3 id="from-the-german-board-to-the-american-arcade">From the German board to the American arcade</h3>
+<p>The May 1, 1982 Play Meter report of the AOE in Chicago provides a date for the licensed game&#x27;s American trade-show history. Venture Line was showing Looping at that event for the first time. The exhibition had taken place March 26–28 at the Hyatt. This is firmer evidence for a U.S. commercial introduction in 1982 than the year field accompanying one of the flyer scans; it does not rule out earlier advertising, European exhibitions or arrangements made ahead of the show. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/looping-aoe.jpg" alt="A few lines of the Chicago AOE report name newly licensed Looping as Venture Line’s first showing at this event." width="479" height="159" loading="lazy"></button><figcaption>A few lines of the Chicago AOE report name newly licensed Looping as Venture Line’s first showing at this event. Credit: Play Meter, May 1, 1982, p. 30. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></figcaption></figure>
+<p>The action involves flying a plane along a route while avoiding or destroying obstacles, including balloons. The first section is comparatively open; the pilot subsequently has to navigate a confining maze-like passage. Flying skills are a significant part of the challenge because the aircraft&#x27;s attitude affects how it travels through space. The game has separate actions for acceleration and firing in addition to its vertical control, and the speech gives the player an unusual form of feedback for an early-1980s conversion. The actual American flyer and the MAME historical page depict the resulting game in quite different ways: the flyer is an operator&#x27;s sales instrument, whereas the screen images document the software output. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/looping-gameplay.png" alt="Two actual preserved Looping game images shown side by side, documenting the video display rather than reconstructing it from the sales flyer." width="490" height="320" loading="lazy"></button><figcaption>Two actual preserved Looping game images shown side by side, documenting the video display rather than reconstructing it from the sales flyer. Credit: MAME Project Looping historical page, two screen images. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></figcaption></figure>
+<p>The physical changeover flyer illustrates the new graphics, the board and panel alongside the completed cabinet. This helps explain a feature of the American evidence. A surviving Looping might be fitted into a cabinet of the advertised form but preserve little of the European launch cabinet. The game-specific pieces were exactly the items Venture Line intended to replace. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/looping-conversion.jpg" alt="The conversion sales sheet shows the removable artwork and new game hardware together as a kit, making the actual physical swap understandable." width="850" height="1121" loading="lazy"></button><figcaption>The conversion sales sheet shows the removable artwork and new game hardware together as a kit, making the actual physical swap understandable. Credit: Venture Line Looping flyer reverse, Arcade Flyer Archive. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure>
+<p>MAME&#x27;s Looping driver identifies a TMS9995 main processor with a 12 MHz oscillator input, and for the separate audio subsystem a TMS9980A with an 8 MHz input. The AY-3-8910 sound generator is represented at two megahertz and the TMS5220 speech chip at 640 kHz. Its raster produces a 256-by-224 visible picture before rotation. The driver includes one European set and four U.S. Venture Line licensed sets, one of which is currently marked not working in that particular preservation definition; the sound is marked imperfect. The number of preserved sets is not a measure of how many cabinets were manufactured or how many separate licensing arrangements existed. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<p>A related game in the driver, Sky Bumper, is attributed to Venture Line and given a 1982 date there. Ugozzoli said that he had not worked on Sky Bumper or the Coleco adaptation and remembered the German company handling such activities directly. It would be unfair to infer from that statement either that he designed Sky Bumper or that a named individual in Germany did so. The evidence is clearer for the game&#x27;s later American commercial identity than for its complete development genealogy. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<h2 id="1983-the-kit-parade">1983: the kit parade</h2>
+<p>The May 15, 1983 advertisement in Play Meter gives a wonderful impression of the company&#x27;s reinvention of arcade cabinets. The illustrations, from left to right, depict Xargon, Sky Lancer, Jubilee, Sky Bumper, Ponpoko, Super Rider and Moguchan. The visual emphasis is less on a spectacular bespoke cabinet than on a coordinated group. An operator might choose the most popular new title, equip an existing cabinet with it and make another conversion when the next interesting program appeared. All of the company-specific artwork and controls were part of that proposition. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>The sales material specifies a board and power supply, connecting harness and isolation transformer, game controls, panel overlay, marquee header and side graphics, with a stated ninety-day kit warranty. The exact form and requirements of each conversion were not necessarily identical. This is clear from the game descriptions themselves. A player walking an animal around ladders and a player piloting an aircraft did not require the same motor behavior from the joystick. It is an important distinction when approaching a heavily converted survivor: the wiring may belong to the most recent game, not the manufacturer named on the oldest cabinet plate. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<p>The original catalog&#x27;s customer had already encountered a single hardware supplier offering products from multiple Japanese companies. In 1983 that pattern continued, with a group of games from Sigma, Orca and others in the American conversion circuit. The available paper record has become richer because Play Meter ran individual descriptions of several of the new releases, and its later pictorial catalog reproduced actual photographs. The December 1983 annual index independently points back to the January Ponpoko, June three-game and October Espial reports. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> These sources let us distinguish the game that was being played from the legal attribution of its underlying software.</p>
+<h3 id="ponpoko-from-sigma-s-fruit-garden-to-the-american-arcade">Ponpoko: from Sigma&#x27;s fruit garden to the American arcade</h3>
+<p>Play Meter&#x27;s January 15, 1983 article provides a particularly direct statement of Venture Line&#x27;s new deal. Sigma Enterprises gave it an exclusive license to manufacture and market Ponpoko. Dave Goldner, identified as the Arizona company&#x27;s director of marketing, described its field tests as evidence of strong earning potential. These were the words of the company&#x27;s marketing representative rather than an independently measured financial report. The underlying licensing identification is independently supported by an original American Venture Line sales leaflet. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/ponpoko-launch.jpg" alt="Two excerpts from the same launch report: the cabinet photograph and the headline and paragraph identifying Sigma’s exclusive American license to Venture Line." width="522" height="1216" loading="lazy"></button><figcaption>Two excerpts from the same launch report: the cabinet photograph and the headline and paragraph identifying Sigma’s exclusive American license to Venture Line. Credit: Play Meter, January 15, 1983, p. 133. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></figcaption></figure>
+<p>The American kit flyer shows a cartoon animal circling a small pot together with a screenshot of the multi-level garden. The player collects all fruit before time runs out, jumps gaps or discarded apple cores and uses ladders to move between terraces. The instructions and contemporary trade report identify the approaching enemies as scorpions and snakes. The pots add an element of uncertainty: one may contain a bonus, but another releases a snake. The game is easy to identify at a glance and rather more difficult to master than that cheerful artwork might suggest. It&#x27;s a particularly good choice for conversion advertising because the distinctive marquee and the circular side decal can give even a conventional cabinet a recognizable personality. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/ponpoko-us.jpg" alt="American Ponpoko kit: smiling circular mascot, a still of the terraced fruit garden, and the precise kit contents, including the new marquee, side decals and controls." width="850" height="1095" loading="lazy"></button><figcaption>American Ponpoko kit: smiling circular mascot, a still of the terraced fruit garden, and the precise kit contents, including the new marquee, side decals and controls. Credit: Venture Line original Ponpoko kit leaflet, Arcade Flyer Archive. <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></figcaption></figure>
+<p>The Japanese Sigma flyer has an entirely different significance. Its copyright and manufacturer name establish that the source is Japanese, notwithstanding an online archive description that attributes it to Venture Line. The leaflet depicts a 20-inch upright with overall dimensions of 61 cm width, 85 cm depth and 175 cm height, and a 20-inch tabletop model measuring 86 by 56 cm with adjustable height between 58.5 and 63.5 cm. The tables identify respective consumption of 130 W and 110 W from 100 V mains. The printed character controls include two types of jump, ladders and pot interactions. These details are terrific cabinet research, but they are specifically for Sigma&#x27;s original Japanese machines. They do not give the dimensions or electrical requirements of a converted Venture Line upright in America. <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/ponpoko-japan.jpg" alt="Sigma’s Japanese source, not an American Venture Line cabinet. The annotated fruit-garden screen and printed upright/table dimensions establish the original Japanese presentation." width="850" height="1199" loading="lazy"></button><figcaption>Sigma’s Japanese source, not an American Venture Line cabinet. The annotated fruit-garden screen and printed upright/table dimensions establish the original Japanese presentation. Credit: Sigma Enterprises Japanese Ponpoko flyer, 1982, Arcade Flyer Archive. <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></figcaption></figure>
+<p>The preserved MAME program is attributed to Sigma, consistent with the Japanese flyer. The American company&#x27;s original trade notice is evidence of a licensed product; the absence of a separate named U.S. program in the consulted preservation lineage is not evidence that the kit did not exist. A surviving example fitted in an older machine might be identifiable from its specific American marquee, panel or dealer paperwork rather than a separate original board title screen. Here the period sales materials and the directory photograph are mutually reinforcing. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a> <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a></p>
+<h3 id="moguchan-tunnels-and-the-mole-men">Moguchan: tunnels and the mole men</h3>
+<p>Moguchan, another member of the kit family, was the subject of an illustrated Play Meter report on May 1, 1983. It describes a garden inhabited by mole men in goggles. The player collects fruit and escapes into tunnels when the pursuers get too close. A flashing green heart provides a brief interval in which the mole men are paralyzed. The ability to switch between the visible garden and the tunnel underneath distinguishes the action from a simple ladder-and-fruit game. Goldner characterized it as suitable for players of differing abilities. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/moguchan-launch.jpg" alt="Two excerpts from the same launch report: the Moguchan cabinet photograph beside the headline and opening notice naming Venture Line’s new conversion." width="566" height="1388" loading="lazy"></button><figcaption>Two excerpts from the same launch report: the Moguchan cabinet photograph beside the headline and opening notice naming Venture Line’s new conversion. Credit: Play Meter, May 1, 1983, p. 73. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></figcaption></figure>
+<p>The surviving blue-stock American Venture Line flyer gives a much better impression of the kit&#x27;s identity than a generic emulator label. The original illustrated character artwork and screen images are printed with the Phoenix company&#x27;s name. Modern MAME identifies a 1982 game called Mogu Chan as associated with Orca and an Eastern Commerce Inc. license, with uncertainty over copy status and imperfect color preservation. That attribution comes from the preserved program material. It is not a substitute for the evidence of the American Moguchan kit, nor is the kit advertisement itself proof of a different game developer. An original Venture Line board bearing specific markings, or an actual licensing notice, would further illuminate which program the company marketed. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/moguchan-flyer.jpg" alt="The original blue-stock flyer shows the upright with decorated side, top-down tunnel garden and cartoon mole-men; the Phoenix manufacturer credit is printed at the foot." width="850" height="1095" loading="lazy"></button><figcaption>The original blue-stock flyer shows the upright with decorated side, top-down tunnel garden and cartoon mole-men; the Phoenix manufacturer credit is printed at the foot. Credit: Venture Line Moguchan flyer, Arcade Flyer Archive. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></figcaption></figure>
+<p>The May 1 article says that Moguchan was one of six new conversions. It names Sky Bumper, Xargon, Jubilee and Sky Lancer alongside it, making five in that particular report. Later photographs from the May 15 advertisement give a seven-title product group including Super Rider and Ponpoko. It is quite possible that the company assembled its advertisements from several successive releases. There is no warrant for inventing the unnamed sixth title in the earlier report or claiming that all seven were first launched simultaneously. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<h3 id="sky-bumper-sky-lancer-and-the-lost-looking-xargon">Sky Bumper, Sky Lancer and the lost-looking Xargon</h3>
+<p>The June 1 new-products page of Play Meter is especially valuable because it gives a joint feature on Sky Bumper, Sky Lancer and Xargon. The accompanying photographs show three conventional upright conversions with distinctive graphics. The two upper machines share a similarly styled illustrated side decal and the third has a different panel of artwork. This is the original paper record of the company&#x27;s own sales presentation, not an artist&#x27;s reconstruction based on the surviving name of a game. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/triple-play.jpg" alt="The three contemporary cabinet photographs show Sky Bumper, Sky Lancer and Xargon from top to bottom. The associated article documents the three games’ gameplay and identifies Xargon’s fictional capital." width="433" height="1800" loading="lazy"></button><figcaption>The three contemporary cabinet photographs show Sky Bumper, Sky Lancer and Xargon from top to bottom. The associated article documents the three games’ gameplay and identifies Xargon’s fictional capital. Credit: Play Meter, June 1, 1983, p. 112. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></figcaption></figure>
+<p>Sky Bumper was a flight game, emphasizing both the player&#x27;s skill in maneuvering and the angles at which the flying object ricocheted when it met obstacles. The objective was to force a path through the yellow brick barriers to successive screens, which the trade description said were varied and grew more aggressive. The blue-stock flyer preserved with Moguchan&#x27;s material corroborates the commercial Venture Line identity and depicts its screen output. Although its board family is grouped with Looping in the current MAME source, the American game had an entirely distinct name, theme and set of obstacles. The driver dates it to 1982 and the documented three-product American introduction is June 1983. The difference is worth recording instead of substituting a precise release date unsupported by a first sales invoice. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/sky-bumper-flyer.jpg" alt="A blue-stock sales sheet combines the brick obstacle screen and light-sided conversion cabinet. Its screen photograph and flying-themed title show the game’s separate identity from Looping." width="850" height="1095" loading="lazy"></button><figcaption>A blue-stock sales sheet combines the brick obstacle screen and light-sided conversion cabinet. Its screen photograph and flying-themed title show the game’s separate identity from Looping. Credit: Venture Line Sky Bumper flyer reverse, Arcade Flyer Archive. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></figcaption></figure>
+<p>Sky Lancer&#x27;s hero leaves his ship and engages enemies directly with a laser lance. The first encounter is with mines dispersed through space, and another distinct opponent is a red-clad robot called Ralph. The contemporary Japanese July 15 trade report identifies the original developed game as Orca&#x27;s and gives a board price of ¥98,000. The American Venture Line report and cabinet advertisement establish the Arizona company&#x27;s separate role in conversion sales; the two records should not be collapsed into a claim that Venture Line developed the game originally. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></p>
+<p>The most elusive of the three is Xargon. The trade report calls it a high-action defense game centered on the last battle station protecting access to Zemiok, the capital of planet Xargon. It distinguishes atmospheric music, increasing toward a climax as the player completes a screen or loses the station. The original 1983 and 1986 cabinet photographs show its title and side artwork. That is more direct evidence than a later entry in a general list of arcade games, and gives a possible route to identifying a stray marquee, board or piece of paperwork. It does not establish the actual controls, score values, screen images, processor or any currently preserved program. The sound description is documentary evidence; no audio recording of it was recovered. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<p>Jubilee, one of the titles visible in the kit advertisements, is similarly interesting in a different way. It is named in the contemporary May 1 launch notice and pictured in the May 15 group. Those records establish a commercial offer. No independent descriptive report, game screen or surviving board was found in this pass. It should not be made into a video pinball, a card game or any other particular kind of arcade game simply because those are plausible associations with the title or with the company&#x27;s earlier catalog. Both Xargon and Jubilee show why it is worth retaining illustrations of printed advertisements: even with incomplete preservation, the products were actually named and shown at the time. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<h3 id="super-rider-a-motorcycle-with-a-new-set-of-controls">Super Rider: a motorcycle with a new set of controls</h3>
+<p>Super Rider uses a comparatively simple control arrangement for a varied riding game. The American sales material emphasizes the two-way joystick and jump control. The player rides a motorcycle through successive obstacles, including pickups, boulders and police cars, and encounters looping track elements. The different sections of the ride are associated with bonus scoring. The flyer displays a screen and a striking set of side artwork, one element measuring 27 inches across in the specified color decal. That number describes a graphic part, not the height or breadth of the cabinet. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/super-rider-flyer.jpg" alt="The Super Rider flyer front shows the stylized motorcycle rider leaping against a vivid blue ground and identifies the American conversion-kit product." width="850" height="1097" loading="lazy"></button><figcaption>The Super Rider flyer front shows the stylized motorcycle rider leaping against a vivid blue ground and identifies the American conversion-kit product. Credit: Venture Line Super Rider flyer, 1983, Arcade Flyer Archive. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></figcaption></figure>
+<p>Venture Line&#x27;s second flyer side shows the pieces needed for a full conversion. There is a replacement board and supply, panel material with a Lexan overlay, a new header and monitor plex, connecting harness, transformer and controls. These represent substantial parts of a game&#x27;s visual and electrical identity. The preserved title is identified in MAME as Taito under a Venture Line license, dated 1983; sound emulation is qualified as imperfect in the source definition. The original flyer supports the American commercial role but does not itself identify the complete development team. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/super-rider-kit.jpg" alt="Original conversion parts illustrated on the sales sheet include the logic assembly, controls, panel and graphics; the listed 27-inch measurement describes the side decal rather than cabinet width." width="1097" height="850" loading="lazy"></button><figcaption>Original conversion parts illustrated on the sales sheet include the logic assembly, controls, panel and graphics; the listed 27-inch measurement describes the side decal rather than cabinet width. Credit: Venture Line Super Rider flyer reverse, 1983, Arcade Flyer Archive. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></figcaption></figure>
+<p>The kit&#x27;s documented panel is particularly useful when comparing its marketing with modern controls. A multi-directional arcade joystick conveniently configured in emulation may not convey what a physical two-way movement device felt like. The original flyer would be the better starting point when trying to identify the panels and artwork that Venture Line might have sold to an operator.</p>
+<h3 id="espial-a-different-route-through-japan">Espial: a different route through Japan</h3>
+<p>The story of Espial crosses several separate companies in the space of a few months. Game Machine&#x27;s July 15, 1983 report describes the game as an original development of Orca, with manufacturing and marketing rights transferred to G.G.I., and identifies a ¥93,000 board price. This occurred around the end of Orca&#x27;s independent existence. The contemporary American trade article, dated October 15, makes the next commercial link explicit: Venture Line was granted a license by G.G.I. Corporation of Japan to manufacture and market the game. There is no need to invent a direct contract between Venture Line and Orca when the actual records establish an intermediary. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/espial-japan.jpg" alt="The original Japanese arcade screen photographs include Zodiack, Sky Lancer and Espial, alongside an Espial tabletop cabinet, situate the products in Orca’s development history." width="1290" height="1494" loading="lazy"></button><figcaption>The original Japanese arcade screen photographs include Zodiack, Sky Lancer and Espial, alongside an Espial tabletop cabinet, situate the products in Orca’s development history. Credit: Game Machine, July 15, 1983, no. 216, printed p. 29; Amusement Press archive. <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></figcaption></figure>
+<p>The game has a downward view over an alien terrain, and the player&#x27;s first weapon is a laser. As the threat develops, the contemporary report describes a second attack using a cursor to aim radar-controlled projectiles at ground installations. When a ground target is struck a crater appears. Enemy aircraft become more formidable later in the battle. The American report names the enemy air unit Green Angel, and includes a statement by Goldner that the game had undergone thirteen weeks of market testing before being offered for sale. Once again this is a test result claimed by a marketing representative, not an archived set of machine earnings. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/espial-launch.jpg" alt="Two excerpts from the same report: the Espial cabinet photograph and the opening announcement naming G.G.I. Corporation of Japan as licensor to Venture Line." width="509" height="1713" loading="lazy"></button><figcaption>Two excerpts from the same report: the Espial cabinet photograph and the opening announcement naming G.G.I. Corporation of Japan as licensor to Venture Line. Credit: Play Meter, October 15, 1983, p. 79. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></figcaption></figure>
+<p>A later piece of American consumer-oriented trade reporting in December 1983 reinforces the licensing identity for Espial and introduces Hunchback. Its account identifies CVS Limited in England as the license source for Hunchback, and describes a relatively simple joystick-and-jump rescue game. That is consistent with the separate history of Hunchback as a product of the British firm&#x27;s arcade system, associated with David Jones and Peter Robinson&#x27;s work in late 1982 and its trade-show appearances in January 1983. The American arrangement should therefore be distinguished from the original English conception, the original CVS board and other conversions of the same game. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/hunchback-cabinet.jpg" alt="Hunchback’s woodwork and arched monitor surround carry a castle tower on the white side. The original directory caption identifies Venture Line and 1983." width="476" height="622" loading="lazy"></button><figcaption>Hunchback’s woodwork and arched monitor surround carry a castle tower on the white side. The original directory caption identifies Venture Line and 1983. Credit: Play Meter, March 15, 1986, p. 49. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></figcaption></figure>
+<p>Stinger is occasionally associated with Venture Line in later product lists. The contemporary source trail examined here has not confirmed a comparable U.S. licensing agreement or specific Venture Line cabinet for that game. The modern preservation source credits Stinger to Seibu Denshi, including its set with questioned prototype status; it does not identify Venture Line as a rights holder. The possibility of an American sales arrangement does not justify presenting that arrangement as established history. A specific original advertisement would considerably improve the evidence. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></p>
+<h2 id="golden-cup-and-the-later-catalog">Golden Cup and the later catalog</h2>
+<p>Golden Cup is an unusually distinctive departure from the space games. Its 1984 sales flyer depicts a relatively small video screen adjacent to a set of six numbered cards visible through the front panel. Its game is based on collecting numbers falling through the screen with a cup steered by the joystick. The aim is to complete lines or cover corners on the selected card arrangement. A player could use one to six cards, and the printed score table defines the corresponding award structure. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/golden-cup.jpg" alt="Golden Cup’s angled display, six numbered card areas and scoring table illustrate an unusual 13-inch video game based around collecting falling numbers with a cup." width="850" height="1095" loading="lazy"></button><figcaption>Golden Cup’s angled display, six numbered card areas and scoring table illustrate an unusual 13-inch video game based around collecting falling numbers with a cup. Credit: Venture Line Golden Cup flyer, Arcade Flyer Archive. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></figcaption></figure>
+<p>The scoring table differentiates an award on any of the first five cards from an award on the sixth: three consecutive numbers in a line score four or six respectively; four in a line or completed corners score twenty or thirty; and a line of five scores one hundred or one hundred and fifty. These are the values written in the advertisement, and the source does not establish a mechanism for any particular cash or prize payout. The documented monitor is a 13-inch color display. It is the physical organization of this cabinet, with card information alongside the visible video action, that makes Golden Cup particularly interesting to a collector. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p>
+<p>The March 15, 1986 Play Meter photographic catalog collects ten genuine cabinet images under Venture Line&#x27;s name. One image of Golden Cup is quite clear, showing the sloped display area and card panels. The rest of the group includes Espial, Ponpoko, Hunchback, Sky Bumper, Moguchan, Sky Lancer, Super Rider, Xargon and Looping. Some seem almost like variations on a standard conversion cabinet, while others have very different front-panel proportions. That does not necessarily mean that Venture Line manufactured every wooden enclosure. The photographs show what was identified as a Venture Line arcade product, and their printed dates indicate the historical year associated with each title rather than the date every physical machine was produced. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/catalog-espial-ponpoko.jpg" alt="Espial’s front-facing cabinet and Ponpoko’s three-quarter view occupy the two right positions in the pictorial catalog. Their period captions name Venture Line and 1983." width="1005" height="629" loading="lazy"></button><figcaption>Espial’s front-facing cabinet and Ponpoko’s three-quarter view occupy the two right positions in the pictorial catalog. Their period captions name Venture Line and 1983. Credit: Play Meter, March 15, 1986, p. 49. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/catalog-bumper-lancer.jpg" alt="The Sky Bumper and Sky Lancer uprights appear one above the other. Their similarly styled side art and light-front panels reveal the visual commonality of the conversion system." width="492" height="1233" loading="lazy"></button><figcaption>The Sky Bumper and Sky Lancer uprights appear one above the other. Their similarly styled side art and light-front panels reveal the visual commonality of the conversion system. Credit: Play Meter, March 15, 1986, p. 49. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/catalog-golden-mogu.jpg" alt="Golden Cup’s low angled panel next to Moguchan’s taller conventional upright demonstrates the range of machines identified with Venture Line in the period directory." width="987" height="615" loading="lazy"></button><figcaption>Golden Cup’s low angled panel next to Moguchan’s taller conventional upright demonstrates the range of machines identified with Venture Line in the period directory. Credit: Play Meter, March 15, 1986, p. 49. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/catalog-three.jpg" alt="Three Venture Line catalog cabinet photos: Super Rider, Xargon and Looping. Xargon’s title and side graphic are preserved despite the absence of an identified game program." width="1544" height="646" loading="lazy"></button><figcaption>Three Venture Line catalog cabinet photos: Super Rider, Xargon and Looping. Xargon’s title and side graphic are preserved despite the absence of an identified game program. Credit: Play Meter, March 15, 1986, p. 50. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></figcaption></figure>
+<p>The photographs are particularly helpful alongside the individual flyers. Espial&#x27;s distinctive title and face can be compared with the 1983 launch photograph; the circular artwork on Ponpoko is recognizable from its kit sheet. Hunchback has a tower illustrated on its side and an altogether different front from the space games. Xargon&#x27;s title and panel are visible even though its game screen remains elusive. The set establishes a kind of contemporary photographic reference archive for the Arizona company&#x27;s commercial arcade history.</p>
+<h2 id="phoenix-hustle-and-the-end-of-the-venture-line-name">Phoenix, Hustle and the end of the Venture Line name</h2>
+<p>Venture Line&#x27;s move from Tempe to Phoenix is established by the 1981 catalog address and a sequence of trade directories. The Phoenix premises at 3731 East La Salle are printed on the signed Change-A-Game letter and appear again in the July 1983 Cash Box directory. That entry names Joe York as president, Phil Vought as vice president and general manager, and Dave Goldner as sales director. The address on the US Ponpoko and Moguchan marketing material agrees. These are distinct types of evidence that connect the manufacturer to the later kits. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/cashbox-1983.jpg" alt="The Phoenix location and named president, vice president/general manager and sales director connect the original kit sheets to the contemporary business listing." width="433" height="244" loading="lazy"></button><figcaption>The Phoenix location and named president, vice president/general manager and sales director connect the original kit sheets to the contemporary business listing. Credit: Cash Box, July 2, 1983, manufacturer directory PDF p. 94. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></figcaption></figure>
+<p>The April 1986 Play Meter directory names Joe York as president, Phil Vaught as vice president and general manager, and Ken Cornelius in engineering. Its spelling of the general manager&#x27;s surname differs from the 1983 Cash Box listing; still another spelling appears later. The July 1986 Cash Box listing instead names Dave York as general manager. The documents are retained with their printed names rather than corrected by assumption, and shared surnames do not establish family relationships. What remains quite consistent is the name Venture Line, the Phoenix address, the conversion business and the senior position of Joe York. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/playmeter-1986.jpg" alt="Venture Line still appears as a conversion-kit supplier at 3731 East La Salle, with Joe York, Phil Vaught and Ken Cornelius listed." width="432" height="247" loading="lazy"></button><figcaption>Venture Line still appears as a conversion-kit supplier at 3731 East La Salle, with Joe York, Phil Vaught and Ken Cornelius listed. Credit: Play Meter, April 1, 1986, p. 45. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure>
+<p>One of the final useful discoveries in the trade archive is printed on page 62 of the August 12, 1989 Cash Box amusement manufacturers directory. The entry identifies Hustle of Arizona as the former Venture Line, Inc. Its premises are still 3731 East La Salle, Phoenix, with the same 602-437-1054 telephone number printed in the 1986 listings. Its president is identified as Tony Brog and its general manager as Phil Baught. The product description still covers video games and conversion kits. This is not merely a resemblance between two similar company names in Arizona. It is an explicit contemporary industry identification of the successor trade name at the previous premises. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/venture-line/hustle-1989.jpg" alt="The successor directory entry explicitly identifies Hustle of Arizona as formerly Venture Line, retains the same East La Salle premises and names Tony Brog and Phil Baught." width="333" height="243" loading="lazy"></button><figcaption>The successor directory entry explicitly identifies Hustle of Arizona as formerly Venture Line, retains the same East La Salle premises and names Tony Brog and Phil Baught. Credit: Cash Box, August 12, 1989, p. 62. Editorial highlighting added for readability; original preserved. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></figcaption></figure>
+<p>The transition must therefore be placed between the verified 1986 and 1989 trade listings unless further dated original documents narrow it down. Indexed references to an intervening directory need verification from the actual corresponding printed page before they can be used to set a more exact date. The documents do not identify a specific legal name-change filing, the terms of a purchase, a formal dissolution or the disposition of every individual game license. The cancellation of the Space Force title registration early in 1990 cannot settle those matters. The evidence allows a more informative last chapter than an undated assertion that Venture Line vanished: the trade literature records the conversion business under another name. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<h2 id="identifying-the-machines-now">Identifying the machines now</h2>
+<p>Venture Line&#x27;s cabinet history is unusually dependent on records that may not appear in standard game databases. An original game could be supplied under a manufacturer license in America without a separately preserved US ROM. A game offered as a conversion might retain the oldest manufacturer&#x27;s serial plate on its cabinet. A name printed on a marquee could identify the newly installed product without identifying the maker of the woodwork. The history of the company&#x27;s products therefore has to be assembled through the programs, original flyers, cabinet photographs and service documents together.</p>
+<p>There are several especially promising avenues for further evidence. The primary report of the Sigma licensing arrangement mentions an identifying seal, for which an original marked circuit board or photograph would be helpful. Venture Line&#x27;s Xargon and Jubilee names appear in dated trade literature; a surviving circuit board, a short film of gameplay, an operator&#x27;s instruction sheet or a marquee with documented provenance could establish considerably more. The early 6 Pac group would benefit from complete wiring diagrams labeling the various game settings, and the original accompanying system for the pinball offers 5 Card Draw and Reaction remains unclear. None of those gaps diminishes the already documented commercial activities. They identify specific objects that someone may still have in a workshop or a box of old amusement-machine paperwork.</p>
+<p>Venture Line occupied a position in the arcade industry that was neither glamorous in quite the same way as a celebrated Japanese development studio nor minor in the sense of a firm that simply assembled copies of a single game. It supplied the tools with which operators could keep their costly cabinets in service. It designed at least one documented color arcade original, promoted genuine international licenses, engineered physical and graphical changeovers and offered a surprising range of different ways to play. Its enthusiastic brochures and unusually informative contemporary photographs preserve what was otherwise a largely invisible part of the arcade: the work of keeping a piece of furniture earning money long after the game for which it was originally purchased had ceased to be the attraction.</p>
+<h2 id="documented-commercial-catalog">Documented commercial catalog</h2>
+<p>The table separates commercial products from preserved software identity and includes the two multi-mode products as two entries. It is a catalog of documented offers or releases, not a count of unique original programs. Dates are the best-supported contemporary appearance or preservation date, not necessarily the day of nationwide launch.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable game catalog"><table><thead><tr><th scope="col">Product</th><th scope="col">Documented period</th><th scope="col">Venture Line relationship and evidence</th></tr></thead><tbody><tr><td>6 Pac I</td><td>1976</td><td>Six ball-and-paddle modes: Tennis, Hot Shot, Ricochet, Super Soccer, Pro Hockey, Bumper Pool; original board ad and Logic Boards flyer. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></td></tr><tr><td>6 Pac II</td><td>By June 1977</td><td>Six modes: Pin Ball, Tennis, Hand Ball, Triple Hit, Crazy Ball, Clean Sweep; interchangeable conversion product. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></td></tr><tr><td>Casino</td><td>By June 1977</td><td>One- to four-player electronic blackjack; marketed conversion. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></td></tr><tr><td>Ace High</td><td>By June 1977</td><td>Two- to four-player electronic five-card stud; early company product. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></td></tr><tr><td>Break Away / Breakaway</td><td>By June 1977</td><td>Brick-breaking game, advertised cabinet formats and logic kit. Program origin unverified. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>Acrobat</td><td>c. 1977</td><td>Original conversion flyer, balloon-jumping action; license and developer not verified. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></td></tr><tr><td>Super Bowling</td><td>c. 1977</td><td>Advertised upright and table bowling conversion; precise first sale unverified. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></td></tr><tr><td>Joker&#x27;s Wild</td><td>1978</td><td>Dedicated cocktail pinball sales flyer and detailed specifications. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></td></tr><tr><td>Space Force</td><td>1980–81</td><td>Explicit original Venture Line engineering credit; preserved arcade set, named title registration and later Entex license. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></td></tr><tr><td>Meteoroids</td><td>1981</td><td>Preserved Venture Line credited arcade set, related to Space Force. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></td></tr><tr><td>Spiders</td><td>1981</td><td>Sigma license, U.S. territory exceptions; Canadian territory contradictory in period reports. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Cosmic Avenger</td><td>1981</td><td>Universal USA licensed manufacture. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Devil Zone</td><td>1981</td><td>Universal USA license in original catalog. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Tank Battalion</td><td>1981</td><td>Game Plan license in original catalog. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>R2D Tank</td><td>1981</td><td>Sigma license; advertised as update to Red Tank. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Space Panic</td><td>1981</td><td>Universal USA license in original catalog. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Space Battles</td><td>1981</td><td>Irem Corporation license in original catalog; exact related program identity unresolved. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Looping</td><td>1982 US trade show</td><td>Video Games GmbH license; several preserved U.S. sets. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></td></tr><tr><td>Ponpoko</td><td>January 1983 report</td><td>Exclusive Sigma manufacture and marketing license; original kit leaflet. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></td></tr><tr><td>Moguchan</td><td>May 1983 report</td><td>Advertised U.S. conversion; distinct from the preserved Eastern Commerce credit without further board evidence. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></td></tr><tr><td>Sky Bumper</td><td>1982 preserved; 1983 report</td><td>Venture Line MAME attribution and period kit flyer; complete development history unresolved. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></td></tr><tr><td>Sky Lancer</td><td>1983</td><td>Orca original development, Venture Line U.S. kit marketing. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></td></tr><tr><td>Xargon</td><td>1983</td><td>Trade report gives original gameplay description; documented cabinet; no verified program identified. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></td></tr><tr><td>Jubilee</td><td>1983</td><td>Named and pictured in kit sales material; game identity and mechanics unresolved. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></td></tr><tr><td>Super Rider</td><td>1983</td><td>Taito (Venture Line license) in preserved source; original kit and commercial photographs. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></td></tr><tr><td>Espial</td><td>1983</td><td>Orca development, GGI rights and Venture Line American manufacture/marketing license. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></td></tr><tr><td>Hunchback</td><td>1983</td><td>CVS Ltd license as reported in U.S. period press; period Venture Line cabinet photo. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></td></tr><tr><td>Golden Cup</td><td>1984</td><td>Original Venture Line number-collecting video game flyer and later cabinet photograph. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></td></tr></tbody></table></div>
+<h3 id="additional-named-offers-and-related-associations">Additional named offers and related associations</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable game catalog"><table><thead><tr><th scope="col">Name</th><th scope="col">What can be established</th></tr></thead><tbody><tr><td>Space War, Tank, Stunt Cycle</td><td>Names in period Logic Boards marketing; precise distinct program identities unresolved. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></td></tr><tr><td>5 Card Draw; Reaction</td><td>Additional offers identified in Joker&#x27;s Wild flyer. <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></td></tr><tr><td>Mighty Mouth</td><td>Venture Line board variant identified in 1981 Nebraska court opinion; not a proven authorized original or judgment against Venture Line. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></td></tr><tr><td>Meteors (Amusement World)</td><td>Related preserved hardware family; separate company and separate 1981 lawsuit. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></td></tr><tr><td>Space Force second set (Elcon)</td><td>Preservation source questions status; do not treat as separate original Venture Line release. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></td></tr><tr><td>Stinger</td><td>Secondary association remains unverified; preserved program source identifies Seibu Denshi. <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></td></tr></tbody></table></div>
+<h2 id="sources">Sources &amp; research notes</h2>
+<p id="source-1">1. Billboard International Disco Sourcebook Aug1976 printed D-44 PDF116. <a href="https://retrocdn.net/images/c/cb/Billboard_US_1976-08-14.pdf#page=116" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-2">2. Play Meter Oct1976 p39 PDF036 6 PAC ad. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1976-10/PlayMeter-1976-10-036.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-3">3. Play Meter Update June20 1977 p2; cover PDF001. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1977-06-20/PlayMeter-1977-06-20-002.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-4">4. Play Meter Jan1979 directory PDF066. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1979-01-15b/PlayMeter-1979-01-15b-066.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-5">5. Game Machine #174 Oct1 1981 p24 PDF13 Sigma license. <a href="https://onitama.tv/gamemachine/pdf/19811001p.pdf#page=13" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-6">6. Play Meter Nov15 1981 p35 Spiders. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1981-11-15/PlayMeter-1981-11-15-035.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-7">7. Play Meter July15 1981 p39 Midway legal report. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1981-07-15/PlayMeter-1981-07-15-039.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-8">8. Cash Box July2 1983 manufacturer directory PDF94. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/CB-1983-07-02.pdf#page=94" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-9">9. Play Meter April1 1986 p45 directory. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-04-01/PlayMeter-1986-04-01-045.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-10">10. Cash Box July5 1986 Part III p45 PDF47. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1986/CB-1986-07-05-II.pdf#page=47" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-11">11. Play Meter May15 1983 p100 KIT Arcade ad. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-05-15/PlayMeter-1983-05-15-100.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-12">12. Venture Line Change-A-Game 1981 eight-page printed catalog. <a href="https://flyers.arcade-museum.com/videogames/show/3104" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-13">13. Venture Line Looping original two sides. <a href="https://flyers.arcade-museum.com/videogames/show/576" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-14">14. Venture Line Super Rider original two sides. <a href="https://flyers.arcade-museum.com/videogames/show/1085" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-15">15. Cash Box Aug12 1989 p62 manufacturer directory. <a href="https://retrocdn.net/images/3/31/CashBox_US_1989-08-12.pdf#page=62" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-16">16. Midway Mfg. v. Dirkschneider 543 F Supp466 D Neb July15 1981. <a href="https://law.justia.com/cases/federal/district-courts/FSupp/543/466/1460981/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-17">17. Atari v. Amusement World 547 F Supp222 D Md Nov27 1981. <a href="https://law.justia.com/cases/federal/district-courts/FSupp/547/222/1478917/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-18">18. NARA Pieces of History Feb10 2022 court record context. <a href="https://prologue.blogs.archives.gov/2022/02/10/asteroids-and-meteors-and-lawyers-how-i-learned-to-stop-worrying-and-love-copyright-law/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-19">19. SPACE FORCE US registration1251214 serial73315444 detailed trademark mirror. <a href="https://trademarks.justia.com/733/15/space-force-73315444.html" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-20">20. SPACE FORCE non-coin application73403366 detailed trademark mirror. <a href="https://trademarks.justia.com/734/03/space-force-73403366.html" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-21">21. MAME actual Space Force/Meteoroids/Meteors source. <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/spcforce.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-22">22. Entex Adventure Vision Turtles 1982 manual catalog p6 licensed Space Force. <a href="https://db.hfsplay.fr/files/2019/09/07/Turtles_1982_Entex_Industries_text_qqNWSNi.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-23">23. Keith Smith Golden Age Arcade Historian Dec21 2012 Meteors. <a href="https://allincolorforaquarter.blogspot.com/2012/12/meteors.html" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-24">24. Venture Line Logic Boards actual 1976 flyer 2 pages. <a href="https://flyers.arcade-museum.com/videogames/show/6153" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-25">25. Venture Line Break Away actual flyer. <a href="https://flyers.arcade-museum.com/videogames/show/6152" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-26">26. Venture Line Acrobat original flyer. <a href="https://flyers.arcade-museum.com/videogames/show/6261" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-27">27. Venture Line Super Bowling original flyer. <a href="https://flyers.arcade-museum.com/videogames/show/6262" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-28">28. Venture Line Joker&#x27;s Wild original 1978 flyer. <a href="https://flyers.arcade-museum.com/pinballs/show/7292" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-29">29. Venture Line Golden Cup actual flyer. <a href="https://flyers.arcade-museum.com/videogames/show/4365" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-30">30. Sigma Ponpoko original Japanese 1982 flyer. <a href="https://flyers.arcade-museum.com/videogames/show/3780" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-31">31. Play Meter May 1 1982 pp28–30. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-05-01/PlayMeter-1982-05-01-028.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-32">32. Play Meter Jan 15 1983 p133. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-01-15/PlayMeter-1983-01-15-135.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-33">33. Venture Line Ponpoko US original flyer. <a href="https://flyers.arcade-museum.com/videogames/show/2982" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-34">34. Play Meter May 1 1983 p73. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-05-01/PlayMeter-1983-05-01-072.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-35">35. Play Meter June 1 1983 p112. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-06-01/PlayMeter-1983-06-01-112.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-36">36. Venture Line Moguchan and Sky Bumper original flyer. <a href="https://flyers.arcade-museum.com/videogames/show/4366" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-37">37. Venture Line kit flyer front and reverse. <a href="https://flyers.arcade-museum.com/videogames/show/4364" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-38">38. Play Meter Oct 15 1983 p79. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-10-15/PlayMeter-1983-10-15-075.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-39">39. Videogaming &amp; Computergaming Illustrated Dec 1983 Eye On. <a href="https://vgpavilion.com/mags/1983/12/vi/eye-on/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-40">40. Play Meter March 15 1986 pp49–50 cabinet catalog. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-049.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-41">41. Play Meter Dec 15 1983 pp57–58 annual index. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-12-15/PlayMeter-1983-12-15-057.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-42">42. MAME Looping history and visuals. <a href="https://www.mamedev.org/roms/looping/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-43">43. Giorgio Ugozzoli interview. <a href="https://www.mamedev.org/roms/looping/looping-interview.html" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-44">44. MAME looping driver. <a href="https://github.com/mamedev/mame/blob/master/src/mame/videogames/looping.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-45">45. MAME Super Rider driver. <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/suprridr.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-46">46. MAME Mogu Chan / Zodiack driver. <a href="https://github.com/mamedev/mame/blob/master/src/mame/orca/zodiack.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-47">47. MAME Pac-Man family driver. <a href="https://github.com/mamedev/mame/blob/master/src/mame/pacman/pacman.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-48">48. MAME Stinger driver. <a href="https://github.com/mamedev/mame/blob/master/src/mame/seibu/wiz.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-49">49. Game Machine July 15 1983 #216 p29. <a href="https://onitama.tv/gamemachine/pdf/19830715p.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-50">50. Paul Drury, The Arcade 1971–1999: The Stories Behind Classic Coin-Ops, Told by Their Creators (Bitmap Books, 2026), printed p. 194, Peter Robinson interview on Hunchback. <a href="https://us.bitmapbooks.com/products/the-arcade-1971-1999-the-stories-behind-classic-coin-ops-told-by-their-creators" rel="noopener" target="_blank">View source.</a></p>
+<h2>Help preserve this history</h2><p>Have an original Venture Line cabinet, board, kit guide or firsthand information about Xargon, Jubilee or the early 6 Pac products? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Venture%20Line">Contribute information</a>. Original materials and provenance are welcome.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Venture Line, Inc. · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 26, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
