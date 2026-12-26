@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Game-A-Tron Corporation | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="New Britain's Game-A-Tron made video amusement equipment, from electronic card games and Space Zap to Black Hole, Space Bugger and the licensed Got-Ya.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/game-a-tron.html">
+<meta property="og:title" content="Game-A-Tron Corporation | Arcade Side B">
+<meta property="og:description" content="New Britain's Game-A-Tron made video amusement equipment, from electronic card games and Space Zap to Black Hole, Space Bugger and the licensed Got-Ya.">
+<meta property="og:url" content="https://arcadesideb.com/game-a-tron.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Game-A-Tron Corporation", "description": "New Britain's Game-A-Tron made video amusement equipment, from electronic card games and Space Zap to Black Hole, Space Bugger and the licensed Got-Ya.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/game-a-tron.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/game-a-tron/spacezap-gat-front.jpg"], "datePublished": "2026-12-26", "dateModified": "2026-12-26"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><meta property="og:image" content="https://arcadesideb.com/assets/game-a-tron/spacezap-gat-front.jpg"></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Game-A-Tron Corporation</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Game-A-Tron Corporation</h1>
+<p class="deck">New Britain&#x27;s Game-A-Tron made video amusement equipment, from electronic card games and Space Zap to Black Hole, Space Bugger and the licensed Got-Ya.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 26, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#a-connecticut-arcade-manufacturer-between-the-card-table-and-the-stars">A Connecticut arcade manufacturer between the card table and the stars</a><a href="#september-1978-a-manufacturer-takes-shape-in-new-britain">September 1978: a manufacturer takes shape in New Britain</a><a href="#the-early-card-game-cabinets">The early card-game cabinets</a><a href="#1980-thorobred-derby-and-the-first-space-zap">1980: Thorobred Derby and the first Space Zap</a><a href="#three-space-games-advertised-for-1981">Three space games advertised for 1981</a><a href="#two-sides-of-the-1981-business">Two sides of the 1981 business</a><a href="#1981-82-got-ya-a-maze-with-hands">1981–82: Got-Ya, a maze with hands</a><a href="#dambusters-and-the-spring-trade-show">Dambusters and the spring trade show</a><a href="#rollertron-thomas-automatics-and-holey-moley">Rollertron, Thomas Automatics and Holey Moley</a><a href="#specialist-video-equipment-in-1983-and-after">Specialist video equipment in 1983 and after</a><a href="#a-name-in-the-maze-crazy-mazey">A name in the maze: Crazy Mazey</a><a href="#the-address-changes-and-the-corporate-trail">The address changes and the corporate trail</a><a href="#operator-prices-in-the-wake-of-the-boom">Operator prices in the wake of the boom</a><a href="#the-company-catalog">The company catalog</a><a href="#what-survives">What survives</a><a href="#sources">Sources</a></nav><div class="sidebar-note">New Britain, Connecticut · Founded September 1978 · Commercial arcade activity documented in the 1980s; later securities reporting through 1994.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Game-A-Tron company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Game-A-Tron Corporation / GAT</div><div class="wordmark">Game-A-Tron Corporation<span>New Britain, Connecticut, USA</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">September 1978</span><span class="snapshot-note">First trade exhibitor directory: November 1978.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">1988 / 1994</span><span class="snapshot-note">1988 trade listing; corporate SEC report through 1994. Production endpoint unknown.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade output</span><span class="snapshot-value">19 catalog entries</span><span class="snapshot-note">Own products, licensed versions, attributed titles and multi-game platforms; not 19 unique original games.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company role</span><span class="snapshot-value">Manufacturer and licensor</span><span class="snapshot-note">Video amusement equipment, cabinets, arcade game development, marketing and licensing.</span></div></div></section><div class="public-note">The catalog distinguishes original GAT products from other companies’ licensed titles, marketed machines and multi-game options.</div>
+<h2 id="a-connecticut-arcade-manufacturer-between-the-card-table-and-the-stars">A Connecticut arcade manufacturer between the card table and the stars</h2>
+<p>Game-A-Tron had rather more in common with Bally than the space shooters in its surviving game catalog would suggest. When it entered the coin-operated industry in 1978, its first two products were electronic card games. Within two years it was showing a fixed-screen space shooter, selling a video horse-racing game, and competing for the attention of the same amusement operators who were buying Space Invaders and Galaxian. Three years after that first appearance, its advertisements promised a succession of new science-fiction machines. It also built an American version of an unusual Japanese maze game, handled a British arcade title, and participated in the licensing of a Japanese mole-whacking game. The story is not quite that of a conventional video game development studio. Game-A-Tron manufactured, distributed and licensed machines, and the distinction between those activities is part of the company&#x27;s history.</p>
+<p>One reason to look closely at this little Connecticut manufacturer is that its better-known products can conceal its less familiar ones. The version of Space Zap that normally turns up in an arcade collection has a Midway badge. An original Game-A-Tron sales leaflet shows an entirely different upright. Got-Ya survives in emulator form, but the original owner&#x27;s book and an American trade report show that it was a commercial product with a distinctive cabinet, not just an unexplained prototype program. Then there is Cosmickaze, a game advertised for October 1981 and still listed in a dealer pricing book in 1984, for which no securely identified surviving gameplay photograph has yet turned up in the sources examined here.</p>
+<p>Federal securities records, exhibition lists, trade directories and property references also allow the company&#x27;s name to be followed beyond its conspicuous years of arcade manufacturing.</p>
+<h2 id="september-1978-a-manufacturer-takes-shape-in-new-britain">September 1978: a manufacturer takes shape in New Britain</h2>
+<p>The November 11, 1978 edition of Cash Box contains an exhibitor directory for the coin-machine trade. Game-A-Tron Inc. appears at booth C-62 with a New Britain, Connecticut, address of 923 West Main Street. That is particularly useful because it is a near-contemporary record of the business only a short time after it came into being. The November 10, 1979 directory carries the company&#x27;s name at C-62 again, but gives 931 West Main Street. The latter address is the one that appears on most of its early sales literature. The difference in street numbers and postal codes is retained here as printed; the directories alone do not establish a move between two distinct factory buildings. <a aria-label="Source 1" class="src-tag" href="#source-1">[1]</a><a aria-label="Source 2" class="src-tag" href="#source-2">[2]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Game-A-Tron’s 1978 exhibitor entry"><img src="assets/game-a-tron/cashbox-1978.jpg" alt="Excerpt from Cash Box, November 11, 1978, PDF leaf 12: Game-A-Tron Inc. listed at 923 West Main Street in New Britain, booth C-62. Editorial highlight identifies the entry just weeks after the company&#x27;s reported formation." width="412" height="1041" loading="lazy"></button><figcaption>Excerpt from Cash Box, November 11, 1978, PDF leaf 12: Game-A-Tron Inc. listed at 923 West Main Street in New Britain, booth C-62. Editorial highlight identifies the entry just weeks after the company&#x27;s reported formation. <a aria-label="Source 1" class="src-tag" href="#source-1">[1]</a></figcaption></figure>
+<p>Play Meter supplied a fuller account on March 15, 1979, in a report about a Game-A-Tron stock offering. The company&#x27;s formation was placed in September 1978. Its business was the development, assembly and distribution of coin-operated amusement equipment, including gaming devices where local law permitted their operation. The two products it had actually been marketing in its first months were named GT-1 and GT-2. The first was blackjack and the second five-card stud poker. Both were presented as amusement-only electronic machines. A company representative reported a three-month order backlog after introducing the pair at trade shows in Chicago and London. That claim is the company&#x27;s report to the trade press, not a surviving factory order ledger, but it establishes a surprisingly international sales effort for a business just getting started. <a aria-label="Source 3" class="src-tag" href="#source-3">[3]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Original stock-offering and formation report"><img src="assets/game-a-tron/origin-report.jpg" alt="Play Meter, March 15, 1979, printed page 43. The two-column article names Dominick Sanzo and interim president Benjamin J. Pinkus, identifies GT-1 and GT-2 as the initial products, and reports the planned common-stock offering. Cropped to the relevant article." width="1114" height="1167" loading="lazy"></button><figcaption>Play Meter, March 15, 1979, printed page 43. The two-column article names Dominick Sanzo and interim president Benjamin J. Pinkus, identifies GT-1 and GT-2 as the initial products, and reports the planned common-stock offering. Cropped to the relevant article. <a aria-label="Source 3" class="src-tag" href="#source-3">[3]</a></figcaption></figure>
+<p>The chairman and chief executive officer was Dominick Sanzo, whom Play Meter described as having twenty-five years of experience as an operator and distributor of amusement machines in the eastern United States. The interim president was accountant Benjamin J. Pinkus. Their backgrounds are worth distinguishing from those of programmers or game designers. Sanzo knew the commercial side of the amusement industry before Game-A-Tron was formed, and Pinkus&#x27;s appointment suggests the importance of corporate organization and finance in the first phase. Neither man should automatically be credited as the designer of its later video games. The original reports do not identify the engineering personnel responsible for the GT machines. The advertising and technical documents that survive are unusually company-centered: an arcade game&#x27;s manufacturer or distributor might be prominently displayed even when the people who wrote the program were not named. <a aria-label="Source 3" class="src-tag" href="#source-3">[3]</a></p>
+<p>The company&#x27;s early business plans specifically mentioned expanding into Nevada and Atlantic City. That was part of its original corporate purpose, which covered both amusement and, where permitted, gaming markets. In the late 1970s these were commercially adjacent but legally distinct markets. An electronic card game for an amusement route and casino equipment could use similar displays and logic, yet the terms on which they were sold and operated were not necessarily the same. On the early GT-2 flyer, for example, the manufacturer explicitly qualified its offer according to the applicable laws in the intended territory. Such wording belongs to the original documents and helps explain the industrial context. It does not show that every example of the model was configured in the same way, nor is a later advertisement evidence of a machine&#x27;s legality in a particular location today.</p>
+<p>The March report described an offering of 300,000 common shares at five dollars per share through the Kennedy-Peterson division of F. L. Putnam and Company in East Hartford. There was a potential gross offering value of $1.5 million if all the shares were taken up, although the report does not say how much was actually raised. By November another federal registration document appeared. The Securities and Exchange Commission&#x27;s November 6, 1979 News Digest identifies Game-A-Tron Corporation at 931 West Main Street, records an S-18 registration of ten million common shares filed October 25, and names Neidiger/Tucker/Bruner in Denver as the underwriter. Its file reference is 2-65806. <a aria-label="Source 3" class="src-tag" href="#source-3">[3]</a><a aria-label="Source 4" class="src-tag" href="#source-4">[4]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Federal securities registration, 1979"><img src="assets/game-a-tron/sec-registration.jpg" alt="SEC News Digest, November 6, 1979, page 2. The highlighted S-18 entry identifies Game-A-Tron at 931 West Main Street, records ten million common shares and filing no. 2-65806. This is a registration, not a record of proceeds." width="1533" height="469" loading="lazy"></button><figcaption>SEC News Digest, November 6, 1979, page 2. The highlighted S-18 entry identifies Game-A-Tron at 931 West Main Street, records ten million common shares and filing no. 2-65806. This is a registration, not a record of proceeds. <a aria-label="Source 4" class="src-tag" href="#source-4">[4]</a></figcaption></figure>
+<p>The two numbers should be kept separate. They describe different offerings or registrations with different underwriters, and it would be misleading to multiply the November share count by the March offering price. They do, however, provide unusually good evidence that this manufacturer was trying to secure funding in its formative period. The November 1980 trade profile in Play Meter identified Game-A-Tron as a company that had recently become publicly traded, while an August 1981 company advertisement explicitly identified it as a public company. Those independent documents fit the financial trail. The company&#x27;s actual earnings, production volume and exact capital structure during the boom have yet to be established from an audited financial statement. <a aria-label="Source 4" class="src-tag" href="#source-4">[4]</a><a aria-label="Source 5" class="src-tag" href="#source-5">[5]</a><a aria-label="Source 6" class="src-tag" href="#source-6">[6]</a></p>
+<p>A red and black Game-A-Tron emblem survives as a small, cleanly reproduced illustration in a 2014 scripophily article about a stock certificate dated September 15, 1981. The original document identifies the business as a Delaware corporation and names Sanzo as president. The collector article gives its incorporation date as September 18, 1978, consistent with the month reported in Play Meter; the precise day is based on that secondary account, pending an independent incorporation record. The emblem itself has the squat, angular GAT letterforms seen again on game artwork, with the company&#x27;s full name underneath. A one-color version was used on flyers and trade advertising. The repetition of the emblem across entirely different sources makes it possible to identify surviving equipment without assuming that every similarly shaped cabinet was a product of this company. <a aria-label="Source 7" class="src-tag" href="#source-7">[7]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Game-A-Tron period red-and-black emblem"><img src="assets/game-a-tron/logo.jpg" alt="The red interlocking GAT lettering over the black company name appears as a separate reproduced emblem in a 2014 scripophily article about a September 1981 Game-A-Tron stock certificate. Only the actual emblem is reproduced here; no shareholder information is shown." width="399" height="223" loading="lazy"></button><figcaption>The red interlocking GAT lettering over the black company name appears as a separate reproduced emblem in a 2014 scripophily article about a September 1981 Game-A-Tron stock certificate. Only the actual emblem is reproduced here; no shareholder information is shown. <a aria-label="Source 7" class="src-tag" href="#source-7">[7]</a></figcaption></figure>
+<h2 id="the-early-card-game-cabinets">The early card-game cabinets</h2>
+<p>The GT-2 survived in print as an attractively colored sales flyer for a five-card stud game. The Arcade Flyer Archive and Internet Archive catalogs have also identified this piece under the broad description Computer Poker, but the actual printed headline identifies the model specifically as GT-2. Its illustration is more useful than a modern description of the title: a dark upright with an angular upper section holds a horizontal rectangular monitor and an operator panel beneath it. The small control panel sits above a front service door. The equipment was presented as a microprocessor-controlled imitation of a live dealer, with a full 19-inch monitor rather than a simple lamp display. The flyer also advertises two protections for the electronic system, although its promotional names for them should not be mistaken for a circuit diagram. <a aria-label="Source 8" class="src-tag" href="#source-8">[8]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: GT-2 five-card stud cabinet sales flyer"><img src="assets/game-a-tron/gt2.jpg" alt="Game-A-Tron’s original GT-2 Five Card Stud Poker sales sheet, archived as Computer Poker. The purple-and-orange design surrounds a photograph of the upright cabinet and highlights the manufacturer’s 19-inch display and electronic dealer simulation." width="1280" height="1643" loading="lazy"></button><figcaption>Game-A-Tron’s original GT-2 Five Card Stud Poker sales sheet, archived as Computer Poker. The purple-and-orange design surrounds a photograph of the upright cabinet and highlights the manufacturer’s 19-inch display and electronic dealer simulation. <a aria-label="Source 8" class="src-tag" href="#source-8">[8]</a></figcaption></figure>
+<p>The appearance is a reminder of what a video machine meant in Game-A-Tron&#x27;s first months. The industrial product was a complete cabinet with a display, controls, electronics, and a service arrangement that had to remain reliable on location. It was not merely a computer program. An important distinction in the GT-2 leaflet is the emphasis on reliability and keeping equipment available for use. The 1979 trade article identifies the two games by model number, but it is the sales leaflet that reveals the manufacturer&#x27;s particular presentation of the hardware. An original technical manual or verified component photograph for the earliest two cabinets would still be needed to identify their processor and board architecture reliably.</p>
+<p>An original Black Jack sheet displays an upright cabinet with its own shaped display housing, shown against a blue, green and yellow field. The control-panel artwork is differentiated from the display, and the annotated photograph points to individual labeled functions. The manufacturer makes many of the same claims concerning the display and logic that appear in its Draw Poker sheet. Both pieces give the same overall cabinet envelope: height 62 inches, width 25½ inches, depth 21 inches, and an approximate weight of 175 pounds. Those figures translate to about 157.5 cm high, 64.8 cm wide and 53.3 cm deep, with a weight of about 79.4 kilograms. <a aria-label="Source 9" class="src-tag" href="#source-9">[9]</a><a aria-label="Source 10" class="src-tag" href="#source-10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Black Jack original sales flyer"><img src="assets/game-a-tron/blackjack.jpg" alt="The manufacturer’s blue, green and yellow Black Jack advertisement pictures the dark upright and identifies its 62-inch height, 25½-inch width and 21-inch depth. The leaflet emphasizes a video display and a microprocessor logic board." width="1280" height="1646" loading="lazy"></button><figcaption>The manufacturer’s blue, green and yellow Black Jack advertisement pictures the dark upright and identifies its 62-inch height, 25½-inch width and 21-inch depth. The leaflet emphasizes a video display and a microprocessor logic board. <a aria-label="Source 9" class="src-tag" href="#source-9">[9]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Draw Poker original sales flyer"><img src="assets/game-a-tron/draw-poker.jpg" alt="The cabinet pictured in this original Game-A-Tron sheet has a woodgrain enclosure and a colorful display panel. Its factory dimensions match the Black Jack advertisement, although the finish differs." width="1272" height="1646" loading="lazy"></button><figcaption>The cabinet pictured in this original Game-A-Tron sheet has a woodgrain enclosure and a colorful display panel. Its factory dimensions match the Black Jack advertisement, although the finish differs. <a aria-label="Source 10" class="src-tag" href="#source-10">[10]</a></figcaption></figure>
+<p>The dimensions suggest a physically shallower upright than the action-game cabinet advertised by GAT in 1981. They also make the Black Jack and Draw Poker prints particularly helpful for collectors. There is documentary support for comparing the overall dimensions of the two units, though no measurements of the woodwork, CRT mounting points or panel thickness are provided. The original Draw Poker sheet shows a woodgrain cabinet rather than the dark cabinet pictured on the Black Jack sheet; a shared exterior envelope is not proof of identical internal parts. The cabinet listings should therefore be used as factory references, not as furniture construction plans.</p>
+<p>By April 1980 Game-A-Tron was offering Draw Poker as well as stud poker, and the November Play Meter profile listed draw poker, five-card stud and blackjack as the company&#x27;s three specialty coin-operated machines. The three names are not necessarily three unique circuit architectures. The GT designation is tied firmly to the two early devices by the 1979 text, but an advertisement for a later version does not demonstrate the same hardware or software revision. This becomes especially relevant when examining Game-A-Tron&#x27;s later multiple-game equipment, where several familiar titles were advertised as options within a single product. <a aria-label="Source 3" class="src-tag" href="#source-3">[3]</a><a aria-label="Source 5" class="src-tag" href="#source-5">[5]</a><a aria-label="Source 11" class="src-tag" href="#source-11">[11]</a></p>
+<p>The period Black Jack and Draw Poker leaflets are attractive in their own right. They use the cabinet image as the focus of the sales pitch and fill the rest of the page with features that a route operator could compare. Their language treats a video display as a way to deliver a familiar table-game experience without the equipment normally associated with a live dealer. It is a different audience from the young players addressed by the space and maze artwork that Game-A-Tron would soon commission.</p>
+<h2 id="1980-thorobred-derby-and-the-first-space-zap">1980: Thorobred Derby and the first Space Zap</h2>
+<p>The February 15, 1980 directory in Play Meter provides a useful view of the organization at the start of the new decade. The company&#x27;s president was now named as Sanzo. Irv Jeffries was sales manager and Gary Owens was service manager. The directory describes the company&#x27;s product line as video games. Accompanying that issue is a small original advertisement for Thorobred Derby, with horses in line art, urging operators to order the game. The company is identified as Game-A-Tron Inc., 931 West Main Street. <a aria-label="Source 12" class="src-tag" href="#source-12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: February 1980 Thorobred Derby trade advertisement"><img src="assets/game-a-tron/thorobred-ad.jpg" alt="Play Meter, February 15, 1980, page 8, cropped advertisement. The stylized horse and jockey accompany the deliberately spelled Thorobred Derby title and the company&#x27;s West Main Street contact details." width="487" height="1900" loading="lazy"></button><figcaption>Play Meter, February 15, 1980, page 8, cropped advertisement. The stylized horse and jockey accompany the deliberately spelled Thorobred Derby title and the company&#x27;s West Main Street contact details. <a aria-label="Source 12" class="src-tag" href="#source-12">[12]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Original Thorobred Derby color flyer"><img src="assets/game-a-tron/thorobred-flyer.jpg" alt="The yellow and orange promotional artwork pictures racing horses in motion and the dedicated woodgrain cabinet. The GAT emblem at lower left identifies the company’s actual promotional product, not a modern reconstruction." width="1280" height="1641" loading="lazy"></button><figcaption>The yellow and orange promotional artwork pictures racing horses in motion and the dedicated woodgrain cabinet. The GAT emblem at lower left identifies the company’s actual promotional product, not a modern reconstruction. <a aria-label="Source 13" class="src-tag" href="#source-13">[13]</a></figcaption></figure>
+<p>The more colorful original Thorobred Derby sheet has the title in bold block lettering, an illustrated team of racehorses, and a woodgrain cabinet with the screen visible. It belongs to GAT&#x27;s early horse-racing game, a simulation of a race rather than a racing game in which the player steers a vehicle. The period flyer establishes the name and the form of the machine, and the February trade advertisement provides a firm early date. Its spelling Thorobred is deliberate in the artwork; the April trade preview uses a less exact variant, Throbred. The surviving original sources do not identify the design staff or allow a reliable reconstruction of every detail of its program. <a aria-label="Source 12" class="src-tag" href="#source-12">[12]</a><a aria-label="Source 13" class="src-tag" href="#source-13">[13]</a></p>
+<p>Another title on view in the spring was far removed from the simulated sporting event. In the April 15, 1980 Play Meter, preview coverage of the Amusement Operators Expo identified four upright video games to be shown by Game-A-Tron: Space Zap, the horse-racing title, Draw Poker and Stud Poker. This is especially valuable evidence for one of the company&#x27;s more distinctive products. It places an identifiable GAT Space Zap on the trade-show schedule months before the later Midway edition is normally dated. <a aria-label="Source 11" class="src-tag" href="#source-11">[11]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: April 1980 AOE preview with four GAT games"><img src="assets/game-a-tron/aoe-1980.jpg" alt="Play Meter, April 15, 1980, page 10, relevant excerpt with editorial highlight. The preview lists Space Zap, Thorobred, Draw Poker and Stud Poker as Game-A-Tron’s planned upright exhibits." width="627" height="803" loading="lazy"></button><figcaption>Play Meter, April 15, 1980, page 10, relevant excerpt with editorial highlight. The preview lists Space Zap, Thorobred, Draw Poker and Stud Poker as Game-A-Tron’s planned upright exhibits. <a aria-label="Source 11" class="src-tag" href="#source-11">[11]</a></figcaption></figure>
+<p>The surviving Game-A-Tron Space Zap flyer is double-sided. Its front is almost entirely a burst of yellow and orange rays spreading out behind the title, with a red ZAP in enormous angular letters. The photograph on the reverse is not of the much more familiar Midway machine. It depicts a shaped upright with a rectangular viewing window, a decorated bezel and two dark circular details on its light front cabinet panel. The manufacturer and distributor given there is Game-A-Tron, at the familiar West Main Street location. The Strong National Museum of Play&#x27;s arcade flier collection finding aid separately records a GAT Space Zap flier, dated approximately 1980, under an Atari Coin-Op provenance note. <a aria-label="Source 14" class="src-tag" href="#source-14">[14]</a><a aria-label="Source 15" class="src-tag" href="#source-15">[15]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Original Game-A-Tron Space Zap flyer, front"><img src="assets/game-a-tron/spacezap-gat-front.jpg" alt="Game-A-Tron’s first Space Zap promotion features immense red lettering against a burst of orange, yellow and green rays. This is the early GAT version’s promotional art, distinct from Midway’s later starfield treatment." width="1280" height="1653" loading="lazy"></button><figcaption>Game-A-Tron’s first Space Zap promotion features immense red lettering against a burst of orange, yellow and green rays. This is the early GAT version’s promotional art, distinct from Midway’s later starfield treatment. <a aria-label="Source 14" class="src-tag" href="#source-14">[14]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Original GAT Space Zap cabinet and concept, reverse"><img src="assets/game-a-tron/spacezap-gat-back.jpg" alt="The reverse of the original GAT Space Zap flyer shows the company’s distinctive upright from the front and right, with two large circular features on the front panel and a description of the stationary turret’s four directional positions." width="1280" height="1653" loading="lazy"></button><figcaption>The reverse of the original GAT Space Zap flyer shows the company’s distinctive upright from the front and right, with two large circular features on the front panel and a description of the stationary turret’s four directional positions. <a aria-label="Source 14" class="src-tag" href="#source-14">[14]</a></figcaption></figure>
+<p>The original sales text describes a stationary laser turret with four positions, north, south, east and west. Enemy spaceships appear unpredictably in one of the directions, and the turret must be positioned to fire at them. The enemies also launch mines, and as these approach the turret more quickly the demands on the player&#x27;s reaction time increase. Three bases were supplied at the beginning of a play, with the possibility of earning additional ones through scoring. This was a concise, easily understood idea, one that did not require a scrolling battlefield or a ship wandering across the screen.</p>
+<p>That simplicity was also an opportunity to design a physically distinctive control panel. Unlike a typical fixed shooter in which a spaceship can move along the bottom of the playfield, the player in Space Zap is defending a central station. The incoming threats may come from any of four sides. The direction decision and the firing decision are distinct actions. In a busy sequence, correctly determining which direction is under immediate threat matters more than movement. The four-direction interface, rather than a more conventional left-right joystick, gives the title much of its particular character. The directions and stationary target are directly described on the GAT flyer. <a aria-label="Source 14" class="src-tag" href="#source-14">[14]</a></p>
+<p>The game is unusual among GAT titles because another manufacturer made a closely related commercial version that survives far more widely. Midway published a color Space Zap leaflet in 1980 with a completely different group of cabinets. Three examples are pictured, the full-size upright, the compact Mini-Myte and a cocktail table. The front artwork uses the black of a starfield with sweeping blue and pink title letters, in contrast to the earlier warm-colored, explosive GAT design. On the reverse a diagram of the illuminated central playing area shows how the player directs the laser from its central position. A drawing of the control panel identifies four aim buttons and a fire button. The scoring chart identifies space mines worth 250 points, alien ships worth 500, and the attack satellite worth 2,000; bonus bases were advertised at 75,000, 150,000 and 300,000 points. These are the Midway version&#x27;s advertised values, not independently confirmed values for the Game-A-Tron board. <a aria-label="Source 16" class="src-tag" href="#source-16">[16]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Midway Space Zap factory flyer, front"><img src="assets/game-a-tron/midway-spacezap-front.jpg" alt="The 1980 Midway promotional sheet pictures a full upright, smaller Mini-Myte and cocktail model beneath blue and pink title art. These are Midway’s commercial cabinets, not the earlier Game-A-Tron upright." width="1280" height="1652" loading="lazy"></button><figcaption>The 1980 Midway promotional sheet pictures a full upright, smaller Mini-Myte and cocktail model beneath blue and pink title art. These are Midway’s commercial cabinets, not the earlier Game-A-Tron upright. <a aria-label="Source 16" class="src-tag" href="#source-16">[16]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Midway Space Zap technical and cabinet specifications"><img src="assets/game-a-tron/midway-spacezap-back.jpg" alt="The reverse of the Midway sheet identifies the directional aim buttons, fire button, score values and three official cabinet dimensions. The figures are specific to the Midway edition." width="1280" height="1652" loading="lazy"></button><figcaption>The reverse of the Midway sheet identifies the directional aim buttons, fire button, score values and three official cabinet dimensions. The figures are specific to the Midway edition. <a aria-label="Source 16" class="src-tag" href="#source-16">[16]</a></figcaption></figure>
+<p>The Midway leaflet supplies precise overall measurements as well. The blue Mini-Myte silhouette is 58½ inches high by 19½ wide by 24 deep; the brown cocktail is 29 by 32 by 22; the pink standard upright is 73 by 26½ by 34. It prints metric equivalents alongside the inch values. Those measurements belong to the Midway models. They should not be used to reconstruct the GAT unit, whose separate photograph and artwork are much better identification evidence than the later cabinet&#x27;s specifications. German- and French-language editions of the Midway sheet repeat the same cabinet family and diagram, documenting regional promotion without establishing a distinct version of the software. <a aria-label="Source 16" class="src-tag" href="#source-16">[16]</a><a aria-label="Source 17" class="src-tag" href="#source-17">[17]</a></p>
+<p>The contemporary dates, manufacturer-specific advertising and modern preservation documentation point to an early Game-A-Tron game and a separate Midway commercial edition. Retrospective game histories describe the transaction as a license from GAT to Midway. An original agreement or contemporary licensing announcement has not been located in the materials examined, so the exact development and financial arrangements are not established. A surviving collector report describes differences in sound and a missing orbital attack sequence when comparing the GAT cabinet to the Midway version; that is a useful lead but not proof every original GAT machine had precisely the same programming. <a aria-label="Source 18" class="src-tag" href="#source-18">[18]</a></p>
+<p>The current MAME source is quite explicit on one point: it catalogs the Midway Space Zap separately and remarks that the older Game-A-Tron version used different hardware. The supported Midway implementation is in the Astrocade hardware family, which also underpins a number of other Bally/Midway titles. Its labeled set is Space Zap (Midway). A player using that emulated machine should therefore expect the Midway version rather than presume the program and display are evidence of how the GAT board behaved. The early GAT flyer, trade-show appearance and surviving report are important exactly because they document a machine not represented by the normal emulation entry. <a aria-label="Source 19" class="src-tag" href="#source-19">[19]</a></p>
+<p>The transition of a concept between manufacturers is a recurring theme in Game-A-Tron&#x27;s later releases. Space Zap is a particularly good case because the two printed objects can be put side-by-side. The original flyer makes Game-A-Tron&#x27;s involvement directly visible. Midway&#x27;s artwork and technical specifications belong to a separate commercial object and have a much longer preservation trail. The part of the story still missing is the original GAT program and its complete engineering history, rather than the existence of the game itself.</p>
+<h2 id="three-space-games-advertised-for-1981">Three space games advertised for 1981</h2>
+<p>A remarkably revealing Game-A-Tron advertisement appeared in the June 1, 1981 issue of Play Meter. It named three video games in connection with the firm&#x27;s development and manufacturing activity: Space Bugger, associated with February; Black Hole, associated with June; and Cosmickaze, associated with October. The last date lay in the future when the page was printed. The exact wording of the advertisement treats them as a succession of releases, and mentions pending copyrights and patents and asserts proprietary rights. This is strong evidence that the company was presenting the three titles as its own range rather than solely acting as a distributor for another manufacturer. <a aria-label="Source 20" class="src-tag" href="#source-20">[20]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Game-A-Tron’s three-game announcement, June 1981"><img src="assets/game-a-tron/trio-ad.jpg" alt="Play Meter, June 1, 1981, printed page 17. This original GAT advertisement lists Space Bugger for February, Black Hole for June and Cosmickaze for October, with the company’s own development/manufacturing claim. The latter was still a scheduled release when printed." width="693" height="1900" loading="lazy"></button><figcaption>Play Meter, June 1, 1981, printed page 17. This original GAT advertisement lists Space Bugger for February, Black Hole for June and Cosmickaze for October, with the company’s own development/manufacturing claim. The latter was still a scheduled release when printed. <a aria-label="Source 20" class="src-tag" href="#source-20">[20]</a></figcaption></figure>
+<p>The announcement is best read together with the September 1984 Distributors Research Associates price guide, which lists five pieces under the heading Game-A-Tron. Its Space Bugger entry is dated March 1981 rather than February, Black Hole June 1981, and Cosmickaze October 1981. The one-month discrepancy for Space Bugger is entirely plausible between an advertised introduction and a later dealer&#x27;s reference date. The October date for Cosmickaze is corroborated by the dealer publication, but that does not settle the exact number of machines made or their fate. This offers a firmer chronological foundation than a modern database year alone. <a aria-label="Source 21" class="src-tag" href="#source-21">[21]</a></p>
+<h3 id="space-bugger">Space Bugger</h3>
+<p>Game-A-Tron&#x27;s Space Bugger flyer is among its most striking original pieces. The artist depicted large, insect-like machines with geometric bodies and antennae against a dark star field. The machines have blue and purple surfaces and sharp angular legs; beams of light sweep below them to the rendered title at the bottom of the sheet. The GAT emblem appears near the lower corner. The back has an inset monochrome illustration and a short description of the game, a diagram of the upright and cocktail formats, and a separate drawing of the game artwork. It is a sales flyer made to attract an operator who was deciding which of the many contemporary science-fiction machines to place on a route. <a aria-label="Source 22" class="src-tag" href="#source-22">[22]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Space Bugger original front flyer"><img src="assets/game-a-tron/spacebugger-front.jpg" alt="The two insect-like geometric machines, deep star field and bright projected light give Space Bugger its unusual promotional identity. The GAT emblem is printed on the lower right of the original flyer." width="1280" height="1646" loading="lazy"></button><figcaption>The two insect-like geometric machines, deep star field and bright projected light give Space Bugger its unusual promotional identity. The GAT emblem is printed on the lower right of the original flyer. <a aria-label="Source 22" class="src-tag" href="#source-22">[22]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Space Bugger cabinet formats and artwork"><img src="assets/game-a-tron/spacebugger-back.jpg" alt="On the reverse of the original flyer, the manufacturer illustrates the 25½ × 67 × 28-inch upright and 22 × 34 × 24½-inch cocktail, plus the game’s artwork and descriptive copy." width="1280" height="1646" loading="lazy"></button><figcaption>On the reverse of the original flyer, the manufacturer illustrates the 25½ × 67 × 28-inch upright and 22 × 34 × 24½-inch cocktail, plus the game’s artwork and descriptive copy. <a aria-label="Source 22" class="src-tag" href="#source-22">[22]</a></figcaption></figure>
+<p>The flyer tells the player to use barriers as cover and keep moving and firing. In the current emulator source, player inputs include two-direction movement, up and down as defined in its rotated input layout, and two action buttons. The two buttons are not identified there with the full original instruction-card wording. The source contains settings associated with enemy speed and the ability to continue, but several other switch functions are still marked unknown. The surviving electronic program can answer some questions about the game, while the original leaflet gives a useful idea of what the maker expected an arcade customer to understand. <a aria-label="Source 22" class="src-tag" href="#source-22">[22]</a><a aria-label="Source 23" class="src-tag" href="#source-23">[23]</a></p>
+<p>Space Bugger has a more informative preservation record than many comparatively obscure arcade titles. The MAME driver includes an actual board description with the inscription CPU, 2.81 and GAT, a six-megahertz crystal and a TMP8085 processor with a nominal three-megahertz operating clock. The main board incorporates the 8156 combination RAM, timer and I/O chip. A bank of small static RAM devices and seven 2716-family EPROM locations appear in the drawing. The first documented main-board specimen plugged into a motherboard; the companion sound and graphics boards were unavailable to the person documenting that specimen. <a aria-label="Source 23" class="src-tag" href="#source-23">[23]</a></p>
+<p>A second set had further documented components, including a graphics board with a 12.440 MHz crystal and a sound board with two 76489-family devices. This hardware footprint is particularly interesting when compared with the Midway Space Zap architecture. It is directly associated with Space Bugger, and it is not a reason to attribute the same circuitry to the original GAT Space Zap or Black Hole. The MAME preservation notes also describe substantial differences between the two surviving Space Bugger data sets. Both are labeled as 1981 GAT games, but the software differences are not just a handful of isolated code bytes.</p>
+<p>As of the current source examined, the first set is designated not working and has incorrect colors. The second is runnable but its colors are also designated incorrect. The developers note uncertainty about the timer frequency and color circuitry, including the possibility of direct color connections rather than a conventional palette PROM. This is one of those games for which the original sales sheet, genuine boards and emulator source complement each other. The art provides the manufacturer&#x27;s color graphic identity, while an actual original monitor or better documentation of the board circuitry is still needed to settle the in-game color question. It would be inappropriate to reconstruct the game&#x27;s original palette from the colors on the flyer. <a aria-label="Source 23" class="src-tag" href="#source-23">[23]</a></p>
+<p>The original leaflet also supplies dimensions for the upright and cocktail that exactly match the subsequent Black Hole sheet. The upright is 25½ inches wide, 67 inches high and 28 inches deep. The cocktail is 22 inches wide, 34 inches long and 24½ inches high. Both sheets show the same outlines, with an upright that rises rather high relative to its width, a sloping monitor housing and a solid lower base, and a smaller table cabinet with legs. A comparable pair of period cabinet illustrations is a useful lead for identification. These are external dimensions, and the leaflets do not supply a complete cut list or proof that every surviving cabinet of either title was built to this exact drawing. <a aria-label="Source 22" class="src-tag" href="#source-22">[22]</a><a aria-label="Source 24" class="src-tag" href="#source-24">[24]</a></p>
+<h3 id="black-hole">Black Hole</h3>
+<p>The front of the Black Hole flyer takes a very different artistic approach. It shows two richly colored figures wearing futuristic costumes, seen from behind, beside a landscape of odd shapes and structured forms. A huge yellow title arcs over their heads. The alien scenery and unusual figures recall the design of science-fiction paperback covers rather than the more geometric Space Bugger artwork. The signature at the bottom is unmistakably Game-A-Tron. On the reverse the manufacturer provides a short gameplay description, the same cabinet envelope as on the Space Bugger flyer, and a group of unusually specific scoring values. <a aria-label="Source 24" class="src-tag" href="#source-24">[24]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Game-A-Tron Black Hole promotional art"><img src="assets/game-a-tron/blackhole-front.jpg" alt="The original Black Hole flyer shows colorful futuristic figures facing a surreal alien environment. Game-A-Tron’s name is printed across the bottom, independently documenting its commercial association with the title." width="1280" height="1648" loading="lazy"></button><figcaption>The original Black Hole flyer shows colorful futuristic figures facing a surreal alien environment. Game-A-Tron’s name is printed across the bottom, independently documenting its commercial association with the title. <a aria-label="Source 24" class="src-tag" href="#source-24">[24]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Black Hole reverse flyer and score table"><img src="assets/game-a-tron/blackhole-back.jpg" alt="The original reverse provides cabinet silhouettes and dimensions matching Space Bugger, plus the unusually specific advertised score values for saucers, neutron mines and mine-layers. Those values are the manufacturer’s printed claims." width="1280" height="1648" loading="lazy"></button><figcaption>The original reverse provides cabinet silhouettes and dimensions matching Space Bugger, plus the unusually specific advertised score values for saucers, neutron mines and mine-layers. Those values are the manufacturer’s printed claims. <a aria-label="Source 24" class="src-tag" href="#source-24">[24]</a></figcaption></figure>
+<p>The advertised game involves a flying saucer, mines and a mine-layer. Destroying a neutron mine releases black holes that are themselves dangerous. The alien mine-layer introduces further mines, so eliminating a threat can change the state of the battlefield instead of simply clearing the screen. The flyer calls the saucer and black holes dangers to be aware of and prints 6,000 points for flying saucers, 2,001 for neutron mines and 9,999 for neutron mine-layers. These are unusual numbers, especially 2,001 and 9,999. Inspection of the actual printed line confirms them, and they are presented as the manufacturer&#x27;s advertised scoring, not as measurements of an emulated program.</p>
+<p>The title poses a difficult identification question for arcade historians. MAME has a Black Hole entry dated 1981, set name blkhole in the Galaxian family driver, attributed there to TDS &amp; MINTS. The game associated with this preserved program is a legitimate separate subject, and the GAT flyer supplies firm evidence of GAT&#x27;s commercial and advertising role. The two evidence chains do not establish who authored the GAT edition, details of an agreement or whether every scoring rule in its flyer maps directly onto the preserved program. In particular, the much more certain Game-A-Tron name in the factory advertisement should not be silently substituted for the developer name in the MAME source. <a aria-label="Source 24" class="src-tag" href="#source-24">[24]</a><a aria-label="Source 25" class="src-tag" href="#source-25">[25]</a></p>
+<p>Here at Arcade Side B the dedicated <a href="black-hole.html">Black Hole profile</a> examines that title&#x27;s preserved game and documentary trail in more detail. For the company history, the crucial evidence is the 1981 manufacturer advertisement, original GAT leaflets and the 1984 dealer listing. The company had demonstrably placed the Black Hole name within its own range of action machines. The development credit and relationship between particular versions are distinct historical questions.</p>
+<h3 id="cosmickaze">Cosmickaze</h3>
+<p>The third member of the advertised 1981 trio is also the least visible. The original advertisement explicitly gives the name Cosmickaze, with a c before the k, and schedules it for October. Many modern listings use Cosmikaze. The September 1984 DRA pricing book likewise prints COSMICKAZE and the date 10/81. It assigns an as-is figure of $155 and a reconditioned figure of $290. That is real period evidence beyond a solitary pre-release mention: an industry price guide was treating the title as a piece of equipment by 1984. <a aria-label="Source 20" class="src-tag" href="#source-20">[20]</a><a aria-label="Source 21" class="src-tag" href="#source-21">[21]</a></p>
+<p>What remains unknown is substantial. There is no confirmed period image securely labeled Cosmickaze in the sources assembled here. No board, full original cabinet flyer or program is evidenced by the available documentation. Nor does the fact that it follows two space games prove precisely what controls it used, what the player fought, or how the screen was arranged. The broad space-themed suggestion of the name is just that, not a gameplay description. The appropriate catalog entry is a Game-A-Tron advertised title with an October 1981 date supported by a period used-equipment guide. Evidence of the actual machine and its preservation remains an open question.</p>
+<h2 id="two-sides-of-the-1981-business">Two sides of the 1981 business</h2>
+<p>While the three action games were being announced, Game-A-Tron continued to promote its card-game range. One particularly attractive advertisement for Face Up 21 appeared on page 29 of Play Meter&#x27;s August 1, 1981 issue. It identifies the company as publicly traded and gives the familiar New Britain address. A drawing of two cards, one shown face-up, is incorporated into the title. A reproduction of the display fills much of the page, ringed by illustrated instruction panels, and two small cabinet photographs appear underneath. The idea announced in the advertisement is a variation of blackjack in which the dealer&#x27;s displayed hand is part of the game&#x27;s distinctive presentation. <a aria-label="Source 6" class="src-tag" href="#source-6">[6]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Face Up 21 original August 1981 trade advertisement"><img src="assets/game-a-tron/face-up-21.jpg" alt="Play Meter, August 1, 1981, page 29. A card-themed title, rendered display and two cabinet photographs appear over the GAT wordmark; the footer identifies the company as publicly traded and gives its New Britain address." width="850" height="1112" loading="lazy"></button><figcaption>Play Meter, August 1, 1981, page 29. A card-themed title, rendered display and two cabinet photographs appear over the GAT wordmark; the footer identifies the company as publicly traded and gives its New Britain address. <a aria-label="Source 6" class="src-tag" href="#source-6">[6]</a></figcaption></figure>
+<p>The two small machines on the same advertisement give a sense of how GAT approached a product line. One advertisement could describe a particular card game and picture the available equipment, instead of relying on a photograph of a full-size casino table. It is a model-specific promotion with its own identity, not an indication that the company had stopped marketing the GT-1 or that every form of Face Up 21 was electronically interchangeable with its earliest blackjack machine.</p>
+<p>Later that year the company placed another revealing advertisement, this time for cabinets rather than specific games. In Play Meter of September 15, 1981, the printed price for one to twenty cabinets was $255 each and for twenty-one to a hundred it was $240 each. They were described as supplied with the hardware needed to install games, including the doors, power supplies and monitors. That makes it clear GAT could sell complete physical enclosures for use apart from a particular finished title. It does not tell us what gameboard was delivered in a cabinet ordered on those terms, if any. Nevertheless, for restoration history it provides a direct documentary reason why one might encounter a GAT-style enclosure with an unrelated game installed inside. <a aria-label="Source 26" class="src-tag" href="#source-26">[26]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Game-A-Tron cabinet-only advertising"><img src="assets/game-a-tron/cabinet-ad.jpg" alt="Play Meter, September 15, 1981, page 63, cropped classified advertisement. The company offered video-game cabinets in volume quantities, describing them as ready for installation with doors, supplies and monitors." width="648" height="620" loading="lazy"></button><figcaption>Play Meter, September 15, 1981, page 63, cropped classified advertisement. The company offered video-game cabinets in volume quantities, describing them as ready for installation with doors, supplies and monitors. <a aria-label="Source 26" class="src-tag" href="#source-26">[26]</a></figcaption></figure>
+<p>The surviving flyer dimensions from the card and space ranges also illustrate two different commercial shapes. In both the 62-inch card-model upright and the later 67-inch action-game upright, the width was advertised as 25½ inches. The latter cabinet is five inches taller and seven inches deeper. The 1981 illustrations also show a table variant. A later collector comparing a loose door, branded bezel, or side panel with the flyer photographs should consider the enclosure separately from the circuit board: GAT was selling machines as well as equipment on which a game could be mounted.</p>
+<p>The manufacturer&#x27;s presence at the Amusement and Music Operators Association exhibition continued. In the November 1, 1980 Cash Box directory it had appeared at C-62; the Japanese trade journal Game Machine reproduced the same exhibition floor plan that November. <a aria-label="Source 58" class="src-tag" href="#source-58">[58]</a> A 1981 AMOA directory lists GAT in booths C-61 and C-62, confirmed in the Japanese journal&#x27;s December 15 edition. These international trade reports give independent printed context for the firm&#x27;s activities for several successive years. A floor plan denotes exhibition space, not a precise production count, but in this period the American GAT advertisements and actual Japanese trade records can be compared rather than relying on a recollection of which companies were there. <a aria-label="Source 27" class="src-tag" href="#source-27">[27]</a><a aria-label="Source 28" class="src-tag" href="#source-28">[28]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: AMOA Expo 1981 floor plan and exhibitor list"><img src="assets/game-a-tron/amoa-1981.jpg" alt="Game Machine, December 15, 1981, printed page 23. A floor plan and exhibitor list place Game-A-Tron in booths C-61 and C-62. Editorial highlighting identifies the row without obscuring the surrounding exhibitors." width="1309" height="1032" loading="lazy"></button><figcaption>Game Machine, December 15, 1981, printed page 23. A floor plan and exhibitor list place Game-A-Tron in booths C-61 and C-62. Editorial highlighting identifies the row without obscuring the surrounding exhibitors. <a aria-label="Source 28" class="src-tag" href="#source-28">[28]</a></figcaption></figure>
+<h2 id="1981-82-got-ya-a-maze-with-hands">1981–82: Got-Ya, a maze with hands</h2>
+<p>There is something unexpectedly playful about the cover of Game-A-Tron&#x27;s Got-Ya owner&#x27;s manual. The rounded letters of the name resemble characters themselves; the lower-case effect of the heavily stylized artwork bears little resemblance to the angular science-fiction title of Space Zap. The long title on the contemporary sales flyer runs beneath a representation of the game&#x27;s maze, and beside it is a blue upright with the dark marquee prominently displayed. <a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a><a aria-label="Source 57" class="src-tag" href="#source-57">[57]</a></p>
+<p>Here is a company closely associated with card games and a space-defense concept turning to a very different action game built around a children&#x27;s pastime. The maze&#x27;s occupants are rock, paper and scissors. In the Japanese game The Hand, T.I.C. is the original manufacturer credit in the surviving program; in the American version the small Connecticut firm GAT is associated with its licensed manufacture. The current MAME driver presents The Hand as the parent set and Got-Ya as a T.I.C. game licensed to Game-A-Tron. This is a useful example of why the manufacturer and developer must be recorded separately even when the American presentation puts the licensee&#x27;s name prominently on the cabinet. <a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a><a aria-label="Source 30" class="src-tag" href="#source-30">[30]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Got-Ya original American factory flyer"><img src="assets/game-a-tron/gotya-flyer.jpg" alt="The Game-A-Tron sales sheet shows the blue upright alongside its illustrated maze and playful title art. It identifies the American release as a one- or two-player action game produced by GAT." width="1280" height="1657" loading="lazy"></button><figcaption>The Game-A-Tron sales sheet shows the blue upright alongside its illustrated maze and playful title art. It identifies the American release as a one- or two-player action game produced by GAT. <a aria-label="Source 57" class="src-tag" href="#source-57">[57]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Got-Ya owner’s manual cover"><img src="assets/game-a-tron/gotya-manual-cover.jpg" alt="The original 27-page Game-A-Tron manual carries the distinctive Got-Ya lettering, black GAT emblem and New Britain contact details. It is direct evidence of the American product’s commercial documentation." width="1192" height="1542" loading="lazy"></button><figcaption>The original 27-page Game-A-Tron manual carries the distinctive Got-Ya lettering, black GAT emblem and New Britain contact details. It is direct evidence of the American product’s commercial documentation. <a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a></figcaption></figure>
+<p>A maze game is a perfectly familiar prospect in the early 1980s, but Got-Ya makes the definition of a pursuing character unusually important. The player guides a character through paths in the maze, eating or clearing the dots. Different hands represent the three possible forms, and the paper/scissors/rock relationships govern which opponent can defeat which. The original owner&#x27;s manual describes the four-direction lever and the three corresponding form-selection buttons. The modern driver identifies the buttons as rock, scissors and paper, and documents four-way directional controls for the player. Thus the machine requires not only movement through paths but a choice of the form that can contend with a particular approaching enemy. A simplified diagram in the manual shows the layout of the passages, score indications and small characters and is particularly useful alongside the graphic arrangement on the flyer. <a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a><a aria-label="Source 30" class="src-tag" href="#source-30">[30]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Got-Ya’s original maze diagram"><img src="assets/game-a-tron/gotya-manual-gameplay.jpg" alt="Owner’s manual, PDF page 8. The printed diagram depicts the maze passages, high-score area, dots and character symbols. This is the actual period service illustration, not a recreated screenshot." width="1256" height="1818" loading="lazy"></button><figcaption>Owner’s manual, PDF page 8. The printed diagram depicts the maze passages, high-score area, dots and character symbols. This is the actual period service illustration, not a recreated screenshot. <a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a></figcaption></figure>
+<p>The period sales report reinforces that interpretation. The April 1, 1982 issue of Play Meter included Got-Ya in its New Products department on printed page 53. It describes a full-color one- or two-player video game in which the player fills a maze and encounters the rock-paper-scissors challenges. The writer likens an on-screen instructional character to Olive Oyl; that is a visual comparison in a period report, not proof of a contract to use the Popeye characters. The report says that Got-Ya would appear at the Chicago Amusement Operators Expo that month. Immediately below it is an original three-quarter photograph of the factory machine, showing the GAT emblem on the left side, distinctive marquee, recessed monitor area, controls, front coin mechanism and a dark band underneath the cabinet. <a aria-label="Source 31" class="src-tag" href="#source-31">[31]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Got-Ya’s April 1982 new-product announcement"><img src="assets/game-a-tron/gotya-launch.jpg" alt="Play Meter, April 1, 1982, printed page 53. The description of its rock-paper-scissors maze sits above a photograph of the dedicated upright, where the side logo, angled screen, marquee and coin door are visible. Relevant column excerpt." width="573" height="1704" loading="lazy"></button><figcaption>Play Meter, April 1, 1982, printed page 53. The description of its rock-paper-scissors maze sits above a photograph of the dedicated upright, where the side logo, angled screen, marquee and coin door are visible. Relevant column excerpt. <a aria-label="Source 31" class="src-tag" href="#source-31">[31]</a></figcaption></figure>
+<p>That photograph is independent of the color drawing or photograph in the flyer, and it answers a preservation question. For years, a surviving Got-Ya board with handwritten labels dated December 24, 1981 produced uncertainty about whether the game had been sold or was a prototype. The MAME commentary records that discussion and explains the importance of the surviving manual. The later input from collector and preservationist Andrew Welburn distinguishes normal small-run board modifications from prototype evidence and describes GAT&#x27;s licensed American rebranding of The Hand. The owner&#x27;s manual itself also contains a dated December 24, 1981 board drawing. The original American release announcement with a complete cabinet photograph, along with its subsequent documented exhibition, leaves no doubt that a commercial machine was promoted. None of that requires the exact surviving December board to be identical to every unit that was shipped. <a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a><a aria-label="Source 30" class="src-tag" href="#source-30">[30]</a><a aria-label="Source 31" class="src-tag" href="#source-31">[31]</a></p>
+<p>The manual shows a reasonably detailed service view of the enclosure. A side drawing identifies a fluorescent marquee-light fixture, speaker, front glass, monitor position, hinged front panel and a set of boards toward the base. The front diagram identifies the controls for each character, joystick, one- and two-player start buttons and coin-door position. A collector trying to recognize the cabinet in an old photograph can compare these outlines with the actual trade photograph. The two drawings do not give the exterior dimensions; the cabinet measurements printed in the earlier Black Hole and Space Bugger literature must not be automatically assigned to Got-Ya. <a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Original Got-Ya cabinet side and front diagrams"><img src="assets/game-a-tron/gotya-cabinet-drawings.jpg" alt="Owner’s manual, PDF pages 11–12, original drawings placed side by side for comparison. The labeled interior view locates the monitor, lamp, speaker, power unit and cabinet components; the front view identifies controls and coin-door placement." width="1800" height="1114" loading="lazy"></button><figcaption>Owner’s manual, PDF pages 11–12, original drawings placed side by side for comparison. The labeled interior view locates the monitor, lamp, speaker, power unit and cabinet components; the front view identifies controls and coin-door placement. <a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a></figcaption></figure>
+<p>The technical record is more substantial than for some of the company&#x27;s earlier releases. The current driver approximates a Z80 clock of 3.072 MHz from the indicated oscillator division, marks exact timing as uncertain, and employs a nominal 60 Hz screen update. It defines an upright or cocktail setting, three or five starting lives, difficulty selection, a bonus life at 15,000 according to the corresponding setting, and an endless-game/test-pattern option whose description is informed by the manual. The original sound circuitry involved an Epson melody device and Hitachi speech circuitry; the current driver uses samples and identifies the sound as imperfect. That is a limitation of the emulation, not a statement that the original game was imperfectly engineered. <a aria-label="Source 30" class="src-tag" href="#source-30">[30]</a></p>
+<p>The different dates in the sources are instructive. December 24, 1981 is a dated board/program reference. The September 1984 price guide dates a machine called GET YA to February 1982. The April 1 trade report introduces Got-Ya to its readers, and the May 1 account identifies it as a current game exhibited at AOE. Later trade lists use 1982. Taken together they give a reasonable development and commercial-release chronology over the winter and spring of 1981–82, rather than a specific universally established day on which the finished cabinets went on sale. <a aria-label="Source 21" class="src-tag" href="#source-21">[21]</a><a aria-label="Source 29" class="src-tag" href="#source-29">[29]</a><a aria-label="Source 31" class="src-tag" href="#source-31">[31]</a><a aria-label="Source 32" class="src-tag" href="#source-32">[32]</a></p>
+<h2 id="dambusters-and-the-spring-trade-show">Dambusters and the spring trade show</h2>
+<p>A second GAT game attracted notice at the April 1982 show. Its printed title was Dambusters. The original Game-A-Tron one-sided sales advertisement is among the company&#x27;s most colorful pieces: a stylized aircraft flies across a background of orange and red, a bold red title crosses the sky, and the GAT emblem and distributor space appear below. It depicts a game built around a simulated Second World War flying mission, rather than the mythology of a fictional spacecraft. The player&#x27;s arcade task is to navigate a side-scrolling field, avoid obstacles and guide the on-screen aircraft through the stages. <a aria-label="Source 33" class="src-tag" href="#source-33">[33]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Dambusters original Game-A-Tron flyer"><img src="assets/game-a-tron/dambusters.jpg" alt="The American GAT sales announcement uses vivid orange-red artwork, a stylized aircraft and the GAT emblem. It documents the company’s commercial association with the South West Research arcade title, not necessarily authorship." width="1280" height="1651" loading="lazy"></button><figcaption>The American GAT sales announcement uses vivid orange-red artwork, a stylized aircraft and the GAT emblem. It documents the company’s commercial association with the South West Research arcade title, not necessarily authorship. <a aria-label="Source 33" class="src-tag" href="#source-33">[33]</a></figcaption></figure>
+<p>The American promotional sheet gives the manufacturer responsibility for announcing and marketing the product, but the surviving MAME driver identifies South West Research as the original creator. It catalogs two American sets and one British set, dated 1981. Norbert Kehrer, who documented his reverse-engineering work on the game, likewise attributes the original to South West Research and describes a probable US license to Game-A-Tron. The original US agreement itself has not been recovered. That makes it more accurate to describe this as a South West Research game distributed or marketed in the United States by GAT than to assume the New Britain company wrote the original program. The 1982 American trade trail is independent of its British development date. <a aria-label="Source 33" class="src-tag" href="#source-33">[33]</a><a aria-label="Source 34" class="src-tag" href="#source-34">[34]</a><a aria-label="Source 35" class="src-tag" href="#source-35">[35]</a></p>
+<p>The April 15 issue of Play Meter published the Amusement Operators Expo exhibitor directory. Game-A-Tron was listed in booths 610 and 612, displaying its complete line of video amusement games. Ray E. Tilley&#x27;s report in the May 1 issue is even more specific: Game-A-Tron exhibited its current Got-Ya and Dambuster video games. That brings the pair into the commercial setting alongside other video-game manufacturers exhibiting at the show, rather than treating the GAT flyer as an announcement of a project that might never have reached operators. The later April 1992 retrospective in the same magazine recalled both as newly introduced products of April 1982. <a aria-label="Source 32" class="src-tag" href="#source-32">[32]</a><a aria-label="Source 36" class="src-tag" href="#source-36">[36]</a><a aria-label="Source 37" class="src-tag" href="#source-37">[37]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Game-A-Tron’s 1982 AOE exhibitor entry"><img src="assets/game-a-tron/aoe-1982.jpg" alt="Play Meter, April 15, 1982, PDF leaf 54. The highlighted company entry records booths 610 and 612 and a planned full range of video amusement games." width="781" height="877" loading="lazy"></button><figcaption>Play Meter, April 15, 1982, PDF leaf 54. The highlighted company entry records booths 610 and 612 and a planned full range of video amusement games. <a aria-label="Source 36" class="src-tag" href="#source-36">[36]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: May 1982 trade-show report"><img src="assets/game-a-tron/aoe-report.jpg" alt="Play Meter, May 1, 1982, PDF leaf 28, relevant excerpt. Ray E. Tilley reports that Game-A-Tron actually displayed its current Got-Ya and Dambuster machines. Editorial highlight identifies that sentence." width="561" height="1017" loading="lazy"></button><figcaption>Play Meter, May 1, 1982, PDF leaf 28, relevant excerpt. Ray E. Tilley reports that Game-A-Tron actually displayed its current Got-Ya and Dambuster machines. Editorial highlight identifies that sentence. <a aria-label="Source 32" class="src-tag" href="#source-32">[32]</a></figcaption></figure>
+<p>A regional dealer&#x27;s advertisement supplies a welcome piece of the story outside the two major coastal arcade markets. The August 15, 1982 issue of Play Meter carried an advertisement for Electronics Center, 1840 O Street, Lincoln, Nebraska. It specifically placed a new Dambusters and a demonstration Got-Ya in its inventory under the Game-A-Tron name. The advertisement invites offers on the machines in the list, so it is not a set of manufacturer&#x27;s suggested retail prices. It places both games in an ordinary dealer network, and the demonstration status for Got-Ya is a little more revealing than a name in a company encyclopedia. The machines weren&#x27;t only being displayed on the trade-show floor: they were being offered as real inventory far from the New Britain headquarters. <a aria-label="Source 38" class="src-tag" href="#source-38">[38]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Electronics Center dealer advertisement, Lincoln, Nebraska"><img src="assets/game-a-tron/lincoln-dealer.jpg" alt="Play Meter, August 15, 1982, printed page 94. Highlighted dealer inventory rows identify new Dambusters and demo Got-Ya machines under Game-A-Tron; the original advertisement supplies the 1840 O Street location." width="463" height="1900" loading="lazy"></button><figcaption>Play Meter, August 15, 1982, printed page 94. Highlighted dealer inventory rows identify new Dambusters and demo Got-Ya machines under Game-A-Tron; the original advertisement supplies the 1840 O Street location. <a aria-label="Source 38" class="src-tag" href="#source-38">[38]</a></figcaption></figure>
+<h2 id="rollertron-thomas-automatics-and-holey-moley">Rollertron, Thomas Automatics and Holey Moley</h2>
+<p>Another later 1982 advertisement gives Game-A-Tron a role in an apparently unrelated Japanese game. Holey Moley was advertised in the United States by Thomas Automatics. The November 20, 1982 issue of Cash Box carried its original advert, in which the maker explicitly names a joint license from Rollertron Corporation of Tokyo and Game-A-Tron Corporation of New Britain. It is an unusually clear case of a published commercial licensing credit involving the Connecticut company. <a aria-label="Source 39" class="src-tag" href="#source-39">[39]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Thomas Automatics Holey Moley joint-license advertisement"><img src="assets/game-a-tron/holey-moley-license.jpg" alt="Cash Box, November 20, 1982, PDF leaf 60. The cabinet and mole artwork appear above the original bottom credit naming Rollertron Corporation of Tokyo and Game-A-Tron as joint licensors." width="1329" height="1753" loading="lazy"></button><figcaption>Cash Box, November 20, 1982, PDF leaf 60. The cabinet and mole artwork appear above the original bottom credit naming Rollertron Corporation of Tokyo and Game-A-Tron as joint licensors. <a aria-label="Source 39" class="src-tag" href="#source-39">[39]</a></figcaption></figure>
+<p>The Japanese game associated with this title is Mole Attack, a Yachiyo/Roller Tron game. It belongs to the world of quick-reaction mole games adapted to a video presentation rather than the standard space-shooting or maze formula. The relationship between title variants, Japanese manufacturing/marketing credits, and the North American commercial game is described on the separate <a href="mole-attack.html">Mole Attack and Holey Moley profile</a>. The wording in the actual American advertisement is what establishes GAT&#x27;s part in this particular transaction. It names both firms as licensors and Thomas Automatics as the company making the American promotional offer. It does not establish that Game-A-Tron wrote the Japanese program, designed all variants or was the exclusive worldwide manufacturer. The ability to recognize that kind of partnership is one reason the GAT catalog cannot sensibly be assembled simply by listing every game that appeared beside the acronym.</p>
+<h2 id="specialist-video-equipment-in-1983-and-after">Specialist video equipment in 1983 and after</h2>
+<p>A later full-color Game-A-Tron flyer names Draw Poker 82 and several other titles together, with eight illustrated screen layouts arranged alongside a machine. The named presentations include Lottery, Black Jack, Keno, Roman Tallies, Stud Poker, Acey Deucy and Bingo, with different card or numeral arrangements visible in the small display pictures. It gives the Osgood Avenue address in New Britain as well as a sales address in Las Vegas, providing evidence of the geographical expansion discussed in the 1979 report. The manufacturer&#x27;s description emphasizes electronic error detection, self-testing, memory retention through a power interruption, and color presentation. These are features of a commercial electronic platform, not evidence of eight unrelated cabinet designs. <a aria-label="Source 40" class="src-tag" href="#source-40">[40]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Game-A-Tron multiple-game sales flyer"><img src="assets/game-a-tron/multigame.jpg" alt="An original colorful sales sheet arranges the named computer-game display options around a small cabinet illustration, with the Osgood Avenue and Las Vegas offices at the bottom. This is a commercial platform promotion, not proof of eight separate cabinets." width="1266" height="1645" loading="lazy"></button><figcaption>An original colorful sales sheet arranges the named computer-game display options around a small cabinet illustration, with the Osgood Avenue and Las Vegas offices at the bottom. This is a commercial platform promotion, not proof of eight separate cabinets. <a aria-label="Source 40" class="src-tag" href="#source-40">[40]</a></figcaption></figure>
+<p>The timing of this advertisement is particularly interesting because preserved GAT boards bear 1983 dates. Three sets, Four In One Poker, Pull Tabs and Bingo, appear in the current MAME driver written by Roberto Fresca for the Game-A-Tron hardware. The original physical Pull Tabs and Four In One Poker circuit boards that inform those notes bear a 1983 corporation copyright and patent-pending legend, and the same 9003 board number. A sixteen-megahertz crystal was recorded on both examples. Several devices were obscured by a hard coating, imposing a limitation on direct component identification. The preservation notes also document memory backup and a sound generator of the SN76489-family type, with some details uncertain because of the coating. <a aria-label="Source 41" class="src-tag" href="#source-41">[41]</a></p>
+<p>The Bingo specimen differs in notable ways, and the source author explicitly questions whether that particular board was an official Game-A-Tron product, a prototype or a copy. Thus the preservation record has a GAT association for the Bingo software but leaves the provenance of one physical board unsettled. Even when a modern emulator lists several games beside a manufacturer&#x27;s name, it can be much more informative to read the underlying board documentation than the title list alone. It explains why the brand on a dated piece of equipment has to be considered alongside the circuit architecture and the program that was preserved.</p>
+<p>A countertop game identified as Nevada Split appears in the Museum of the Game catalog with a 1983 date. A surviving cabinet described as a GAT Nevada Split was also included in a completed Canadian estate auction in October 2026. The listing describes a countertop product combining several games. This is useful as a recent survivor lead, and it suggests a form factor distinct from the full uprights shown in the earlier sheets. There is no primary dated Nevada Split launch advertisement in the research record, however, so the cataloged year should be understood as provisional, and the listing is not a verified original sales date or evidence of an actual historical sale price. <a aria-label="Source 42" class="src-tag" href="#source-42">[42]</a><a aria-label="Source 43" class="src-tag" href="#source-43">[43]</a></p>
+<h2 id="a-name-in-the-maze-crazy-mazey">A name in the maze: Crazy Mazey</h2>
+<p>Crazy Mazey is another title that calls for care. The current MAME source includes a set of that name dated 1982 in the Galaxian driver, using Puck Man as the parent machine, with the manufacturer attribution explicitly identifying it as a Game-A-Tron bootleg. That gives the catalog a specific, preserved technical identity rather than merely the ambiguous phrase Crazy Mazey. It should remain distinct from a wholly separate game of the same title written by Ron Meadows for the Apple II. Retrospective investigations of the Eagle Conversions and Glak businesses discuss Crazy Mazey and its promotion as a conversion, and the relationship among those names is far from settled. <a aria-label="Source 25" class="src-tag" href="#source-25">[25]</a><a aria-label="Source 44" class="src-tag" href="#source-44">[44]</a></p>
+<p>Without a dated advertisement clearly tying the preserved GAT program to a particular producer, a licensed version or conversion firm, it is safer to report what the actual MAME attribution says and leave the other relationships unresolved. The game is included in the role-aware catalog below as an attributed derivative, not as a newly verified Game-A-Tron original development. A shared title, even a relatively uncommon title, is insufficient to identify the same program across arcade and computer platforms.</p>
+<h2 id="the-address-changes-and-the-corporate-trail">The address changes and the corporate trail</h2>
+<p>By the middle of the 1980s a new New Britain address appears in GAT&#x27;s trade listings. Cash Box&#x27;s October 27, 1984 exhibitor directory identifies 45 Osgood Avenue. The same address appeared in the July 20, 1985 issue and in the 1986 trade directory. In the July 16, 1988 Cash Box listing the firm is still identified with video amusement equipment and a comptroller is named. The persistence of a company name in directories is relevant, but it does not demonstrate that all of its earlier amusement-game equipment was still being produced in 1988. <a aria-label="Source 45" class="src-tag" href="#source-45">[45]</a><a aria-label="Source 46" class="src-tag" href="#source-46">[46]</a><a aria-label="Source 47" class="src-tag" href="#source-47">[47]</a><a aria-label="Source 48" class="src-tag" href="#source-48">[48]</a></p>
+<p>There is an unexpected corroboration of the Osgood Avenue association in another source. In a survey submitted as part of a 2021 Connecticut Siting Council filing, land surveyors refer to an earlier map of property belonging to Game-A-Tron Corporation at 45 Osgood Avenue, prepared by G. S. Jarmolinski Associates on July 20, 1983. The map itself was not reproduced in the source examined; the reference is a documented date and address, earlier than the 1984 trade listing. A City of New Britain property record for the nearby address of 43 Osgood Avenue, reproduced in a 2025 state filing, separately lists the corporation in connection with a deed dated February 23, 1982 and Dominick Sanzo in connection with an August 1, 1983 deed. The two street numbers should not be merged, and these later records do not establish which building housed which activities. They do help establish the company&#x27;s association with the industrial properties on Osgood Avenue. <a aria-label="Source 49" class="src-tag" href="#source-49">[49]</a><a aria-label="Source 50" class="src-tag" href="#source-50">[50]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: 1983 Game-A-Tron property map reference"><img src="assets/game-a-tron/osgood-reference.jpg" alt="The 2021 revised Connecticut survey exhibit G includes this actual printed reference to an earlier July 20, 1983 Game-A-Tron property map at 45 Osgood Avenue. This is the reference note, not the historical map itself." width="1352" height="192" loading="lazy"></button><figcaption>The 2021 revised Connecticut survey exhibit G includes this actual printed reference to an earlier July 20, 1983 Game-A-Tron property map at 45 Osgood Avenue. This is the reference note, not the historical map itself. <a aria-label="Source 49" class="src-tag" href="#source-49">[49]</a></figcaption></figure>
+<p>A Connecticut Appellate Court opinion issued November 13, 1984, also preserves a detail of the newly formed company&#x27;s employment arrangements. It records a one-year written agreement with Benjamin Gordon dated January 1, 1979, providing a $35,000 annual salary, and notes that his employment ended on March 16 of that year. An arbitrator awarded $20,540.36 in salary and the appellate court upheld the judgment confirming the award. Gordon is a distinct individual from the interim president Benjamin Pinkus named in the trade report; the opinion does not establish that Gordon designed any arcade game. <a aria-label="Source 60" class="src-tag" href="#source-60">[60]</a></p>
+<p>The corporate securities filings extend the historical record further. The SEC&#x27;s August 23, 1983 digest lists an August 1 Form 8-K report for Game-A-Tron Corporation under item 2, the part of the then-current form used to report acquisitions or dispositions of assets. It is tempting to connect this to the same-date property-record entry, but the contents of the actual filing have not been obtained. That connection remains possible rather than proven. An 8-K filing in the September 13, 1988 digest relates to events dated August 1, 1988 and is identified under items 1 and 5, the historical headings for changes in corporate control and other significant events. The July 13, 1989 digest provides further acquisition-report entries associated with the corporation&#x27;s common shares and the same August 1988 date. <a aria-label="Source 51" class="src-tag" href="#source-51">[51]</a><a aria-label="Source 52" class="src-tag" href="#source-52">[52]</a><a aria-label="Source 53" class="src-tag" href="#source-53">[53]</a></p>
+<p>The March 17, 1989 report identified in the April 7 digest is another piece of the corporate record. In the January 26, 1990 SEC digest a report dated January 2 addresses the categories for a change in certifying accountant and for financial statements and exhibits. Finally, an August 31, 1994 report appears in the September 15, 1994 News Digest. It does not list a specified item. This is a particularly useful final dated corporate reference, but it is quite a different kind of endpoint from the last advertised game or last confirmed operating factory. Even if the company remained a reporting entity, the fact would not prove continuous video-game manufacturing over those years. <a aria-label="Source 54" class="src-tag" href="#source-54">[54]</a><a aria-label="Source 55" class="src-tag" href="#source-55">[55]</a><a aria-label="Source 56" class="src-tag" href="#source-56">[56]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: Game-A-Tron’s August 1983 Form 8-K listing"><img src="assets/game-a-tron/sec-1983.jpg" alt="SEC News Digest, August 23, 1983, page 7. The highlighted row registers an August 1 report under item 2, the historical acquisition or disposition of assets category; the underlying filing is not reproduced." width="1404" height="383" loading="lazy"></button><figcaption>SEC News Digest, August 23, 1983, page 7. The highlighted row registers an August 1 report under item 2, the historical acquisition or disposition of assets category; the underlying filing is not reproduced. <a aria-label="Source 51" class="src-tag" href="#source-51">[51]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: The Game-A-Tron corporation in a 1994 SEC digest"><img src="assets/game-a-tron/sec-1994.jpg" alt="SEC News Digest, issue dated September 15, 1994, page 10. The highlighted row records an August 31, 1994 report with no item specified; neither the existence of the reporting entity nor this notice proves that it was still producing arcade games." width="1270" height="528" loading="lazy"></button><figcaption>SEC News Digest, issue dated September 15, 1994, page 10. The highlighted row records an August 31, 1994 report with no item specified; neither the existence of the reporting entity nor this notice proves that it was still producing arcade games. <a aria-label="Source 56" class="src-tag" href="#source-56">[56]</a></figcaption></figure>
+<p>The dates contrast with the company&#x27;s more conspicuous contemporary product coverage. Its best documented original arcade games clustered in 1980–82. The later directory entries and corporate filings are evidence of its continuing business or legal identity, as relevant, not evidence of a hidden run of unrecorded 1990s arcade games. In the sources examined, the precise end of regular game production and the ultimate disposition of the corporation remain unknown.</p>
+<h2 id="operator-prices-in-the-wake-of-the-boom">Operator prices in the wake of the boom</h2>
+<p>How had these pieces held up as equipment by 1984? The Distributors Research Associates September 1984 price guide is a useful document because it gives the specialist dealer&#x27;s perspective rather than an arcade publisher&#x27;s promotional language. The five entries under Game-A-Tron are particularly clear: Space Bugger as a two-player upright, Black Hole, Cosmickaze, Dam Busters and GET YA, the latter two identified as uprights. The guide prints as-is and reconditioned selling figures beside them, ranging from $135 to $250 as-is and $260 to $400 reconditioned. The individual figures are listed below. <a aria-label="Source 21" class="src-tag" href="#source-21">[21]</a></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Game as printed</th><th scope="col">Date in guide</th><th scope="col">As-is</th><th scope="col">Reconditioned selling</th></tr></thead><tbody><tr><td>Space Bugger, 2P upright</td><td>3/81</td><td>$135</td><td>$260</td></tr><tr><td>Black Hole</td><td>6/81</td><td>$150</td><td>$280</td></tr><tr><td>Cosmickaze</td><td>10/81</td><td>$155</td><td>$290</td></tr><tr><td>Dam Busters, upright</td><td>4/82</td><td>$250</td><td>$400</td></tr><tr><td>Get Ya, upright</td><td>2/82</td><td>$240</td><td>$385</td></tr></tbody></table></div>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration: 1984 secondary-market dealer price guide"><img src="assets/game-a-tron/dra-price-list.jpg" alt="Distributors Research Associates, September 1984, printed page 7. The original Game-A-Tron entries include Cosmickaze, Space Bugger, Black Hole, Dam Busters and Get Ya, with as-is and reconditioned guide prices. Not original launch prices or confirmed sales." width="991" height="306" loading="lazy"></button><figcaption>Distributors Research Associates, September 1984, printed page 7. The original Game-A-Tron entries include Cosmickaze, Space Bugger, Black Hole, Dam Busters and Get Ya, with as-is and reconditioned guide prices. Not original launch prices or confirmed sales. <a aria-label="Source 21" class="src-tag" href="#source-21">[21]</a></figcaption></figure>
+<p>The small differences in spelling and dates are worth preserving because the guide is a period cross-check on commercial names. These prices aren&#x27;t original list prices, and they shouldn&#x27;t be converted into claims about how successful the titles were at launch. They do show what a used-equipment price reference was listing under the GAT brand by September 1984. The entries for Dam Busters and Got-Ya have the highest quoted values of the group, but that could reflect any combination of age, availability or assumptions about the condition of the equipment. There is no actual recorded sale in the guide. For a collector concerned with the otherwise poorly documented Cosmickaze, its appearance in the same period equipment list as the other known machines is the most significant individual entry.</p>
+<h2 id="the-company-catalog">The company catalog</h2>
+<p>The accompanying product catalog distinguishes documented GAT offerings, credited commercial versions, and less certain attributions. It includes related products where the documentary evidence specifically names Game-A-Tron, even when the company was not the original developer. The multi-game flyer is counted as a commercial platform with named options; the number of options is not a count of independently manufactured machine types. The modern Museum of the Game index&#x27;s title list is a useful discovery aid, but the original advertisements, manuals and contemporary reports reveal additional entries and chronological distinctions. <a aria-label="Source 42" class="src-tag" href="#source-42">[42]</a></p>
+<div class="table-scroll"><table><thead><tr><th scope="col">title</th><th scope="col">period</th><th scope="col">role</th><th scope="col">evidence</th><th scope="col">limits</th></tr></thead><tbody><tr><td>GT-1 Blackjack</td><td>1978–79</td><td>GAT marketed</td><td>Mar15 1979 PM p43; undated Black Jack flyer context</td><td>GT-1 exact later flyer identity not proven</td></tr><tr><td>GT-2 Five Card Stud / Computer Poker</td><td>1978–79</td><td>GAT marketed</td><td>Mar15 1979 PM p43; original GT-2 name and cabinet flyer</td><td>Do not count generic computer poker as separate without evidence</td></tr><tr><td>Draw Poker</td><td>by Apr1980</td><td>GAT marketed</td><td>1980 AOE preview; Nov1980 PM; original flyer</td><td>Amusement-only marketing; no payout or operation advice</td></tr><tr><td>Thorobred Derby</td><td>Feb1980</td><td>GAT marketed</td><td>Feb15 1980 ad; original flyer</td><td>Spelling as advertised, Apr report variant Throbred</td></tr><tr><td>Space Zap / Zap</td><td>GAT by Apr1980</td><td>GAT original offering</td><td>Apr15 1980 PM; original GAT 2-page flyer; Strong finding aid</td><td>GAT hardware not supported by Midway MAME driver</td></tr><tr><td>Space Zap (Midway)</td><td>Oct1980</td><td>Midway separate commercial version; historical licensing attribution</td><td>Midway original flyers; MAME comments; contemporary GAT appearance earlier</td><td>Exact contract/developer adaptation unclear</td></tr><tr><td>Space Bugger</td><td>Feb–Mar1981</td><td>GAT original</td><td>1981 GAT trio ad, original 2-page flyer, 1984 DRA, MAME 2 sets</td><td>Feb advertised vs Mar guide; imperfect colors</td></tr><tr><td>Black Hole</td><td>Jun1981</td><td>GAT marketed / claimed developed</td><td>1981 trio ad, original GAT flyer, DRA price entry; MAME TDS &amp; MINTS</td><td>Attribution/program equivalence not fully proven</td></tr><tr><td>Cosmickaze / Cosmikaze</td><td>Oct1981</td><td>GAT advertised</td><td>1981 planned trio ad and Sep1984 DRA guide</td><td>No cabinet image, gameplay or ROM verified</td></tr><tr><td>Face Up 21</td><td>Aug1981</td><td>GAT marketed</td><td>PM Aug1 1981 p29 original ad</td><td>Not necessarily same product as GT-1 or later Blackjack</td></tr><tr><td>Got-Ya / The Hand (US license)</td><td>Dec1981/early1982</td><td>T.I.C. original; GAT US licensed manufacture</td><td>manual, original flyer, Apr1 1982 commercial report, Apr AOE, MAME</td><td>Original Japanese name, US game distinct markings; date nuance</td></tr><tr><td>Dambusters / Dam Busters</td><td>1981/Apr1982</td><td>South West Research original; GAT US commercial marketing</td><td>original GAT flyer, Apr1982 AOE report, MAME, original developer reverse engineering notes</td><td>License probable, not signed document; no real-world attack tactics</td></tr><tr><td>Holey Moley (Mole Attack lineage)</td><td>Nov1982</td><td>GAT joint licensor with Rollertron; Thomas Automatics advertised product</td><td>Cash Box Nov20 1982 actual ad</td><td>Do not claim GAT original programmer or sole manufacturer</td></tr><tr><td>Draw Poker 82 / Wild Arrow multigame</td><td>1982-era advertised</td><td>GAT multi-game cabinet</td><td>original multiplex flyer</td><td>Options Lottery, Black Jack, Keno, Roman Tallies, Stud Poker, Acey Deucy, Bingo; not eight verified cabinets</td></tr><tr><td>Four In One Poker</td><td>1983</td><td>GAT board &amp; preserved set</td><td>MAME original PCB branding and driver</td><td>Historical context only</td></tr><tr><td>Pull Tabs</td><td>1983</td><td>GAT board &amp; preserved set</td><td>MAME original PCB branding and driver</td><td>Historical context only</td></tr><tr><td>Bingo</td><td>1983</td><td>GAT software attribution, board origin uncertain</td><td>MAME gatron.cpp Driver</td><td>Uncertain preserved PCB origin, earlier multiplex option</td></tr><tr><td>Crazy Mazey</td><td>1982 attributed</td><td>GAT bootleg attribution in MAME</td><td>MAME galaxian.cpp native set</td><td>Same-named Apple II and Eagle/Glak versions not established equivalent</td></tr><tr><td>Nevada Split</td><td>1983 database date uncertain</td><td>GAT attributed countertop</td><td>Museum of Game; 2026 completed auction survivor lead</td><td>No period release source yet</td></tr></tbody></table></div>
+<p>The Arcade Flyer Archive lists Super Bonus under Game-A-Tron, but the surviving flyer actually advertises Drew Industries. It is excluded from this catalog unless separate evidence establishes a GAT connection.<a aria-label="Source 59" class="src-tag" href="#source-59">[59]</a></p>
+<h2 id="what-survives">What survives</h2>
+<p>The preservation of the company&#x27;s early work is uneven. Space Bugger has two recorded program sets and substantial board documentation, but significant limitations remain in emulating its original appearance. Got-Ya has striking photographic and service-document evidence alongside the preserved program. Dambusters has American advertising and exhibition evidence as well as technical documentation of the British and American software. The older GAT Space Zap, by contrast, survives in a distinct sales leaflet and collector accounts, while the commonly encountered emulated game is the later Midway version. The appearance of the card-game machines can be studied from original sales literature and several later hardware sets, but the earliest GT equipment still needs better technical evidence.</p>
+<p>The archive also has genuine period references for several advertised physical configurations: the shallow Black Jack and Draw Poker enclosures, the taller shared Space Bugger and Black Hole upright, and the shared cocktail configuration. Got-Ya has actual cabinet illustrations in an owner&#x27;s manual and a photographed production machine. The three Midway Space Zap cabinet dimensions are separately documented and must be attributed to Midway, not to GAT. These images and advertisements are a much more solid starting point for identifying a survivor than the assumption that every machine associated with Game-A-Tron shared the same cabinet.</p>
+<p>Two other points are worth holding open for future discoveries. An original Cosmickaze flier or photograph would put a face on a title for which the 1981 and 1984 chronology is already unexpectedly good. An independently identified original Game-A-Tron Space Zap board and its accompanying documentation would help separate that game&#x27;s hardware, sound and program from the Midway successor. The exact corporate records for the later 1980s could also explain how the business moved from its original ambitious startup years toward its later reporting history. The evidence now places Game-A-Tron within all these overlapping stories without pretending to know the missing details. Its surviving documents describe a manufacturer willing to sell practical card-game cabinets, introduce homegrown space-shooting machines, take on unusual licensed action games, and distribute complete cabinets as industrial products. That variety is visible in its astonishingly different flyers even four decades later.</p>
+<h2 id="sources">Sources</h2><p>Contemporary advertisements and original technical documentation are distinguished from later catalogs, preservation records and corporate sources.</p>
+<p id="source-1"><strong>1 - Cash Box, November 11, 1978, PDF leaf 12: exhibitor directory.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1978/CB-1978-11-11.pdf#page=12" target="_blank" rel="noopener">View source</a></p>
+<p id="source-2"><strong>2 - Cash Box, November 10, 1979, PDF leaf 32: exhibitor directory.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1979/CB-1979-11-10.pdf#page=32" target="_blank" rel="noopener">View source</a></p>
+<p id="source-3"><strong>3 - Play Meter, March 15, 1979, p. 43 (PDF leaf 41): Game-A-Tron stock offering and formation report.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1979-03-15/PlayMeter-1979-03-15-041.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-4"><strong>4 - SEC News Digest, November 6, 1979, p. 2: S-18 registration.</strong> <a href="https://www.sec.gov/news/digest/1979/dig110679.pdf#page=2" target="_blank" rel="noopener">View source</a></p>
+<p id="source-5"><strong>5 - Play Meter, November 15, 1980, p. 55: manufacturer profile.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1980-11-15/PlayMeter-1980-11-15-055.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-6"><strong>6 - Play Meter, August 1, 1981, p. 29: Face Up 21 ad, Arcade Flyer Archive.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/4/face-up-21-04396-01.jpg" target="_blank" rel="noopener">View source</a></p>
+<p id="source-7"><strong>7 - Franky Leeuwerck, 2014 scripophily article, PDF p. 71: 1981 corporate certificate and emblem.</strong> <a href="https://scripophily.org/wp-content/uploads/2016/05/FrankysScripophilyBlogSpot_2014_contents.pdf#page=71" target="_blank" rel="noopener">View source</a></p>
+<p id="source-8"><strong>8 - Game-A-Tron GT-2 Five Card Stud / Computer Poker original sales flyer.</strong> <a href="https://archive.org/details/arcadeflyer_computer-poker" target="_blank" rel="noopener">View source</a></p>
+<p id="source-9"><strong>9 - Game-A-Tron Black Jack original sales flyer.</strong> <a href="https://archive.org/details/arcadeflyer_black-jack" target="_blank" rel="noopener">View source</a></p>
+<p id="source-10"><strong>10 - Game-A-Tron Draw Poker original sales flyer.</strong> <a href="https://archive.org/details/arcadeflyer_draw-poker_alt3" target="_blank" rel="noopener">View source</a></p>
+<p id="source-11"><strong>11 - Play Meter, April 15, 1980, p. 10: AOE preview.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1980-04-15/PlayMeter-1980-04-15-010.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-12"><strong>12 - Play Meter, February 15, 1980, p. 8: directory and Thorobred Derby ad.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1980-02-15/PlayMeter-1980-02-15-008.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-13"><strong>13 - Game-A-Tron Thorobred Derby original sales flyer.</strong> <a href="https://archive.org/details/arcadeflyer_thorobred-derby" target="_blank" rel="noopener">View source</a></p>
+<p id="source-14"><strong>14 - Game-A-Tron Space Zap original sales flyer, both sides.</strong> <a href="https://archive.org/details/arcadeflyer_space-zap" target="_blank" rel="noopener">View source</a></p>
+<p id="source-15"><strong>15 - The Strong National Museum of Play, Arcade Flier Collection finding aid, PDF p. 8.</strong> <a href="https://www.museumofplay.org/app/uploads/2021/09/Guide-to-the-Arcade-flier-collection_Library-and-Archives_031119.pdf#page=8" target="_blank" rel="noopener">View source</a></p>
+<p id="source-16"><strong>16 - Midway Space Zap original 1980 sales flyer, Monroe distributor edition.</strong> <a href="https://archive.org/details/arcadeflyer_space-zap_alt" target="_blank" rel="noopener">View source</a></p>
+<p id="source-17"><strong>17 - Midway Space Zap German-language flyer; French counterpart archived as arcadeflyer_space-zap_FR.</strong> <a href="https://archive.org/details/arcadeflyer_space-zap_DE" target="_blank" rel="noopener">View source</a></p>
+<p id="source-18"><strong>18 - Museum of the Game collector discussion, Game-A-Tron Space Zap cabinet.</strong> <a href="https://forums.arcade-museum.com/threads/space-zap-by-game-a-tron-non-midway-cabinet.481406/" target="_blank" rel="noopener">View source</a></p>
+<p id="source-19"><strong>19 - MAME astrocde.cpp, Midway Space Zap source and GAT distinction.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/bally/astrocde.cpp" target="_blank" rel="noopener">View source</a></p>
+<p id="source-20"><strong>20 - Play Meter, June 1, 1981, printed p. 17: Game-A-Tron three-title advertisement.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1981-06-01/PlayMeter-1981-06-01-015.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-21"><strong>21 - Distributors Research Associates, Amusement Games Update, September 1984, p. 7 (PDF page 12): used-equipment price guide.</strong> <a href="https://o.pinside.com/c/18/e5/c18e5f9736622a3447d41c5120848acd3e56a67f.pdf#page=12" target="_blank" rel="noopener">View source</a></p>
+<p id="source-22"><strong>22 - Game-A-Tron Space Bugger original sales flyer, both sides.</strong> <a href="https://archive.org/details/arcadeflyer_space-bugger" target="_blank" rel="noopener">View source</a></p>
+<p id="source-23"><strong>23 - MAME sbugger.cpp, original board documentation and current preservation status.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/gametron/sbugger.cpp" target="_blank" rel="noopener">View source</a></p>
+<p id="source-24"><strong>24 - Game-A-Tron Black Hole original sales flyer, both sides.</strong> <a href="https://archive.org/details/arcadeflyer_black-hole" target="_blank" rel="noopener">View source</a></p>
+<p id="source-25"><strong>25 - MAME galaxian.cpp, Black Hole and Crazy Mazey entries.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/galaxian.cpp" target="_blank" rel="noopener">View source</a></p>
+<p id="source-26"><strong>26 - Play Meter, September 15, 1981, p. 63: cabinet advertisement.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1981-09-15/PlayMeter-1981-09-15-065.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-27"><strong>27 - Cash Box, November 1, 1980, PDF page 33: exhibitor directory.</strong> <a href="https://retrocdn.net/images/c/c4/CashBox_US_1980-11-01.pdf#page=33" target="_blank" rel="noopener">View source</a></p>
+<p id="source-28"><strong>28 - Game Machine, December 15, 1981, PDF page 12: AMOA exhibition map and exhibitor list.</strong> <a href="https://onitama.tv/gamemachine/pdf/19811215p.pdf#page=12" target="_blank" rel="noopener">View source</a></p>
+<p id="source-29"><strong>29 - Game-A-Tron, Got-Ya Owner&#x27;s Manual, 27 pages.</strong> <a href="https://archive.org/details/ArcadeGameManualGotya" target="_blank" rel="noopener">View source</a></p>
+<p id="source-30"><strong>30 - MAME gotya.cpp, The Hand, licensed Got-Ya and technical notes.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/gametron/gotya.cpp" target="_blank" rel="noopener">View source</a></p>
+<p id="source-31"><strong>31 - Play Meter, April 1, 1982, printed p. 53 (PDF leaf 55): Got-Ya announcement and cabinet photograph.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-04-01/PlayMeter-1982-04-01-055.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-32"><strong>32 - Play Meter, May 1, 1982, PDF leaf 28: AOE exhibition report by Ray E. Tilley.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-05-01/PlayMeter-1982-05-01-028.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-33"><strong>33 - Game-A-Tron Dambusters original sales flyer.</strong> <a href="https://archive.org/details/arcadeflyer_dam-busters" target="_blank" rel="noopener">View source</a></p>
+<p id="source-34"><strong>34 - MAME dambustr.cpp, South West Research program entries.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/dambustr.cpp" target="_blank" rel="noopener">View source</a></p>
+<p id="source-35"><strong>35 - Norbert Kehrer, Dambusters reverse-engineering notes, 2004.</strong> <a href="https://norbertkehrer.github.io/dambustr.html" target="_blank" rel="noopener">View source</a></p>
+<p id="source-36"><strong>36 - Play Meter, April 15, 1982, PDF leaf 54: AOE exhibitor list.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-04-15/PlayMeter-1982-04-15-054.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-37"><strong>37 - Play Meter, April 1992, p. 58: ten-year retrospective.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1992-04/PlayMeter-1992-04-058.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-38"><strong>38 - Play Meter, August 15, 1982, p. 94 (PDF leaf 96): Lincoln, Nebraska dealer advertisement.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-08-15/PlayMeter-1982-08-15-096.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-39"><strong>39 - Cash Box, November 20, 1982, PDF leaf 60: Holey Moley joint-license advertisement.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1982/CB-1982-11-20.pdf#page=60" target="_blank" rel="noopener">View source</a></p>
+<p id="source-40"><strong>40 - Game-A-Tron Draw Poker 82 / multiple-game original sales flyer.</strong> <a href="https://archive.org/details/arcadeflyer_draw-poker-82_lottery_black-jack_et-al" target="_blank" rel="noopener">View source</a></p>
+<p id="source-41"><strong>41 - MAME gatron.cpp, Four In One Poker, Pull Tabs, Bingo hardware.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/gametron/gatron.cpp" target="_blank" rel="noopener">View source</a></p>
+<p id="source-42"><strong>42 - Museum of the Game, Game-A-Tron company index.</strong> <a href="https://www.arcade-museum.com/company/game-a-tron" target="_blank" rel="noopener">View source</a></p>
+<p id="source-43"><strong>43 - Beck Auctions, October 22, 2026, completed auction catalog lot 7: Nevada Split countertop survivor.</strong> <a href="https://bid.beckauctions.com/Found-Forgotten-Fantastic-A-Millwoods-Estate-Auction_a80830" target="_blank" rel="noopener">View source</a></p>
+<p id="source-44"><strong>44 - Rotheblog, Eagle Conversions, Magic Electronics and Crazy Mazey, 2013.</strong> <a href="https://www.rotheblog.com/2013/08/arcade-history/eagle-conversions-magic-electronics-and-crazy-mazey/" target="_blank" rel="noopener">View source</a></p>
+<p id="source-45"><strong>45 - Cash Box, October 27, 1984, PDF page 36: directory.</strong> <a href="https://retrocdn.net/images/7/7c/CashBox_US_1984-10-27.pdf#page=36" target="_blank" rel="noopener">View source</a></p>
+<p id="source-46"><strong>46 - Cash Box, July 20, 1985, PDF page 96: directory.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/Cash-Box/80s/1985/CB-1985-07-20.pdf#page=96" target="_blank" rel="noopener">View source</a></p>
+<p id="source-47"><strong>47 - Play Meter, March 15, 1986, PDF leaf 72: directory.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-072.pdf" target="_blank" rel="noopener">View source</a></p>
+<p id="source-48"><strong>48 - Cash Box, July 16, 1988, PDF leaf 94: directory.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1988/CB-1988-07-16.pdf#page=94" target="_blank" rel="noopener">View source</a></p>
+<p id="source-49"><strong>49 - Connecticut Siting Council filing, July 2021 revised survey exhibit G, page 4: reference to July 20, 1983 Game-A-Tron property map.</strong> <a href="https://portal.ct.gov/-/media/csc/1_dockets-medialibrary/1_media_do500_600/do503/applicantsubmissions/20210713/2021-07-13-revised-exhibit-g-to-the-application.pdf#page=4" target="_blank" rel="noopener">View source</a></p>
+<p id="source-50"><strong>50 - City of New Britain property record, 43 Osgood Avenue, in 2025 Connecticut Siting Council filing, pp. 86–87.</strong> <a href="https://portal.ct.gov/-/media/csc/2_ems-medialibrary/newbritain/osgoodave/att/em-att-089-250424_filing_osgoodave_newbritain_a.pdf#page=87" target="_blank" rel="noopener">View source</a></p>
+<p id="source-51"><strong>51 - SEC News Digest, August 23, 1983, p. 7: 8-K filing.</strong> <a href="https://www.sec.gov/news/digest/1983/dig082383.pdf#page=7" target="_blank" rel="noopener">View source</a></p>
+<p id="source-52"><strong>52 - SEC News Digest, September 13, 1988, p. 8: 8-K filing.</strong> <a href="https://www.sec.gov/news/digest/1988/dig091388.pdf#page=8" target="_blank" rel="noopener">View source</a></p>
+<p id="source-53"><strong>53 - SEC News Digest, July 13, 1989, p. 6: acquisition reports.</strong> <a href="https://www.sec.gov/news/digest/1989/dig071389.pdf#page=6" target="_blank" rel="noopener">View source</a></p>
+<p id="source-54"><strong>54 - SEC News Digest, April 7, 1989, p. 4: 8-K filing.</strong> <a href="https://www.sec.gov/news/digest/1989/dig040789.pdf#page=4" target="_blank" rel="noopener">View source</a></p>
+<p id="source-55"><strong>55 - SEC News Digest, January 26, 1990, p. 12: 8-K filing.</strong> <a href="https://www.sec.gov/news/digest/1990/dig012690.pdf#page=12" target="_blank" rel="noopener">View source</a></p>
+<p id="source-56"><strong>56 - SEC News Digest, September 15, 1994, p. 10: 8-K listing.</strong> <a href="https://www.sec.gov/news/digest/1994/dig091594.pdf#page=10" target="_blank" rel="noopener">View source</a></p>
+<p id="source-57"><strong>57 - Game-A-Tron Got-Ya original sales flyer.</strong> <a href="https://archive.org/details/arcadeflyer_got-ya" target="_blank" rel="noopener">View source</a></p>
+<p id="source-58"><strong>58 - Game Machine, November 15, 1980, PDF leaf 7: AMOA floor plan.</strong> <a href="https://onitama.tv/gamemachine/pdf/19801115p.pdf#page=7" target="_blank" rel="noopener">View source</a></p>
+<p id="source-60"><strong>60 - Game-A-Tron Corp. v. Gordon, 2 Conn. App. 692 (1984), opinion of the Connecticut Appellate Court.</strong> <a href="https://hallapproved.com/ct/cases/appeals/1984/7902802/" target="_blank" rel="noopener">View source</a></p>
+<p id="source-59"><strong>59 - Arcade Flyer Archive, Super Bonus listing and actual Drew Industries flyer, manufacturer mismatch (excluded).</strong> <a href="https://flyers.arcade-museum.com/videogames/show/5701" target="_blank" rel="noopener">View source</a></p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Game-A-Tron Corporation · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 26, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
