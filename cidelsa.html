@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Cidelsa / EFOSA | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Spain&#x27;s early original arcade games: Destroyer, Altair, Altair II and Draco, developed by EFO and manufactured by Playmatic. Original flyers, boards, trade records and corporate history.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/cidelsa.html">
+<meta property="og:title" content="Cidelsa / EFOSA | Arcade Side B">
+<meta property="og:description" content="Spain&#x27;s early original arcade games: Destroyer, Altair, Altair II and Draco, developed by EFO and manufactured by Playmatic. Original flyers, boards, trade records and corporate history.">
+<meta property="og:url" content="https://arcadesideb.com/cidelsa.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cidelsa / EFOSA", "description": "Spain's early original arcade games: Destroyer, Altair, Altair II and Draco, developed by EFO and manufactured by Playmatic. Original flyers, boards, trade records and corporate history.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/cidelsa.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/cidelsa/destroyer-ad.jpg"], "datePublished": "2026-12-26", "dateModified": "2026-12-26"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.cidelsa-logo{max-width:310px;margin:12px 0 0}.cidelsa-logo img{max-height:130px;width:auto}.cidelsa-logo figcaption{font-size:11px;line-height:1.4}.company-mark:after{display:none}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Cidelsa / EFOSA</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Cidelsa / EFOSA</h1>
+<p class="deck">Spain&#x27;s early original arcade games: Destroyer, Altair, Altair II and Draco, developed by EFO and manufactured by Playmatic. Original flyers, boards, trade records and corporate history.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 26, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#company-snapshot">Company snapshot</a><a href="#a-monster-in-the-cabinet">A monster in the cabinet</a><a href="#before-the-video-games-playmatic-and-efo">Before the video games: Playmatic and EFO</a><a href="#the-barcelona-workshop">The Barcelona workshop</a><a href="#the-independent-spanish-arcade-market">The independent Spanish arcade market</a><a href="#destroyer-1980">Destroyer (1980)</a><a href="#altair-1981">Altair (1981)</a><a href="#altair-ii-a-game-remembered-before-it-was-recovered">Altair II: a game remembered before it was recovered</a><a href="#draco-1981-two-joysticks-and-a-strange-planet">Draco (1981): two joysticks and a strange planet</a><a href="#from-barcelona-to-tokyo-and-chicago">From Barcelona to Tokyo and Chicago</a><a href="#the-names-that-have-not-yet-been-recovered">The names that have not yet been recovered</a><a href="#the-next-game-is-branded-playmatic">The next game is branded Playmatic</a><a href="#an-end-date-for-cidelsa">An end date for CIDELSA</a><a href="#efo-after-cidelsa-computers-and-disks">EFO after CIDELSA: computers and disks</a><a href="#reconciled-arcade-catalogue">Reconciled arcade catalogue</a><a href="#preservation-and-the-value-of-the-small-pieces">Preservation and the value of the small pieces</a><a href="#sources">Sources</a></nav><div class="sidebar-note">Barcelona and L’Hospitalet, Spain · four verified original game titles, two registered names still unresolved.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Cidelsa company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Centro Industrial de Desarrollos Electrónicos, S.A.</div><div class="wordmark">CIDELSA<span>Barcelona and L’Hospitalet de Llobregat, Spain</span></div><figure class="inline-archive-figure cidelsa-logo"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/cidelsa-logo.png" alt="Authentic 1981 CIDELSA red-background dot-matrix mark isolated from the original Draco flyer." width="248" height="64" loading="eager"></button><figcaption>Authentic 1981 CIDELSA red-background dot-matrix mark isolated from the original Draco flyer. Credit: TAFA Dphower; original badge source-sized. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">First documented game</span><span class="snapshot-value">1980</span><span class="snapshot-note">Destroyer; exact founding date not established.</span></div><div class="snapshot-cell"><span class="snapshot-label">Legal endpoint</span><span class="snapshot-value">1984</span><span class="snapshot-note">Dissolution voted December 20; published notice August 1985.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade output</span><span class="snapshot-value">4 verified titles</span><span class="snapshot-note">Two additional registered names not confirmed released.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company role</span><span class="snapshot-value">Commercial brand</span><span class="snapshot-note">EFO engineering; Playmatic manufacture and marketing.</span></div></div></section><div class="public-note">The CIDELSA, EFO and Playmatic names refer to distinct corporate and production roles. Night Mare / Clean Octopus is related but not counted as a CIDELSA release.</div><h2 id="company-snapshot">Company snapshot</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>Commercial name</td><td>CIDELSA, Centro Industrial de Desarrollos Electrónicos, S.A.</td></tr><tr><td>Location</td><td>Cromo 99, interior H, L&#x27;Hospitalet de Llobregat, Barcelona, as printed on the 1981 Altair brochure</td></tr><tr><td>Design and engineering</td><td>Electrónica Funcional Operativa, S.A. (EFO or EFOSA), headed in arcade development by Ferran (Fernando) Yago</td></tr><tr><td>Cabinet manufacturer and marketer</td><td>Playmatic, S.A., Tucumán 26–28, Barcelona</td></tr><tr><td>First documented arcade title</td><td>Destroyer, 1980</td></tr><tr><td>Identified commercial game line</td><td>Destroyer, Altair, Altair II, Draco (four distinct game titles, not five ROM sets)</td></tr><tr><td>Further registered names</td><td>Sirius and Moon Beam; no verified commercial machine or preserved program</td></tr><tr><td>Legal endpoint</td><td>Shareholders voted to dissolve and extinguish the company December 20, 1984; official notice August 28, 1985</td></tr><tr><td>Hardware family</td><td>RCA CDP1802 COSMAC, CDP1869 video; Draco adds independent sound processor and PSG</td></tr><tr><td>Preservation</td><td>Four known released titles playable in MAME, including Altair II recovered in 2023</td></tr></tbody></table></div>
+<h2 id="a-monster-in-the-cabinet">A monster in the cabinet</h2>
+<p>One of the best pictures of Spain&#x27;s homegrown video-game business is a bright red advertisement in which a new upright video game shares a page with a pinball machine. The video game is Destroyer, with sweeping graphics on its cabinet and a low, dark monitor recess. The pinball machine beside it is Black Fever. Across the top is the established Playmatic name and a second logo, CIDELSA, spelled out in a matrix of dots. Under the picture of Destroyer the company makes a remarkably direct selling point: the video machine was designed and developed entirely in Spain. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/destroyer-ad.jpg" alt="A vivid red Playmatic/CIDELSA advertisement pairs Destroyer with Black Fever pinball. The manufacturer promotes Destroyer as its entirely Spanish-designed video game; this is a contemporary claim, not proof of sales in every country." width="1123" height="1600" loading="lazy"></button><figcaption>A vivid red Playmatic/CIDELSA advertisement pairs Destroyer with Black Fever pinball. The manufacturer promotes Destroyer as its entirely Spanish-designed video game; this is a contemporary claim, not proof of sales in every country. Credit: Recreativas.org, via David Torres / Retrolaser; original Playmatic advertisement. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure>
+<p>The advertisement is a useful starting point precisely because it does not present video games as some isolated new invention. Playmatic already had a business making and selling amusement equipment. An established engineering partner, Electrónica Funcional Operativa, had helped it move from mechanical and relay-controlled pinball to electronic control systems. A new machine for the familiar coin-operated market was an extension of their work, although one involving the then unfamiliar problems of displaying moving characters on a television screen and getting an original program into a small amount of memory.</p>
+<p>For most players, the name they saw on the screen and the cabinet was CIDELSA. On the actual sales material the division was clearer. Altair&#x27;s English-language brochure credits EFO with developing the project and the design, Playmatic with manufacture and marketing, and CIDELSA with the exclusive product. On the back flap, it even prints the addresses of the two commercial companies. Here is primary evidence of who did what, rather than a later attempt to infer ownership from a copyright screen. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-credits.jpg" alt="Altair’s original English brochure identifies CIDELSA as the exclusive label, EFO as designer and Playmatic as manufacturer and marketer. The printed dimensions and electrical options are also unusually explicit." width="850" height="1200" loading="lazy"></button><figcaption>Altair’s original English brochure identifies CIDELSA as the exclusive label, EFO as designer and Playmatic as manufacturer and marketer. The printed dimensions and electrical options are also unusually explicit. Credit: International Arcade Museum, TAFA; contributor a_polo2. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure>
+<p>There were only a handful of original CIDELSA games, yet they cover a fascinating part of the development of arcade design. Destroyer adapted the conventions of the early color-era invader game into Spanish-built hardware. Altair gave the player&#x27;s ship more freedom and its successor, Altair II, offered revised screens and scoring. Draco then moved away from the spaceship entirely. It was a five-stage game of treasure hunting and survival, with one joystick for the humanoid and the other for independent laser fire. In 1981 a Japanese amusement journal independently recorded its appearance at a trade show in Tokyo. By early 1982 a Spanish announcement celebrated a deal concerning Draco technology with Midway of Chicago. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>The evidence has also become more complete in recent years. Altair II, once remembered principally by players who recalled its peculiar blue, infant-like enemy, was recovered from an old circuit board in 2023. A pair of registered names, Sirius and Moon Beam, remain unsolved. And the company&#x27;s formal winding-up can be dated from a contemporary legal notice: on December 20, 1984, the shareholders of Centro Industrial de Desarrollos Electrónicos voted for its dissolution and extinction. The notice, published in August 1985, provides an end date for CIDELSA as a company, even though it does not tell us the last day a video machine left the factory. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p>
+<h2 id="before-the-video-games-playmatic-and-efo">Before the video games: Playmatic and EFO</h2>
+<p>The relationship went back to the 1970s. Playmatic made amusement machines, including coin-operated pinball, while EFO was an electronics design and manufacturing business. Ferran Yago, the engineer most closely associated with the early video programs, recalled in his 2017 interview with David Torres that he began working on new consumer electronic products in 1967 while at Crolls. The electronics laboratory expanded and EFO followed in 1973. His responsibilities included domestic electronic equipment and automotive electronics before he concentrated on amusement machines from 1974. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<p>Contemporary arcade hardware seems almost straightforward from the vantage point of a modern embedded computer. Yago&#x27;s recollections show how little of the infrastructure we now take for granted was ready to hand. He described constructing his own memory-programming equipment, working from notebook-written instructions, converting code into hexadecimal and writing individual bits into programmable memory. He built a temporary working-memory arrangement maintained by batteries so that changes could be made without repeatedly burning a permanent chip. This was before a convenient desktop computer, text editor and integrated debugger could be bought off a shelf.</p>
+<p>His choice of the RCA COSMAC CDP1802 was deliberate. The 1802 was made using CMOS technology and, in Yago&#x27;s account, had advantages in electrical immunity. For someone already making controls for electromechanical equipment, there was a practical reason to become familiar with a processor family that could operate reliably in that environment. A pinball cabinet contains switches, coils, lamps and substantial electrical noise. EFO&#x27;s accumulated experience in designing control circuits was directly relevant when electronic arcade games arrived.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/efo-ignition.jpg" alt="A period EFO electronic ignition module illustrates the electronics work predating the company’s arcade designs; this is not an arcade circuit board." width="450" height="337" loading="lazy"></button><figcaption>A period EFO electronic ignition module illustrates the electronics work predating the company’s arcade designs; this is not an arcade circuit board. Credit: Retrolaser historical photo, EFO ignition reference. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>The earlier pinball partnership is well documented in trade literature. In August 1977, Cash Box reported that Playmatic&#x27;s Spanish factory was closed for its usual summer break, while the company&#x27;s Rio and Carnival pinball games were in the delivery pipeline of Universe Affiliated International. Barry Feinblatt, Universe&#x27;s president, anticipated sampling a new solid-state machine called Space Gambler around the middle of September. His remarks appeared in the magazine&#x27;s regular trade column amid news of other familiar American makers. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/space-gambler-cashbox.jpg" alt="Cash Box, August 20, 1977, printed page 46. In the highlighted Eastern Flashes report, Barry Feinblatt of Universe Affiliated describes the forthcoming Playmatic Space Gambler and a planned mid-September sampling. This documents Playmatic’s US distribution relationship before its video-game venture." width="1150" height="1563" loading="lazy"></button><figcaption>Cash Box, August 20, 1977, printed page 46. In the highlighted Eastern Flashes report, Barry Feinblatt of Universe Affiliated describes the forthcoming Playmatic Space Gambler and a planned mid-September sampling. This documents Playmatic’s US distribution relationship before its video-game venture. Credit: Cash Box via RetroCDN; selective highlight, unaltered scan preserved. Highlight added for readability; original preserved. <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a></figcaption></figure>
+<p>That year&#x27;s November 5 issue announced Space Gambler as a Spanish-built four-player solid-state pinball game and described Universe Affiliated as the exclusive importer of the Playmatic line in the United States and Canada. The report emphasized practical changes for operators: externally accessible diagnostics, adjustments for pricing and scoring, service from the front, and the promise that its circuit boards would be reusable in subsequent Playmatic models. A December 24 report said that Space Gambler shipments were on their way to distributors and that another machine, Big Town, was planned. Those reports establish that Playmatic already had a North American business relationship before CIDELSA was launched. <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a><a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/space-gambler-flyer.jpg" alt="Space Gambler promotional artwork calls attention to Playmatic’s microprocessor-controlled solid-state pinball. This was the earlier commercial relationship from which the video-game project emerged." width="591" height="508" loading="lazy"></button><figcaption>Space Gambler promotional artwork calls attention to Playmatic’s microprocessor-controlled solid-state pinball. This was the earlier commercial relationship from which the video-game project emerged. Credit: Playmatic flyer, via David Torres / Retrolaser. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>Space Gambler is frequently listed with either a 1977 or 1978 date, depending on the account. The trade coverage is more useful than forcing a single year to cover every stage of manufacture and distribution. Advertising and advance samples were being discussed in 1977, and orders were reportedly shipping by December. Yago recalled showing an early electronic pinball machine in Chicago in 1976. That is a recollection, not the same thing as a dated commercial introduction, and there is no need to move the Space Gambler release back a year to reconcile the two accounts. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a><a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a></p>
+<p>The games had developed an electronic vocabulary before the first video-game line: replaceable boards, diagnostics, operator-adjustable rules and persistent or semi-persistent scoring records. A new image on a television screen was unfamiliar in terms of design, but these other aspects of the business were already well understood. You can see the continuity in Altair&#x27;s brochure a few years later, which devotes much of its reverse to the four difficulty settings, bonus awards, coin adjustments, monitor and automatic board test.</p>
+<h2 id="the-barcelona-workshop">The Barcelona workshop</h2>
+<p>EFO&#x27;s engineering staff and Playmatic&#x27;s manufacturing staff supplied different parts of the eventual product. In his interview, Yago remembered a laboratory at María Barrientos 21 and an office at number 23, Barcelona, over the period from 1973 until 1987. This is an address and chronology recalled decades later rather than a contemporaneous directory entry, but it is consistent with the local manufacturing account collected by Torres. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>The recollections of Eusebi Aubareda and other colleagues in Torres&#x27;s 2014 history describe a modest, highly hands-on development operation. Prototype circuits were assembled and checked while the tracks and layout were still being worked out. Once the design was ready, drawings for the board layers were made and sent for manufacture. Components were inserted manually, before the boards went through wave soldering and then inspection. Alfonso Junco is remembered as a tester of the completed boards before they were sent to Playmatic. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>The job of putting a picture on a color monitor presented its own difficulty. EFO&#x27;s earlier work had been to control switches, lamps and other devices rather than to construct a playable screen with moving forms. Aubareda remembered consulting the video signal to study the frozen moving-image frames. This let the designers examine the colors and shapes used in an explosion, for instance, before creating graphic forms themselves. Yago described drawing pictures on squared paper and translating them into the numerical patterns needed by the video circuitry. He had eight color choices to work with; sound was developed by experimentation around the available hardware. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>There is a corresponding human detail in the software story. Instead of assembling a program on a modern screen, Yago remembered having listings printed, marking corrections on paper, using a line-based editor and starting again through the development cycle. A teletype and later a terminal with cassette storage and a display were part of this process. Tools for simultaneous collaborative software development did not exist in the form now familiar to programmers. He said some of the early game programs were completed by him alone, although that was not to remain the pattern in later years. This helps explain why he remembered the individual early titles so clearly but spoke about organizing groups of engineers when he reached the Cedar period. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<p>EFO handled the boards and Playmatic built the physical amusement product. In the historical interviews, the workforce is remembered building cabinet wiring on a laid-out pattern, joining the monitor and control assemblies to the main board and completing the furniture and finish. A recollected daily output of five to ten arcade cabinets gives an impression of scale, but it is not a surviving CIDELSA production ledger. Likewise, the reported three to four months from a board project to completion comes from recollection of the engineering work, not a dated schedule for every one of the games. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>It is also worth remembering Yago&#x27;s practical reason for making original video games: he expected the economics of imported or copied boards to become difficult. Copying the dominant games could put him in a price competition with other importers and expose his operation to intellectual-property disputes. Creating his own boards and programs offered a product which could be marketed as something different. It did not mean abandoning popular gameplay conventions. Destroyer was still recognizably a member of the new color-space-shooter family. The point was that the actual engineering and game were being undertaken locally, a distinction the company&#x27;s advertising was keen to convey. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<h2 id="the-independent-spanish-arcade-market">The independent Spanish arcade market</h2>
+<p>The circumstances in Spain were not identical to those in Japan or the United States. During the latter part of the 1970s the country was adapting its amusement-machine regulations as operators and manufacturers introduced new kinds of equipment. The original provisional regulations of April 3, 1979 defined Type A as games of pure recreation: a player bought time or a play, rather than competing for a monetary or redeemable prize. Type B covered machines involving prizes; Type C covered machines of chance. The legislation specified a model-registration system and restrictions on importation, including exceptions for certain Type A models and prototypes. <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<p>Those rules help explain several details in the surviving Spanish paperwork. A manufacturer&#x27;s number or model registration was not just a serial number applied at the factory for convenience. Registration was part of being entitled to make and sell the machines. The official papers associated an identification of the machine&#x27;s type with a company or applicant and general details of the product. The August 1979 tariff order, effective January 1980, separately specified a fiscal patent quota of 1,000 pesetas for a Type A machine, 3,000 for Type B and 15,000 for Type C; these were the stated fees under that schedule, not the total tax or cost of operating a machine. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a></p>
+<p>A February 1980 order addressed existing machines whose models had not yet been entered in the register. It contemplated a time-limited permit for some existing Type A machines and confiscation or destruction if the conditions were not followed. The later decree of July 1981 generally required registration to manufacture, sell, install or operate the machines, with provision for temporary exceptions for such purposes as export, exhibition or study. Supplementary 1982 rules dealt with the conditions in which amusement machines could be installed and salons authorized. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a><a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a><a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a></p>
+<p>This makes the small Cidelsa catalogue worth examining beyond the four games for which programs survive. The modern documentation project Recreativas.org identifies two further game names, Sirius and Moon Beam, from the Spanish registration records. Both are securely worth keeping on the historical research list, not because we already know what the games looked like but because they were apparently among the types the company registered. A registration alone does not establish that a machine was ever distributed, or even that a fully finished series-production program existed. It would be misleading to add them to the playable game list as if their screens and releases were known. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p>
+<p>More substantial evidence of the company&#x27;s legal identity also survives in official records. An announcement published in the Boletín Oficial del Estado on July 29, 1981 names Centro Industrial de Desarrollos Electrónicos, S.A., explicitly supplying CIDELSA in parentheses. It records that the company had brought an administrative appeal concerning an Interior Ministry decision dated April 8, involving a fine of 600,000 pesetas and confiscation of six Type A amusement machines. The appeal had case number 12.836 in the first section, and the notice was dated Madrid, June 19. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/boe-1981-07-29-p17310.jpg" alt="Official Gazette of July 29, 1981, page 17310. The highlighted notice records CIDELSA’s appeal of a 600,000-peseta penalty and confiscation of six type-A amusement machines. It is not a final judgment." width="1000" height="1428" loading="lazy"></button><figcaption>Official Gazette of July 29, 1981, page 17310. The highlighted notice records CIDELSA’s appeal of a 600,000-peseta penalty and confiscation of six type-A amusement machines. It is not a final judgment. Credit: Boletín Oficial del Estado; original scan, relevant notice selectively highlighted. Highlight added for readability; original preserved. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure>
+<p>That is a striking piece of genuine contemporary company history, but it needs to be used accurately. The announcement is notice of a legal appeal. It is not a judgment determining how the dispute ended, and it does not identify the precise games, what allegation led to the decision, or whether the machines were ultimately returned. No evidence has been found linking this particular proceeding to the company&#x27;s later dissolution. It belongs in the account of the regulated environment in which the manufacturers worked, not as the premise for a speculative explanation of why CIDELSA ceased production.</p>
+<h2 id="destroyer-1980">Destroyer (1980)</h2>
+<p>Spain&#x27;s early arcade developers had already seen the effects of the international space-shooter boom. Taito&#x27;s Space Invaders in 1978 demonstrated that a machine could attract players with an increasingly urgent pattern of enemies and a simple firing control. Namco&#x27;s Galaxian, introduced the following year, combined this idea with color characters and individual enemy attack dives. Other games, including Astro Fighter, developed the experience further by introducing successive kinds of formations. References to these games help explain the market CIDELSA was entering. They do not establish that the Destroyer program was a licensed conversion of any one of them. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<p>The 1980 Destroyer game was conceived around the familiar shooting-and-dodging rhythm but ran on EFO&#x27;s RCA-based platform. The player&#x27;s ship is near the lower edge of a vertical color screen. A single firing control and left-right movement are enough to fight the descending attackers. Character forms alter from one group to the next, so the pattern a player becomes accustomed to early on is not the only pattern to learn. The effect of a run of enemy waves followed by a final opponent is rather different from a game that merely repeats one formation at a slightly faster speed.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/destroyer-game.png" alt="In Destroyer, brightly colored enemy formations approach a player craft restricted to horizontal movement. Native-size game framebuffer enlarged by integer scaling." width="588" height="588" loading="lazy"></button><figcaption>In Destroyer, brightly colored enemy formations approach a player craft restricted to horizontal movement. Native-size game framebuffer enlarged by integer scaling. Credit: Retrolaser screenshot of Destroyer. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>Destroyer&#x27;s best-remembered enemy is a huge green face, staring out of the black screen. It even appears independently in the program&#x27;s scoring display with a value of 500 points. A contemporary product advertisement evokes the monster directly in its wording around the game. The design made that face an identity the player could recall years afterward, rather than another very small abstract enemy in the center of the formation. The original program&#x27;s later appearance in emulation allows us to see the graphic at its actual pixel scale. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/destroyer-boss.png" alt="The green head that made Destroyer memorable appears with a 500-point value on this original-game screen." width="588" height="588" loading="lazy"></button><figcaption>The green head that made Destroyer memorable appears with a 500-point value on this original-game screen. Credit: Retrolaser screenshot of Destroyer. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>The game varies the attack across multiple waves. A retrospective comparison of the preserved games in the Altair II recovery article records that after the first circuit, Destroyer shortens its later cycles from five total enemy waves to four. A board that still has its original program is useful for establishing that sort of detail; the number of pictures printed on a sales flyer does not necessarily count every transition or repeated sequence. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<p>The controls were economical in comparison with later EFO designs. The present MAME driver for Destroyer maps horizontal directions, a fire button and separate start controls for one or two players. Two coin inputs and a service input are represented. The preserved software has a memory of the best score and a displayed company credit. Both the high score and the monster appear in the actual surviving screenshots; the museum and specialist histories mention the unusual importance the games placed on entering names and remembering a score. The exact rules differ in later titles and should not be read back from Altair into Destroyer. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<p>The original board illustrates a technical road somewhat unusual for this era. A large number of Japanese and American arcade games used the Z80 or 6502, but EFO was familiar with the RCA COSMAC series from its pinball work. The preserved Destroyer driver describes a CDP1802 main processor configured around a 3.579 MHz clock and a CDP1869 Video Interface System, with the video clock specified at 5.7143 MHz. Nonvolatile memory is represented in the hardware configuration. Altair and Draco continued to employ related parts of this design, rather than suddenly adopting an entirely different processor architecture. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/destroyer-pcb.jpg" alt="The green Destroyer board illustrates EFO’s own electronics. The red title overprint is a later image annotation, not a factory board marking; original silkscreen and components remain visible." width="450" height="338" loading="lazy"></button><figcaption>The green Destroyer board illustrates EFO’s own electronics. The red title overprint is a later image annotation, not a factory board marking; original silkscreen and components remain visible. Credit: AUMAP, reproduced by David Torres / Retrolaser. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>The operator adjustments associated with the preserved Destroyer software are also worth documenting. The emulated DIP definitions specify four difficulty settings and bonus-life thresholds of 5,000, 7,000, 10,000 or 14,000 points. There is a selectable starting ship count of one through four, and two coin slots with different configured ratios. This describes the surviving emulator evidence, not a newly discovered factory manual; the actual wiring and meaning of every unidentified input should remain open until a corresponding original manual or operator panel is available. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<p>A photograph of a worn Destroyer cabinet in Torres&#x27;s history is particularly valuable to cabinet enthusiasts. The side has a large and complex pattern of colored forms and light bursts. The monitor recess and angled controls sit under the distinctive overhead name panel. Compare it with the new cabinet illustrated in the period advertisement: the physical form and elaborate decoration are a reminder that the makers were selling a complete machine with a readily recognized visual identity, not simply a bare computer board. The original red-and-black advertising uses a different printing treatment for the CIDELSA dotted mark than the orange and red badges on later flyers.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/destroyer-cabinet.jpg" alt="A survivor of the dedicated Destroyer cabinet, with its sweeping colorful side art still visible. The small archival photograph is preserved without a claim of measured cabinet geometry." width="300" height="530" loading="lazy"></button><figcaption>A survivor of the dedicated Destroyer cabinet, with its sweeping colorful side art still visible. The small archival photograph is preserved without a claim of measured cabinet geometry. Credit: David Torres / Retrolaser; photograph published in the 2014 history. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>The Catalan Government&#x27;s Nova Pantalla exhibition catalogue identifies Destroyer, commercially launched in 1980, in its history of early locally developed video games and associates the engineering with Ferran Yago of EFOSA. The company’s own original advertising makes the same claim to entirely Spanish development. At the same time, the wider national history includes earlier demonstrations and prototypes such as Javier Valero&#x27;s El Paracaidista design. It is therefore more precise to describe Destroyer as the earliest widely documented commercially marketed arcade video game designed entirely in Spain, rather than the first video game made in Spain under any circumstances. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a><a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p>
+<p>There are two Destroyer sets in the official MAME family, destryer and destryera, both listed under 1980. They are two preserved versions of the same underlying arcade product. Their differing program mappings and memory labels are of interest to preservationists, but they do not turn a single game in the company&#x27;s sales catalogue into two different titles.</p>
+<h2 id="altair-1981">Altair (1981)</h2>
+<p>The following game&#x27;s name was Altair, and its English brochure has beautifully illustrated stars around an orange-gold handwritten-style logotype. The upright shown on the cover has a large landscape of artwork around its vertical monitor, a relatively uncluttered white lower front, and a rectangular coin panel with the CIDELSA mark. Looking at the pictures alone, it belongs visually with the space games of the time, but the cover features something that was not universal: a ship surrounded by eight arrows, directing the buyer&#x27;s attention to movement in all directions. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-flyer.jpg" alt="Original Altair front cover: black cabinet, colorful inner artwork and orange-gold title, with eight directional arrows surrounding the spacecraft. The cabinet photo is original sales artwork." width="850" height="1200" loading="lazy"></button><figcaption>Original Altair front cover: black cabinet, colorful inner artwork and orange-gold title, with eight directional arrows surrounding the spacecraft. The cabinet photo is original sales artwork. Credit: International Arcade Museum, TAFA; contributor a_polo2. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure>
+<p>This was one of the changes from Destroyer that players could feel almost immediately. Altair let the ship move toward the approaching enemy, retreat and change its lateral position. Instead of being permanently tied to the lowest line of the playfield, the player could make use of more of the screen. This changes the space occupied by the player in relation to bombs, enemy clusters and falling hazards. It also makes approaching the enemy a choice; the player can decide how much time or space to leave for a return to safety. The earlier restrictions are clear in the Destroyer control mapping, while the Altair program has separate up and down inputs and two mapped buttons. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-game.png" alt="Altair’s small craft and multicolored targets show its distinctive space-shooter presentation. The control scheme permits horizontal and vertical movement, documented separately in the MAME driver and brochure." width="588" height="588" loading="lazy"></button><figcaption>Altair’s small craft and multicolored targets show its distinctive space-shooter presentation. The control scheme permits horizontal and vertical movement, documented separately in the MAME driver and brochure. Credit: Retrolaser screenshot of Altair. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>The alterations had consequences beyond movement. A ship could sustain damage to parts of its body instead of necessarily disappearing in a single hit. The graphic representing the craft at the center of the advertising spread is not merely decoration: the sales explanation refers to dismantling the monster&#x27;s vehicle in the final encounter. In the preserved game, attacking several distinct enemy formations leads toward a much larger and more memorable opponent. A surviving image of the initial attract display groups recognizable enemy shapes and their different point values. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<p>The original English brochure announces eight screens. Its interior consists of images placed around a central directional diagram and a brief description of the enemies, bombs and falling stars. It does not present a full operator manual for every state the game can enter. The two-page spread in this history has been joined along its actual center fold, so the original English description and the illustrations are readable together, rather than separated into two seemingly incomplete half-pages.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-flyer-interior.jpg" alt="Both original interior leaves of the Altair English brochure, joined edge to edge without deleting text or graphics. The original copy promises eight different screens, movement in any direction, enemy formations and a final monster. The screen pictures and direction arrows occupy the spread." width="1700" height="1201" loading="lazy"></button><figcaption>Both original interior leaves of the Altair English brochure, joined edge to edge without deleting text or graphics. The original copy promises eight different screens, movement in any direction, enemy formations and a final monster. The screen pictures and direction arrows occupy the spread. Credit: International Arcade Museum, TAFA; contributor a_polo2. Adjacent brochure scans joined for legibility. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure>
+<p>The later comparison of the actual Altair and Altair II programs reports seven small-enemy waves before the original boss and five after the first successful circuit. Counting the boss encounter as a screen explains why the overall eight-screen description in the flyer is quite compatible with a seven-wave sequence, without having to suppose that an entire lost stage has been recovered from an advertisement. The program and sales material complement one another here. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>The end-of-game score was another important element of Altair&#x27;s design. The historian documenting the game for Recreativas.org notes that a player had to get through the first large opponent to qualify to enter a best-score name. The program permitted a name of up to 21 characters, much more than a short three-initial arcade entry. The highest score was kept in memory, with a service operation to erase it when the technician wanted to reset the record. A successful player could therefore leave an unusually recognizable mark on the local machine. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<p>For an arcade operator, the rear page of the brochure is a surprisingly compact specification of the complete product. The machine measured 60 cm wide, 170 cm high and 65 cm deep. Those are about 23.62 by 66.93 by 25.59 inches. The television tube was specified as 51 cm diagonally, roughly 20 inches, a bright color picture with automatic convergence. The manufacturer offered 110/127 or 220/240 volt power-supply configurations for 50 or 60 Hz, rated at 100 VA. These are historical product specifications, not instructions for wiring a restored cabinet. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<p>Altair&#x27;s price per play could be adjusted; the brochure specified zero through three additional ships, and bonus points could be set at 5,000, 7,000, 10,000 or 14,000. The game offered four difficulty levels and an automatic board-test facility. The preserved program&#x27;s input definitions list one through four lives, a consistent representation of an initial ship plus the zero-to-three extra-ship options described in the sales material. They specify the same bonus levels and four difficulty settings. Preserved original marketing literature and the code therefore provide an unusually close cross-check. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a><a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<p>Those details are especially useful when comparing a surviving machine to the pictures in the flyer. There is a recognizable height and width and a documented monitor size, but the publication does not supply wood panel thicknesses, internal mounting positions, the hidden joins or exact cut angles. A collector can start a measured reconstruction from the exterior dimensions, yet a surviving cabinet or workshop drawing would still be needed to produce reliable cabinet plans. This research has preserved the original dimensional source, separately from the display artwork.</p>
+<p>Perhaps the most important words in the Altair brochure are at the very bottom, beneath the technical description. The English text attributes the complete project and design to Electrónica Funcional Operativa, S.A., followed by Playmatic&#x27;s role manufacturing and marketing the machine and the CIDELSA exclusivity. Its juxtaposition of two addresses also distinguishes the commercial entities. CIDELSA was identified in L&#x27;Hospitalet de Llobregat while Playmatic gave its Barcelona address on Tucumán. Later histories did not have to guess what the little EFO marking on a board meant: the manufacturer explained the relationship itself to prospective foreign customers. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<p>Altair is listed in the current MAME source as a 1981 game and, like Destroyer, uses a CDP1802 at around 3.579 MHz, CDP1852 devices for input and output, and a CDP1869 video system. The specified video timing uses the PAL dot-clock configuration. The software architecture and controls are related to Destroyer but expanded, a connection also consistent with the surviving board images attributed to the AUMAP preservation community. They are physical examples of EFO&#x27;s electronics, not photographic proof that arbitrary board sets could be substituted without alteration. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-pcb.jpg" alt="An actual EFO Altair circuit board. Its EFO marking and family resemblance to Destroyer help connect the two releases without implying that every board was interchangeable." width="422" height="273" loading="lazy"></button><figcaption>An actual EFO Altair circuit board. Its EFO marking and family resemblance to Destroyer help connect the two releases without implying that every board was interchangeable. Credit: AUMAP, via Retrolaser. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<h2 id="altair-ii-a-game-remembered-before-it-was-recovered">Altair II: a game remembered before it was recovered</h2>
+<p>For many years, Altair II existed in the memories of collectors in a way that the original Altair did not. Those who had played it remembered a different, bright blue version of the large creature faced at the end of a sequence of enemies. They tried to distinguish what they had once experienced on an arcade machine from the versions of Altair then playable in emulation. The story was made more tangible when the Catalan association A.R.C.A.D.E. preserved a genuine Altair II marquee from a recovered cabinet. A piece of illuminated artwork bearing the name is an important survival in its own right, but it cannot answer questions about the actual program. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-ii-marquee.jpg" alt="The surviving Altair II marquee was an important physical clue before its program resurfaced. CIDELSA’s mark and the yellow starburst around the red title distinguish it from the first game." width="1024" height="280" loading="lazy"></button><figcaption>The surviving Altair II marquee was an important physical clue before its program resurfaced. CIDELSA’s mark and the yellow starburst around the red title distinguish it from the first game. Credit: Associació A.R.C.A.D.E., via Retrolaser; watermark retained. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>Ferran Yago confirmed in his 2017 interview that he had designed the original Altair and its sequel. He was less certain about individual changes in the second game after so many intervening years. He speculated about additions to the controls but did not claim to remember every feature. One of the difficulties in writing this history before the recovery was that the original game&#x27;s program was available, whereas the updated program and what players distinctly remembered were not. That was a real evidentiary imbalance, not a reason to dismiss the collectors&#x27; memories. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<p>The missing code was finally identified in late 2023. Basilio García had obtained a board believed to carry the first Altair. On examining its memory contents, it became apparent that this was the very revision people had been seeking. Eduardo Cruz and Pere Vicién participated in the dumping and verification, and Tomás García-Merás (known as ClawGrip) implemented the MAME support. The original project change, number 11846, was merged on December 17, 2023. Its description specifically identifies Altair II as a newly working machine and credits Basilio García and Recreativas.org. The MAME 0.262 release notes record that addition. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a><a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p>
+<p>The timing is unusually well documented. Recreativas announced the rediscovery on December 28, 2023 and David Torres described the recovered differences in a separate Retrolaser article. This gives us a genuine answer to the enduring puzzle over the missing game and a caution about the use of older histories. A description of Altair II as lost was correct when it was written before the recovery. Repeating it as a current fact would now be wrong. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p>
+<p>The changes are easiest to appreciate by comparing the actual screens. Altair originally presented an introductory scoring display with a blue background, including Spanish wording and small pictures of the enemy shapes. The recovered second game replaces that introductory wording with a large title built from characters and uses black behind the score table. It rearranges the progression of enemies. The original game lists seven waves before its boss; on a later circuit, five. The recovered sequel follows a similar pattern of shortening successive circuits, although its order and large final opponent differ. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-ii-title.png" alt="In the recovered Altair II program, a character-built title replaces the first game’s blue opening text; the running score values and black background are visible." width="588" height="588" loading="lazy"></button><figcaption>In the recovered Altair II program, a character-built title replaces the first game’s blue opening text; the running score values and black background are visible. Credit: David Torres / Retrolaser recovered-game screenshot. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-score-table.png" alt="The original Altair attract screen presents the point values against a blue background and a long Spanish-language introductory instruction." width="588" height="588" loading="lazy"></button><figcaption>The original Altair attract screen presents the point values against a blue background and a long Spanish-language introductory instruction. Credit: David Torres / Retrolaser game screenshot. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>The blue creature on the second game&#x27;s screen is the key comparison. It is a vividly colored, almost cartoon-like infant face, surrounded by a pink and purple outline, and the displayed award of 500 points is clear. It takes up far more of the attention of a small monitor than an ordinary invader sprite would. A photograph of the original cabinet marquee meant there had long been undeniable physical evidence of the existence of the title; now there is unmistakable program evidence of the opponent that players had described.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-ii-baby.png" alt="The blue infant-like final opponent became the sequel’s defining remembered image. Its appearance in the recovered code confirms the recollections that long preceded preservation." width="588" height="588" loading="lazy"></button><figcaption>The blue infant-like final opponent became the sequel’s defining remembered image. Its appearance in the recovered code confirms the recollections that long preceded preservation. Credit: David Torres / Retrolaser recovered-game screenshot. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>The sequel also provides an end-of-play classification. A striking magenta screen carries a message identifying the player and assessing the performance. A preserved screenshot shows the actual word EXTRAORDINARIO. Draco, discussed next, likewise offered a classification at the end of a run. These were inexpensive ways, in terms of screen graphics, to give a sense of accomplishment and a reason to try again. What mattered for the owner of the machine was that a player might return to see a better classification or record.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/altair-ii-ranking.png" alt="The sequel’s vivid pink final screen delivers a Spanish performance classification. This ranking feature was absent from the original Altair." width="588" height="588" loading="lazy"></button><figcaption>The sequel’s vivid pink final screen delivers a Spanish performance classification. This ranking feature was absent from the original Altair. Credit: David Torres / Retrolaser recovered-game screenshot. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>There is one remaining date question. Recreativas.org dates Altair II to 1981, and that is a reasonable approximate period in the succession of releases. The current official MAME entry, however, leaves the exact year uncertain. Other preservation accounts have used 1982. Without a dated original release notice, the date in this history remains circa 1981, rather than a precise launch day or an unsupported correction of the emulator&#x27;s placeholder year. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<p>The preservation record demonstrates why physical game boards and cabinets both matter. A marquee can establish a title and furnish the lettering for a cabinet restoration, but the program establishes behavior. A board that looks identical to another board can contain a substantially different game. In this case the preserved machine uses the same broad hardware family and the same configuration as Altair in the current driver; that is part of its significance as a revision, not a reason to hide its identity within the original game&#x27;s set. The recovered sequel deserves its own line in the product catalogue, just as the two Destroyer program sets can properly be grouped under one product name.</p>
+<h2 id="draco-1981-two-joysticks-and-a-strange-planet">Draco (1981): two joysticks and a strange planet</h2>
+<p>Draco has little in common with Altair&#x27;s opening picture of a small spacecraft among the stars. Its protagonist is a humanoid who wanders over the surface of a strange world, collecting the treasures of that planet from under the noses of its robot inhabitants. The robots and the obstacles that protect the treasures are as much a part of the game as the targets. The original flyer introduces the player as having a laser and a strictly limited supply of energy. Nearly every subsequent picture on the flyer explains a variation on that premise. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<p>The immediate attraction for a modern arcade collector is the control panel: two joysticks. One is for directing the humanoid&#x27;s movement, while the other directs the ray. This lets the player keep moving in one direction while shooting toward a different threat. The procedure can become surprisingly natural once the player stops thinking of the two sticks as duplicate movement controls. In MAME&#x27;s source, the two controls have independent sets of directional inputs, corroborating the descriptions of the original machine by collectors and historians. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/draco-cabinet.jpg" alt="A surviving Draco upright photographed with its colorful marquee and pale lower front. The photo documents a German private collection; do not infer that the control panel is factory original from this angle." width="480" height="640" loading="lazy"></button><figcaption>A surviving Draco upright photographed with its colorful marquee and pale lower front. The photo documents a German private collection; do not infer that the control panel is factory original from this angle. Credit: German private collector, photograph reproduced by Retrolaser. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>Draco&#x27;s release falls into an interesting period in arcade design. Stern&#x27;s successful Berzerk had used a maze and hostile robots in 1980. Space Dungeon and Robotron were among the international games that became closely associated with independent movement and fire controls early in the following decade. An arcade game built in Barcelona and exhibited in Japan in October 1981 with that control concept belongs in the same discussion. One should not leap from the resemblance to a claim that any of those games necessarily copied another, nor that Draco invented every later twin-stick mechanic. The date and original controls are sufficient reasons for it to be remembered. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<p>The physical machine is illustrated in an original Spanish flyer. Around the screen is an elaborate organic design that frames the more geometric graphics of the game itself. The marquee presents the angular, star-like lettering of Draco. The broad lower front and the coin door give the machine a recognizable upright form and complement the elaborate monitor surround. A surviving upright in a German collection has a pale lower front and the familiar title above the monitor. It provides a useful additional comparison with the factory image, although we cannot certify every part of the photographed survivor as unmodified. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a><a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/draco-flyer.jpg" alt="Draco’s 1981 sales artwork presents its distinctive upright cabinet, red marquee and dramatic green title; a humanoid sprite and laser graphic explain the theme." width="850" height="1196" loading="lazy"></button><figcaption>Draco’s 1981 sales artwork presents its distinctive upright cabinet, red marquee and dramatic green title; a humanoid sprite and laser graphic explain the theme. Credit: International Arcade Museum, TAFA; contributor Dphower. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure>
+<h3 id="five-stages-not-one-endless-maze">Five stages, not one endless maze</h3>
+<p>The reverse of the original 1981 Spanish flyer is a remarkably useful source for understanding the game. It has five miniature screen pictures and descriptions of all five stages, allowing the different play patterns to be understood without relying on the abbreviated game summary in a later database. The first stage begins with treasures scattered over the two sides of Draco. Initially, one of those sides is hidden. Walls protect the treasures and are deadly to the humanoid if touched. A player must destroy the obstacles with the laser, move among the treasures and protect himself from the attacking robots. The stage ends when all the treasure has been taken. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/draco-stages.jpg" alt="The Spanish reverse of Draco’s flyer documents all five stages, including robot-guarded treasure, an energy-fragment race and the final swept magnetic field. The original fold marks are retained." width="850" height="1196" loading="lazy"></button><figcaption>The Spanish reverse of Draco’s flyer documents all five stages, including robot-guarded treasure, an energy-fragment race and the final swept magnetic field. The original fold marks are retained. Credit: International Arcade Museum, TAFA; contributor Dphower. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></figcaption></figure>
+<p>This establishes a useful objective beyond simply staying alive, something the original screen also makes apparent. The brightly colored arrangements of blocks represent the defended areas and the white humanoid looks tiny beside them. The colored bar at the bottom tells the player that time or energy is limited. Shooting persistently consumes the opportunity to get on with the assignment. A player who ignores the treasures and engages every enemy on the screen will not necessarily make useful progress.</p>
+<p>The second stage puts the player among large blocks forming a more tightly constrained labyrinth. The object is a large treasure on the hidden side of the planet. There is a route to it, but this stage emphasizes finding the way through constrained passages and managing the energy available while making the attempt. It is a change from the first stage&#x27;s more scattered small targets, presenting the player with a route-finding problem under pressure. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<p>In the third stage an error among the robots has caused them to lose fragments of a substance that contains energy. The pieces are scattered, and both the humanoid and the robots need them. The task becomes a competition to retrieve as many fragments as possible, and it finishes when they have all been gathered. The concept is closer to a contested collection game than an ordinary shooting stage. A robot taking a fragment from the playing area is now directly competing with the human-controlled character for a resource.</p>
+<p>Stage four returns to treasures across the two faces of the planet, this time protected by less accessible walls and by pursuing robots. The flyer describes it as requiring a greater command of the laser, rather than simply a repeat of the first stage at a higher speed. The player must work out how to shoot through the new obstacles and which route to use in collecting all the treasure.</p>
+<p>The fifth stage is the most distinctive of the five descriptions. The robots have taken shelter in fortresses and stored the treasures inside them. In the open, a magnetic field sweeps across the surface; being touched by the field destroys the humanoid. The fortresses now have a double function: they contain what the player needs and provide protection from the moving hazard. Timing the movement from one shelter to another adds a different restriction to the energy and enemy management of the earlier stages. Once all the treasure is in the player&#x27;s possession, the stage is complete. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<p>The five-stage arrangement is documented by the original flyer; each of those descriptions is a brief sales explanation, not a frame-by-frame software disassembly. We have not established whether every hardware configuration or revision behaved identically after the last stage. It is nevertheless unusually good contemporary evidence of what the game designers intended the buyer and player to understand.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/draco-game.png" alt="A native Draco game screen shows the humanoid alongside multicolored treasure barriers and the energy meter along the base. It is not an image of another maze shooter." width="588" height="588" loading="lazy"></button><figcaption>A native Draco game screen shows the humanoid alongside multicolored treasure barriers and the energy meter along the base. It is not an image of another maze shooter. Credit: Retrolaser screenshot of Draco. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>Another feature that history should recognize is Draco&#x27;s option to continue a game by inserting another coin, a feature discussed by later collectors when they compared it with other games from the early 1980s. It was an early example of the arcade continue mechanic, rather than proof of an absolute first. Having spent time learning how the five stages work, a person could continue an existing attempt after death instead of necessarily returning to the very first screen. In commercial terms this gave the operator a chance to collect another coin from a player already invested in a run. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<p>The specialist record also preserves a very specific player-discovered scoring technique: in the maze portion of the first stage, a player could position the humanoid near the 400-point object and repeatedly shoot it while energy remained. It is an example of a scoring exploit that depended on the behavior of a specific target. Eventually the player had to stop shooting to collect the remaining award and progress, or the dwindling resources would end the attempt. Porgadora, a veteran of Spanish collecting forums, is credited with documenting that tactic. The same account gives 99,900 as the maximum score. This is a collector report, not a separately verified manufacturer score-limit declaration. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<h3 id="operator-hardware">Operator hardware</h3>
+<p>Draco used an enhanced version of EFO&#x27;s familiar CDP1802 family. Its preserved main-processor clock is specified at 4.43361 MHz. The driver represents CDP1852 devices and the CDP1869 video system; the display is configured in PAL timing, although its exact video-clock constant is marked unverified. Draco also has a separate COP402 processor and an AY-family programmable sound generator, with a 2.012160 MHz sound crystal specified in the emulator source. That is the oscillator specification; it should not be mistaken for the effective divided processor speed. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a></p>
+<p>The surviving photograph of the circuit board illustrates the more elaborate construction, with multiple connectors, visible wiring and separately associated circuitry. It is useful when comparing an original machine to the earlier boards. The separate sound hardware helps explain how the system expanded its abilities beyond those implemented using the earlier video system&#x27;s available sound functions.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/draco-pcb.jpg" alt="Draco’s larger board and separate attached circuitry show the practical evolution of the EFO hardware. The game adds a COP402-based sound processor and AY-family PSG in the preserved driver." width="800" height="600" loading="lazy"></button><figcaption>Draco’s larger board and separate attached circuitry show the practical evolution of the EFO hardware. The game adds a COP402-based sound processor and AY-family PSG in the preserved driver. Credit: Commodoro 64 (Flickr), via Retrolaser. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></figcaption></figure>
+<p>The operator options in the current emulator include bonus values of 5,000, 7,000, 10,000 or 14,000, three or five starting lives, and a selection of ratios for the two coin slots. The difficulty entries deserve more care. The existing input code allows four difficulty choices, but a comment in the same source says that the manual describes only an easy and a hard position, with the first switch unused. The disagreement is retained until the appropriate manual, production board and program can be matched. It is much better to explain a discrepancy than to quietly turn the emulator configuration into a manufacturer&#x27;s factory guarantee. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<h2 id="from-barcelona-to-tokyo-and-chicago">From Barcelona to Tokyo and Chicago</h2>
+<p>In November 1981, the Japanese trade newspaper Game Machine published its illustrated reports on the 19th Amusement Machine Show. The English summary printed on page 34 dates the exhibition to October 6–8 in Tokyo, at the International Trade Center in Harumi. The previous decade had seen the Japanese arcade industry expand rapidly into the world market; this event brought manufacturers, importers and their customers together to see new amusement machines. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<p>The photograph on page 10 labeled with the name Sigma shows people gathering around two conspicuous rolling Star Fire simulators. The description below is the more important part for this story. The text lists the rolling cockpit Star Fire from Exidy, R2D Tank and a prototype called Launchers. Its final line explicitly names Draco from Spain&#x27;s Playmatic company. That modest line is a primary-source confirmation that the Spanish game traveled to a Japanese industry exhibition before the larger titles of Spain&#x27;s arcade export business that appeared later in the decade.</p>
+<p>It is important to make the picture tell the correct story. The prominent tilting Star Fire cabinets are not Draco cabinets. The photograph records the booth and the kinds of machines being presented there; the accompanying printed text establishes the inclusion of Draco. This gives us a Japanese witness to the exhibition independent of the later Spanish accounts, without having to make an uncertain identification of a particular machine in the background.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/tokyo-sigma.jpg" alt="Game Machine, November 1, 1981, printed page 10: the Sigma booth at the 19th AM Show in Tokyo. The final line names Spain’s Playmatic Draco among the exhibits. The large rolling Star Fire units in the photograph are not Draco cabinets. The show ran October 6–8." width="940" height="1258" loading="lazy"></button><figcaption>Game Machine, November 1, 1981, printed page 10: the Sigma booth at the 19th AM Show in Tokyo. The final line names Spain’s Playmatic Draco among the exhibits. The large rolling Star Fire units in the photograph are not Draco cabinets. The show ran October 6–8. Credit: Game Machine / Onitama public archive; crop of booth and original caption. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></figcaption></figure>
+<p>According to the Spanish documentation project, the game was also shown at the 1982 IMA exhibition in Germany. It identifies pictures in Revista Pin-Ball reporting both international exhibitions and the efforts to market the game abroad. There are photographs of regionally different surviving cabinets and artwork elsewhere in the modern specialist catalogue. In particular, it documents a Portuguese Macofil cabinet associated with Destroyer and a Portuguese Draco marquee and identification plate, with contributions attributed to Henrique Carvalhais. These are promising evidence of circulation outside Spain, but do not by themselves establish the precise manufacturing or licensing agreement between the Portuguese business and CIDELSA. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<p>The effort to reach the American trade took a different potential route. An original company announcement, reproduced in Torres&#x27;s research on arcade design history, includes a photograph of David Morofsky, representing Midway Corporation, and J. Gomis, Playmatic&#x27;s managing director. The men are pictured with their hands clasped after the signing. The Spanish text describes the sale of technology for Draco to the American continent and claims that royalties would be received. Its emphasis is on the game technology having been developed in the Spanish laboratories of EFO-Playmatic. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/midway-announcement.jpg" alt="Playmatic’s contemporary 1982 announcement accompanies a handshake photograph. It names David Morofsky of Midway and J. Gomis of Playmatic and claims the sale of Draco technology for the American market; it does not establish that a US cabinet was produced." width="343" height="378" loading="lazy"></button><figcaption>Playmatic’s contemporary 1982 announcement accompanies a handshake photograph. It names David Morofsky of Midway and J. Gomis of Playmatic and claims the sale of Draco technology for the American market; it does not establish that a US cabinet was produced. Credit: Playmatic S.A., small original reproduction via David Torres / Retrolaser. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></figcaption></figure>
+<p>The specialist study also identifies a February 21, 1982 announcement in El Periódico de Catalunya and another report in Revista Pin-Ball. The small clipping we have preserved is attributed to Playmatic and its subject is unambiguous, but the cropped photograph and text do not independently identify its publication date or page. There is no need to give it an exact newspaper citation merely because other announcements of the agreement are known. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></p>
+<p>This was potentially quite different from the earlier Playmatic pinball arrangement. Cash Box had confirmed actual shipment of Space Gambler through Universe Affiliated in 1977. The Spanish announcement from 1982 describes a deal involving Draco technology and the world&#x27;s large American arcade business. It makes possible a story in which the game might have been manufactured, adapted, or sold in the United States. The surviving document does not establish what subsequently occurred, and we have found no dated Midway release notice, sales figure, confirmed North American cabinet or title screen licensed to Midway. Nor do we know the detailed terms or whether the royalties announced by Playmatic were ever paid.</p>
+<h2 id="the-names-that-have-not-yet-been-recovered">The names that have not yet been recovered</h2>
+<p>Recreativas.org lists Sirius (model registration A/20/000429, May 1981) and Moon Beam (A/20/000477, July 1981) in its Cidelsa records. These numbers place them among the early Type A video game model registrations. Both remain absent from the identified, preserved Cidelsa programs, and even the original registry documents have not been obtained independently for this history. The published specialist catalogue is the evidence for the names and the registration numbers; those records are well worth following but must not be embellished into illustrations of invented games. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p>
+<p>When asked about the titles, Yago recalled several unrecovered game concepts with some uncertainty. One involved a moving sweep of light and collecting objects and could have been Moon Beam; he also mentioned a space combat game associated in his memory with Sirius, but wondered if it had actually belonged to the much later Magnet period. The interview makes it clear that he himself was uncertain of the exact association. The elapsed decades and the later reuse of space-themed names mean that neither recollection establishes a description of the registered 1981 machine. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<p>A useful target for the preservation community would be an original approval sheet, sales circular, identifiable board or cabinet identification plate, carrying one of the two names or its model number. Until then these are registered historical leads, not confirmed shop-floor or arcade releases. The distinction makes it easier to identify the evidence if it appears: a document carrying the number A/20/000477 would be of genuine interest even if its accompanying image did not match the picture a modern researcher might imagine from the name Moon Beam.</p>
+<h2 id="the-next-game-is-branded-playmatic">The next game is branded Playmatic</h2>
+<p>The next substantial video development by EFO was a different kind of game. Night Mare, produced in 1982, invited the player to guide Chuby, a little octopus, through a sequence of eight maze scenes seeking ten treasures per scene. The player could fire ink at obstacles and enemies or jump certain barriers, using a joystick and two action buttons. Player one and two starts provided for alternate play. A stage-selection map offered different scenes, and the enemy hazards included crabs, scorpions and later difficult-to-destroy piranhas. These details come from contemporary advertising and the 2016 interview and archival work by historian David Torres with former Playmatic assembly employee Amado Ferri. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<p>Ferri supplied an actual English-language flyer advertising the machine as Clean Octopus, along with a Spanish trade advertisement that shows Night Mare alongside the Spain ’82 pinball and Miss Disco bingo machine. The gray upright cabinet and the cartoon-like octopus artwork are strikingly different from the star fields of Destroyer and Altair. Photographs of the early screen states show the stage-selection display and the scene-configuration artwork; the EFO copyright text dates the program to 1982. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/nightmare-1982-ad.jpg" alt="Playmatic’s 1982 trade advertisement sets its Night Mare video cabinet beside Spain ’82 pinball and Miss Disco bingo. Note the Playmatic corporate mark and absence of CIDELSA branding." width="1024" height="723" loading="lazy"></button><figcaption>Playmatic’s 1982 trade advertisement sets its Night Mare video cabinet beside Spain ’82 pinball and Miss Disco bingo. Note the Playmatic corporate mark and absence of CIDELSA branding. Credit: Amado Ferri, original Playmatic trade announcement via Retrolaser. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/clean-octopus-flyer.jpg" alt="The export-language Clean Octopus handbill depicts Chuby the octopus and the dedicated cabinet. It is the sibling identity of Night Mare rather than another original Cidelsa release." width="600" height="825" loading="lazy"></button><figcaption>The export-language Clean Octopus handbill depicts Chuby the octopus and the dedicated cabinet. It is the sibling identity of Night Mare rather than another original Cidelsa release. Credit: Amado Ferri, original Playmatic flyer via Retrolaser. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure>
+<p>There is a good reason to include these pictures in the company history. Night Mare connects EFO and Playmatic&#x27;s continued design work with CIDELSA&#x27;s last games, but it is also necessary to distinguish it from them. In the period advertisement the machines are branded Playmatic. The export flyer calls the game Clean Octopus, while its Spanish name was Night Mare. In his interview Yago remembered the changed export name but described its commercial production as Cidelsa. The printed advertisements, and the manufacturer entry in the Spanish catalogue, support Playmatic as the label on this game. A developer&#x27;s later recollection of the program does not override the contemporary branding. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p>Night Mare is another example of a long preservation effort. A Spanish board was recovered in the 2010s with its sound EPROM absent. A July 31, 2018 preservation report describes the Video IV markings and the more elaborate electronics recovered with the board. The official MAME 0.201 notes list the new working Night Mare (Spain) machine, crediting Tomasz Slanina, Roberto Fresca, Jordi Beltrán, Paco Ortiz and Recreativas.org. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a><a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/nightmare-stage-select.jpg" alt="A period screen photograph records the stage-selection map, part of the game’s eight-scene progression. The EFO 1982 on-screen credit is visible." width="458" height="588" loading="lazy"></button><figcaption>A period screen photograph records the stage-selection map, part of the game’s eight-scene progression. The EFO 1982 on-screen credit is visible. Credit: Amado Ferri, archive photo via Retrolaser. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure>
+<p>The remaining sound hardware took another six years to document. A second board owner named David Talboom in the Spanish publication supplied the material, and MAME version 0.272 added sound ROM support and emulation of EFO&#x27;s Sound-3 speech board. AJR is credited for the speech-board emulation; the official changes spell the collector&#x27;s surname Tallboom. In the current driver the game is listed as Night Mare (Spain), and its Sound-3 board is explicitly represented. There is no separately identified preserved English-language Clean Octopus program in that source. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a><a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a><a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<p>The engineering continues to bear the fingerprints of EFO&#x27;s previous work. The current Night Mare driver still represents an RCA CDP1802, this time at a clock derived from a 10.816 MHz master, with two video devices modeled as the EFO90501, an SDA2006 nonvolatile memory for settings and a separate Sound-3 device. It has a four-way joystick and two action controls for jump and ink. It is a more elaborate development than the first Destroyer platform and illustrates the company&#x27;s ability to extend the same broad electronic experience to a very different visual and game-control problem. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p>
+<p>The Spanish Playmatic catalogue records another title, Space Blaster, with model registration A/20/000446. Its date is sometimes given as 1981 in the registry listing and as part of the 1982 Playmatic video line in retrospective histories. We cannot yet confidently identify a released program or a dedicated machine for it. Its inclusion in this history is as another lead from Playmatic&#x27;s related video-game work, not a missing seventh CIDELSA game. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<h2 id="an-end-date-for-cidelsa">An end date for CIDELSA</h2>
+<p>The fate of CIDELSA itself is now clearer than it appeared in the older arcade catalogues. The official Spanish gazette of August 28, 1985, printed on page 27253, contains an announcement by Centro Industrial de Desarrollos Electrónicos, S.A. It specifies that at an extraordinary universal shareholders&#x27; meeting on December 20, 1984, the participants resolved to dissolve and extinguish the company. Dated Barcelona, June 12, 1985, it presents a liquidation balance with capital of 5 million pesetas, cash of 28,630 and losses of 4,971,370. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/boe-1985-08-28-p27253.jpg" alt="Official Gazette of August 28, 1985, page 27253. The highlighted CIDELSA liquidation notice fixes the shareholder dissolution decision at December 20, 1984 and records 5 million pesetas of capital." width="1000" height="1414" loading="lazy"></button><figcaption>Official Gazette of August 28, 1985, page 27253. The highlighted CIDELSA liquidation notice fixes the shareholder dissolution decision at December 20, 1984 and records 5 million pesetas of capital. Credit: Boletín Oficial del Estado; original scan, relevant notice selectively highlighted. Highlight added for readability; original preserved. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></figcaption></figure>
+<p>This is a contemporary, quantified endpoint for the actual company. The advertisement does not identify what happened to its trademarks, programs, tooling or machine inventories, and it does not establish the immediate cause of the losses. It is not a record of the final game production run. The known product line stops considerably earlier; Night Mare and Space Blaster are recorded separately under Playmatic. A fair date range for the company&#x27;s public history is therefore circa 1980 to the 1984 dissolution decision, not a claim that a continuous video-game production operation lasted all four years.</p>
+<p>The researchers who interviewed participants explain that amusement games competed in a changing commercial environment, and Playmatic became more involved in prize-related machines while pinball continued to be a large part of its business. Those accounts give context, but the financial notice itself is much narrower. At the present stage of research, neither the company&#x27;s earlier administrative appeal nor the announced agreement with Midway can be identified as a proven cause of the ending.</p>
+<p>A separate official notice from the following year shows why one must not confuse the liquidation of CIDELSA with the cessation of EFO. An order dated December 30, 1985, published on March 6, 1986 and numbered 6021, concerns Electrónica Funcional Operativa, S.A., and a new project in the electronics and computer sector. On April 25 it is identified in another BOE notice as designing, manufacturing and marketing computer systems. Those contemporary records document continuing EFO activity after the shareholders of CIDELSA had decided to dissolve their company. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/boe-1986-03-06-p8578.jpg" alt="Official Gazette of March 6, 1986, page 8578. Order 6021 concerns Electrónica Funcional Operativa itself and a new electronics and computer-sector project, evidence of EFO’s separate continuing activity." width="1000" height="1419" loading="lazy"></button><figcaption>Official Gazette of March 6, 1986, page 8578. Order 6021 concerns Electrónica Funcional Operativa itself and a new electronics and computer-sector project, evidence of EFO’s separate continuing activity. Credit: Boletín Oficial del Estado; original scan, relevant notice selectively highlighted. Highlight added for readability; original preserved. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a></figcaption></figure>
+<h2 id="efo-after-cidelsa-computers-and-disks">EFO after CIDELSA: computers and disks</h2>
+<p>One of the period pictures accompanying Yago&#x27;s interview is associated with Cedar Computer, the later enterprise in which much of his interest was invested. In the original Cedar advertising, the company is selling computer equipment. The full-page images present a desktop machine, monitor, keyboards and boards as a family of electronic products. This is a newer and different product line, and its date is consistent with the 1985–86 official evidence for EFO&#x27;s computer-sector activity. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a><a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/cedar-yago.jpg" alt="Fernando Yago appears in an archival photograph reproduced in his retrospective interview around the discussion of Cedar Computer. The image is not attributed to the 1980 Destroyer development session." width="722" height="570" loading="lazy"></button><figcaption>Fernando Yago appears in an archival photograph reproduced in his retrospective interview around the discussion of Cedar Computer. The image is not attributed to the 1980 Destroyer development session. Credit: Original period photograph via David Torres / Retrolaser, interview credit. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/cedar-computer.jpg" alt="Cedar Computer promotion presents complete desktop systems and boards, illustrating the new direction EFO took during the 1980s. These products are not attributed to CIDELSA." width="1024" height="723" loading="lazy"></button><figcaption>Cedar Computer promotion presents complete desktop systems and boards, illustrating the new direction EFO took during the 1980s. These products are not attributed to CIDELSA. Credit: Cedar original advertisement reproduced by Retrolaser. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></figcaption></figure>
+<p>EFO would return to arcade equipment through its later Magnet System. Its operator-facing advertising promotes the benefits of a system which could change programs through interchangeable disks. Video game scenes appear around the image of the electronic rack in the brochure. A modular, disk-based operator system changed a practical aspect of maintaining a machine, allowing a different game to be selected or installed without procuring and replacing a new dedicated cabinet for each title. The original advertising positions the technology, rather than one game character or machine name, as the principal item being sold. <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/cidelsa/magnet-system-flyer.jpg" alt="A later original Magnet System brochure promotes the interchangeable disk-based arrangement and shows the cartridge-like rack, diskette and several different games. It belongs to EFO/Cedar’s later history." width="900" height="1288" loading="lazy"></button><figcaption>A later original Magnet System brochure promotes the interchangeable disk-based arrangement and shows the cartridge-like rack, diskette and several different games. It belongs to EFO/Cedar’s later history. Credit: Associació A.R.C.A.D.E. for Recreativas.org, via Retrolaser. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></figcaption></figure>
+<p>Current MAME source refers to EFO SA / Cedar and a distinct Magnet System hardware platform, with program data such as A Day in Space and The Burning Cavern bearing the date March 31, 1987. Among the surviving game sets are also adaptations of international titles, including Exzisus and Time Scanner. This later work is worth knowing in connection with EFO&#x27;s technical history but is not part of the Cidelsa four-game product catalogue. The emulation flags also point to imperfections in the present representation of the Magnet equipment, so its modern preservation should not be called complete. <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<p>The designer himself subsequently participated in the development work associated with NIX and remembered organizing a much larger staff for later game projects. He describes his first video programs as having been written by one person working through handwritten notes and rudimentary development tools. In the later NIX account, he was principally in charge of hardware, technical design and a team of people specializing in software and display work. The contrast puts the short CIDELSA period into its proper place in his career. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a></p>
+<h2 id="reconciled-arcade-catalogue">Reconciled arcade catalogue</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">Title</th><th scope="col">Approximate period</th><th scope="col">Design / commercial identity</th><th scope="col">Evidence and preservation</th></tr></thead><tbody><tr><td>Destroyer</td><td>1980</td><td>EFO / CIDELSA and Playmatic</td><td>Confirmed commercial release. Two preserved MAME program sets, one game. Vertical-screen fixed shooter.</td></tr><tr><td>Altair</td><td>1981</td><td>EFO / CIDELSA; manufactured and marketed by Playmatic</td><td>Original English brochure, cabinet dimensions and PCB; preserved MAME program.</td></tr><tr><td>Altair II</td><td>circa 1981; exact year not settled</td><td>EFO / CIDELSA and Playmatic</td><td>Actual marquee and recovered board; MAME support added 2023/0.262.</td></tr><tr><td>Draco</td><td>1981</td><td>EFO / CIDELSA and Playmatic</td><td>Original five-stage Spanish flyer; MAME program; Tokyo exhibition; Midway announcement. Registration reported A/20/000405.</td></tr><tr><td>Sirius</td><td>May 1981 registration</td><td>CIDELSA (specialist catalogue)</td><td>A/20/000429. Unrecovered; no confirmed retail or operator release.</td></tr><tr><td>Moon Beam</td><td>July 1981 registration</td><td>CIDELSA (specialist catalogue)</td><td>A/20/000477. Unrecovered; no confirmed retail or operator release.</td></tr><tr><td>Night Mare / Clean Octopus</td><td>1982</td><td>EFO / Playmatic; regional names</td><td>Related successor product, not counted as CIDELSA. Spanish game preserved, Sound-3 audio support 2024.</td></tr><tr><td>Space Blaster</td><td>1981–82, uncertain</td><td>Playmatic (specialist catalogue)</td><td>A/20/000446. No confirmed released program; not counted as CIDELSA.</td></tr></tbody></table></div>
+<p>The catalogue is intentionally limited to the earliest closely associated video activity. Earlier pinballs and later EFO/Cedar computer and Magnet releases provide historical context. They are not being counted as original CIDELSA video games. A model registration suggests the authorities recorded the proposed machine but does not establish a completed production series. The surviving four programs and contemporary advertisements make the four confirmed game titles the most defensible released-product count at present. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a><a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a><a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a><a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<h2 id="preservation-and-the-value-of-the-small-pieces">Preservation and the value of the small pieces</h2>
+<p>Altair II&#x27;s recovery is one of the most encouraging outcomes in the history of this small producer. The game had been remembered, documented and classified provisionally for years, yet the missing evidence was eventually sitting in the memories on a circuit board that appeared to be an ordinary copy of its predecessor. In a company whose products often share hardware, the identity of an individual surviving board can matter more than the name reported by a seller. A cabinet&#x27;s front glass or identification plate, original instructions and a photographed, associated board can help preserve the distinction.</p>
+<p>There are remarkably few CIDELSA machine photographs compared with some of the larger competitors of 1981. The current International Arcade Museum game census has no active listed member reporting ownership of Draco. That is evidence about the participants recorded in that census, not a claim that no complete cabinet still exists. The published evidence from Spanish and German collectors, and the Portuguese machine variants, shows why such a statement would be too strong. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a><a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></p>
+<p>For these games the advertisement, the picture on the television and the lettering attached to the housing have different historical functions. The old advertising tells us how Playmatic addressed a buyer, the small handful of surviving photographs give some sense of the furniture, and the program lets the player encounter the original rules. The legal records establish a corporate life that could previously only be reconstructed indirectly. It is possible to understand more of the short-lived company when each of those pieces is kept with its own provenance.</p>
+<p>If an original Sirius or Moon Beam board, registration sheet or cabinet bearing the model number is still in storage somewhere, it would settle a remarkable remaining gap in Spain&#x27;s arcade record. In the meantime, Destroyer, Altair, Altair II and Draco are all playable evidence. For anyone interested in how early video games developed outside the large Japanese and American companies, Draco in particular rewards a closer look. The five stages in that small Spanish brochure show a great deal more thought than the bare label &quot;maze shooter&quot; suggests.</p>
+<h2 id="sources">Sources &amp; research notes</h2><p>Original period flyers, official Spanish notices, trade journals, first-person interviews and modern preservation sources are distinguished throughout the article.</p>
+<p id="source-1">1. Altair Cidelsa 1981 English sales brochure. <a href="https://flyers.arcade-museum.com/videogames/show/5147" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-2">2. Draco Cidelsa 1981 Spanish sales brochure. <a href="https://flyers.arcade-museum.com/videogames/show/5148" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-3">3. Game Machine Nov1 1981 #176. <a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-4">4. BOE July29 1981 #180. <a href="https://www.boe.es/boe/dias/1981/07/29/pdfs/A17305-17340.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-5">5. BOE Aug28 1985 #206. <a href="https://www.boe.es/boe/dias/1985/08/28/pdfs/A27252-27256.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-6">6. BOE Mar6 1986 6021. <a href="https://www.boe.es/boe/dias/1986/03/06/pdfs/A08578-08578.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-7">7. BOE Apr25 1986 #99. <a href="https://boe.es/boe/dias/1986/04/25/pdfs/A14827-14828.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-8">8. Generalitat Nova Pantalla. <a href="https://culturadigital.blog.gencat.cat/wp-content/uploads/2024/04/LlibreNP.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-9">9. Retrolaser: Fernando Yago interview 2017. <a href="https://retrolaser.es/entrevista-fernando-yago-pionero-del-videojuego-en-espana/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-10">10. Retrolaser: EFOSA y Cidelsa pioneers 2014. <a href="https://retrolaser.es/efosa-y-cidelsa-pioneros-del-videojuego-para-recreativas/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-11">11. Retrolaser: Evolution of arcade design 2015. <a href="https://retrolaser.es/evolucion-del-diseno-de-maquinas-recreativas/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-12">12. Retrolaser: Altair II rescue 2023. <a href="https://retrolaser.es/altair-ii-rescatada-la-mitica-maquina-recreativa-de-la-empresa-espanola-cidelsa/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-13">13. Retrolaser: Nightmare / Clean Octopus 2016. <a href="https://retrolaser.es/imagenes-de-nightmare-clean-octopus-de-playmatic/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-14">14. MAME PR 11846. <a href="https://github.com/mamedev/mame/pull/11846" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-15">15. MAME 0.262 official changes. <a href="https://www.mamedev.org/releases/whatsnew_0262.txt" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-16">16. MAME current cidelsa.cpp. <a href="https://github.com/mamedev/mame/blob/master/src/mame/efo/cidelsa.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-17">17. Recreativas Cidelsa history. <a href="https://www.recreativas.org/empresas/cidelsa-301/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-18">18. Recreativas Cidelsa catalog. <a href="https://www.recreativas.org/empresas/cidelsa-301/juegos/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-19">19. Recreativas Draco. <a href="https://www.recreativas.org/draco-1-cidelsa" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-20">20. Recreativas Altair. <a href="https://www.recreativas.org/altair-2-cidelsa" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-21">21. Recreativas Altair II. <a href="https://www.recreativas.org/altair-ii-3-cidelsa" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-22">22. Recreativas Altair II rescue. <a href="https://www.recreativas.org/noticias/2023/12/28/preservado-el-juego-altair-ii-la-mitica-maquina-recreativa-de-cidelsa-con-el-enemigo-del-bebe-azul-626" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-23">23. Recreativas MAME 0.262. <a href="https://www.recreativas.org/noticias/2024/02/02/nuevas-placas-emuladas-en-mame-0262-altair-ii-cidelsa-operacion-defender-operamatic-y-screech-inder-631" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-24">24. Recreativas Sirius. <a href="https://www.recreativas.org/sirius-2520-cidelsa" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-25">25. Recreativas Moon Beam. <a href="https://www.recreativas.org/moon-beam-2566-cidelsa" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-26">26. Recreativas Spanish preservation listing. <a href="https://www.recreativas.org/preservacion-placas-espanolas/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-27">27. Recreativas Playmatic catalog. <a href="https://www.recreativas.org/empresas/playmatic-332/juegos/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-28">28. Museo del Recreativo Spain history. <a href="https://museodelrecreativo.es/maquinas-recreativas-de-video-espanolas/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-29">29. Retrolaser Cedar Computer. <a href="https://retrolaser.es/cedar-computer-el-ordenador-profesional-de-efo-sa/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-30">30. Retrolaser Magnet system. <a href="https://retrolaser.es/magnet-system-los-juegos-perdidos-de-efosa/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-31">31. Cash Box Aug20 1977. <a href="https://retrocdn.net/images/5/5f/CashBox_US_1977-08-20.pdf#page=48" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-32">32. Cash Box Nov5 1977. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1977/CB-1977-11-05.pdf#page=60" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-33">33. Cash Box Dec24 1977. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1977/CB-1977-12-24.pdf#page=47" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-34">34. Spain 1979 provisional arcade regulation. <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-1979-10582" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-35">35. Spain Aug4 1979 fiscal tariff. <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-1979-21124" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-36">36. Spain Feb7 1980 transitional permissions. <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-1980-3554" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-37">37. Spain July24 1981 regulation. <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-1981-18611" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-38">38. Spain Apr20 1982 complementary regulation. <a href="https://www.boe.es/eli/es/o/1982/04/20/%281%29" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-39">39. MAME 0.201. <a href="https://www.mamedev.org/releases/whatsnew_0201.txt" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-40">40. MAME 0.272. <a href="https://www.mamedev.org/releases/whatsnew_0272.txt" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-41">41. MAME Night Mare current. <a href="https://github.com/mamedev/mame/blob/master/src/mame/efo/nightmare.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-42">42. Recreativas Night Mare recovery July31 2018. <a href="https://www.recreativas.org/noticias/2018/07/31/preservado-nightmare-de-efo-playmatic-el-juego-del-pulpo-videojuego-espanol-para-recreativas-del-ano-1982-203" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-43">43. Recreativas Night Mare audio Dec16 2024. <a href="https://www.recreativas.org/noticias/2024/12/16/nuevas-placas-emuladas-en-mame-0272-bumba-captain-x-rom-de-sonido-en-night-mare-playmatic-725" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-44">44. MAME Cidelsa header and video. <a href="https://github.com/mamedev/mame/blob/master/src/mame/efo/cidelsa.h" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-45">45. MAME Cedar Magnet. <a href="https://github.com/mamedev/mame/blob/master/src/mame/efo/cedar_magnet.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-46">46. Museum of the Game Draco. <a href="https://www.arcade-museum.com/Videogame/draco" rel="noopener" target="_blank">View source.</a></p>
+<h2>Help preserve this history</h2><p>Have a CIDELSA cabinet, a documented board, sales material, a factory photograph or firsthand information? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20CIDELSA">Contribute information</a>. Original materials and provenance are welcome; contributions are reviewed before publication.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Cidelsa / EFOSA · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 26, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
