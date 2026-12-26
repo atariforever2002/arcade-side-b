@@ -1,63 +1,432 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UPL: Universal Playland | Arcade Side B</title><meta name="description" content="Universal Playland and UPL: amusement equipment, distribution, original arcade development, NMK collaboration and unfinished projects."><link rel="canonical" href="https://arcadesideb.com/upl.html">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>UPL: Universal Playland | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+
+.amenip-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0;align-items:start}.amenip-gallery figure{margin:0;min-width:0}.amenip-gallery img{max-height:650px;object-fit:contain}.table-scroll{overflow-x:auto;max-width:100%}.research-questions{display:grid;gap:12px}.research-questions>*{padding:10px;border:1px solid var(--line)}@media(max-width:640px){.amenip-gallery{grid-template-columns:1fr}}
+
+article .catalog-scroll{max-width:100%;overflow-x:auto}article .catalog-scroll table{min-width:720px}article .catalog-scroll caption{text-align:left;padding:12px 0;font-weight:bold}.sources{border:1px solid #c9bfad;padding:9px 14px;margin:13px 0;background:#f7f1e7}.sources summary{cursor:pointer;font-size:0.9rem;font-weight:bold}.source-list li{margin-bottom:10px}.source-list a{overflow-wrap:anywhere}.company-evidence{padding:12px;margin:12px 0;background:#e8e0ce;border-left:4px solid #6f99aa}.visual-pair,.visual-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}.visual-pair figure,.visual-gallery figure{margin:0;min-width:0}.visual-pair img,.visual-gallery img{max-height:650px;object-fit:contain}.screen img{image-rendering:pixelated;object-fit:contain}.archive-figure img{background:#e9dfce} @media(max-width:640px){.visual-pair,.visual-gallery{grid-template-columns:1fr}}
+
+.upl-gallery,.artifact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin:18px 0}.upl-gallery figure,.artifact-grid figure{margin:0;min-width:0}.upl-gallery img,.artifact-grid img{max-height:780px;object-fit:contain}article p,article a,article li{overflow-wrap:anywhere}.public-note{padding:14px;border:1px solid #ded6c4;background:#f6f1e8;border-radius:8px}@media(max-width:640px){.upl-gallery,.artifact-grid{grid-template-columns:1fr}}</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="From a Universal-group amusement supplier in Oyama to the makers of Mouser, Ninja-kun, Penguin-kun Wars and Atomic Robo-Kid. The studio’s commercial products and unreleased designs tell a remarkably different story from the company’s name alone.">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/upl.html">
 <meta property="og:title" content="UPL: Universal Playland | Arcade Side B">
-<meta property="og:description" content="The history of Universal Playland and UPL, from amusement equipment and distribution to original arcade games and outside development partnerships.">
+<meta property="og:description" content="From a Universal-group amusement supplier in Oyama to the makers of Mouser, Ninja-kun, Penguin-kun Wars and Atomic Robo-Kid. The studio’s commercial products and unreleased designs tell a remarkably different story from the company’s name alone.">
 <meta property="og:url" content="https://arcadesideb.com/upl.html">
 
-<style>
-:root{--paper:#eee7d8;--ink:#242c31;--gold:#c28a32;--max:1180px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 85% 7%,rgba(93,126,147,.12),transparent 28%),linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;line-height:1.72}
-a{color:#a86e20;text-underline-offset:3px;overflow-wrap:anywhere}.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#14202a)}
-.mast-inner,.hero,.shell,.footer{width:min(calc(100% - 32px),var(--max));margin:auto}.mast-inner{padding:16px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
-.brand{font-size:26px;font-weight:700;color:#f0ece4}.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
-.crumb{padding:18px 0 0;color:#93a0a8;font:700 11px Arial,sans-serif}.crumb a{color:#c6d0d5;text-decoration:none}.hero{padding:28px 0 28px}
-.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}.hero .deck{max-width:930px;margin:0;color:#c3ccd0;font:19px/1.55 Georgia,serif}
-.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:15px}.badge{display:inline-block;padding:6px 10px;border:1px solid #6691a3;border-radius:999px;color:#8fc1d3;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}
-.updated{color:#aab4b9;font:700 11px Arial,sans-serif}.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
-.sidebar{position:sticky;top:10px;align-self:start}.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}.toc a:hover{color:#f0c57e}
-.article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
-.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
-.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;color:#20272c}
-.company-mark{padding:24px 26px 20px;border-bottom:1px solid #c8beab;position:relative}.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
-.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.company-snapshot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.snapshot-cell{padding:17px 18px;border-right:1px solid #c8beab}.snapshot-cell:last-child{border-right:0}.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}.snapshot-value{display:block;color:#1c2d37;font:19px/1.2 Georgia,serif}.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
-.company-evidence{margin:0 0 25px;padding:15px 17px;border-left:5px solid #66836e;background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
-.article p,.article li{font-size:17px}.article h2{font-size:30px;line-height:1.18;margin:56px 0 18px;padding-top:12px;border-top:3px solid #263a46;color:#172831}.article h2:first-of-type{margin-top:0}.article h3{font-size:22px;line-height:1.22;margin:34px 0 12px;color:#2a404b}.article h4{font-size:18px;line-height:1.25;margin:26px 0 10px;color:#3b4d55}
-.article blockquote{margin:22px 0;border-left:4px solid #a87a35;padding:2px 0 2px 16px;color:#505b61}.article hr{border:0;border-top:1px solid #c7baa5;margin:28px 0}.article code{background:#ded5c4;padding:1px 4px;border-radius:3px}
-.visual-title{margin:34px 0 14px;color:#f0ece4;font-size:28px}.visual-note{margin-bottom:16px;padding:12px 14px;border-left:3px solid var(--gold);background:#121e28;color:#b9c4ca;font:12px/1.5 Arial,sans-serif}
-.visual-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 32px}.archive-figure{margin:0;padding:9px;border:1px solid #b8ad98;background:#faf5eb;box-shadow:0 7px 18px rgba(65,52,31,.07);min-width:0}.archive-figure a{display:block}.archive-figure img{display:block;width:100%;height:300px;object-fit:contain;background:#111;border:1px solid #c9bfad}.archive-figure figcaption{padding:9px 4px 3px;color:#59636a;font:12px/1.55 Arial,sans-serif}.imgfallback{display:none;padding:18px;color:#6f695f;font:14px/1.5 Arial,sans-serif}
-.source-ref{font:700 10px Arial,sans-serif;text-decoration:none;color:#7d561c}.source-entry{padding-top:9px;border-top:1px dotted #b7aa95;overflow-wrap:anywhere}
-.footer{padding:0 0 30px;color:#7b868c;font:10px/1.6 Arial,sans-serif}.rights{padding-top:15px;border-top:1px solid #29343c}.rights strong{color:#9ba5aa;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:920px){.shell{grid-template-columns:1fr}.sidebar{position:static}.toc{max-height:none}.company-snapshot{grid-template-columns:1fr 1fr}.visual-gallery{grid-template-columns:1fr}}
-@media(max-width:600px){.article{padding:20px 16px 28px}.company-snapshot{grid-template-columns:1fr}.snapshot-cell{border-right:0;border-bottom:1px solid #c8beab}.snapshot-cell:last-child{border-bottom:0}.company-mark:after{position:static;display:block;margin-bottom:9px}.mast-inner{align-items:flex-start;flex-direction:column}.motto{text-align:left}.archive-figure img{height:auto;max-height:430px}}
-
-
-.article .artifact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0 32px}
-.article .archive-figure{margin:0;padding:10px;border:1px solid #b8ad98;background:#f8f3e8;min-width:0}
-.article .archive-figure .enlarge{display:block;width:100%;padding:0;border:0;background:#111;cursor:zoom-in}
-.article .archive-figure .enlarge:focus-visible{outline:3px solid #a86e20;outline-offset:3px}
-.article .archive-figure img{display:block;width:100%;height:300px;object-fit:contain;background:#111}
-.article .archive-figure figcaption{padding:10px 4px 2px;color:#59636a;font:12px/1.55 Arial,sans-serif}
-.article .archive-figure figcaption strong{color:#293941}
-.article .archive-figure figcaption a{color:#7d561c}
-#image-viewer{width:min(96vw,1200px);max-width:96vw;max-height:96vh;padding:14px;border:1px solid #b9ae9a;background:#eee7d8;color:#242c31;box-shadow:0 18px 60px rgba(0,0,0,.55)}
-#image-viewer::backdrop{background:rgba(0,0,0,.82)}
-#image-viewer .image-viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font:700 12px Arial,sans-serif}
-#image-viewer button{padding:7px 10px;border:1px solid #9e927e;background:#fffaf1;color:#392d1b;font:700 12px Arial,sans-serif;cursor:pointer}
-#image-viewer img{display:block;max-width:100%;max-height:82vh;margin:auto;object-fit:contain;background:#fffaf1}
-@media(max-width:920px){.article .artifact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.article .artifact-grid{grid-template-columns:1fr}.article .archive-figure img{height:auto;max-height:430px}}
-
-</style>
 <style id="asb-return-navigation-style">
 .asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
 .asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
 .asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
 .hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
-
-</style><script defer src="/assets/asb-analytics.js"></script>
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "UPL: Universal Playland", "description": "From a Universal-group amusement supplier in Oyama to the makers of Mouser, Ninja-kun, Penguin-kun Wars and Atomic Robo-Kid. The studio’s commercial products and unreleased designs tell a remarkably different story from the company’s name alone.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/upl.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/upl-audit/upl-am-show-1982.jpg"], "dateModified": "2026-12-25"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
 <style id="asb-elcon-house-style">
 
 :root{
@@ -480,7 +849,12 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 </style>
 <script defer src="assets/asb-counts.js"></script>
 <link rel="stylesheet" href="site-search.css?v=nav-3">
-</head><body>
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style></head>
+<body>
+
 <div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
   <div class="asb-global-inner">
     <a class="asb-global-brand" href="index.html">Arcade Side B</a>
@@ -499,14 +873,15 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
 </div>
 </header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
-<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  UPL</div>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  UPL: Universal Playland</div>
 <section class="hero">
 <div class="eyebrow">Company history</div>
-<h1>UPL</h1>
-<p class="deck">The Universal Playland Story — From Crane Games and Distribution to One of Japan’s Most Distinctive Small Arcade Developers</p>
-<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated October 14, 2026</span></div>
+<h1>UPL: Universal Playland</h1>
+<p class="deck">From a Universal-group amusement supplier in Oyama to the makers of Mouser, Ninja-kun, Penguin-kun Wars and Atomic Robo-Kid. The studio’s commercial products and unreleased designs tell a remarkably different story from the company’s name alone.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 25, 2026</span></div>
 </section>
-<div class="rule"></div><main class="shell"><aside class="sidebar"><nav class="toc" aria-label="UPL page contents"><div class="toc-title">On this page</div><a href="#overview">Company snapshot</a><a href="#section-19">Introduction — the company hiding behind its own game list</a><a href="#section-29">The Universal Playland years — before UPL was “UPL”</a><a href="#section-39">Selling everybody’s games</a><a href="#section-50">The amusement company between distribution and development</a><a href="#section-61">The name change — Universal Playland becomes UPL</a><a href="#section-69">The tiny development department</a><a href="#section-81">Ninja-kun and the first UPL identity</a><a href="#section-91">Penguin-kun Wars and the second UPL</a><a href="#section-100">The people behind the middle period</a><a href="#section-107">Part two — the late UPL years</a><a href="#section-108">The NMK relationship — when the company name stops telling the whole story</a><a href="#section-123">Omega Fighter — UPL with an outside designer inside it</a><a href="#section-134">The TSG series — experiments across three different titles</a><a href="#section-149">The Tokyo office — about ten people above a Yoshinoya</a><a href="#section-166">Why make weird games?</a><a href="#section-178">Games that were never released</a><a href="#section-196">The final year — sales up, cash gone</a><a href="#section-212">The day after</a><a href="#section-225">The count — what UPL developed</a><a href="#section-229">NOVA2001</a><a href="#section-259">The people after UPL — the development culture continues</a><a href="#section-282">The rights come back together</a><a href="#section-292">Legacy — small enough to be strange</a><a href="#section-318">From Mouser to Strahl — the commercial arcade releases</a><a href="#section-347">Games UPL handled but did not develop</a><a href="#section-357">Dorodon — a possible earlier UPL game</a><a href="#section-368">Return of the Invaders — an uncertain development credit</a><a href="#section-379">The electromechanical line continued</a><a href="#section-391">Open questions</a><a href="#section-401">Conclusion — more than a logo on a PCB</a><a href="#contribute">Have a piece of the UPL story?</a><a href="#selected-sources">Selected sources</a></nav><div class="sidebar-note">UPL did not only develop games. Universal Playland also sold and handled products from other makers, built amusement equipment, and later worked with outside developers.</div></aside><article class="article"><a class="backhome" href="companies.html">← Back to Companies</a><section class="company-identity company-profile-standard" id="overview" aria-label="UPL company snapshot">
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#company-snapshot">Company snapshot</a><a href="#section-19">Introduction — the company hiding behind its own game list</a><a href="#section-29">The Universal Playland years — before UPL was “UPL”</a><a href="#section-39">Selling everybody’s games</a><a href="#section-50">The amusement company between distribution and development</a><a href="#section-61">The name change — Universal Playland becomes UPL</a><a href="#section-69">The tiny development department</a><a href="#section-81">Ninja-kun and the first UPL identity</a><a href="#section-91">Penguin-kun Wars and the second UPL</a><a href="#section-100">The people behind the middle period</a><a href="#section-107">Part two — the late UPL years</a><a href="#section-108">The NMK relationship — when the company name stops telling the whole story</a><a href="#section-123">Omega Fighter — UPL with an outside designer inside it</a><a href="#section-134">The TSG series — experiments across three different titles</a><a href="#section-149">The Tokyo office — about ten people above a Yoshinoya</a><a href="#section-166">Why make weird games?</a><a href="#section-178">Games that were never released</a><a href="#section-196">The final year — sales up, cash gone</a><a href="#section-212">The day after</a><a href="#section-225">The count — what UPL developed</a><a href="#section-259">The people after UPL — the development culture continues</a><a href="#section-282">The rights come back together</a><a href="#section-292">Legacy — small enough to be strange</a><a href="#section-318">From Mouser to Strahl — the commercial arcade releases</a><a href="#section-347">Games UPL handled but did not develop</a><a href="#section-357">Dorodon — a possible earlier UPL game</a><a href="#section-368">Return of the Invaders — an uncertain development credit</a><a href="#section-379">The electromechanical line continued</a><a href="#section-391">Open questions</a><a href="#section-401">Conclusion — more than a logo on a PCB</a><a href="#sources">Sources and image credits</a><a href="#contribute">Contribute information</a></nav><div class="sidebar-note">19 released or handled titles on the former-staff list: 14 UPL-only, 1 UPL/NMK co-production, 4 NMK-developed releases handled by UPL. Earlier displayed or associated titles remain separate.</div></aside><article class="article"><a class="backhome" href="companies.html">← Back to Companies</a><span id="overview"></span><section class="company-identity company-profile-standard" id="company-snapshot" aria-label="UPL company snapshot">
 <div class="company-mark"><div class="legal">Universal Playland Co., Ltd. · 株式会社ユニバーサルプレイランド</div><div class="wordmark">UNIVERSAL PLAYLAND<span>Renamed UPL Co., Ltd. · Oyama, Tochigi, Japan</span></div></div>
 <div class="company-snapshot">
 <div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">02/29/1972</span><span class="snapshot-note">Working date attributed to a period company guide; the original guide scan has not yet been recovered.</span></div>
@@ -533,7 +908,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>That does not prove that Universal Playland was financially independent of Universal. It does prove that it should not be described as if it were merely an internal department.</p>
 <p>The best current language is that Universal Playland was a separate Universal-group or Universal-affiliated company. Later Japanese reference material describes it as a Universal sales subsidiary and electromechanical-development arm, a description consistent with the trade record, but the exact historical shareholding has not yet been recovered from a corporate register.</p>
 <p>That distinction becomes important as soon as the surviving advertisements are examined.</p>
-<h2 id="section-39">Selling everybody’s games</h2>
+<p>The 1978 directory’s original vertical-print listing identifies Sagiya and a Yahatacho, Oyama address (八幡町). The December 1983 name-change item supplies a different Oyama address at Ekinancho. These are dated business addresses for the same enterprise, not proof that a particular cabinet was manufactured at either property.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge universal-playland-1978-directory"><img src="assets/upl-audit/universal-playland-1978-directory.jpg" width="496" height="753" alt="Game Machine No. 87, January 1, 1978, printed p. 14. Universal Playland’s own company entry identifies representative director Harumi Sagiya and its Oyama Yahatacho address. The same page contains separate Universal and Universal Sales entries under Kazuo Okada. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 87, January 1, 1978, printed p. 14. Universal Playland’s own company entry identifies representative director Harumi Sagiya and its Oyama Yahatacho address. The same page contains separate Universal and Universal Sales entries under Kazuo Okada. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19780101p.pdf#page=8" target="_blank" rel="noopener">Source.</a></figcaption></figure><h2 id="section-39">Selling everybody’s games</h2>
 <p>Universal Playland’s early video-game history is not primarily a development story. It is a distribution story.</p>
 <p>By the late 1970s, the company appears repeatedly in Japanese trade advertisements selling amusement equipment from numerous makers. A 1979 advertisement went so far as to describe products from twenty-four manufacturers being handled through the commercial network in which Universal Playland participated.</p>
 <p>Other period advertising makes the point visually.</p>
@@ -546,8 +921,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>For Universal Playland, they rarely were.</p>
 <h2 id="section-50">The amusement company between distribution and development</h2>
 <p>By the early 1980s, Universal Playland was becoming something more complicated than a distributor.</p>
-<p>Game Machine photographed a Universal Playland booth at the 20th Amusement Machine Show in 1982. Japanese specialist research associates the booth with machines called Sne-Q, Destroyer, and Friday, although those individual title assignments still need direct period-caption or advertisement confirmation before being treated as confirmed.</p>
-<p>Other amusement-machine evidence is stronger.</p>
+<p>Game Machine’s November 1, 1982 report now directly supplies the names and development roles. Its caption for Universal Playland’s booth at the 20th Amusement Machine Show says the company exhibited three internally developed TV games: Friday, an underwater treasure-recovery game; Destroyer, a naval combat game; and Sne-Q, in which the player controls a snake collecting fruit and other objects. The caption explicitly contrasts this manufacturer-oriented demonstration with the exhibition of Lucky Crane, Namco’s Pole Position and Sega equipment. This is strong evidence of earlier in-house development, but a trade-show appearance alone does not establish that all three became commercial releases. They therefore remain outside the nineteen-title commercial census.</p><p>Other amusement-machine evidence is stronger.</p>
 <p>Preservation research identifies Lucky Crane in the 1982–83 period and Vanish Hole in 1983. Game Machine’s coverage of the 21st Amusement Machine Show in 1983 explicitly states that Universal Playland displayed a television game called Robot while continuing to handle prize machines and equipment from other manufacturers.</p>
 <p>At the 1983 show, Universal Playland displayed its own television game while also handling prize machines and equipment made by other companies.</p>
 <p>Universal Playland had not transformed overnight from distributor into software developer. It was simultaneously operating in multiple roles: seller, equipment handler, maker of amusement machines, and emerging video-game creator.</p>
@@ -555,15 +929,13 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>The arcade-video catalog is therefore only one branch of the company’s output.</p>
 <p>Universal Playland/UPL’s record spans three distinct areas: internally developed or co-developed video games; electromechanical, prize, crane, and other amusement machines; and third-party products distributed or marketed by the company.</p>
 <p>Without those categories, the company’s apparent output becomes both inflated and distorted.</p>
-<h2 id="section-61">The name change — Universal Playland becomes UPL</h2>
-<p>The corporate name changed from Universal Playland Co., Ltd. to UPL Co., Ltd. on 11/1/1983.</p>
-<p>Japanese historical research traces it to the same period company guide used for the exact founding date. The change is also supported independently by contemporary Game Machine material. The relevant December 1983 issue contains a small item headed 社名変更 — “Company-name change.”</p>
-<p>The surviving scan is too unclear to read the complete notice with confidence. The name change itself is supported by the period guide and contemporary Game Machine coverage.</p>
-<p>What remains uncertain is what the rename meant legally.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge upl-am-show-1982"><img src="assets/upl-audit/upl-am-show-1982.jpg" width="515" height="667" alt="Game Machine No. 199, November 1, 1982, printed p. 13, 20th Amusement Machine Show. The booth is explicitly headed Universal Playland. Its original caption identifies Friday, Destroyer and Sne-Q as three company-developed TV games and lists other amusement and third-party products. The machines shown are not individually identified by the caption; the source establishes exhibition, not commercial shipment. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 199, November 1, 1982, printed p. 13, 20th Amusement Machine Show. The booth is explicitly headed Universal Playland. Its original caption identifies Friday, Destroyer and Sne-Q as three company-developed TV games and lists other amusement and third-party products. The machines shown are not individually identified by the caption; the source establishes exhibition, not commercial shipment. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=7" target="_blank" rel="noopener">Source.</a></figcaption></figure><h2 id="section-61">The name change — Universal Playland becomes UPL</h2>
+<p>Universal Playland Co., Ltd. changed its corporate name to UPL Co., Ltd. in late 1983. The effective date commonly reported as November 1, 1983 derives from a period company guide whose original page is still outstanding.</p><p>Japanese historical research traces it to the same period company guide used for the exact founding date. The change is also supported independently by contemporary Game Machine material. The relevant December 1983 issue contains a small item headed 社名変更 — “Company-name change.”</p>
+<p>The relevant item is legible when isolated from the original PDF. The notice names 株式会社ユーピーエル, gives the previous name 株式会社ユニバーサルプレイランド, identifies president Harumi Sagiya (鷺谷晴美) and places the company at 6-13-30 Ekinancho, Oyama, Tochigi. This establishes the two names as the same business in contemporary reporting, also providing a dated headquarters-address anchor. The short notice does not itself give November 1 as the effective date or establish the legal ownership of the company.</p><p>What remains uncertain is what the rename meant legally.</p>
 <p>Nothing currently proves that the 1983 name change was a spin-off, buyout, or formal break from Universal. It may have reflected a shift in corporate identity as Universal Playland’s own game-development business became more important. It may have accompanied changes in ownership or organization. Without the company guide or historical corporate register, those possibilities should remain possibilities.</p>
 <p>The timing nevertheless fits the company’s changing character remarkably well.</p>
 <p>In the same period that Universal Playland was becoming UPL, the company’s internal video-game development operation was finally becoming a recognizable creative unit.</p>
-<h2 id="section-69">The tiny development department</h2>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge upl-name-change-1983"><img src="assets/upl-audit/upl-name-change-1983.jpg" width="260" height="265" alt="Game Machine No. 226, December 15, 1983, printed p. 4. The relevant portion of the company-name-change notice identifies UPL as the former Universal Playland, gives Ekinancho, Oyama 6-13-30 and names Harumi Sagiya as president. The exact November 1 effective date comes from separate guide provenance; it is not stated here. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 226, December 15, 1983, printed p. 4. The relevant portion of the company-name-change notice identifies UPL as the former Universal Playland, gives Ekinancho, Oyama 6-13-30 and names Harumi Sagiya as president. The exact November 1 effective date comes from separate guide provenance; it is not stated here. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf#page=3" target="_blank" rel="noopener">Source.</a></figcaption></figure><h2 id="section-69">The tiny development department</h2>
 <p>Ryuichi Nishizawa’s recollections provide the clearest surviving first-person view of UPL’s transition into original game development.</p>
 <p>When Nishizawa joined the company, the development department was just beginning. He remembered only two technical employees in the game-development operation at that stage. The scale was tiny enough that early projects became exercises in learning the entire process rather than narrowly defined specialist assignments.</p>
 <p>Mouser was one of those projects.</p>
@@ -573,9 +945,8 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>After Mouser came a much more important technical step.</p>
 <p>NOVA2001 required UPL to move beyond simply learning game programming and into original arcade-board development. Nishizawa credited Nobuyuki Narita with the engineering side of UPL’s hardware and remembered Narita as the designer of the company’s boards. Nishizawa himself handled major game-side responsibilities including design, character work, and programming.</p>
 <p>That combination—Narita on the hardware side and an extremely small software team—helped establish the technical base for the games that followed.</p>
-<p>Contemporary reporting establishes NOVA2001’s arcade release year as 1983. Game Machine’s January 1, 1984 industry-news column states that UPL had unveiled NOVA2001 and sold it in mid-December 1983. That contemporary report outweighs the later year shown on the former-developer works page and removes what had been one of the project’s lingering timeline conflicts.</p>
-<p>Whatever the calendar detail, NOVA2001 clearly belongs to the moment when Universal Playland stopped being merely a company that sold video games and became a company capable of designing its own arcade platform.</p>
-<h2 id="section-81">Ninja-kun and the first UPL identity</h2>
+<p>Two contemporary reports establish NOVA2001’s Japanese arcade introduction in late 1983. Game Machine’s January 1, 1984 industry-news column says it had been unveiled and sold in mid-December 1983. The February 1, 1984 product report specifies December 23, 1983. The slightly different descriptions should be preserved rather than silently conflated, but both contradict the later year on the former-developer works page. The commercial introduction is securely 1983.</p><p>Whatever the calendar detail, NOVA2001 clearly belongs to the moment when Universal Playland stopped being merely a company that sold video games and became a company capable of designing its own arcade platform.</p>
+<p>The April 1, 1983 Game Machine product report specifies a late-February launch for Mouser under the name Universal Playland and describes a 20-inch cocktail advertised at ¥420,000. It presents a cat-and-mouse game across five vertically layered patterns; ladders connect the floors, the eight-way lever and jump button control the cat, and mice throw objects. The period photo shows the Japanese table machine and its screen, a useful contrast with later Cosmos-branded American sales literature. The ¥420,000 figure is an advertised Japanese complete-machine price, not a U.S. cabinet price.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge mouser-1983-product-report"><img src="assets/upl-audit/mouser-1983-product-report.jpg" width="786" height="732" alt="Game Machine No. 209, April 1, 1983, printed p. 23. Mouser product coverage explicitly names Universal Playland, reports a late-February release and depicts the 20-inch cocktail and vertically tiered gameplay. Listed price: ¥420,000. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 209, April 1, 1983, printed p. 23. Mouser product coverage explicitly names Universal Playland, reports a late-February release and depicts the 20-inch cocktail and vertically tiered gameplay. Listed price: ¥420,000. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19830401p.pdf#page=12" target="_blank" rel="noopener">Source.</a></figcaption></figure><p>The February 1, 1984 NOVA2001 report presents an eight-direction space shooter with a direction-locking “pause control” button and fourteen patterns. Once locked, the ship can move without turning its shooting direction. The operator board-set price is ¥128,000. The product photograph and display demonstrate how UPL’s newly developed hardware appeared in the Japanese market.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge nova2001-1984-product-report"><img src="assets/upl-audit/nova2001-1984-product-report.jpg" width="1111" height="879" alt="Game Machine No. 229, February 1, 1984, printed p. 22. NOVA2001’s product report includes the Japanese cocktail and gameplay screen; the text reports a December 23 launch, a direction-locking firing control and fourteen patterns. The continuation, available in the original issue, gives the board-set operator price of ¥128,000. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 229, February 1, 1984, printed p. 22. NOVA2001’s product report includes the Japanese cocktail and gameplay screen; the text reports a December 23 launch, a direction-locking firing control and fourteen patterns. The continuation, available in the original issue, gives the board-set operator price of ¥128,000. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19840201p.pdf#page=12" target="_blank" rel="noopener">Source.</a></figcaption></figure><h2 id="section-81">Ninja-kun and the first UPL identity</h2>
 <p>If NOVA2001 proved that UPL could build original arcade hardware, Ninja-kun: Majou no Bouken helped give the company a recognizable creative identity.</p>
 <p>Nishizawa described his own direct involvement in Ninja-kun’s design and programming. The game’s compact stages, vertical movement, enemy behavior, and acrobatic jumping gave it a feel distinct from the maze games and conventional shooters surrounding it in Japanese arcades.</p>
 <p>It also became the foundation for one of UPL’s most durable properties.</p>
@@ -585,7 +956,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>After Ninja-kun, however, the structure began to change.</p>
 <p>Nishizawa remembered the UPL development operation dividing into two teams. One branch remained associated with his work; the other, under Tsutomu Fujisawa, produced Penguin-kun Wars.</p>
 <p>That split matters because Fujisawa would become the central creative figure of the company’s later arcade period.</p>
-<h2 id="section-91">Penguin-kun Wars and the second UPL</h2>
+<p>Contemporary trade coverage makes the development and publishing relationship explicit. Game Machine No. 249, December 1, 1984, calls Ninja-kun a UPL development released by Taito on October 31, and distinguishes it from Nihon Game’s Chinese Hero. The later product directory lists the Ninja-kun board kit at ¥230,000, with a photograph of the table presentation. Game Machine’s November 15 operator chart already placed Ninja-kun second among table video games, a rating of 8.00. This ranking and the product report are stronger evidence than a modern database label alone and also clarify why Taito appears as the commercial name in the contemporary charts.</p><div class="upl-gallery"><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge ninja-kun-1984-release"><img src="assets/upl-audit/ninja-kun-1984-release.jpg" width="939" height="885" alt="Game Machine No. 249, December 1, 1984, printed p. 27. The headline identifies Ninja-kun as UPL-developed and sold by Taito; the separate Chinese Hero game appears alongside it. The lower display photograph is Ninja-kun; the upper screenshot is Chinese Hero. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 249, December 1, 1984, printed p. 27. The headline identifies Ninja-kun as UPL-developed and sold by Taito; the separate Chinese Hero game appears alongside it. The lower display photograph is Ninja-kun; the upper screenshot is Chinese Hero. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19841201p.pdf#page=14" target="_blank" rel="noopener">Source.</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge ninja-kun-1985-catalog"><img src="assets/upl-audit/ninja-kun-1985-catalog.jpg" width="325" height="499" alt="Game Machine No. 258, April 15, 1985, printed p. 14, product digest No. 36. The Ninja-kun listing identifies UPL and shows its table presentation, with a board kit list price of ¥230,000. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 258, April 15, 1985, printed p. 14, product digest No. 36. The Ninja-kun listing identifies UPL and shows its table presentation, with a board kit list price of ¥230,000. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19850415p.pdf#page=8" target="_blank" rel="noopener">Source.</a></figcaption></figure></div><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge ninja-kun-ranking-1984"><img src="assets/upl-audit/ninja-kun-ranking-1984.jpg" width="824" height="805" alt="Game Machine No. 248, November 15, 1984, printed p. 25. The highlighted Ninja-kun row is second in the table-game ranking, commercially credited to Taito, with an operator rating of 8.00. New to the chart; not a unit-sales count. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 248, November 15, 1984, printed p. 25. The highlighted Ninja-kun row is second in the table-game ranking, commercially credited to Taito, with an operator rating of 8.00. New to the chart; not a unit-sales count. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19841115p.pdf#page=13" target="_blank" rel="noopener">Source.</a></figcaption></figure><h2 id="section-91">Penguin-kun Wars and the second UPL</h2>
 <p>Penguin-kun Wars looks deceptively simple: two animal opponents throw balls across a table, trying to clear their own side before time expires. Yet its mixture of timing, competition, character personality, and sports-like rules made it one of UPL’s most enduring concepts.</p>
 <p>More importantly for the company history, it represents the emergence of a second creative center inside UPL.</p>
 <p>Tsutomu Fujisawa appears again and again in the company’s later games: design, characters, sound, direction, planning, and general project leadership. By the late period, former employees remembered him as the head of the Tokyo development department.</p>
@@ -594,7 +965,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>UPL’s later games often seem to be searching for a mechanism that other companies had ignored. Penguin-kun Wars is part sports game, part action game. Mutant Night is a platform-shooter built around a bizarre elastic creature. Atomic Robo-Kid combines horizontal shooting with a squat robot character and branching movement. Omega Fighter places its scoring logic at the center of how aggressively the player approaches enemies. Bio-Ship Paladin gives the player an aiming-controlled secondary weapon in a conventional scrolling-shooter frame.</p>
 <p>UPL rarely had the resources to dominate a genre by scale.</p>
 <p>Its better strategy was to twist the genre.</p>
-<h2 id="section-100">The people behind the middle period</h2>
+<p>Penguin-kun Wars also appears by name under UPL in Game Machine’s September 1, 1985 table-video chart. It was ranked twenty-fourth, down from fifteenth, with an operator rating of 4.75. The snapshot confirms both its contemporary commercial identity and a significant change in reported popularity between chart periods.</p><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge penguin-kun-wars-ranking-1985"><img src="assets/upl-audit/penguin-kun-wars-ranking-1985.jpg" width="860" height="2084" alt="Game Machine No. 267, September 1, 1985, printed p. 25. The highlighted Penguin-kun Wars row identifies UPL and records rank 24, previous rank 15, rating 4.75. The period survey concerns operator assessments of sales and popularity, not shipment totals. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 267, September 1, 1985, printed p. 25. The highlighted Penguin-kun Wars row identifies UPL and records rank 24, previous rank 15, rating 4.75. The period survey concerns operator assessments of sales and popularity, not shipment totals. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19850901p.pdf#page=13" target="_blank" rel="noopener">Source.</a></figcaption></figure><h2 id="section-100">The people behind the middle period</h2>
 <p>The credits preserved in UPL’s arcade software reveal a recurring group rather than a sequence of anonymous subcontractors.</p>
 <p>XX Mission credits Tsutomu Fujisawa in game, character, and sound roles alongside programmer Satoru Kinjo, artist Akemi Tsunoda, Kiyoshi Yokoyama, and Takashi Hayashi. Ninja-kun: Ashura no Shou again shows Fujisawa, Kinjo, Tsunoda, and Hayashi. Mutant Night includes Fujisawa as designer, Takashi Hayashi as programmer, and recurring visual staff including Akemi Tsunoda and Noriko Fujisawa.</p>
 <p>Ark Area and Atomic Robo-Kid continue the pattern.</p>
@@ -677,9 +1048,9 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>BREAK SHOW was an unreleased beat-’em-up. Original design material survives through the former-employee archive.</p>
 <p>Kaisoku! Sparrows!! was TSG-3, the next shooting-game experiment after Bio-Ship Paladin and Strahl.</p>
 <p>Its survival story is remarkable.</p>
-<div class="artifact-grid"><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge BREAK SHOW boss concept"><img loading="lazy" src="assets/articles/upl/bs-00.jpg" alt="BREAK SHOW boss concept"></button><figcaption><strong>BREAK SHOW boss concept.</strong> A boss design for BREAK SHOW, an unreleased UPL beat-'em-up. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge BREAK SHOW humanoid concept"><img loading="lazy" src="assets/articles/upl/bs-03.jpg" alt="BREAK SHOW humanoid concept"></button><figcaption><strong>BREAK SHOW humanoid concept.</strong> A humanoid design from the unreleased BREAK SHOW project. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure></div>
+<div class="artifact-grid"><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge bs-00"><img src="assets/articles/upl/bs-00.jpg" width="400" height="573" alt="BREAK SHOW boss concept. The penciled creature study documents an intended enemy for the unreleased beat-em-up, not a finished sprite or a released game. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>BREAK SHOW boss concept. The penciled creature study documents an intended enemy for the unreleased beat-em-up, not a finished sprite or a released game. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge bs-03"><img src="assets/articles/upl/bs-03.jpg" width="400" height="603" alt="BREAK SHOW humanoid concept. The inked figure is an early human-shaped character design for the unpublished UPL project; no final implementation is established. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>BREAK SHOW humanoid concept. The inked figure is an early human-shaped character design for the unpublished UPL project; no final implementation is established. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure></div>
 <p>When UPL collapsed, creditors moved against the company’s assets. Planner Tomi removed the sprite ROM from the Sparrows board before valuable equipment disappeared from the office. Without the ROM, the board appeared useless. The ROM survived separately and was eventually restored to the board, which then ran again.</p>
-<div class="artifact-grid"><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge Kaisoku! Sparrows!! player craft"><img loading="lazy" src="assets/articles/upl/spa-02.jpg" alt="Kaisoku! Sparrows!! player craft"></button><figcaption><strong>Kaisoku! Sparrows!! player craft.</strong> The player's craft for TSG-3, the unreleased shooter Kaisoku! Sparrows!! <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge Kaisoku! Sparrows!! boss concept"><img loading="lazy" src="assets/articles/upl/spa-07.jpg" alt="Kaisoku! Sparrows!! boss concept"></button><figcaption><strong>Kaisoku! Sparrows!! boss concept.</strong> A planned mid-boss design from Sparrows; the archive says it became the final boss. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure></div>
+<div class="artifact-grid"><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge spa-02"><img src="assets/articles/upl/spa-02.jpg" width="400" height="575" alt="Kaisoku! Sparrows!! player craft: a drawn ship design for unreleased TSG-3, showing the proposed player vehicle rather than an on-screen sprite. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>Kaisoku! Sparrows!! player craft: a drawn ship design for unreleased TSG-3, showing the proposed player vehicle rather than an on-screen sprite. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge spa-07"><img src="assets/articles/upl/spa-07.jpg" width="400" height="574" alt="Kaisoku! Sparrows!! enemy concept. The former-staff archive describes this planned mid-boss as having become the final boss; the drawing documents the vehicle’s distinctive mechanical form. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>Kaisoku! Sparrows!! enemy concept. The former-staff archive describes this planned mid-boss as having become the final boss; the drawing documents the vehicle’s distinctive mechanical form. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure></div>
 <p>A game that could easily have become a title name in an employee’s memory instead remained physically recoverable because one part had been removed at exactly the right moment.</p>
 <p>Other projects were less fortunate.</p>
 <p>Jewels was a puzzle game that reached location testing but apparently failed commercially. Former staff later recognized a transformed version of its ideas in the Korean game Many Block.</p>
@@ -708,7 +1079,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>That statement should be treated carefully.</p>
 <p>The trade paper reported that Sagiya and other key personnel could not be located at that point in the bankruptcy; that report does not establish why they were unavailable.</p>
 <p>What can be said is that the failure was abrupt enough to shock at least part of the development staff.</p>
-<h2 id="section-212">The day after</h2>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge upl-bankruptcy-1992"><img src="assets/upl-audit/upl-bankruptcy-1992.jpg" width="482" height="1072" alt="Game Machine No. 424, April 15, 1992, printed p. 26, English overseas column. The contemporary UPL bankruptcy report gives the March 4 failure, estimated ¥2.5–3.0 billion debt, 39 employees and the prior year’s strong sales growth. It describes an unfolding crisis, not a final judgment or audited balance sheet. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 424, April 15, 1992, printed p. 26, English overseas column. The contemporary UPL bankruptcy report gives the March 4 failure, estimated ¥2.5–3.0 billion debt, 39 employees and the prior year’s strong sales growth. It describes an unfolding crisis, not a final judgment or audited balance sheet. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19920415p.pdf#page=14" target="_blank" rel="noopener">Source.</a></figcaption></figure><h2 id="section-212">The day after</h2>
 <p>The former-employee archive gives the bankruptcy an immediacy that financial numbers cannot.</p>
 <p>Tokyo developers had heard rumors that the company’s finances were poor. Even so, the end came as a surprise.</p>
 <p>Former staff remembered the office being locked by creditors. Employees later entered under supervision, one at a time, to retrieve personal belongings from the disturbed development room.</p>
@@ -719,31 +1090,10 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>It is not yet a proven cause of bankruptcy.</p>
 <p>Without distribution records, creditor schedules, or a detailed insolvency file, the responsible conclusion is simply that substantial inventory may have been sitting inside the company around the time of failure.</p>
 <p>Staff recollections place unsold Gomora inventory at the office, but no surviving record reviewed here ties that stock to the cause of the bankruptcy.</p>
-<p>UPL deserves better than that.</p>
-<p>The bankruptcy file, if any usable portion still survives in Japan, is therefore one of the project’s remaining closure targets.</p>
-<h2 id="section-225">The count — what UPL developed</h2>
+<p>A surviving bankruptcy or creditor file could explain the cause of the failure and trace the disposition of the company’s property and ongoing contracts.</p><h2 id="section-225">The count — what UPL developed</h2>
 <p>By this point the product-count problem can be stated clearly.</p>
 <p>The former-UPL-developer works list contains nineteen commercial arcade titles:</p>
-<p>Mouser</p>
-<h2 id="section-229">NOVA2001</h2>
-<p>Ninja-kun: Majou no Bouken</p>
-<p>Raiders5</p>
-<p>Penguin-kun Wars</p>
-<p>XX Mission</p>
-<p>Ninja-kun: Ashura no Shou / Ninja-Kid II</p>
-<p>Mutant Night</p>
-<p>Ark Area</p>
-<p>Atomic Robo-Kid</p>
-<p>Urashima Mahjong</p>
-<p>Omega Fighter</p>
-<p>Task Force Harrier</p>
-<p>USAAF Mustang</p>
-<p>Uchuu Senkan Gomora / Bio-Ship Paladin</p>
-<p>Vandyke</p>
-<p>Black Heart</p>
-<p>Acrobat Mission</p>
-<p>Koutetsu Yousai Strahl</p>
-<p>That list should be treated as UPL’s corporate arcade works/handled list.</p>
+<ol class="upl-catalog"><li><strong>Mouser</strong> — UPL development</li><li id="section-229"><strong>NOVA2001</strong> — UPL development</li><li><strong>Ninja-kun: Majou no Bouken</strong> — UPL development</li><li><strong>Raiders5</strong> — UPL development</li><li><strong>Penguin-kun Wars</strong> — UPL development</li><li><strong>XX Mission</strong> — UPL development</li><li><strong>Ninja-kun: Ashura no Shou / Ninja-Kid II</strong> — UPL development</li><li><strong>Mutant Night</strong> — UPL development</li><li><strong>Ark Area</strong> — UPL development</li><li><strong>Atomic Robo-Kid</strong> — UPL development</li><li><strong>Urashima Mahjong</strong> — NMK development; UPL handled release</li><li><strong>Omega Fighter</strong> — UPL development</li><li><strong>Task Force Harrier</strong> — NMK development; UPL handled release</li><li><strong>USAAF Mustang</strong> — NMK development; UPL handled release</li><li><strong>Uchuu Senkan Gomora / Bio-Ship Paladin</strong> — UPL development</li><li><strong>Vandyke</strong> — UPL development</li><li><strong>Black Heart</strong> — NMK development; UPL handled release</li><li><strong>Acrobat Mission</strong> — UPL development</li><li><strong>Koutetsu Yousai Strahl</strong> — UPL/NMK co-production</li></ol><p>That list should be treated as UPL’s corporate arcade works/handled list.</p>
 <p>It should not be treated as nineteen internally developed games.</p>
 <p>Four titles have strong NMK development attribution: Urashima Mahjong, Task Force Harrier, USAAF Mustang, and Black Heart.</p>
 <p>Strahl is best classified as a UPL/NMK co-production.</p>
@@ -782,7 +1132,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>Decades later, the UPL game catalog gained a new corporate home.</p>
 <p>In 2016, Hamster announced that it had acquired rights relating to UPL’s games. The public announcement named properties including Ninja-kun, Penguin-kun Wars, Omega Fighter, and Uchuu Senkan Gomora.</p>
 <p>Hamster’s current corporate history also records the UPL acquisition in 2016, though its timeline places the item under September while contemporary reporting dates the public announcement to 5/20/2016.</p>
-<p>The safest way to present the chronology is therefore to preserve both contexts: the rights acquisition was publicly announced on 5/20/2016, while Hamster’s present corporate-history timeline records the acquisition under September 2016.</p>
+<p>The rights acquisition was publicly announced on May 20, 2016, while Hamster’s corporate history lists the acquisition under September 2016. The two sources describe different recorded dates.</p>
 <p>The difference may reflect completion, internal bookkeeping, or the distinction between announcement and final transaction timing.</p>
 <p>Without another primary document, there is no reason to invent an explanation.</p>
 <p>Hamster’s ownership also helps explain why UPL titles have returned through modern Arcade Archives releases and why the former-UPL-developer preservation site explicitly identifies Hamster as the current rights holder for UPL game material.</p>
@@ -804,7 +1154,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>When the company collapsed, the staff carried the knowledge elsewhere.</p>
 <p>The surviving catalog reflects all of those strategies.</p>
 <p>NOVA2001 is not simply an early shooter.</p>
-<p>Mouser marks Universal Playland’s first clearly documented internal UPL game.</p>
+<p>Mouser starts the former-staff commercial development sequence; the 1982 exhibition caption now independently documents three earlier internally developed projects, whose release status remains unknown.</p>
 <p>Ninja-kun is not merely a cute action game.</p>
 <p>It marks the moment UPL began to develop a recognizable creative identity.</p>
 <p>Former-staff testimony identifies Penguin-kun Wars as a project of Fujisawa’s team after UPL split development into two groups.</p>
@@ -835,11 +1185,11 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>Vandyke sits alongside that late group and shares many of the same people. Its credits reinforce the existence of a stable UPL staff network rather than a company simply commissioning anonymous outside work.</p>
 <p>Black Heart again shifts to the NMK side of the relationship. It belongs to the nineteen-title former-staff list but is best classified as NMK-developed and UPL-handled. By this stage the partnership between the two companies was substantial enough that casual historical lists routinely blur their roles.</p>
 <p>Acrobat Mission is another internal UPL project and a particularly useful one because former employees remembered its origin as an Omega Fighter sequel concept. Mutsuo Kaneko is credited as game designer, Toshio Arai appears in programming, and recurring UPL graphics and sound staff fill out the project. The eventual title may look independent of Omega Fighter, but the development memory connects them.</p>
-<div class="artifact-grid"><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge Acrobat Mission enemy concept sheet"><img loading="lazy" src="assets/articles/upl/am-00.jpg" alt="Acrobat Mission enemy concept sheet"></button><figcaption><strong>Acrobat Mission enemy concept sheet.</strong> Rough enemy designs for Acrobat Mission; the archive leaves the exact character identification uncertain. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge Acrobat Mission stage concepts"><img loading="lazy" src="assets/articles/upl/am-02.jpg" alt="Acrobat Mission stage concepts"></button><figcaption><strong>Acrobat Mission stage concepts.</strong> The archive identifies this sheet as including an opening-demo enemy and an enemy that breaks apart during stage two. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge Unused Acrobat Mission concept"><img loading="lazy" src="assets/articles/upl/am-04.jpg" alt="Unused Acrobat Mission concept"></button><figcaption><strong>Unused Acrobat Mission concept.</strong> An unused enemy design; the archive notes a cat-shaped figure near the bottom. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure></div>
+<div class="artifact-grid"><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge am-00"><img src="assets/articles/upl/am-00.jpg" width="400" height="575" alt="Acrobat Mission rough enemy designs on a development sheet; the exact enemy identifications are uncertain in the former-staff archive. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>Acrobat Mission rough enemy designs on a development sheet; the exact enemy identifications are uncertain in the former-staff archive. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge am-02"><img src="assets/articles/upl/am-02.jpg" width="400" height="598" alt="Acrobat Mission stage concepts: the archive identifies an opening-demo enemy and a stage-two enemy that breaks apart. These are working drawings rather than finished cabinet art. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>Acrobat Mission stage concepts: the archive identifies an opening-demo enemy and a stage-two enemy that breaks apart. These are working drawings rather than finished cabinet art. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge am-04"><img src="assets/articles/upl/am-04.jpg" width="400" height="595" alt="Unused Acrobat Mission enemy ideas. The former-staff archive notes the cat-shaped figure near the bottom, an example of concepts that did not reach the commercial game. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>Unused Acrobat Mission enemy ideas. The former-staff archive notes the cat-shaped figure near the bottom, an example of concepts that did not reach the commercial game. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure></div>
 <p>Strahl closes the former-developer commercial works list and also produces the most complicated classification. The credits contain a strong UPL production group: Kinya Aoyama in game design, Kenichi Kunikyo in programming, Yoshio Nagashima in music, Nobuyuki Narita on hardware, and recurring art staff. Former employees identify it as TSG-2. At the same time, repeated technical-history material identifies NMK as co-producer and Taito as seller.</p>
 <p>Strahl’s credits and production history support contributions from both UPL and NMK.</p>
 <p>Strahl is a UPL/NMK co-production.</p>
-<div class="artifact-grid"><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge Strahl enemy design"><img loading="lazy" src="assets/articles/upl/strahl-00.jpg" alt="Strahl enemy design"></button><figcaption><strong>Strahl enemy design.</strong> The archive identifies this as an enemy encountered before Vaalu. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge Strahl enemy design"><img loading="lazy" src="assets/articles/upl/strahl-05.jpg" alt="Strahl enemy design"></button><figcaption><strong>Strahl enemy design.</strong> One of the enemy-design sheets preserved for Strahl. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure><figure class="archive-figure"><button class="enlarge" type="button" aria-label="Enlarge Strahl mid-boss concepts"><img loading="lazy" src="assets/articles/upl/strahl-10.jpg" alt="Strahl mid-boss concepts"></button><figcaption><strong>Strahl mid-boss concepts.</strong> The archive labels this as mid-boss material, including a flame-thrower boss concept. <span class="credit">Source: <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger design archive</a>.</span></figcaption></figure></div>
+<div class="artifact-grid"><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge strahl-00"><img src="assets/articles/upl/strahl-00.jpg" width="400" height="573" alt="Strahl enemy design. The accompanying former-staff note identifies the mechanical enemy encountered before Vaalu; the rough drawing preserves the production-stage design. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>Strahl enemy design. The accompanying former-staff note identifies the mechanical enemy encountered before Vaalu; the rough drawing preserves the production-stage design. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge strahl-05"><img src="assets/articles/upl/strahl-05.jpg" width="400" height="569" alt="Strahl enemy design sheet. The mechanical shape and handwritten concepts preserve the artists’ preliminary visual work on TSG-2. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>Strahl enemy design sheet. The mechanical shape and handwritten concepts preserve the artists’ preliminary visual work on TSG-2. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge strahl-10"><img src="assets/articles/upl/strahl-10.jpg" width="400" height="581" alt="Strahl mid-boss concepts including a flame-thrower boss, as catalogued by the former-UPL staff. These drawings document design planning, not an independent release. Source: UPL Grave Digger former-staff archive." loading="lazy"></button><figcaption>Strahl mid-boss concepts including a flame-thrower boss, as catalogued by the former-UPL staff. These drawings document design planning, not an independent release. Source: UPL Grave Digger former-staff archive. <a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">Source.</a></figcaption></figure></div>
 <p>That conclusion also makes the late history more interesting. UPL was not simply alternating between “our game” and “their game.” Its relationship with NMK had become close enough to support genuine shared production.</p>
 <p>Kaisoku! Sparrows!! would have been TSG-3, but the bankruptcy prevented it from joining the commercial list. Its survival as a recoverable board gives the TSG sequence a ghostly final chapter.</p>
 <p>The commercial run therefore has a shape.</p>
@@ -856,7 +1206,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>Game packaging and trade records often identify the seller; they do not always identify the developer.</p>
 <p>UPL is an excellent case study in why those are different questions.</p>
 <h2 id="section-357">Dorodon — a possible earlier UPL game</h2>
-<p>Dorodon remains potentially important because it could move UPL’s documented internal-development history backward by a year.</p>
+<p>Dorodon remains important because confirming the 1982 title’s commercial role would extend the verified internal-release catalog backward a year. The 1982 exhibition caption already establishes internal development during that year, without proving those displayed games reached sale.</p>
 <p>The game dates to 1982 and is associated publicly with Falcon. Current MAME material labels it “UPL (Falcon license?),” preserving the uncertainty directly in the attribution.</p>
 <p>Japanese game historian Hally argued that Dorodon appears to have been developed by Universal Playland for Falcon and that the rights later passed to UPL after Falcon’s legal problems. His description of Universal Playland as newly established in 1982 conflicts with the company’s documented 1972 origin, so his article is treated as a valuable development lead rather than corporate-chronology authority.</p>
 <p>Later database material also identifies UPL as developer, and the later MSX Dorodon connection points back toward UPL.</p>
@@ -889,7 +1239,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>It also explains why a corporate history focused only on ROM sets will always miss part of UPL.</p>
 <p>The company began in amusement equipment.</p>
 <p>It never entirely stopped being an amusement-equipment company.</p>
-<h2 id="section-391">Open questions</h2>
+<p>Six years after that early 1982 booth, the November 1, 1988 Game Machine photograph documents the dual product line directly. At the 26th Amusement Machine Show, UPL was demonstrating Atomic Robo-Kid alongside a table-style Moonlight Crane with an extended-cord button control and its other crane machines and prizes. The same company therefore still exhibited prize equipment during the era usually remembered only for its video games. In March 1989, Atomic Robo-Kid entered Game Machine’s table-game chart at number eight, with a rating of 5.88. The two dated sources distinguish the trade-show appearance from subsequent operator-market performance.</p><div class="upl-gallery"><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge upl-am-show-1988"><img src="assets/upl-audit/upl-am-show-1988.jpg" width="629" height="822" alt="Game Machine No. 343, November 1, 1988, printed p. 11, 26th Amusement Machine Show. The UPL exhibit photograph and contemporary caption describe Atomic Robo-Kid, Moonlight Crane and other prize products together. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 343, November 1, 1988, printed p. 11, 26th Amusement Machine Show. The UPL exhibit photograph and contemporary caption describe Atomic Robo-Kid, Moonlight Crane and other prize products together. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19881101p.pdf#page=6" target="_blank" rel="noopener">Source.</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge atomic-robo-kid-ranking-1989"><img src="assets/upl-audit/atomic-robo-kid-ranking-1989.jpg" width="848" height="982" alt="Game Machine No. 351, March 1, 1989, printed p. 29. Atomic Robo-Kid appears at rank 8 in the table-game survey, labeled UPL, with 5.88 points. The row is highlighted. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc." loading="lazy"></button><figcaption>Game Machine No. 351, March 1, 1989, printed p. 29. Atomic Robo-Kid appears at rank 8 in the table-game survey, labeled UPL, with 5.88 points. The row is highlighted. ©アミューズメント通信社 新聞「ゲームマシン」 / Amusement Press, Inc. <a href="https://onitama.tv/gamemachine/pdf/19890301p.pdf#page=15" target="_blank" rel="noopener">Source.</a></figcaption></figure></div><h2 id="section-391">Open questions</h2>
 <p>The broad company story is now stable, but several narrow questions remain open.</p>
 <p>The original Universal Playland/UPL company guide has not yet been recovered. It is the missing primary source behind the exact 2/29/1972 founding date and may also contain capital, officer, ownership, address, and corporate-purpose information.</p>
 <p>The exact historical ownership relationship between Universal and Universal Playland remains unresolved beyond strong evidence that Universal Playland was a separate company inside the Universal group.</p>
@@ -897,9 +1247,7 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>A surviving bankruptcy record could explain how a company reporting ¥3.465 billion in annual revenue reached ¥2.5–3.0 billion in estimated debt and a dishonored-check crisis only months later.</p>
 <p>Dorodon still needs primary evidence before it can be promoted from probable to confirmed early Universal Playland development.</p>
 <p>Return of the Invaders still needs a stronger contractual or production record to define the respective roles of UPL, COMIX, and Fujisawa.</p>
-<p>Several early amusement products—especially the 1982 show titles Sne-Q, Destroyer, and Friday—need direct advertisement, catalog, show-caption, or surviving-machine evidence.</p>
-
-<h2 id="section-401">Conclusion — more than a logo on a PCB</h2>
+<p>The 1982 show-caption evidence now establishes Friday, Destroyer and Sne-Q as Universal Playland’s own showcased TV games, but original advertisements, operator records or surviving boards are still needed to determine whether and how each entered commercial production.</p><h2 id="section-401">Conclusion — more than a logo on a PCB</h2>
 <p>UPL’s history is a reminder that arcade-company identities were rarely as neat as the names printed on title screens.</p>
 <p>Universal Playland began inside a wider amusement-business network.</p>
 <p>It sold games from other manufacturers.</p>
@@ -913,4 +1261,15 @@ article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
 <p>The games did not.</p>
 <p>Neither did the people.</p>
 <p>And once the distribution history, development credits, trade records, employee memories, and post-UPL careers are put back together, UPL stops looking like a footnote between better-known Japanese manufacturers.</p>
-<p>Universal Playland’s history runs from amusement-equipment sales and distribution to original game development, outside partnerships, and unfinished late projects. Its arcade catalog was one part of a broader amusement business.</p><section id="contribute"><h2>Have a piece of the UPL story?</h2><p>Original flyers, design documents, staff photographs, credits, company records, and firsthand recollections could help resolve the remaining questions. Contributors may be credited with permission or remain anonymous.</p><a href="mailto:dde.biz@gmail.com?subject=UPL%20history">Email Arcade Side B</a></section><section class="sources" id="selected-sources"><h2>Sources and image credits</h2><p>Sources below include contemporary trade reporting, former-employee recollections, game credits, and later specialist research. The article identifies uncertain classifications where they arise.</p><ul><li><a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger — original design art</a>. The ten credited design reproductions above are linked to this archive and shown beside discussion of the specific projects.</li><li><a href="https://upldevmembers.wixsite.com/upl-developers/%E4%BD%9C%E5%93%81%E3%83%AA%E3%82%B9%E3%83%88" target="_blank" rel="noopener">UPL Developer’s Meeting Guide — arcade works list</a>.</li><li><a href="https://onitama.tv/gamemachine/pdf/19751115p.pdf" target="_blank" rel="noopener">Game Machine No. 36 (November 15, 1975)</a>, Universal-group advertisement.</li><li><a href="https://onitama.tv/gamemachine/pdf/19780101p.pdf" target="_blank" rel="noopener">Game Machine No. 87 (January 1, 1978)</a>, company directory.</li><li><a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf" target="_blank" rel="noopener">Game Machine No. 199 (November 1, 1982)</a>, AM Show coverage.</li><li><a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf" target="_blank" rel="noopener">Game Machine No. 226 (December 15, 1983)</a>, company-name-change notice.</li><li><a href="https://onitama.tv/gamemachine/pdf/19920415p.pdf" target="_blank" rel="noopener">Game Machine No. 424 (April 15, 1992)</a>, bankruptcy report.</li><li><a href="https://www.hamster.co.jp/en/corporate/history/" target="_blank" rel="noopener">Hamster corporate history</a>, recording its September 2016 acquisition of rights relating to UPL games and products.</li><li><a href="https://flyers.arcade-museum.com/videogames/show/700" target="_blank" rel="noopener">The Arcade Flyer Archive — NOVA2001 sales flyer</a>. Its Universal branding documents sales identity, not by itself internal development authorship.</li></ul><p><strong>Image credits:</strong> The ten design-art reproductions are sourced from the UPL Grave Digger archive and credited beside each image. Copyright remains with the applicable rights holders; contact them for reuse beyond this research article.</p></section><footer class="footer"><div class="rights"><strong>Rights &amp; Archival Material Notice</strong><p>Arcade Side B is a noncommercial historical research and preservation project. Some archival images, scans, publications, advertisements, artwork, screenshots, manuals, trademarks, and other materials presented or linked here may remain protected by copyright or other rights. Unless specifically stated otherwise, Arcade Side B does not claim ownership of third-party material and may not have a redistribution agreement with the applicable rights holder. Materials are presented in the interest of historical documentation, research, criticism, education, and preservation. Rights holders who have concerns about material appearing here are welcome to contact Arcade Side B to request attribution, correction, restriction, or removal.</p></div><p>Arcade Side B · UPL company history · Last updated October 14, 2026 · Open to new evidence</p></footer></article></main><dialog id="image-viewer" aria-label="UPL archival image viewer"><div class="image-viewer-bar"><span>UPL archival image</span><button type="button" aria-label="Close image viewer">Close ×</button></div><img alt=""></dialog><script>const uplViewer=document.querySelector("#image-viewer");document.querySelectorAll(".archive-figure .enlarge").forEach(button=>button.addEventListener("click",()=>{const image=button.querySelector("img");const viewerImage=uplViewer.querySelector("img");viewerImage.src=image.currentSrc||image.src;viewerImage.alt=image.alt;uplViewer.showModal()}));uplViewer.querySelector("button").addEventListener("click",()=>uplViewer.close());uplViewer.addEventListener("click",event=>{if(event.target===uplViewer)uplViewer.close()});</script></body></html>
+<p>Universal Playland’s history runs from amusement-equipment sales and distribution to original game development, outside partnerships, and unfinished late projects. Its arcade catalog was one part of a broader amusement business.</p><span id="selected-sources"></span><section class="sources" id="sources"><h2>Sources and image credits</h2><p>Sources below include contemporary trade reporting, former-employee recollections, game credits, and later specialist research. The article identifies uncertain classifications where they arise.</p><ul><li><a href="https://upl-gravedigger.boo.jp/arts.html" target="_blank" rel="noopener">UPL Grave Digger — original design art</a>. The ten credited design reproductions above are linked to this archive and shown beside discussion of the specific projects.</li><li><a href="https://upldevmembers.wixsite.com/upl-developers/%E4%BD%9C%E5%93%81%E3%83%AA%E3%82%B9%E3%83%88" target="_blank" rel="noopener">UPL Developer’s Meeting Guide — arcade works list</a>.</li><li><a href="https://onitama.tv/gamemachine/pdf/19751115p.pdf" target="_blank" rel="noopener">Game Machine No. 36 (November 15, 1975)</a>, Universal-group advertisement.</li><li><a href="https://onitama.tv/gamemachine/pdf/19780101p.pdf" target="_blank" rel="noopener">Game Machine No. 87 (January 1, 1978)</a>, company directory.</li><li><a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf" target="_blank" rel="noopener">Game Machine No. 199 (November 1, 1982)</a>, AM Show coverage.</li><li><a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf" target="_blank" rel="noopener">Game Machine No. 226 (December 15, 1983)</a>, company-name-change notice.</li><li><a href="https://onitama.tv/gamemachine/pdf/19920415p.pdf" target="_blank" rel="noopener">Game Machine No. 424 (April 15, 1992)</a>, bankruptcy report.</li><li><a href="https://www.hamster.co.jp/en/corporate/history/" target="_blank" rel="noopener">Hamster corporate history</a>, recording its September 2016 acquisition of rights relating to UPL games and products.</li><li><a href="https://flyers.arcade-museum.com/videogames/show/700" target="_blank" rel="noopener">The Arcade Flyer Archive — NOVA2001 sales flyer</a>. Its Universal branding documents sales identity, not by itself internal development authorship.</li></ul><p><strong>Image credits:</strong> The ten design-art reproductions are sourced from the UPL Grave Digger archive and credited beside each image. Copyright remains with the applicable rights holders; contact them for reuse beyond this research article.</p><h3>Additional contemporary records</h3><ul><li><a href="https://onitama.tv/gamemachine/pdf/19780101p.pdf#page=8" target="_blank" rel="noopener">1978 directory, UPL company entry</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=7" target="_blank" rel="noopener">1982 show report, three own video games</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf#page=3" target="_blank" rel="noopener">1983 corporate name change</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19830401p.pdf#page=12" target="_blank" rel="noopener">Mouser Japanese release report</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19840201p.pdf#page=12" target="_blank" rel="noopener">NOVA2001 release and operator price</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19841201p.pdf#page=14" target="_blank" rel="noopener">Ninja-kun UPL development and Taito release</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19850415p.pdf#page=8" target="_blank" rel="noopener">Ninja-kun board-kit catalogue</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19841115p.pdf#page=13" target="_blank" rel="noopener">Ninja-kun November 1984 operator chart</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19850901p.pdf#page=13" target="_blank" rel="noopener">Penguin-kun Wars September 1985 chart</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19881101p.pdf#page=6" target="_blank" rel="noopener">1988 UPL booth, Atomic Robo-Kid and crane products</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19890301p.pdf#page=15" target="_blank" rel="noopener">Atomic Robo-Kid 1989 table chart</a></li><li><a href="https://onitama.tv/gamemachine/pdf/19920415p.pdf#page=14" target="_blank" rel="noopener">English bankruptcy report p. 26</a></li></ul><ul><li><a href="https://game.watch.impress.co.jp/docs/news/758435.html" target="_blank" rel="noopener">Game Watch, May 20, 2016 — Hamster’s UPL acquisition announcement</a></li><li><a href="https://gdri.smspower.org/wiki/index.php/Feelplus" target="_blank" rel="noopener">GDRI: Scarab/feelplus personnel lineage</a></li></ul><p>New Game Machine images are documentary excerpts illustrating the exact historical assertions discussed in the surrounding prose. The original archive and complete source issue are linked; each period excerpt is credited to Amusement Press. The ten older development-art images retain their earlier attribution. Archive holding and contextual quotation do not convey a general reproduction license.</p></section><section id="contribute"><h2>Have a piece of the UPL story?</h2><p>Original flyers, design documents, staff photographs, credits, company records, and firsthand recollections could help resolve the remaining questions. Contributors may be credited with permission or remain anonymous.</p><a href="mailto:dde.biz@gmail.com?subject=UPL%20history">Email Arcade Side B</a></section></article></div><footer class="footer">
+<div class="rights"><strong>Rights &amp; Archival Material Notice</strong><br>Arcade Side B is a noncommercial historical research and preservation project. Some archival images, scans, publications, advertisements, artwork, screenshots, manuals, trademarks, and other materials presented or linked here may remain protected by copyright or other rights. Unless specifically stated otherwise, Arcade Side B does not claim ownership of third-party material and may not have a redistribution agreement with the applicable rights holder. Materials are presented in the interest of historical documentation, research, criticism, education, and preservation. Rights holders who have concerns about material appearing here are welcome to contact Arcade Side B to request attribution, correction, restriction, or removal.</div><div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · UPL: Universal Playland · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 25, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
