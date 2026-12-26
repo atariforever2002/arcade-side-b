@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Zenitone Microsec Limited | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The Burton upon Trent electronics firm behind Invader’s Revenge and the jointly developed Check Man: original licensing evidence, converted arcade hardware and surviving program credits.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/zenitone.html">
+<meta property="og:title" content="Zenitone Microsec Limited | Arcade Side B">
+<meta property="og:description" content="The Burton upon Trent electronics firm behind Invader’s Revenge and the jointly developed Check Man: original licensing evidence, converted arcade hardware and surviving program credits.">
+<meta property="og:url" content="https://arcadesideb.com/zenitone.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Zenitone Microsec Limited", "description": "The Burton upon Trent electronics firm behind Invader’s Revenge and the jointly developed Check Man: original licensing evidence, converted arcade hardware and surviving program credits.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/zenitone.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/zenitone/converted-cab.jpg"], "datePublished": "2026-12-26", "dateModified": "2026-12-26"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.zenitone-logo{max-width:340px;margin:12px 0 0}.zenitone-logo img{max-height:130px;width:100%;object-fit:contain}.zenitone-logo figcaption{font-size:11px;line-height:1.4}.company-mark:after{display:none}.zenitone-facts{padding-left:1.2em;line-height:1.6}.zenitone-facts li{margin-bottom:.4em}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Zenitone Microsec Limited</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Zenitone Microsec Limited</h1>
+<p class="deck">The Burton upon Trent electronics firm behind Invader’s Revenge and the jointly developed Check Man: original licensing evidence, converted arcade hardware and surviving program credits.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 26, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#a-british-company-in-the-space-shooter-years">A British company in the space-shooter years</a><a href="#the-people-and-the-beginnings">The people and the beginnings</a><a href="#space-invaders-as-an-engineering-platform">Space Invaders as an engineering platform</a><a href="#invader-s-revenge">Invader&#x27;s Revenge</a><a href="#game-world-s-manufacturing-agreement">Game World&#x27;s manufacturing agreement</a><a href="#the-french-connection">The French connection</a><a href="#the-american-offer">The American offer</a><a href="#rights-and-the-1984-litigation-report">Rights and the 1984 litigation report</a><a href="#the-surviving-electronics-and-cabinet">The surviving electronics and cabinet</a><a href="#super-invaders-and-the-problem-of-derivative-names">Super Invaders and the problem of derivative names</a><a href="#check-man-and-the-japanese-market">Check Man and the Japanese market</a><a href="#a-video-game-system-on-television">A video-game system on television</a><a href="#the-late-credit-and-the-limits-of-the-record">The late credit and the limits of the record</a><a href="#role-aware-catalog">Role-aware catalog</a><a href="#what-survives-and-what-remains-open">What survives, and what remains open</a><a href="#sources">Sources</a></nav><div class="sidebar-note">Burton upon Trent, England · documented by 1981 · arcade conversions, engineering and joint development.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Zenitone Microsec company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Zenitone Microsec Limited</div><div class="wordmark">ZENITONE MICROSEC<span>Burton upon Trent, Staffordshire, England</span></div><figure class="inline-archive-figure zenitone-logo"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/mark.png" alt="Literal crop of the original circuit-board lettering and chip emblem; this is the surviving trade mark, not a modern logo reconstruction." width="445" height="58" loading="eager"></button><figcaption>Literal crop of the original circuit-board lettering and chip emblem; this is the surviving trade mark, not a modern logo reconstruction. Credit: Andy Welburn, Andy’s Page of Unusual Arcade Pictures. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">c. 1979; documented by 1981</span><span class="snapshot-note">Solicitor’s recollection and original commercial records; incorporation date unverified.</span></div><div class="snapshot-cell"><span class="snapshot-label">End</span><span class="snapshot-value">Unknown</span><span class="snapshot-note">Later Zenitone Limited credit does not establish continuity.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">3 connected title families</span><span class="snapshot-note">Invader’s Revenge, Super Invaders adaptation, jointly designed Check Man; variants and bootlegs separate.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Developer and electronics specialist</span><span class="snapshot-note">Conversions, licensing, joint game development and technical services.</span></div></div></section><div class="public-note">Game and hardware identities distinguish original development, regional licenses, joint design and downstream derivatives. Exact legal dates remain open.</div><h2 id="a-british-company-in-the-space-shooter-years">A British company in the space-shooter years</h2>
+<p>It is easy to confuse the name Zenitone with names printed on the circuit boards and screens of the games it worked on. In the surviving records, however, a small British concern emerges from the shadow of the Japanese space-shooter boom. Its best-known game was derived from a particularly successful platform, but its next documented collaboration was remarkably different: a maze game involving moving blocks, shoes that pursue the player, and a timed collection of bombs. The route between those two projects is one of local engineering, licensing and the reuse of expensive amusement hardware.</p>
+<p>Zenitone Microsec Limited worked in Burton upon Trent, in Staffordshire. It was an electronics and software enterprise rather than the operator of a famous chain of amusement halls. The name appears in a British trade-paper notice about the exclusive manufacture of Invader&#x27;s Revenge, and on surviving American-style conversion circuitry bearing the company&#x27;s address. A different piece of evidence, a 1982 American trade report about the Japanese amusement-machine exhibition, identifies Zenitone alongside Zilec as the designer of Check Man. Together those records establish a more specific identity than simply crediting the firm with a collection of Space Invaders adaptations. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p>
+<p>Those records make it possible to tell Zenitone&#x27;s story without relying on an assumed incorporation date, a list of supposed games copied from a modern database or a fictitious dedicated cabinet. The earliest recollection falls around 1979; the first substantial product is firmly visible in the commercial record by 1981. The precise legal starting and ending dates remain unknown. Later uses of the name Zenitone must therefore be treated as an open question rather than evidence of a continuous corporate life.</p>
+<h2 id="the-people-and-the-beginnings">The people and the beginnings</h2>
+<p>The lawyer Robert Bond described his early career in a 2016 memoir. In 1979, shortly after qualifying as a solicitor, he remembered being approached by a nineteen-year-old neighbor who was making a video game influenced by Space Invaders. Bond recalled helping establish a company called Zenitone and working on an agreement with the French firm Jeutel within roughly a year. His account is unusually useful because it describes both an informal beginning and the earliest practical legal challenge of a developer seeking overseas distribution. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<p>Bond&#x27;s reminiscence is not itself an incorporation certificate. Nor does it give enough information to identify the young neighbor with certainty. Historian Alan Meades, writing in Arcade Britannia, names John Brookes, Malcolm Mailer and programmer Duncan Shortland as the people leading Zenitone. Shortland had previously lectured at a university. This provides a useful historical identification of the team, although the account does not establish each person&#x27;s formal registered-company office or which individual performed every technical task. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p>The distinction between the firm&#x27;s name and later similar brand names is important. The Game World clipping explicitly uses the name Zenitone Microsec Limited and locates it in Burton upon Trent. Andy Welburn&#x27;s photograph of a surviving circuit assembly supplies a different kind of evidence: the original board itself names the firm and identifies an address of 222 Branston Road, Burton upon Trent, England. These are documentary and physical witnesses that agree on the trading identity. Neither supplies a date for the firm&#x27;s registration or proves that every component was made at that address. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/address.png" alt="The company name, electronics designation and 222 Branston Road address reproduced from the same original board; documentary evidence of Zenitone’s Burton upon Trent trading identity." width="455" height="113" loading="lazy"></button><figcaption>The company name, electronics designation and 222 Branston Road address reproduced from the same original board; documentary evidence of Zenitone’s Burton upon Trent trading identity. Credit: Andy Welburn. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></figcaption></figure>
+<p>Searches of the presently accessible Companies House name index and the Gazette have not produced an unambiguous historical filing for this particular company. The appropriate description is therefore an arcade business active around 1979 and documented commercially by 1981, not a company legally incorporated on a particular day. That distinction also prevents a later record for Zenitone Limited from being assigned to the earlier business simply because the names resemble one another. <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></p>
+<h2 id="space-invaders-as-an-engineering-platform">Space Invaders as an engineering platform</h2>
+<p>The historic setting helps explain why the firm took the direction it did. Britain had a substantial coin-operated amusement industry before microprocessor-controlled video games arrived. Importing a successful foreign machine was only one way of meeting demand. A manufacturer could supply a cabinet to house imported electronics; another specialist could assemble or distribute equipment; a software company could develop a replacement game for a machine already earning money on location.</p>
+<p>Taito&#x27;s Space Invaders had made its circuitry economically significant far beyond the life of its first game program. Many of the components needed for another vertical shooter were already present in operators&#x27; machines. A conversion could use an existing display, cabinet, controls and coin mechanisms while providing players with something recognizable but different. It is this economic proposition, not merely a superficial resemblance between two games, that makes Invader&#x27;s Revenge a significant entry in the British industry.</p>
+<p>Meades dates Zenitone&#x27;s production of Invader&#x27;s Revenge to January 1981. The contemporary account he discusses treats compatibility with the established 8080-based hardware as a feature of the product. The precise commercial launch date is less certain than the broad period around late 1980 and early 1981. MAME&#x27;s current preservation catalog also uses a provisional 1980 date, and its authors explicitly acknowledge uncertainty about the copyright timing. A retrospective Japanese presentation attributes the game to 1979; the retrospective alone cannot resolve the earlier release question. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/inv-title.png" alt="The preserved original program displays its red and green title with the Zenitone Microsec Limited name in the center and along the bottom." width="224" height="260" loading="lazy"></button><figcaption>The preserved original program displays its red and green title with the Zenitone Microsec Limited name in the center and along the bottom. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></figcaption></figure>
+<p>The archived screen is useful because the program identifies the British company, not because the screen can date the development of the machine. An undated title screen is an object-level credit, and it needs to be correlated with the dated trade evidence rather than used to manufacture a date that is absent from it.</p>
+<h2 id="invader-s-revenge">Invader&#x27;s Revenge</h2>
+<p>The American promotional flyer describes a formation of attacking craft that changes shape, and introduces a resource absent from the traditional routine of clearing alien ranks: fuel. Aliens can descend and carry fuel away for their own craft. The larger hostile spaceship becomes a threat when sufficiently supplied. The player must contend with the enemy formations and a separate struggle over that resource. In the advertised game, holding the firing button produces a thrust action and docking forms part of the refueling play. Destroyed enemies can also fall toward the player&#x27;s ship. These are details from the period promotion, not a firsthand playtest of any particular surviving release. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/inv-play.png" alt="The red player craft, green moving enemies and cyan fuel gauge distinguish this conversion from the original Space Invaders playfield." width="224" height="260" loading="lazy"></button><figcaption>The red player craft, green moving enemies and cyan fuel gauge distinguish this conversion from the original Space Invaders playfield. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></figcaption></figure>
+<p>The addition of a fuel supply alters the priorities of the shooter. Shooting every convenient target is less obviously the sole objective when the opponent&#x27;s ability to take fuel can influence what happens next. The formation, ordinary projectiles, falling enemies and larger craft are distinct elements of danger. The modern preserved screen shows the familiar arrangement of a vertically oriented shooting field, with fuel information occupying part of the display. That connection between the advertised feature and surviving game imagery gives the game a much clearer identity than its title alone.</p>
+<p>The upright and cocktail control configurations represented in the preservation code conform to the legacy machine architecture: horizontal player movement and a fire button, with additional configured inputs for coin and start controls. The attraction of the conversion included that compatibility. In the code&#x27;s preserved Invader&#x27;s Revenge configuration, the operator choices include three to six player lives, four difficulty settings, a bonus life at either 1,500 or 2,000 points, and a choice of how much fuel a comet destroys. The coinage settings also have British decimal-price annotations. Those settings are documented in the emulation engineering record, but they are not a universal printed operator instruction for every licensed board. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/inv-over.png" alt="End of a preserved Invader’s Revenge game: a few enemies, bright cyan fuel indicator and high-score counters remain visible." width="224" height="260" loading="lazy"></button><figcaption>End of a preserved Invader’s Revenge game: a few enemies, bright cyan fuel indicator and high-score counters remain visible. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></figcaption></figure>
+<p>The fact that the game borrows a system&#x27;s basic form does not make every element of the new game merely a name change. The fuel mechanism, the enemy behavior described by the flyer, and the programmed credit distinguish the commercial offering from unrelated Space Invaders substitutions. On the other hand, the visual inheritance is apparent: Zenitone was developing within a familiar arcade format rather than inventing an entirely unfamiliar type of cabinet and controller.</p>
+<h2 id="game-world-s-manufacturing-agreement">Game World&#x27;s manufacturing agreement</h2>
+<p>A surviving reproduction of a British trade clipping in Freddy Bailey&#x27;s retrospective provides one of the most useful direct documents. Game World (Manufacturing) Limited had secured exclusive rights to manufacture Zenitone&#x27;s British-developed Invader&#x27;s Revenge. The notice gives Zenitone&#x27;s name and Burton upon Trent location. The original clipping is not accompanied by a readable issue date, but it belongs in the period around 1980–81; its wording, not a faulty machine transcription of the source, is the basis for the attribution. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/game-world-notice.jpg" alt="The period trade notice explicitly identifies Zenitone Microsec Limited of Burton upon Trent as the British source of Invader’s Revenge and Game World (Manufacturing) as the firm securing exclusive manufacture. Original issue date not shown." width="360" height="208" loading="lazy"></button><figcaption>The period trade notice explicitly identifies Zenitone Microsec Limited of Burton upon Trent as the British source of Invader’s Revenge and Game World (Manufacturing) as the firm securing exclusive manufacture. Original issue date not shown. Credit: Freddy Bailey’s Game World historical compilation, page 12. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></figcaption></figure>
+<p>This was a practical pairing of businesses. Game World was a manufacturer, distributor and operator in the coin-operated field; Zenitone had the program and technical capability. The relationship explains how the game could appear within a much wider commercial portfolio without becoming a Game World-developed original. Other games in the adjacent advertisement in the retrospective are not automatically Zenitone releases merely because the notice was preserved with them.</p>
+<p>In his account based on British trade records, Meades reports more than 2,500 machines produced early in 1981. He describes the resulting investment by Zenitone in its development capacity. That figure is properly attributed to the historian&#x27;s sourced account, not a new count of surviving cabinets or a number established by the undated Game World clipping. It suggests that the game was a meaningful commercial success at a time when the British industry was still grappling with questions about the reproduction and adaptation of Japanese systems. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/gw-title.png" alt="Game World’s name appears in the center of its single-board version while the original Zenitone Microsec name remains in the bottom credit." width="224" height="260" loading="lazy"></button><figcaption>Game World’s name appears in the center of its single-board version while the original Zenitone Microsec name remains in the bottom credit. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></figcaption></figure>
+<p>The Game World variant also survives as a distinct single-board entry in MAME. Its preserved title screen includes two company identities: the licensee Game World and Zenitone Microsec. This is the kind of regional or contractual revision that matters when identifying a board. It is not a reason to count the game twice in an output catalog. The combination of an actual trade announcement and the matching preserved program is considerably stronger evidence than either one taken in isolation.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/gw-play.png" alt="The Game World licensed program retains the colored spacecraft, moving enemies and the fuel gauge along the lower edge." width="224" height="260" loading="lazy"></button><figcaption>The Game World licensed program retains the colored spacecraft, moving enemies and the fuel gauge along the lower edge. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a></figcaption></figure>
+<p>A second single-board licensed version identifies Dutchford Limited. Its preserved credit retains the Zenitone name while placing Dutchford&#x27;s name in the title arrangement. The corporate relationship and precise geographical distribution agreement have not been established separately. The record makes the licensed board&#x27;s attribution clear, but does not warrant assuming the nationality of the firm from its name or assigning a specific market unsupported by an original sales document. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/dutchford-title.png" alt="Dutchford Ltd. is identified in the center of this separate licensed single-board program, above the retained Zenitone Microsec company credit." width="224" height="260" loading="lazy"></button><figcaption>Dutchford Ltd. is identified in the center of this separate licensed single-board program, above the retained Zenitone Microsec company credit. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/dutchford-play.png" alt="Gameplay preserved under the Dutchford single-board designation, with the recognizable fuel indicator and space-shooter graphics." width="224" height="260" loading="lazy"></button><figcaption>Gameplay preserved under the Dutchford single-board designation, with the recognizable fuel indicator and space-shooter graphics. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></figcaption></figure>
+<h2 id="the-french-connection">The French connection</h2>
+<p>Bond&#x27;s recollection offers an independent perspective on the way a young British technology company sought customers overseas. He described drafting a game agreement for a French publisher around 1980 despite the scarcity of legal precedents for video-game licensing. The contract work drew on precedents from neighboring publishing industries. The story gives Invader&#x27;s Revenge an early international dimension, and it illustrates how the trade had to develop commercial agreements alongside the software it hoped to sell. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<p>Jeutel&#x27;s role deserves a qualification. The recollection names the firm and describes a publishing deal. The original agreement and its specific territory, duration and manufacturing terms have not been recovered. It is therefore reasonable to include Jeutel as a reported publishing partner, with a different level of certainty from the Game World and Dutchford program credits or the dated American sales advertisement. It is not reasonable to populate the catalog with unrelated Jeutel-branded shooters because the firms had a reported business relationship.</p>
+<p>The British company also developed its association with local firm Zilec, whose links to American and Japanese manufacturers could open opportunities beyond Britain&#x27;s domestic market. That association becomes much more firmly documented in the Check Man records of 1982. The evidence shows that Zenitone worked within a network of firms rather than a straightforward vertically integrated manufacturer offering every part of its machines.</p>
+<h2 id="the-american-offer">The American offer</h2>
+<p>An authentic Americade flyer markets Invader&#x27;s Revenge as a game developed in England. Americade Amusement of Cherry Hill, New Jersey, advertised an upright version with a color nineteen-inch Algol monitor, Coinco door and adjustable options. The sales text claimed exclusive American manufacturing rights. No dated signature or cabinet exterior dimensions appear on the flyer. In particular, the date assigned in a modern flyer catalog is not printed in the original and cannot be accepted as the date of the American launch. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/americade-upright.jpg" alt="Americade’s undated upright promotion advertises British development, a 19-inch Algol color display and a new cabinet design. No exterior dimensions or cabinet photograph are printed." width="850" height="1093" loading="lazy"></button><figcaption>Americade’s undated upright promotion advertises British development, a 19-inch Algol color display and a new cabinet design. No exterior dimensions or cabinet photograph are printed. Credit: International Arcade Museum flyer archive, Dphower collection. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></figcaption></figure>
+<p>A dated Star Tech Journal advertisement in December 1981 is the clearer commercial anchor. Americade offered a conversion kit for $550, intended for regular and Deluxe Space Invaders machines. The kit contained a replacement game board, program chips, front plexiglass, a control panel and instructions. The advertisement indicated stock availability. That distinguishes the kit offer from the upright described in the other advertisement: the reported price pertains to the kit, not necessarily an entire new machine. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/americade-kit.jpg" alt="The original December 1981 trade advertisement offers the $550 kit for regular and Deluxe Space Invaders, listing board, chips, replacement plexiglass, control panel and instructions." width="1662" height="2146" loading="lazy"></button><figcaption>The original December 1981 trade advertisement offers the $550 kit for regular and Deluxe Space Invaders, listing board, chips, replacement plexiglass, control panel and instructions. Credit: Star Tech Journal, December 1981, p. 6, International Arcade Museum eLibrary. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></figcaption></figure>
+<p>A complete kit could address both how a game worked and how an existing installation looked. In an arcade, a recognizable replacement panel and front artwork could help present the machine as a different game rather than a repaired Space Invaders. The retained cabinet would also explain why the physical form of surviving machines might vary even if the program identification is the same. This is particularly important when evaluating photographs of converted machines that have accumulated replacement components over decades.</p>
+<p>The 19-inch monitor specification is the most useful dimensional fact known from the upright advertisement. It is a diagonal screen measurement, not a side-panel height, depth or width. Neither the $550 kit advertisement nor the upright flyer provides enough measurements to reconstruct the original wooden enclosure. A reproduction should not transform a documented screen size into invented factory dimensions.</p>
+<h2 id="rights-and-the-1984-litigation-report">Rights and the 1984 litigation report</h2>
+<p>What happened in America also highlights a crucial distinction between a developer&#x27;s license and the rights associated with the underlying game. A license commercializing a British program is not necessarily authorization from the creator of every element on which that program is based. In the early video-game industry, that distinction became especially consequential as firms protected their properties in different territories.</p>
+<p>The May 26, 1984 issue of Cash Box reported a statement from Taito America concerning its actions against Americade Amusement. The reported February 2 judgment awarded $107,000 in damages in the Northern District of Illinois and ordered the company and its owner Richard Sukinik to stop selling both Space Invaders and Invader&#x27;s Revenge games and conversion kits. The report is a contemporary trade account of Taito&#x27;s announcement, not the original court docket. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a></p>
+<p>This is meaningful documentary context when read beside the American seller&#x27;s earlier claim of exclusive manufacturing rights. Those two statements describe different legal relationships. Americade&#x27;s promotion is evidence of what it marketed; the later report describes the outcome reported by Taito against that American firm. Neither establishes that a judgment was rendered against Zenitone itself. It would be misleading to treat the British developer as a party to the American ruling without a court document identifying it as such.</p>
+<p>The episode also provides a chronological check on the undated American flyer. December 1981 establishes a published kit offer, while the injunction reported in 1984 supplies an important later boundary. A modern catalog year assigned to undated advertising should not override this original commercial evidence. It is quite possible for an archival flyer to have entered a collection long after the period in which its products were first sold.</p>
+<h2 id="the-surviving-electronics-and-cabinet">The surviving electronics and cabinet</h2>
+<p>Collector Andy Welburn&#x27;s documentation is valuable because it records a physical conversion rather than a generic cabinet image downloaded from an arcade database. One photograph shows a Taito Space Invaders cabinet converted to Invader&#x27;s Revenge, with the discontinued original game now giving way to a replacement title. It illustrates that game and cabinet attribution may legitimately differ. It is not a photograph of a factory-dedicated Zenitone cabinet. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/converted-cab.jpg" alt="A surviving Taito Space Invaders cabinet with the vivid Invader’s Revenge marquee and orange controls fitted. The original Space Invaders side artwork is still visible, identifying this as a conversion rather than a verified dedicated Zenitone enclosure." width="346" height="587" loading="lazy"></button><figcaption>A surviving Taito Space Invaders cabinet with the vivid Invader’s Revenge marquee and orange controls fitted. The original Space Invaders side artwork is still visible, identifying this as a conversion rather than a verified dedicated Zenitone enclosure. Credit: Andy Welburn, modern photograph of period artifact. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></figcaption></figure>
+<p>The Midway-style replacement panel is another surviving physical piece of the conversion story. The artwork and control markings belong to the replacement game, while the broad control layout was compatible with a shooting cabinet already familiar to an arcade audience. A loose overlay is important in its own right; identifying it accurately is preferable to attaching it to a photograph of an unrelated machine.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/overlay.jpg" alt="Loose orange Midway-style Invader’s Revenge control panel overlay with colored laser-base instructions, player controls and start-button positions." width="987" height="267" loading="lazy"></button><figcaption>Loose orange Midway-style Invader’s Revenge control panel overlay with colored laser-base instructions, player controls and start-button positions. Credit: Andy Welburn, modern photograph of period artifact. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></figcaption></figure>
+<p>Welburn also photographed a three-layer Taito circuit-board arrangement fitted with a potted module. The epoxy encapsulation makes it physically more difficult to identify the parts inside the module just by looking at the assembled object. It is a useful reminder that the commercial conversion was not necessarily restricted to swapping a pair of software chips.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/taito-board.jpg" alt="An original Taito three-board circuit stack and adjoining black encapsulated conversion module, demonstrating one physical form of surviving Invader’s Revenge hardware." width="719" height="359" loading="lazy"></button><figcaption>An original Taito three-board circuit stack and adjoining black encapsulated conversion module, demonstrating one physical form of surviving Invader’s Revenge hardware. Credit: Andy Welburn, modern photograph of period circuitry. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a></figcaption></figure>
+<p>The photograph of the converted Midway board gives both technical and corporate evidence, including the authentic company name and address on the circuit assembly. The specific hardware layouts are part of the record of actual surviving converted systems. They must not be assumed to represent every distinct single-board commercial version, some of which have different physical arrangements.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/midway-board.jpg" alt="The Midway L-board conversion and close-up of the original Zenitone company inscription appear together in the collector’s photograph, connecting the hardware to the Burton firm." width="615" height="787" loading="lazy"></button><figcaption>The Midway L-board conversion and close-up of the original Zenitone company inscription appear together in the collector’s photograph, connecting the hardware to the Burton firm. Credit: Andy Welburn, modern photograph of period circuitry. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a></figcaption></figure>
+<p>The current MAME driver preserves a configuration based on the established Intel 8080 machine architecture and includes a separate Motorola 6802 audio processor, AY-3-8910 audio device and the familiar hardware shifter. Video implementation uses a color palette appropriate to the preserved configuration. The explicit distinctions between ordinary sets and the Game World single-board version, which remains marked without sound in the driver, are a reminder that surviving software and hardware do not form one perfectly uniform record. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></p>
+<p>Modern collector discussion describes an epoxy-covered sound-board arrangement and an alternative card compatible with Taito or Midway systems. These are preservation observations, not original installation instructions, but they agree in broad terms with the photographed artifacts. A collector looking at an unidentified conversion can begin with documented marks and the board&#x27;s original provenance rather than relying on the seller&#x27;s memory of which title ran on it. <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<h2 id="super-invaders-and-the-problem-of-derivative-names">Super Invaders and the problem of derivative names</h2>
+<p>The program identified in MAME as the Zenitone version of Super Invaders is another significant surviving game. Its title screen explicitly announces Zenitone-Microsec, so it merits a distinct catalog entry. The engineering record describes it with a combined Taito and Zenitone attribution and leaves the status of the license uncertain. It does not establish that the underlying program was independently authored in its entirety by Zenitone or that Taito formally authorized that particular conversion. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/super-title.png" alt="The original monochrome title screen credits Zenitone-Microsec and identifies the program as Super Invaders, with the traditional alien score table." width="224" height="260" loading="lazy"></button><figcaption>The original monochrome title screen credits Zenitone-Microsec and identifies the program as Super Invaders, with the traditional alien score table. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/super-play.png" alt="The Zenitone Super Invaders program retains the monochrome formation of enemies, defensive shelters and player cannon familiar from the Taito layout." width="224" height="260" loading="lazy"></button><figcaption>The Zenitone Super Invaders program retains the monochrome formation of enemies, defensive shelters and player cannon familiar from the Taito layout. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></figcaption></figure>
+<p>The score table on the preserved title screen gives the familiar three rows of enemy values, 30, 20 and 10 points, with the flying target assigned an unspecified mystery value. The playfield retains monochrome enemy formations and the vulnerable defensive shelters of the Taito model. In contrast, the colorful fuel gauge and mobile enemies visible in Invader’s Revenge demonstrate why these need to be cataloged as different program families, even though both began with the same broad hardware lineage. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<p>This distinction matters because there are many uses of the title Super Invaders in the historical record. A game bearing that title cannot be assigned to Zenitone solely on the strength of the words printed in a database. The program credit, the preserved set and its relationship to other games must all be considered. The Zenitone-branded version is specifically recognizable by the credit visible on the captured title screen.</p>
+<p>Space Attack II is more treacherous as a catalog entry. Its surviving screen carries Video Games (UK) Limited&#x27;s credit and retains the Zenitone name. MAME identifies the version as a bootleg of Zenitone&#x27;s Super Invaders, and identifies Space Invaders Part Four in turn as derived from Space Attack II. Retained credits are therefore evidence of a common software lineage, not evidence that Zenitone developed two additional commercial games. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/spaceattack-title.png" alt="Video Games (UK) Ltd presents Space Attack II, but the same screen retains Zenitone-Microsec’s name below the scores. Preservation code identifies this as a downstream bootleg, not a new Zenitone original." width="224" height="260" loading="lazy"></button><figcaption>Video Games (UK) Ltd presents Space Attack II, but the same screen retains Zenitone-Microsec’s name below the scores. Preservation code identifies this as a downstream bootleg, not a new Zenitone original. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/spaceattack-play.png" alt="A preserved Space Attack II game shows the inherited alien formations and defensive shields; displayed here to document lineage rather than imply independent Zenitone development." width="224" height="260" loading="lazy"></button><figcaption>A preserved Space Attack II game shows the inherited alien formations and defensive shields; displayed here to document lineage rather than imply independent Zenitone development. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></figcaption></figure>
+<p>It is worth preserving those derivative screens precisely because they help explain where conflicting modern lists originate. An index organized around manufacturer strings, variant names and retained copyrights can easily present the whole lineage as a catalog of independent releases. An historical index instead needs separate categories for original development, jointly designed programs, licensed manufacture and unlicensed derivatives.</p>
+<h2 id="check-man-and-the-japanese-market">Check Man and the Japanese market</h2>
+<p>By 1982 Zenitone&#x27;s collaboration with Zilec had produced a game that took a dramatic departure from the established space-shooter format. Check Man presents an animated character in a grid of blocks. The object is to collect timed bombs before their active countdown expires. Red shoes pursue the player, and skulls form additional hazards. Collecting bombs leaves further ones to be dealt with as the character moves through the grid; the player&#x27;s ability to alter blocks also opens and closes pathways. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/checkman-title.png" alt="The surviving standard Check Man title screen includes the dual Zilec–Zenitone developer credit, corroborating the original trade report." width="224" height="256" loading="lazy"></button><figcaption>The surviving standard Check Man title screen includes the dual Zilec–Zenitone developer credit, corroborating the original trade report. Credit: Arcade Database, preserved Check Man export program capture. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></figcaption></figure>
+<p>The game&#x27;s two horizontal block-shifting buttons and four-direction joystick serve very different purposes. Unlike Invader&#x27;s Revenge, it is a game about changing the playfield and navigating a shrinking supply of time. The original Japanese material describes the warning before a bomb expires, the need to collect five bombs to move to the next pattern, the escalating pressure from the shoes, and bonuses for flags and prompt collection. The preserved screen shows the arrangement of the maze and its characters. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/checkman-play.png" alt="Check Man’s square grid, timed bombs, shoes and block pathways illustrate the distinctive puzzle game the two British firms designed." width="224" height="256" loading="lazy"></button><figcaption>Check Man’s square grid, timed bombs, shoes and block pathways illustrate the distinctive puzzle game the two British firms designed. Credit: Arcade Database, preserved Check Man export program capture. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></figcaption></figure>
+<p>The Japanese launch report and advertising identify Japan Leisure, also known through the Jaleco brand, as the licensed manufacturer. Game Machine no. 195 of September 1, 1982 describes the game and illustrates Japan Leisure&#x27;s tabletop machine. An advertisement in that issue gives August 23 as its new-release date. The report specifies ¥580,000 for the 18-inch tabletop and ¥123,000 for a board. Both are original contemporary prices for the Japanese licensee&#x27;s offers. They do not establish a British cabinet&#x27;s dimensions or price. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/checkman-jp-launch.jpg" alt="The Japanese launch report includes a period photograph of Japan Leisure’s dark 18-inch table cabinet, a game-screen photograph and the advertised prices for the table and board." width="632" height="1699" loading="lazy"></button><figcaption>The Japanese launch report includes a period photograph of Japan Leisure’s dark 18-inch table cabinet, a game-screen photograph and the advertised prices for the table and board. Credit: Game Machine, September 1, 1982, p. 21, Onitama magazine archive. <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/checkman-flyer.jpg" alt="Japan Leisure’s original color sales flyer shows a stylized maze, character and pursuing boot, with a gameplay inset advertising the licensed Japanese edition." width="850" height="1193" loading="lazy"></button><figcaption>Japan Leisure’s original color sales flyer shows a stylized maze, character and pursuing boot, with a gameplay inset advertising the licensed Japanese edition. Credit: International Arcade Museum flyer archive, Dphower collection. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></figcaption></figure>
+<p>A December 15, 1982 Play Meter report from the Japanese amusement-machine exhibition provides the further piece of evidence needed to assign development accurately: it explicitly attributes the design to Zilec and Zenitone and identifies the Japan Leisure licensing relationship. The surviving ordinary program&#x27;s dual credit is consistent with that contemporary account. The Japanese report&#x27;s shorter attribution to Zilec and the later American trade report&#x27;s more detailed attribution are best read as complementary, not contradictory. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/checkman-trade.jpg" alt="The December 1982 American trade account of the Japanese exhibition identifies the joint Zilec and Zenitone design and Japan Leisure’s licensed manufacture." width="1602" height="1947" loading="lazy"></button><figcaption>The December 1982 American trade account of the Japanese exhibition identifies the joint Zilec and Zenitone design and Japan Leisure’s licensed manufacture. Credit: Play Meter, December 15, 1982, p. 48, International Arcade Museum eLibrary. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></figcaption></figure>
+<p>This is an important point in the history of British arcade engineering. A locally developed program was shown, manufactured and sold by an established Japanese amusement-machine business. The collaboration is documented on both sides of the trade, and in the surviving game itself. It also gives Zenitone a distinct place in the evolution of early British coin-operated software beyond the reuse of space-shooter hardware.</p>
+<p>More detail about the actual controls and scoring, cabinet, Japanese release material and home-computer reinterpretations is available in the separate <a href="check-man.html">Check Man</a> profile. The <a href="zilec.html">Zilec Electronics</a> company history follows Zilec&#x27;s wider output. Its other titles should not be assigned to Zenitone merely because the two companies collaborated on this game. In particular, the documentation establishing Zilec&#x27;s role in Blue Print and The Pit is not proof that Zenitone also authored those programs.</p>
+<h2 id="a-video-game-system-on-television">A video-game system on television</h2>
+<p>Zenitone&#x27;s technology also turned up in a surprisingly different setting. In Arcade Britannia, Meades documents a 1982 television advertisement produced for Tele-An Productions Ltd using the company&#x27;s Space Invaders-derived system. A tube of Topex acne treatment moved around a pink face and shot spots. The premise substituted a recognizable household product for the attacking spacecraft and the player&#x27;s normal targets with facial blemishes. The historian reproduces an image in figure 7.1. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<p>That is a rare instance of an arcade company&#x27;s software and hardware being reused to provide graphics for a television advertising sequence. It is not an additional coin-operated game, and the original recording has not been independently recovered for this profile. The historical reference supports the existence and nature of the production; it does not support attributing unrelated Topex television advertisements to Zenitone.</p>
+<p>Meades also reports that Zenitone offered pinball reconditioning and sales, fruit-machine reprogramming, and a video bingo product in the amusement-with-prizes market. These activities belong in the company&#x27;s history because they suggest the scope of its electronics work. They are not evidence of additional conventional arcade video-game titles. The relevant original trade issues have not been obtained independently here; the information is attributed to his historical account. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a></p>
+<h2 id="the-late-credit-and-the-limits-of-the-record">The late credit and the limits of the record</h2>
+<p>A later program called Deal &#x27;Em bears the name Zenitone Limited and a chip-like mark. It is preserved in MAME as a 1987 video conversion for Barcrest&#x27;s MPU4 system. The program is from a different commercial category, and neither the title credit nor a visual resemblance between marks establishes the legal or corporate identity of the later operation with Zenitone Microsec. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/zenitone/dealem-title.png" alt="The later preserved Deal ’Em title screen names Zenitone Limited alongside a small chip-like emblem; legal continuity with Zenitone Microsec has not been established." width="320" height="248" loading="lazy"></button><figcaption>The later preserved Deal ’Em title screen names Zenitone Limited alongside a small chip-like emblem; legal continuity with Zenitone Microsec has not been established. Credit: Arcade Database, modern game capture. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></figcaption></figure>
+<p>There is likewise a later use of the Zenitone Limited name in British company-related records. It cannot presently be linked confidently to the arcade firm of the early 1980s. A complete account of the change of name, staff, ownership or closure would require original records establishing that continuity. No invented company-ending year or successor has been inserted to fill that gap.</p>
+<p>Zenitone&#x27;s short established arcade catalog should not be confused with the much longer roster of interrelated games in preservation databases. There are three securely connected title families, with different degrees of development attribution: Invader&#x27;s Revenge, the Zenitone-branded Super Invaders, and the jointly designed Check Man. Five surviving Invader&#x27;s Revenge set records do not mean five distinct game designs. Other firms&#x27; derivatives, commercial partnerships and the later credit belong to the associated history.</p>
+<h2 id="role-aware-catalog">Role-aware catalog</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable game catalog"><table><thead><tr><th scope="col">Title or commercial program</th><th scope="col">Date</th><th scope="col">Zenitone&#x27;s documented role</th><th scope="col">Evidence and qualification</th></tr></thead><tbody><tr><td>Invader&#x27;s Revenge</td><td>Late 1980 / early 1981; dated US kit Dec. 1981</td><td>British developer; Game World manufacturing agreement; licensed board variants</td><td>Trade clipping, period flyer and kit ad, hardware and preserved credits <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a></td></tr><tr><td>Super Invaders (Zenitone-Microsec)</td><td>c. 1980, uncertain</td><td>Named adaptation of Taito&#x27;s game</td><td>Preserved title and driver; original Taito license status unresolved <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></td></tr><tr><td>Check Man</td><td>1982</td><td>Joint design with Zilec; Japan Leisure licensed manufacture</td><td>Original Game Machine and Play Meter reports, preserved dual credit <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></td></tr><tr><td>Space Attack II; Space Invaders Part Four</td><td>c. 1980</td><td>Downstream derivative lineage, not original catalog additions</td><td>Video Games (UK) credit; MAME classifies as bootlegs <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></td></tr><tr><td>Deal &#x27;Em</td><td>1987</td><td>Later distinct Zenitone Limited credit, corporate relationship unproved</td><td>Official MPU4 driver and title imagery; outside conventional catalog <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a></td></tr></tbody></table></div>
+<p>Invader&#x27;s Revenge has three preserved standard sets and two named single-board license variants, Game World and Dutchford; that grouping reflects the known software preservation records rather than a complete serial-number census of manufactured units. The reported Jeutel agreement and Americade rights claim are documented business arrangements of different evidentiary strengths, not separate titles. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a></p>
+<p>The catalog includes documented product families even where the exact authorization to adapt other firms&#x27; hardware remains unresolved. It does not infer original ownership of all underlying intellectual properties or treat every derivative carrying a retained credit as a commercial product designed by Zenitone.</p>
+<h2 id="what-survives-and-what-remains-open">What survives, and what remains open</h2>
+<p>The most useful surviving Zenitone materials are not just game descriptions. They are objects and documents: a British licensing announcement, American promotion and pricing, a converted cabinet and original board assemblies, the address printed on a board, and a Japanese exhibition account with the name of the collaborating developer. The program screen captures allow several of those documents to be cross-checked visually. The archive preserves the difference between period originals and more recent photographs of preserved artifacts.</p>
+<p>Priority gaps are the original incorporation record or trading registration; the specific dates and conditions of Game World&#x27;s agreement; the original French Jeutel contract; an original Dutchford commercial document establishing its market; and confirmed, measured surviving cabinets. An original dated UK sales flyer for Super Invaders would also help establish the arrangement behind that program. A complete copy of the reported American court ruling would add legal context without turning the trade account into an unqualified claim about the British company.</p>
+<p>Against the wider story of arcade development from 1979 onward, Zenitone is not just a footnote under Taito&#x27;s famous game. Its engineering gave an established platform a different rhythm, the resulting conversion had several documented commercial relationships, and its second verified design collaboration reached the Japanese market in a quite different form. That is a compact but genuinely interesting historical record. The surviving evidence supports that story without requiring a fictitious long catalog or a speculative account of a corporate decline.</p>
+<h2 id="sources">Sources &amp; research notes</h2>
+<p id="source-1">1. Freddy Bailey Game World history p12 reprinted exclusive rights notice actual scan, no original printed date. <a href="https://irp.cdn-website.com/d96e2807/files/uploaded/Freddy%20Bailey%20in%20his%20Golden%20Years%2C%20as%20Chairman%20of%20The%20Game%20World%20Group%20in%201980.%20%281%29.pdf#page=12" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-2">2. Robert Bond first-person 2016 memoir including Zenitone, Jeutel and 1980 legal work. <a href="https://www.linkedin.com/pulse/memories-computer-games-lawyer-from-late-70s-robert-bond" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-3">3. Americade original upright flyer (undated, TAFA lists 1985; chronology suspect), Dphower. <a href="https://flyers.arcade-museum.com/videogames/show/2861" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-4">4. Star Tech Journal December 1981 p6, full original Americade $550 kit ad. <a href="https://elibrary.arcade-museum.com/Star-Tech-Journal/1981-December-3-10/6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-5">5. Cash Box May 26 1984 p30, reported Taito statement; indexed report, full PDF 403. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1984/CB-1984-05-26.pdf#page=30" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-6">6. UK Companies House official exact name search zero returns; no legal ID established. <a href="https://find-and-update.company-information.service.gov.uk/search/companies?q=Zenitone" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-7">7. Gazette exact name zero results, no dissolution certificate established. <a href="https://www.thegazette.co.uk/all-notices/notice?text=Zenitone" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-8">8. Official MAME Midway 8080bw driver source, title/set classification and regional licenses. <a href="https://github.com/mamedev/mame/blob/master/src/mame/midw8080/8080bw.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-9">9. Official MAME Deal &#x27;Em driver (later credited Zenitone, affiliation not proven). <a href="https://github.com/mamedev/mame/blob/master/src/mame/barcrest/mpu4dealem.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-10">10. UKVAC philmurr 2023 soundboard research (modern testimony) actual HTML. <a href="https://www.ukvac.com/forum/threads/zenitone-microsec-invaders-revenge.78985/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-11">11. Andy Welburn&#x27;s Page of Unusual Arcade Pictures, original photographs of period converted cabinet, control-panel overlay, Taito board and Midway L-board, modern photographed artifacts. <a href="https://www.andysarcade.net/personal/unusual/index.htm" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-12">12. Taito converted cabinet. <a href="https://www.andysarcade.net/personal/unusual/Dcp06103.jpg" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-13">13. Midway control-panel overlay. <a href="https://www.andysarcade.net/personal/unusual/DSC_4091.JPG" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-14">14. Taito 3-board stack and epoxy-covered module. <a href="https://www.andysarcade.net/personal/unusual/DCP09609.JPG" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-15">15. Midway L-board and close-up of authentic company mark/address. <a href="https://www.andysarcade.net/personal/unusual/irevenge.JPG" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-16">16. Arcade Database invrvnge modern preserved game record and images; select confirmed title and gameplay. <a href="https://adb.arcadeitalia.net/?mame=invrvnge" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-17">17. Arcade Database invrvngegw Game World variant title and gameplay; modern screen captures. <a href="https://adb.arcadeitalia.net/?mame=invrvngegw" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-18">18. Arcade Database sinvzen Super Invaders title and gameplay; modern screen captures; generic cabinet excluded. <a href="https://adb.arcadeitalia.net/?mame=sinvzen" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-19">19. Arcade Database spaceat2 title and gameplay, explicitly bootleg of Super Invaders; modern screen captures. <a href="https://adb.arcadeitalia.net/?mame=spaceat2" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-20">20. Arcade Database Deal &#x27;Em later Zenitone Limited credit, relationship unproven. <a href="https://adb.arcadeitalia.net/?mame=v4dealem" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-21">21. IGCC 2018 Space Invaders anniversary event retrospective, video presentation and derivative note; not launch evidence. <a href="https://igcc.jp/invader-house2018/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-22">22. Arcade Database invrvngedu Dutchford Ltd single PCB variant with both names visible, actual title and gameplay. <a href="https://adb.arcadeitalia.net/?mame=invrvngedu" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-23">23. Play Meter Dec15 1982 printed p48 co-design and licensing, original verified CM001 source. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-12-15/PlayMeter-1982-12-15-046.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-24">24. Game Machine no195 Sept1 1982 printed p21 Japanese cabinet, screen and prices, original verified CM001 source. <a href="https://onitama.tv/gamemachine/pdf/19820901p.pdf#page=11" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-25">25. Japan Leisure Check Man original flyer, Dphower collection. <a href="https://flyers.arcade-museum.com/videogames/show/4069" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-26">26. Check Man modern preservation program screenshots. <a href="https://adb.arcadeitalia.net/?mame=checkman" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-27">27. Alan Meades Arcade Britannia 2022 pp169–172, leadership, reported production and 1982 Topex figure 7.1. <a href="https://unglueit-files.s3.amazonaws.com/ebf/9b296840c4804664b82c3a50921d7e49.pdf#page=183" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-28">28. Alternate indexed Cash Box May26 1984 historical trade report display, not independent. <a href="https://manuals.plus/m/49499d38b2581f70b7b85e67ca8e2257cb77f5b9601024a1f9335e74012ddbe7" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-29">29. Official MAME Check Man driver (joint company attribution; Japanese license). <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/galaxian.cpp" rel="noopener" target="_blank">View source.</a></p>
+<h2>Help preserve this history</h2><p>Do you have an original Zenitone board, contemporary advertisement, cabinet measurements, or documentation of company history? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Zenitone">Contribute information</a>. Original materials and provenance are welcome.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Zenitone Microsec Limited · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 26, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
