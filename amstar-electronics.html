@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Amstar Electronics Corporation | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Phoenix’s American licensing company, Moon Cresta cocktail rights, Hoei’s Laser Base and Amstar’s documented card and bingo machines, 1980–83.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/amstar-electronics.html">
+<meta property="og:title" content="Amstar Electronics Corporation | Arcade Side B">
+<meta property="og:description" content="Phoenix’s American licensing company, Moon Cresta cocktail rights, Hoei’s Laser Base and Amstar’s documented card and bingo machines, 1980–83.">
+<meta property="og:url" content="https://arcadesideb.com/amstar-electronics.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Amstar Electronics Corporation", "description": "Phoenix’s American licensing company, Moon Cresta cocktail rights, Hoei’s Laser Base and Amstar’s documented card and bingo machines, 1980–83.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/amstar-electronics.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/amstar-electronics/logo.jpg"], "datePublished": "2026-12-27"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Amstar Electronics Corporation</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Amstar Electronics Corporation</h1>
+<p class="deck">The Arizona company behind a famous arcade license, an overlooked space-defense game, and a commercial line of electronic card and bingo machines.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 27, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#the-name-on-the-screen">The name on the screen</a><a href="#1960-west-north-lane">1960 West North Lane</a><a href="#the-moon-cresta-deal-before-phoenix">The Moon Cresta deal, before Phoenix</a><a href="#december-1980-the-bird-arrives-in-japan">December 1980: the bird arrives in Japan</a><a href="#what-phoenix-did-differently">What Phoenix did differently</a><a href="#three-sizes-and-two-continents">Three sizes and two continents</a><a href="#a-hit-for-centuri-and-the-route-to-home-consoles">A hit for Centuri, and the route to home consoles</a><a href="#laser-base-the-other-amstar-space-game">Laser Base: the other Amstar space game</a><a href="#cards-cabinets-and-the-inherited-business">Cards, cabinets and the inherited business</a><a href="#stars-a-different-kind-of-arcade-video-cabinet">Stars: a different kind of arcade video cabinet</a><a href="#catalog-and-the-surviving-record">Catalog and the surviving record</a><a href="#related">Related histories</a><a href="#sources">Sources and preservation notes</a><a href="#contribute">Help keep the record open</a></nav><div class="sidebar-note">1980–83 documented · Phoenix, Arizona · licensed and manufactured arcade games</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="Amstar Electronics company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Amstar Electronics Corporation</div><div class="wordmark">Amstar Electronics<span>Phoenix, Arizona, United States</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">Active by July 1980</span><span class="snapshot-note">Earliest confirmed activity: July 5, 1980 trade directory; the precise incorporation date is unconfirmed.</span></div><div class="snapshot-cell"><span class="snapshot-label">End</span><span class="snapshot-value">1983 (last confirmed)</span><span class="snapshot-note">Latest confirmed original product: Stars, a 1983 electronic bingo machine; legal closure date unconfirmed.</span><span class="snapshot-note">Documented operating span: at least 1980–83.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">~7 associated families</span><span class="snapshot-note">Catalog: approximately seven associated game/product families, six manufactured or marketed by Amstar and one major outbound license. This is not a count of original software designs; related card-machine variants are provisionally grouped.</span><span class="snapshot-note">Notable games: Phoenix (licensor to Centuri), Moon Cresta (cocktail license), Laser Base (Hoei license), Hold &amp; Draw, 21 Blackjack, Hi-Lo/Jackpot and Stars.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Manufacturer / licensor</span><span class="snapshot-note">Business: coin-operated video amusement and specialty gaming equipment; manufacturing, marketing and licensing relationships.</span><span class="snapshot-note">Key personnel: Donald F. Johnston, Donald E. Reed, Hank Vandendop and Billie Noack.</span></div></div></section><div class="public-note">Location: 1960 West North Lane, Phoenix, Arizona, United States.</div><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/logo.jpg" alt="Amstar’s gold A-and-star emblem and wordmark, taken directly from the 1981 Laser Base factory brochure. This is a period artwork crop, not a reconstructed logo." width="282" height="152" loading="lazy"></button><figcaption>Amstar’s gold A-and-star emblem and wordmark, taken directly from the 1981 Laser Base factory brochure. This is a period artwork crop, not a reconstructed logo. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure><section class="company-story-section" id="the-name-on-the-screen"><h2>The name on the screen</h2>
+<p class="history-prose">Start a preserved arcade version of Phoenix and its title appears against a star field, formed from tiny brightly colored bird-like shapes. Near the bottom, in a smaller typeface, is the name Amstar Electronics Corporation and the place Phoenix, Arizona. In the United States, most people encountered the game under the very different name printed on its cabinet: Centuri. In Japan the tabletop was sold by Taito. The relationships between those companies explain why a company that is so easy to identify on a title screen is considerably harder to find in histories of the arcade industry. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a> <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/phoenix-title.png" alt="The preserved Phoenix title screen identifies Amstar Electronics Corporation, Phoenix, Arizona, in its 1980 copyright notice. Gallery capture; not a photograph of a cabinet." width="208" height="256" loading="lazy"></button><figcaption>The preserved Phoenix title screen identifies Amstar Electronics Corporation, Phoenix, Arizona, in its 1980 copyright notice. Gallery capture; not a photograph of a cabinet. <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></figcaption></figure>
+<p class="history-prose">Amstar&#x27;s role in Phoenix has sometimes been condensed into a simple claim that it developed the game in Arizona. The contemporary press establishes its position as the American licensor. There is more evidence for that business relationship than there is for the identity of the person who wrote the program. The same company&#x27;s dealings with two other Japanese space games can be traced with unusual precision. Its other products, meanwhile, were not all science-fiction video games. The surviving flyers show wooden upright card machines and a remarkably colorful electronic bingo cabinet. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+<p class="history-prose">The story begins with an address familiar from another Arizona arcade manufacturer. It ends, so far as the surviving documents can tell us, in the same place.</p>
+</section>
+<section class="company-story-section" id="1960-west-north-lane"><h2>1960 West North Lane</h2>
+<p class="history-prose">Cash Box published its extensive amusement-machine manufacturers directory on July 5, 1980. The Amstar Electronics Corporation entry identifies its business address at 1960 West North Lane, with a Phoenix post office box and telephone number 602-997-5931. The names are particularly useful: Donald F. Johnston was president, Donald E. Reed was general manager and Hank Vandendop was the marketing director. The business description concerns video amusements, video arcade machines and electronic gaming equipment. The directory is firm evidence of the company&#x27;s activity by July, although it is not an incorporation certificate. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/directory-1980.jpg" alt="Cash Box, July 5, 1980, directory: Amstar’s address and telephone, president Donald F. Johnston, general manager Donald E. Reed and marketing director Hank Vandendop. (Source detail.)" width="321" height="203" loading="lazy"></button><figcaption>Cash Box, July 5, 1980, directory: Amstar’s address and telephone, president Donald F. Johnston, general manager Donald E. Reed and marketing director Hank Vandendop. (Source detail.) <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure>
+<p class="history-prose">West North Lane was also associated with Mirco Games, the Phoenix company that had manufactured table soccer games, early video games and some interesting experiments in electronic pinball. It had moved into microprocessor-based card machines in the latter part of the 1970s. Mirco&#x27;s game business changed hands in 1980, according to the historical reconstruction by Keith Smith. The overlapping address and telephone records support the practical continuity between Mirco&#x27;s game-making operation and Amstar, rather than suggesting a coincidence between two unrelated electronics companies. Smith identifies the transaction as a purchase of the games division. That distinction is useful because a firm selling one part of its operation does not necessarily cease its entire legal existence at the same instant. <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/directory-1981.jpg" alt="The June 27, 1981 directory at the same Phoenix address lists Hank Vandendop as executive vice president and Don Reed as vice president/general manager. (Source detail.)" width="1278" height="355" loading="lazy"></button><figcaption>The June 27, 1981 directory at the same Phoenix address lists Hank Vandendop as executive vice president and Don Reed as vice president/general manager. (Source detail.) <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></figcaption></figure>
+<p class="history-prose">Some of the machinery inherited or continued by Amstar belonged to Mirco&#x27;s existing specialty-game line. Hold &amp; Draw and the various twenty-one and jackpot games fit into that business much more naturally than into a mythology in which Amstar sprang into existence in order to make a single famous space shooter. These games were commercial coin-operated machines, designed for placement and maintenance in much the same environment as other amusement equipment. The continuity becomes more tangible when one compares the contemporary trade listings with the original Amstar card-machine leaflets. The model names survived even as the ownership and corporate branding changed. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/adma.jpg" alt="Cash Box, December 26, 1981, announced Amstar’s admission to ADMA; the story named Vandendop as president. (Source detail.)" width="370" height="410" loading="lazy"></button><figcaption>Cash Box, December 26, 1981, announced Amstar’s admission to ADMA; the story named Vandendop as president. (Source detail.) <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a></figcaption></figure>
+<p class="history-prose">The available period records do not provide the precise closing date of the Mirco transaction or the legal asset schedule. A November 1980 RePlay account referenced in later histories may contain more detail. Nor is it possible to say from the evidence currently available which engineers moved between the companies, which boards were supplied from the former stock, or which new programs were produced after the transfer. Those questions matter particularly when a product is found carrying the Amstar name but sharing the appearance or gameplay of an earlier machine.</p>
+<p class="history-prose">The trade directories make the leadership changes much clearer. By June 27, 1981, Hank Vandendop was listed as executive vice president and Reed as vice president and general manager. At the end of that year the Amusement Device Manufacturers Association announced that Amstar had joined its membership. The announcement in the December 26 edition of Cash Box identifies Vandendop as president. It records that he intended the company to contribute to the association&#x27;s work on behalf of the coin-operated amusement business. By the July 1983 manufacturers directory, Reed was still vice president and general manager, Vandendop was still president and Billie Noack was listed as another vice president. These dates establish changes in the published positions, although they do not establish the exact dates of each appointment. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/amoa-1980.jpg" alt="November 1980 AMOA exhibitor directory: Amstar’s assigned booths 134–135 identify its presence in the trade, not the particular products shown." width="1369" height="1850" loading="lazy"></button><figcaption>November 1980 AMOA exhibitor directory: Amstar’s assigned booths 134–135 identify its presence in the trade, not the particular products shown. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></figcaption></figure>
+<p class="history-prose">The exhibitors list for the 1980 Amusement and Music Operators Association exposition assigns Amstar booths 134–135. The November 1982 preview assigns it booths 1223 and 1225. This is a useful part of the business record: Amstar had an ongoing presence in the coin-machine trade, not merely a name registered for one video game. Both lists give the Phoenix address. The lists do not identify all the equipment actually displayed at those booths, so it would be misleading to treat them as complete exhibition catalogs. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/amoa-1982.jpg" alt="The November 1982 AMOA preview identifies booths 1223 and 1225 for Amstar’s amusement and gaming equipment." width="1353" height="1850" loading="lazy"></button><figcaption>The November 1982 AMOA preview identifies booths 1223 and 1225 for Amstar’s amusement and gaming equipment. <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></figcaption></figure>
+<p class="history-prose">The Amstar logo is worth studying in its own right. The 1981 Laser Base literature has a large rounded, angular A with a small star punctuating the lower right-hand part of the letter. Gold letters spelling AMSTAR accompany the emblem; the corporate description is set beneath in a smaller type. In the 1983 Stars flyer, the same emblem appears in white on the dark cover and pale blue on the reverse. A separate leaflet for Hold &amp; Draw uses repeated orange versions of the A. The underlying shape is readily recognizable across the different printing styles. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/hold-logo.jpg" alt="The original Hold &amp; Draw leaflet uses the repeated orange stylized A-and-star marks beside the Amstar corporate name." width="1098" height="850" loading="lazy"></button><figcaption>The original Hold &amp; Draw leaflet uses the repeated orange stylized A-and-star marks beside the Amstar corporate name. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="the-moon-cresta-deal-before-phoenix"><h2>The Moon Cresta deal, before Phoenix</h2>
+<p class="history-prose">An October 18, 1980 report in Cash Box reveals an Amstar affiliation that disappears entirely if the company&#x27;s catalog is compiled only from identifiable software sets. Nichibutsu&#x27;s Moon Cresta was being introduced to the North American market by Gremlin/Sega. The report explicitly distinguishes the rights to the different cabinet forms. Gremlin/Sega held exclusive manufacturing and sales rights to the upright in the United States and Canada. Amstar Electronics of Phoenix held the rights to manufacture and sell the cocktail-table version. The license was an arcade product in its own right, even though it did not require the creation of a different game program. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/moon-license.jpg" alt="Cash Box, October 18, 1980, announces the division of Moon Cresta rights: Gremlin/Sega for upright, Amstar for cocktail. The depicted machine is Gremlin/Sega’s upright, not an identified Amstar table. (Source detail.)" width="760" height="695" loading="lazy"></button><figcaption>Cash Box, October 18, 1980, announces the division of Moon Cresta rights: Gremlin/Sega for upright, Amstar for cocktail. The depicted machine is Gremlin/Sega’s upright, not an identified Amstar table. (Source detail.) <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></figcaption></figure>
+<p class="history-prose">Moon Cresta was a particularly interesting choice at the time. Ships dive against a dark background, moving with different patterns according to the enemy family. The player&#x27;s craft is modular. Its three component ships can operate independently, but the docking intervals between groups of enemies allow them to be united into a more powerful combination. Success means more gun positions and a physically larger ship; losing part of the craft reduces the available firepower. That feature distinguishes it from the straightforward succession of single replacement ships found in many earlier fixed-screen shooters.</p>
+<p class="history-prose">The original Cash Box description emphasizes five named kinds of opponents and the docking phase. In the contemporary trade context, those ideas were selling points for a game that had to persuade players to continue after the opening formations. A skillful docking maneuver rewarded the player with a stronger machine for the next group of enemies. The docking opportunity also changed the pace: after the continuous interruptions of the attacking ships, the player had a short precision task with very different consequences. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<p class="history-prose">The picture accompanying the October article is of the Gremlin/Sega upright. It is not evidence for the cabinet Amstar manufactured. The preserved program catalog contains Nichibutsu, Gremlin and other Moon Cresta versions, but no separately identified Amstar cocktail program has been established here. The driver identifies Nichibutsu and Gremlin versions separately; it does not identify an Amstar cocktail set. The exact electronics and labels in an Amstar table remain an open question. <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a> A surviving machine with its identification plate and board markings would provide a much stronger answer.</p>
+<p class="history-prose">The separate Centuri game Eagle has a close relationship to Moon Cresta, and the two are often discussed together. That relationship does not make Eagle an additional Amstar design or establish that the Centuri upright was derived from Amstar&#x27;s cocktail cabinet. The October 1980 article tells us exactly what can safely be credited to the Arizona company: the tabletop manufacturing and sales rights to Moon Cresta.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/moon-play.png" alt="Moon Cresta gameplay with the Nichibutsu name displayed at the top; the player faces curving enemy formations. This capture is not an identified Amstar variant." width="224" height="256" loading="lazy"></button><figcaption>Moon Cresta gameplay with the Nichibutsu name displayed at the top; the player faces curving enemy formations. This capture is not an identified Amstar variant. <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="december-1980-the-bird-arrives-in-japan"><h2>December 1980: the bird arrives in Japan</h2>
+<p class="history-prose">By December 1, 1980, Taito had placed a large Phoenix advertisement in Game Machine, Japan&#x27;s trade publication for the coin-operated amusement business. The tabletop machine appears near the upper right of the advertisement, accompanied by a drawing of a descending mechanical bird and an image of the enemy carrier from the game. It shares the page with New York New York, Space Cyclone and other Taito products. The preceding issue, dated November 15, carries a different Taito advertisement; it does not obviously include Phoenix. The December 1 appearance is thus an early confirmed public advertisement, not a claim that a specific player dropped the first coin into a machine on that day. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/taito-dec1.jpg" alt="Taito’s December 1, 1980 advertisement, printed p.27, depicts Phoenix as a table with the English title already in use." width="1220" height="1750" loading="lazy"></button><figcaption>Taito’s December 1, 1980 advertisement, printed p.27, depicts Phoenix as a table with the English title already in use. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a></figcaption></figure>
+<p class="history-prose">Two weeks later Taito gave the bird greater prominence. In the December 15 issue of Game Machine, Phoenix occupied the upper half of the page and was marked as a new product. Three photographed screens included a formation of flying enemies, the title bearing Taito&#x27;s name, and the great carrier that awaited the player. The conspicuously low table cabinet had a horizontal glass top with the picture intended for seated players and a control strip along its side. The design is quite different from the tall painted upright that became familiar to American players. <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a></p>
+<p class="history-prose">The December dates are important to the old question of the game&#x27;s name. A retrospective recollection recorded in Keith Smith&#x27;s history suggests that Centuri&#x27;s name for Phoenix was chosen because the mythical bird represented the company&#x27;s rebirth. It is a satisfying story, especially given Allied Leisure&#x27;s earlier factory fire and subsequent revival as Centuri. But the actual Japanese December 1 advertisement already displays the English name Phoenix. A surviving American copyright catalog entry records an application under that title on December 11. These documents predate the January 1981 American license announcement. The bird&#x27;s name may have taken on extra meaning at Centuri; that is a different claim from proving Centuri invented the name after acquiring the license. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></p>
+<p class="history-prose">The copyright record reproduced by an online catalog is particularly revealing. It describes a video game created in 1980, registration PAu000247994, December 11, 1980, and an alternative application title Space opera. The claimant and stated employer-for-hire author are Amstar Electronics Corporation. The deposit is described as a video cassette with a short description, not a copy of a program listing. The catalog is a secondary presentation of the US copyright record; the original certificate and underlying agreement were not accessible for this account. It is nevertheless consistent with the ©1980 Amstar message visible on the preserved game. Both establish an asserted American copyright identity, not the name of an individual who programmed the bird formations or designed the hardware. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></p>
+<p class="history-prose">Masumi Akagi&#x27;s Japanese arcade directory places Phoenix with Taito and a TPN association in its Japanese catalog, and with Hiraoka, Amstar and Centuri in the American entries. These associations suggest a Japanese source or licensing chain, but the exact contracts are not available. Later commentators have debated the identity of Hiraoka and TPN, and former Centuri personnel recalled licensing a game from a small Japanese developer. The current MAME catalog separately identifies one preserved Phoenix program as a T.P.N. bootleg. Neither that bootleg name nor the directory&#x27;s separate TPN association proves who wrote the original game. The bootleg and the directory attribution are separate facts. <a class="src-tag" href="#source-R01" aria-label="Source R01">[R01]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a> <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a></p>
+<p class="history-prose">What is much firmer is the sequence of commercial evidence: Japanese advertising in December, an American copyright claim that month, and a manufacturing agreement publicly announced in January. The distinction protects the credit for Amstar&#x27;s actual contribution without inventing a programming staff in Arizona, Japan or elsewhere.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/taito-dec15.jpg" alt="The expanded December 15, 1980 Taito advertisement labels Phoenix a new product, with three game photographs and the table cabinet." width="1225" height="1790" loading="lazy"></button><figcaption>The expanded December 15, 1980 Taito advertisement labels Phoenix a new product, with three game photographs and the table cabinet. <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="what-phoenix-did-differently"><h2>What Phoenix did differently</h2>
+<p class="history-prose">Phoenix is a vertically displayed fixed-screen shooter. The player&#x27;s ship traverses the lower part of the playfield, shooting upwards into a dark animated star field. In the opening two attack stages, the small birds hold their positions in formations and break away to swoop at the player. Their approach and speed determine how rewarding they are to hit. The pursuit across the lower screen is what gives the simple left-right control a sense of urgency. A defensive barrier lets the player survive an imminent collision or projectile, but it must be used at the right moment. This makes positioning and anticipation as important as firing continuously.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/phoenix-birds.png" alt="Ordinary Phoenix birds in flight against the star field. The small craft at the bottom must shoot and maneuver across their attack paths." width="208" height="256" loading="lazy"></button><figcaption>Ordinary Phoenix birds in flight against the star field. The small craft at the bottom must shoot and maneuver across their attack paths. <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></figcaption></figure>
+<p class="history-prose">The next two stages introduce the creatures that give the game its name. Eggs emerge above the ship and turn into large winged birds. Shooting a wing can damage the sprite without destroying the whole creature. It is a neat use of changing graphics in a game of this period: the player can see the injury and has to make another deliberate shot. The birds&#x27; speed and proximity change the challenge. A target that descends quickly gives little time to react; a damaged one is a temptation to keep firing when another creature is already approaching. <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a> <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></p>
+<p class="history-prose">In the fifth stage, the target swells until it occupies a large part of the screen. A giant carrier moves horizontally behind its guards. The player has to break through protective layers and time shots through the opening to reach the small alien inside. The carrier is an actual change in the problem presented to the player, rather than merely a large version of a bird. The opening formations favor tracking individual targets, the winged enemies complicate the timing of hits, and the carrier makes the player&#x27;s firing lane part of the puzzle. On surviving screen images the carrier&#x27;s outer shield and its smaller alien occupants are still strikingly distinct.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/phoenix-carrier.png" alt="The carrier challenge: enemies guard the large layered ship, giving the final stage a different objective from the preceding formations." width="208" height="256" loading="lazy"></button><figcaption>The carrier challenge: enemies guard the large layered ship, giving the final stage a different objective from the preceding formations. <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></figcaption></figure>
+<p class="history-prose">Game Machine&#x27;s February 1, 1981 product report for the Japanese TT Phoenix helps put numbers to the original rules. It describes twenty- and forty-point values for ordinary enemies in different states, a doubling condition for successive shots and two hundred points for a bird in flight. The larger phoenix enemies can yield one hundred through eight hundred points, depending on the manner of the hit. The alien in the mother ship is worth up to nine thousand points. The piece also refers to additional ships at the reported three-thousand and thirty-thousand score thresholds. These are the details described for the Japanese product; operator options and alternative program versions can differ. <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a> <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a></p>
+<p class="history-prose">The arcade control arrangement is unusually distinctive. Centuri&#x27;s upright and smaller Maxi used a row of push-buttons, including directional, firing and barrier controls. Taito&#x27;s Japanese description refers to the lever, firing button and barrier button on the table. Although the control movement was substantially the same, the physical interface changed. The cabinet artwork and illuminated marquee made an important part of that experience in an arcade: the long wings of a bird on the side panel and the alien carrier in the game screen were recognizable even from a distance.</p>
+<p class="history-prose">The program families survive in the official MAME Phoenix driver. It lists two Amstar sets, two Centuri-licensed sets and Japanese Taito versions, as well as various separately identified unauthorized derivatives. The emulated base hardware uses an Intel 8085A running at 2.75 MHz; the raster picture is rotated into the familiar vertical format. The sprite changes and scrolling starry backdrop therefore come from a different technical foundation from a typical later Z80 arcade game. The existence of these sets is good evidence of the surviving variations, but the preservation database&#x27;s manufacturer field is not independent proof of the original design credit. <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/phoenix-report.jpg" alt="Game Machine, February 1, 1981, p.15 detail: the photographed TT Phoenix tabletop and carrier screen accompany scoring, controls and the Japanese list price." width="605" height="750" loading="lazy"></button><figcaption>Game Machine, February 1, 1981, p.15 detail: the photographed TT Phoenix tabletop and carrier screen accompany scoring, controls and the Japanese list price. <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="three-sizes-and-two-continents"><h2>Three sizes and two continents</h2>
+<p class="history-prose">The TT Phoenix described in Game Machine was offered as a complete tabletop game. Its published price in the February 1 issue was equivalent to about $9,900 in November 2026 US dollars, calculated using the period exchange rate and US consumer-price inflation. In 1981 the quoted Japanese price would have exchanged for roughly $2,674 in contemporary US currency. This was for the complete Taito table, not an American import price or the price of just a replacement circuit board. <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a> <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/phoenix-japan-front.jpg" alt="Taito’s Japanese Phoenix flyer front shows bird artwork, three different screens, and the low tabletop cabinet. The publisher is identified on the reverse." width="850" height="1191" loading="lazy"></button><figcaption>Taito’s Japanese Phoenix flyer front shows bird artwork, three different screens, and the low tabletop cabinet. The publisher is identified on the reverse. <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a></figcaption></figure>
+<p class="history-prose">The Taito sales leaflet gives the dimensions of the Japanese table as 860 millimeters wide and 560 millimeters deep, with a height adjustable from 600 to 700 millimeters. It weighs 51 kilograms; the sheet lists power consumption of 85 watts. The angled front aluminum-style control strip, small coin entry and broad black glass top are distinctive features of this machine. It is an original documented cabinet envelope, not a detailed woodworking drawing. The printed art names Taito Corporation on the reverse despite the online flyer archive having classified the item under Centuri. <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/phoenix-japan-back.jpg" alt="Reverse of Taito’s Japanese leaflet: scoring diagram, instructions, adjustable tabletop dimensions, and Taito corporate name. The gallery’s Centuri label is misleading." width="850" height="1191" loading="lazy"></button><figcaption>Reverse of Taito’s Japanese leaflet: scoring diagram, instructions, adjustable tabletop dimensions, and Taito corporate name. The gallery’s Centuri label is misleading. <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a></figcaption></figure>
+<p class="history-prose">Centuri&#x27;s January 24, 1981 press announcement is the decisive American manufacturing record. Edward Miller, Centuri&#x27;s president, and Hank Vandendop, then Amstar&#x27;s executive vice president, announced the pact jointly. Centuri was to manufacture and market Phoenix in North and South America. The article reports that Amstar assigned cocktail distribution rights to the Bally Group. The exact contract provisions are unavailable; the distinction between the general licensing agreement and the reported cocktail arrangement should be preserved, since the same title could be sold under multiple physical configurations. Miller also referred to the game&#x27;s earlier reception in Japan and Europe, and expected samples for Centuri&#x27;s distributors that January. His statements about income were part of a commercial press announcement, not an independently measured national earnings survey. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/phoenix-licensing-42.jpg" alt="Opening of Cash Box’s January 24, 1981 licensing announcement, printed p.42, naming Edward Miller and Hank Vandendop." width="1293" height="1800" loading="lazy"></button><figcaption>Opening of Cash Box’s January 24, 1981 licensing announcement, printed p.42, naming Edward Miller and Hank Vandendop. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/phoenix-licensing-50.jpg" alt="On p.50 the licensing article continues with the reported Bally cocktail arrangement and photographs of the Maxi and full upright." width="1313" height="1850" loading="lazy"></button><figcaption>On p.50 the licensing article continues with the reported Bally cocktail arrangement and photographs of the Maxi and full upright. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></figcaption></figure></div>
+<p class="history-prose">The promotional materials show two of the American cabinet options. The full upright measured 71 inches high, 25⅜ inches wide and 30 inches deep, with a stated shipping weight of 310 pounds. The Maxi, despite the apparently grander name, was smaller: 55 inches high, 20¾ inches wide and 23½ inches deep, with a shipping weight of 190 pounds. Centuri used Maxi in its marketing for a machine that could fit into places where a larger upright might not. The main artwork and game continued across both forms; their physical dimensions were commercial considerations for an operator balancing the available floor space. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/centuri-flyer-front.jpg" alt="The original Centuri sales illustration puts a mechanical bird over the American Phoenix upright, with an egg motif beneath it." width="850" height="1097" loading="lazy"></button><figcaption>The original Centuri sales illustration puts a mechanical bird over the American Phoenix upright, with an egg motif beneath it. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure>
+<p class="history-prose">The American brochure also explicitly credits manufacture under license from Amstar Electronics. On its own, the arcade game&#x27;s title message might suggest that Amstar made every machine. On its own, the Phoenix cabinet side art could suggest that Centuri wrote the entire program. The two types of evidence make more sense together.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/centuri-flyer-back.jpg" alt="The reverse identifies the upright and Maxi cabinet dimensions, explains the carrier encounter and explicitly credits the Amstar license." width="850" height="1094" loading="lazy"></button><figcaption>The reverse identifies the upright and Maxi cabinet dimensions, explains the carrier encounter and explicitly credits the Amstar license. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="a-hit-for-centuri-and-the-route-to-home-consoles"><h2>A hit for Centuri, and the route to home consoles</h2>
+<p class="history-prose">The scale of Centuri&#x27;s commercial success can be read in an excerpt from its 1981 annual report. In the fiscal year the company described releasing six video games and producing and selling approximately thirty thousand machines across its video-game program, with approximately $60 million in combined sales, roughly $222 million in present-day purchasing power. It manufactured different cabinet configurations. Phoenix was named as the company&#x27;s best-selling game, accounting for about 43 percent of those video-game sales. An anonymized product table gives a January 1981 introduction and a closely corresponding 43.4 percent share. This is unusually clear evidence that the title mattered to the manufacturer. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/centuri-report.jpg" alt="Excerpt of Centuri’s fiscal 1981 annual report, preserved by Keith Smith: Phoenix accounted for 43% of the company’s video-game sales." width="1280" height="250" loading="lazy"></button><figcaption>Excerpt of Centuri’s fiscal 1981 annual report, preserved by Keith Smith: Phoenix accounted for 43% of the company’s video-game sales. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a></figcaption></figure>
+<p class="history-prose">The figures should not be placed directly into Amstar&#x27;s financial account. Centuri was reporting its own game sales, not its royalties or the revenue received by its licensor. Nor do the aggregate unit totals tell us how many individual Phoenix machines were manufactured. No royalty percentages or Amstar payment records have surfaced. The commercial significance of the licensing relationship is real even though its financial terms are not known.</p>
+<p class="history-prose">The next major agreement extended the game beyond arcades. Atari Age announced in its May/June 1982 inaugural issue that Atari had obtained exclusive home rights to adapt Centuri electronic games. Phoenix and Vanguard were pictured in their arcade uprights as examples of the planned home games. An April 1983 Electronic Games advertisement for the Atari 2600 version explicitly credits the Phoenix trademark as licensed by Centuri. The original space shooter had become the basis of a game marketed for living rooms and television sets. <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/atari-announcement.jpg" alt="Atari Age, May/June 1982, p.6, announces Atari’s exclusive home adaptation agreement with Centuri, illustrating the Phoenix and Vanguard uprights." width="1410" height="1850" loading="lazy"></button><figcaption>Atari Age, May/June 1982, p.6, announces Atari’s exclusive home adaptation agreement with Centuri, illustrating the Phoenix and Vanguard uprights. <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a></figcaption></figure>
+<p class="history-prose">That route from the original arcade program to the cartridge passed through multiple businesses. Atari&#x27;s advertising describes a home adaptation including the familiar birds, short-lived defense field and regenerated wings. It is not an Amstar-developed home cartridge merely because the arcade copyright belonged to Amstar. The distinction between a game license, a trademark license and the development of a port is as important here as the difference between a table and an upright.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/atari-1983.jpg" alt="Electronic Games, April 1983: Atari’s home Phoenix cartridge advertisement explicitly identifies the Centuri trademark license." width="1333" height="1850" loading="lazy"></button><figcaption>Electronic Games, April 1983: Atari’s home Phoenix cartridge advertisement explicitly identifies the Centuri trademark license. <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="laser-base-the-other-amstar-space-game"><h2>Laser Base: the other Amstar space game</h2>
+<p class="history-prose">Amstar&#x27;s own American cabinet program produced a much less familiar title. The July 1, 1981 launch of Laser Base was recorded in the August 15 issue of Play Meter. Its original color leaflet shows a flying saucer above a yellow rocky landscape, with a pink beam directed at a tall woodgrain-fronted arcade machine. The full-color side decal and marquee carry the same imagery. Unlike the original document for Phoenix, the Laser Base launch literature prominently displays the Amstar logo itself. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/laser-base-front.jpg" alt="The original 1981 American Laser Base flyer shows Amstar’s illustrated dedicated cabinet beneath the saucer-shaped title artwork." width="850" height="1099" loading="lazy"></button><figcaption>The original 1981 American Laser Base flyer shows Amstar’s illustrated dedicated cabinet beneath the saucer-shaped title artwork. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">Laser Base is a reinterpretation and licensed American release of Hoei&#x27;s Japanese Future Flash. The connection is recorded in unusually blunt language on the preserved game&#x27;s own title screen. The Future Flash version credits Hoei Corporation; the Laser Base variant identifies Amstar as the licensed manufacturer and distributor for Hoei, with the 1981 copyright and the Arizona location plainly displayed. It is hard to think of a clearer example of a licensee describing its own role. <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+<p class="history-prose">This was not another Phoenix-type game in which the player slides an individual ship left and right. The first set of attacks in Laser Base requires the defense of four earth spaceships. Objects and foreign craft approach from above; the player moves the target of a defensive beam using a trackball. The game determines which defending ship launches a shot depending upon the location of the target. That relationship between the pointer and the four fixed defending stations gives the game a different kind of urgency. The strategy is to intercept threats before they reach the ships, not to steer a freely moving spacecraft.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/laser-base-back.jpg" alt="The reverse explains the trackball, choice of defending ship, later single-ship challenge and actual factory cabinet dimensions." width="850" height="1096" loading="lazy"></button><figcaption>The reverse explains the trackball, choice of defending ship, later single-ship challenge and actual factory cabinet dimensions. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">Later screens change the arrangement. If the player survives several increasingly difficult attacks, the game places one ship at risk during a particularly fast attack in deep space. Skill during that encounter can earn additional defending ships, allowing the game to continue. The period advertisement and Play Meter describe a bonus at the completion of a screen and operator-adjustable difficulty. The surviving program makes the distinction between Future Flash and its American version visible in its background and title artwork, without requiring a different basic game concept. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/future-flash-title.png" alt="The preserved Future Flash attract screen names Hoei Corporation, rather than Amstar." width="256" height="256" loading="lazy"></button><figcaption>The preserved Future Flash attract screen names Hoei Corporation, rather than Amstar. <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></figcaption></figure>
+<p class="history-prose">The actual factory leaflet documents the American upright: 66½ inches tall, 24¼ wide and 31½ deep, weighing 225 pounds. The depth in the leaflet&#x27;s parallel metric column is stated as 87 centimeters, which does not correspond to 31½ inches. The original imperial dimensions are therefore reproduced in the reference record as printed, rather than silently correcting a dimension from an unknown factory measurement. The cabinet incorporates laminate, a separate metal cash box and a trackball control. Its brightly colored side panels stand out against the otherwise conservative simulated wood frontage. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/laser-base-title.png" alt="Laser Base’s own preserved title states that Amstar Electronics Corporation was the licensed manufacturer and distributor for Hoei Corporation, ©1981." width="256" height="256" loading="lazy"></button><figcaption>Laser Base’s own preserved title states that Amstar Electronics Corporation was the licensed manufacturer and distributor for Hoei Corporation, ©1981. <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></figcaption></figure>
+<p class="history-prose">The current MAME source records two Future Flash sets with the Hoei attribution and two Laser Base variants under the Hoei/Amstar license. The platform uses a Z80 with an MC6845 CRT controller and a separate programmable timer. Its preserved emulation has caveats for graphic, palette and sound accuracy, so today&#x27;s screenshots should be read as current program evidence rather than a precise capture of every color emitted by a surviving cabinet. That is another distinction between the software surviving in an archive and the original machine still sitting in a collection. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a></p>
+<p class="history-prose">A trademark index records a June 10, 1981 filing for LASER BASE by Amstar Electronics Corporation, serial number 73314043, for coin-operated amusement machines. Secondary records suggest that the application was abandoned in 1983. The direct official file was inaccessible, so neither the exact legal reason nor an inference about closure of the company can be drawn from that record. <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/laser-base-press.jpg" alt="Play Meter, August 15, 1981, p.61, reports Laser Base’s July 1 release and describes the first four defending ships." width="1289" height="1600" loading="lazy"></button><figcaption>Play Meter, August 15, 1981, p.61, reports Laser Base’s July 1 release and describes the first four defending ships. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="cards-cabinets-and-the-inherited-business"><h2>Cards, cabinets and the inherited business</h2>
+<p class="history-prose">A contemporary November 15, 1980 issue of Play Meter reprinted a World Gaming Report survey of manufacturers. Amstar&#x27;s entry lists specialty machines for poker, twenty-one, hi-lo and jackpot play. It says the domestic machines were marketed for amusement-only purposes while export models were sold for cash-payment markets. This distinction is an important piece of industrial history. The machines shared the format of coin-operated entertainment equipment but could have different roles under different local laws. The report cannot be taken as evidence that every machine in an American arcade offered a cash payout. <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/manufacturer-survey.jpg" alt="Play Meter’s November 15, 1980 survey lists Amstar’s poker, twenty-one, hi-lo and jackpot products and distinguishes domestic amusement models from export versions." width="1298" height="1700" loading="lazy"></button><figcaption>Play Meter’s November 15, 1980 survey lists Amstar’s poker, twenty-one, hi-lo and jackpot products and distinguishes domestic amusement models from export versions. <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a></figcaption></figure>
+<p class="history-prose">Amstar inherited a recognizable line of card-game products from the Mirco business. An authentic 1981 Hold &amp; Draw leaflet uses the orange, star-bearing A logo and illustrates a dedicated wooden machine. Its control panel has illuminated push-buttons, a color display and the instructions needed to play a five-card draw game. The machine dealt digital cards, permitted the player to retain some of them and replaced the others. The leaflet emphasizes the electronics of the machine as much as the game itself: battery-backed memory, protection against electrical interference, internal accounting and a configurable display and control arrangement. These details address the requirements of servicing an arcade machine over an extended period. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<p class="history-prose">The brochure gives the cabinet dimensions as 63 inches high, 19¾ inches wide and 21½ inches deep. A promotional sketch shows the CRT at eye height with a narrow playing panel beneath it and an inward-angled section above the base. In contrast to the colorful Laser Base upright, the exterior is predominantly woodgrain, with the decoration concentrated around the monitor glass. The printed weight is 225 pounds; the corresponding 110 kilogram figure is not an exact conversion. As with Laser Base, the documentary dimensions are useful but do not establish the panel thicknesses or the construction measurements necessary to reproduce the machine precisely.</p>
+<p class="history-prose">The earlier Play Meter survey also places twenty-one machines in Amstar&#x27;s roster. Subsequent advertisements reinforce that this was a real commercial product line rather than merely a proposed game. One dealer advertisement in August 1981 listed an Amstar Draw Poker or 21 color deluxe machine for an asking price equivalent to about $10,500 in November 2026 US dollars ($2,850 in 1981). It is a dealer&#x27;s listed selling price, not a documented factory wholesale figure. An advertisement from U.S. Amusements in the October 31 issue of Cash Box explicitly offers new Amstar Hold &amp; Draw Pokers and 21 Blackjacks. These period sources are stronger date evidence than modern database entries that put 21 Blackjack in 1982. <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/hold-draw-back.jpg" alt="The orange Hold &amp; Draw leaflet gives a photograph, cabinet outline and original dimensions of the narrow wooden upright, plus its electronic-memory features." width="1098" height="850" loading="lazy"></button><figcaption>The orange Hold &amp; Draw leaflet gives a photograph, cabinet outline and original dimensions of the narrow wooden upright, plus its electronic-memory features. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure>
+<p class="history-prose">The Draw Poker title needs careful handling. An undated distributor leaflet from A-1 Supply shows a squat woodgrain upright with a monitor set into a decorated glass panel and five card-selection buttons. Its outline measures 26 by 26 by 56 inches and the stated shipping weight is 225 pounds. The leaflet is cataloged as Amstar in the arcade flyer archive, but the visible artwork identifies the product and distributor rather than clearly proving the manufacturer&#x27;s identity. It is useful as comparative evidence for the types of commercial card cabinets circulating in this market; it is not sufficient by itself to create a distinct Amstar model. The period dealer reports provide the firmer association between Amstar and Draw Poker. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a></p>
+<p class="history-prose">A separate modern flyer listing labeled Amstar Draw Poker (1983) is more clearly wrong. Its actual images name Electro-Sport Inc. of Costa Mesa, California, identify the machine as Silver Streak and bear Electro-Sport copyrights. That flyer is evidence of another manufacturer&#x27;s offering. It cannot be used to expand Amstar&#x27;s catalog or establish that Amstar was still making Draw Poker in 1983. <a class="src-tag" href="#source-X01" aria-label="Source X01">[X01]</a></p>
+<p class="history-prose">The same caution applies to the hi-lo and jackpot names. The original manufacturer survey separates them in its short list, whereas earlier Mirco records refer to a Hi-Lo Jackpot product. There may have been more than one program or model. At present there is not enough evidence of the separate versions to decide. It makes better historical sense to preserve these names together as a working family and allow a subsequent original manual or cabinet plate to settle the question.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/card-dealer-ad.jpg" alt="The October 31, 1981 U.S. Amusements trade advertisement explicitly offers new Amstar Hold &amp; Draw and 21 Blackjack machines, predating common 1982 listings. (Source detail.)" width="730" height="1013" loading="lazy"></button><figcaption>The October 31, 1981 U.S. Amusements trade advertisement explicitly offers new Amstar Hold &amp; Draw and 21 Blackjack machines, predating common 1982 listings. (Source detail.) <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="stars-a-different-kind-of-arcade-video-cabinet"><h2>Stars: a different kind of arcade video cabinet</h2>
+<p class="history-prose">The latest convincingly documented original product from Amstar differs strikingly from both Phoenix and Laser Base. A black cabinet with a brilliant red control panel stands in front of a great blue star on the cover of a 1983 factory flyer. Huge white letters spell STARS. The device beneath them is an electronic bingo machine, explicitly identified by the manufacturer. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/stars-front.jpg" alt="Original 1983 Stars factory cover: the red button panel and black cabinet appear in front of the blue star artwork." width="850" height="1098" loading="lazy"></button><figcaption>Original 1983 Stars factory cover: the red button panel and black cabinet appear in front of the blue star artwork. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></figcaption></figure>
+<p class="history-prose">The reverse matters more than the artwork for identifying the actual machine. It displays a photograph of the decorated monitor glass and screen. The video display has a regular card-like arrangement of numbers; the adjoining painted panel provides further star-shaped and numbered patterns. Amstar described three distinct award-pattern arrangements, one regular, one associated with the window and another with a star. The brochure also promotes full-color graphics, illuminated coin entry and service access. Its address and telephone are the same ones found in the preceding industry directories.</p>
+<p class="history-prose">This is a substantial departure from a space shooting game, even though the name Stars might lead a modern database searcher in that direction. The theme, the button arrangement and the decorative glass make the product identity quite unambiguous. Amstar&#x27;s claim in the promotional material that this was the first electronic bingo game is a manufacturer&#x27;s claim and has not been independently established. The leaflet also notes restrictions under state and local law, much like the earlier Hold &amp; Draw advertisement. The continuing interest in this type of machine makes sense in light of Amstar&#x27;s acquisition of an established card-machine business three years earlier.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/stars-back.jpg" alt="The reverse of the 1983 Stars flyer identifies the machine as electronic bingo with an actual photograph of the decorated glass and screen, and the blue Amstar emblem." width="850" height="1098" loading="lazy"></button><figcaption>The reverse of the 1983 Stars flyer identifies the machine as electronic bingo with an actual photograph of the decorated glass and screen, and the blue Amstar emblem. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></figcaption></figure>
+<p class="history-prose">The company&#x27;s July 2, 1983 trade-directory listing still gives the West North Lane address and its familiar leadership. Its inclusion in the manufacturer group, together with the copyright and address on the Stars advertisement, establishes the continued operation of the business at least into 1983. A precisely dated dissolution or asset-sale document has not been established. The trademark status of an earlier game name should not be used as a proxy for the ending of the company. <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/amstar-electronics/directory-1983.jpg" alt="July 2, 1983 manufacturer directory: evidence that Amstar remained active at West North Lane, with Vandendop, Reed and Billie Noack named. (Source detail.)" width="373" height="173" loading="lazy"></button><figcaption>July 2, 1983 manufacturer directory: evidence that Amstar remained active at West North Lane, with Vandendop, Reed and Billie Noack named. (Source detail.) <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="catalog-and-the-surviving-record"><h2>Catalog and the surviving record</h2>
+<p class="history-prose">The catalog can be expressed as seven associated game or machine families, with a necessary distinction between those actually marketed or manufactured by Amstar and its particularly famous licensing relationship. These categories describe the best-supported records presently available, not a definitive count of all original programs or cabinet variants.</p>
+<ul class="history-list"><li class="history-prose">Moon Cresta (1980): Nichibutsu design; Amstar manufacturing and sales license for the cocktail format according to the October 1980 trade report. Actual Amstar-specific program set and survivor cabinet not established.</li><li class="history-prose">Phoenix (1980 Japanese advertising, 1981 Centuri manufacturing introduction): Amstar copyright claimant and licensor to Centuri. Taito Japanese product separately documented. Original development attribution remains unsettled.</li><li class="history-prose">Hold &amp; Draw / Draw Poker (documented 1980–81): card-machine family, marketed by Amstar and connected with the earlier Mirco product line. Differences between individual software or cabinet editions not comprehensively resolved.</li><li class="history-prose">21 Blackjack (documented 1980–81): specialty card machine, named in actual contemporary operator and dealer trade listings; modern 1982 catalog date does not capture the earlier evidence.</li><li class="history-prose">Hi-Lo / Jackpot (documented 1980): names listed in the manufacturer survey; provisionally kept together because of the related Mirco Hi-Lo Jackpot title and the absence of separate confirmed surviving Amstar program evidence.</li><li class="history-prose">Laser Base (July 1, 1981): American licensed Hoei product, related to Future Flash (1980 in Japan); genuine Amstar cabinet literature, title screen and preserved programs.</li><li class="history-prose">Stars (1983): electronic bingo amusement machine, documented by an original manufacturer flyer with a 1983 copyright; identifiable cabinet and screen photograph, no confirmed surviving program established here.</li></ul>
+<p class="history-prose">The catalog excludes unrelated products that appear due to mistaken flyer classifications, duplicate program revisions counted as original titles, and speculative names from secondary reports. Six of the seven associated families concern machines Amstar manufactured or marketed; Phoenix is specifically recorded as a major licensor credit. The number should not be read as seven distinct arcade programs created by the company&#x27;s own designers.</p>
+<p class="history-prose">There is still plenty of physical evidence worth looking for. The Amstar Moon Cresta table is an especially promising candidate because the license is contemporary and explicit, yet the physical details are much less familiar than Gremlin&#x27;s upright. Original Amstar card-machine schematics or board labels could distinguish the related poker and jackpot programs. An original Stars cabinet, with its rather wonderful star-shaped glass, would help identify the circuitry of a product that survives principally through its sales literature.</p>
+<p class="history-prose">The big names on a cabinet, the glowing words on its screen and the business named in a trade advertisement are often different. With Amstar, those distinctions turn out to be the history itself. The bright yellow saucer on a Laser Base flyer, the Arizona address printed on the back of a bingo advertisement, and the familiar ©1980 credit in Phoenix are each genuine remnants of one business. The first two tell us more about the company&#x27;s own machines; the third records the successful license that carried its name into arcades far beyond its home city.</p>
+</section><h2 id="related">Related histories</h2><ul><li><a href="mirco-games.html">Mirco Games</a> — the Phoenix firm and its game-division transition.</li><li><a href="centuri.html">Centuri / Allied Leisure</a> — the American Phoenix license and arcade manufacturing.</li><li><a href="hoei.html">Hoei</a> — the Japanese maker behind Future Flash and Laser Base.</li></ul><h2 id="sources">Sources and preservation notes</h2><p>Period Japanese prices are converted using the yearly yen–dollar exchange rate and U.S. CPI through November 2026. U.S. period prices use the same CPI comparison; values are approximate. Gallery stills and original period manufacturer and trade material are attributed individually.</p><div class="source-list"><p id="source-A02"><strong>A02. Cash Box Jan 24 1981 pp42,50.</strong> <a href="https://retrocdn.net/images/8/8e/CashBox_US_1981-01-24.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A03"><strong>A03. Stars 1983 Amstar flyer.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/5766" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A04"><strong>A04. Cash Box Jun27 1981 directory scan190.</strong> <a href="https://retrocdn.net/images/1/1f/CashBox_US_1981-06-27.pdf#page=190" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A05"><strong>A05. Play Meter Aug15 1981 p61.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1981-08-15/PlayMeter-1981-08-15-061.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A06"><strong>A06. Laser Base Amstar flyer 1981.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/1636" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A07"><strong>A07. Hold &amp; Draw Amstar flyer TAFA 1981.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/1753" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A08"><strong>A08. Draw Poker A-1 Supply undated flyer.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/1276" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A09"><strong>A09. Centuri Phoenix original two-sided sales flyer, period artwork (public catalog record).</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2296" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A10"><strong>A10. Cash Box July 5 1980 p198.</strong> <a href="https://retrocdn.net/images/b/b8/CashBox_US_1980-07-05.pdf#page=198" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A11"><strong>A11. Cash Box Oct18 1980 p94 scan106.</strong> <a href="https://retrocdn.net/images/4/4a/CashBox_US_1980-10-18.pdf#page=106" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A12"><strong>A12. Cash Box Nov1 1980 AMOA directory scan32.</strong> <a href="https://retrocdn.net/images/c/c4/CashBox_US_1980-11-01.pdf#page=32" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A13"><strong>A13. Play Meter Nov15 1980 p55.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1980-11-15/PlayMeter-1980-11-15-055.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A14"><strong>A14. Play Meter Aug15 1981 p67.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1981-08-15/PlayMeter-1981-08-15-067.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A15"><strong>A15. Cash Box Oct31 1981 pC-15 scan73.</strong> <a href="https://retrocdn.net/images/a/a6/CashBox_US_1981-10-31.pdf#page=73" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A16"><strong>A16. Cash Box Dec26 1981 p80 scan82.</strong> <a href="https://retrocdn.net/images/6/64/CashBox_US_1981-12-26.pdf#page=82" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A17"><strong>A17. Cash Box Nov20 1982 p42.</strong> <a href="https://retrocdn.net/images/4/42/CashBox_US_1982-11-20.pdf#page=42" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A18"><strong>A18. Cash Box July2 1983 p92.</strong> <a href="https://retrocdn.net/images/a/ab/CashBox_US_1983-07-02.pdf#page=92" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A19"><strong>A19. Game Machine Dec1 1980 #155 p27.</strong> <a href="https://onitama.tv/gamemachine/pdf/19801201p.pdf#page=14" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A20"><strong>A20. Game Machine Dec15 1980 #156 p31.</strong> <a href="https://onitama.tv/gamemachine/pdf/19801215p.pdf#page=16" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A21"><strong>A21. Game Machine Feb1 1981 #158 p15.</strong> <a href="https://onitama.tv/gamemachine/pdf/19810201p.pdf#page=8" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A22"><strong>A22. Taito Phoenix Japanese flyer (TAFA mislabels Centuri).</strong> <a href="https://flyers.arcade-museum.com/videogames/show/740" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A23"><strong>A23. Centuri 1981 annual report excerpts, Keith Smith scans.</strong> <a href="https://allincolorforaquarter.blogspot.com/2013/08/centuriallied-leisure-annual-report.html" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A24"><strong>A24. Atari Age May/June 1982 p6.</strong> <a href="https://www.atarimania.com/mags/pdf/atari_age_vol_1_no_1.pdf#page=6" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A25"><strong>A25. Atari ad Electronic Games Apr1983 scan13.</strong> <a href="https://www.ataricompendium.com/archives/magazines/electronic_games/electronic_games_apr83.pdf#page=13" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B01"><strong>B01. Official MAME laserbas driver.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/laserbas.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B02"><strong>B02. Official MAME phoenix driver.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/phoenix/phoenix.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B03"><strong>B03. Keith Smith Mirco Games profile 2014.</strong> <a href="https://allincolorforaquarter.blogspot.com/2014/11/company-profile-mirco-games.html" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B04"><strong>B04. Copyright catalog mirror PAu000247994.</strong> <a href="https://www.copyrightencyclopedia.com/phoenix-part-4/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B05"><strong>B05. Justia trademark index, serial 73314043 (Laser Base); original official record unavailable.</strong> <a href="https://trademarks.justia.com/browse-by-serial-number/73/31/40/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B06"><strong>B06. Keith Smith Allied Leisure/Centuri part5.</strong> <a href="https://allincolorforaquarter.blogspot.com/2013/12/the-ultimate-so-far-history-of-allied.html" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B07"><strong>B07. Bureau of Labor Statistics, historic CPI-U, annual 1981 average 90.9.</strong> <a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202111.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B08"><strong>B08. Phoenix gallery.</strong> <a href="https://gamesdb.launchbox-app.com/games/images/28058-phoenix" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B09"><strong>B09. Laser Base/Future Flash gallery.</strong> <a href="https://gamesdb.launchbox-app.com/games/images/36307-laser-base" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B10"><strong>B10. Moon Cresta gallery.</strong> <a href="https://gamesdb.launchbox-app.com/games/images/7541-moon-cresta" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B11"><strong>B11. Official MAME galaxian driver (Moon Cresta variants).</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/galaxian.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B12"><strong>B12. FRED annual exchange rate AEXJPUS.</strong> <a href="https://fred.stlouisfed.org/data/AEXJPUS" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B13"><strong>B13. FRED CPI Nov2026.</strong> <a href="https://fred.stlouisfed.org/series/CPIAUCNS" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B14"><strong>B14. RetroXP attribution discussion.</strong> <a href="https://retroxp.beehiiv.com/p/re-release-this-phoenix" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R01"><strong>R01. Masumi Akagi, Arcade TV Game List: Domestic and Overseas Edition, 1971–2005 (2006), Japanese and overseas Phoenix entries; bibliographic reference only.</strong> Bibliographic source; no private copy reproduced.</p>
+<p id="source-X01"><strong>X01. Arcade Flyer Archive item #4087 incorrectly indexed as Amstar: actual flyer identifies Electro-Sport Inc. Silver Streak.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/4087" rel="noopener noreferrer" target="_blank">View source.</a></p>
+</div><p>Images resized or cropped for historical reference; original material remains the property of the respective rights holders.</p><h2 id="contribute">Help keep the record open</h2><p>Have an authenticated Amstar Moon Cresta table, original specialty-game manual, dated corporate record or firsthand development credit? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Amstar%20Electronics">Contribute information.</a> Submissions are reviewed before publication; contributors may be credited with permission or remain anonymous.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Amstar Electronics Corporation · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 27, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
