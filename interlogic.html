@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Interlogic, Inc. | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The Rosemont, Illinois, distributor that sold arcade machines to the home market, helped bring three Konami conversion kits to North America, and ultimately became part of Konami’s own American business.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/interlogic.html">
+<meta property="og:title" content="Interlogic, Inc. | Arcade Side B">
+<meta property="og:description" content="The Rosemont, Illinois, distributor that sold arcade machines to the home market, helped bring three Konami conversion kits to North America, and ultimately became part of Konami’s own American business.">
+<meta property="og:url" content="https://arcadesideb.com/interlogic.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Interlogic, Inc.", "description": "The Rosemont, Illinois, distributor that sold arcade machines to the home market, helped bring three Konami conversion kits to North America, and ultimately became part of Konami’s own American business.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/interlogic.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/interlogic/logo.jpg"], "datePublished": "2026-12-27", "dateModified": "2026-12-27"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+article .inline-archive-figure img{width:auto;max-width:100%;height:auto}.source-list{overflow-wrap:anywhere}.source-list li{scroll-margin-top:16px}.figure-grid figcaption{text-align:left}.table-hint{display:none;margin:8px 0}@media(max-width:760px){.table-hint{display:block}}article .table-scroll table{min-width:700px}
+</style><style>.interlogic-company-logo{margin:15px 0 0;text-align:left}.interlogic-company-logo img{width:140px;height:auto;display:block;background:#fff;border:1px solid #b9ae9a}.interlogic-company-logo figcaption{font:11px/1.4 Arial,sans-serif;color:#5b6569;margin-top:5px}.table-scroll td:nth-child(1){min-width:125px}.table-scroll td{overflow-wrap:anywhere}.table-scroll{max-width:100%;}</style><style>
+.interlogic-company-logo{margin:15px 0 0;max-width:100%}
+.interlogic-company-logo .image-enlarge{margin:0}
+.interlogic-company-logo img{width:auto;max-width:min(100%,263px);height:auto}
+.fig-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin:20px 0}
+.fig-triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fig-group .inline-archive-figure{margin:0;max-width:100%;min-width:0}
+.pixel-figure img{image-rendering:pixelated;max-width:100%;width:auto;height:auto}
+@media(max-width:620px){.fig-group,.fig-triple{grid-template-columns:1fr}}
+.rights{max-width:1180px;margin:0 auto;padding:14px 16px;color:#a2adb0;font:12px/1.6 Arial,sans-serif}
+.rights strong{color:#dfd5c2}
+</style><style>.interlogic-company-logo{max-width:100%;margin:15px 0 0}.interlogic-company-logo .image-enlarge{display:block;max-width:100%;margin:0}.interlogic-company-logo img{display:block;width:auto!important;max-width:min(100%,650px)!important;height:auto!important;object-fit:contain!important}.interlogic-company-logo figcaption{font:12px/1.5 Arial,sans-serif;color:#596269;margin-top:7px;max-width:650px}.inline-archive-figure img{height:auto;max-width:100%;object-fit:contain}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Interlogic, Inc.</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Interlogic, Inc.</h1>
+<p class="deck">The Rosemont, Illinois, distributor that sold arcade machines to the home market, helped bring three Konami conversion kits to North America, and ultimately became part of Konami’s own American business.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 27, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#technical-and-historical-snapshot">Technical and historical snapshot</a><a href="#an-arcade-of-one-s-own">An arcade of one&#x27;s own</a><a href="#an-independent-company-in-the-chicago-area">An independent company in the Chicago area</a><a href="#the-economics-of-a-conversion-kit">The economics of a conversion kit</a><a href="#roc-n-rope">Roc &#x27;N Rope</a><a href="#mega-zone">Mega Zone</a><a href="#pandora-s-palace">Pandora&#x27;s Palace</a><a href="#from-distributor-to-konami-itself">From distributor to Konami itself</a><a href="#catalogue-and-attribution">Catalogue and attribution</a><a href="#related">Related histories</a><a href="#sources">Sources and preservation notes</a><a href="#contribute">Help keep the record open</a></nav><div class="sidebar-note">Rosemont, Illinois · founded 1980 · acquired by Konami on October 1, 1984 · three documented joint conversion-kit products.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="Interlogic, Inc. company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Interlogic, Inc.</div><div class="wordmark">Interlogic<span>Rosemont, Illinois, United States</span></div><figure class="interlogic-company-logo"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/logo.jpg" alt="Authentic Interlogic logo, cropped from the March 1982 Electronic Games advertisement: stacked lettering over a perspective grid. Original period artwork; not a modern recreation." width="976" height="279" loading="eager"></button><figcaption>Authentic Interlogic logo, cropped from the March 1982 Electronic Games advertisement: stacked lettering over a perspective grid. Original period artwork; not a modern recreation. <a class="src-tag" href="#source-S01" aria-label="Source S01">[S01]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Founded</span><span class="snapshot-value">1980</span><span class="snapshot-note">Founder Ben Har-El; exact incorporation date unestablished.</span></div><div class="snapshot-cell"><span class="snapshot-label">Acquired</span><span class="snapshot-value">October 1, 1984</span><span class="snapshot-note">Absorbed into Konami’s American affiliate; relocation to Elk Grove Village.</span></div><div class="snapshot-cell"><span class="snapshot-label">Joint products</span><span class="snapshot-value">Three documented kits</span><span class="snapshot-note">Roc ’N Rope, Mega Zone, Pandora’s Palace; resold stock distinct.</span></div><div class="snapshot-cell"><span class="snapshot-label">Business role</span><span class="snapshot-value">Licensed kit distributor</span><span class="snapshot-note">Wholesale/retail and conversion equipment, imports and support.</span></div></div></section><h2 id="technical-and-historical-snapshot">Technical and historical snapshot</h2><ul><li>Founded: 1980, by Ben Har-El; exact incorporation date unestablished.</li><li>Headquarters during independent operation: 9806 W. Farragut Avenue, Rosemont, Illinois 60018.</li><li>Industry roles: imported and reconditioned equipment; wholesale/retail distribution; repair/service directory listing; licensed video-game conversion kits.</li><li>Principal executives: Ben Har-El (president); Joseph M. Ritt (chairman, documented 1982); Frank P. Bundra (sales manager, subsequently vice president).</li><li>Documented joint products: Roc &#x27;N Rope (1983), Mega Zone (American promotion 1983, Japanese release 1984), Pandora&#x27;s Palace (1984).</li><li>Corporate successor: Konami Inc., American affiliate of Konami Industry Co., Ltd.; acquisition effective October 1, 1984, and office relocation to Elk Grove Village, Illinois.</li></ul><h2 id="an-arcade-of-one-s-own">An arcade of one&#x27;s own</h2>
+<p class="history-prose">There is a particularly revealing little Interlogic advertisement in the March 1982 issue of Electronic Games. The magazine spoke to people who played video games, not just the proprietors of amusement businesses. Between the illustrations of a conventional upright video machine and a pinball machine, a small Illinois company offered the reader the possibility of owning the real commercial equipment. Interlogic had new games, secondhand games, reconditioned machines and closeouts. The familiar names Asteroids, Phoenix, Space Invaders and Pac-Man appeared in the advertisement. The heavy machines that occupied the arcades did not have to stay there. <a class="src-tag" href="#source-S01" aria-label="Source S01">[S01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/home-ad.jpg" alt="Interlogic’s March 1982 Electronic Games advertisement, p.34, selling complete arcade and pinball machines for private home use. The stock games listed were not Interlogic developments." width="1548" height="1100" loading="lazy"></button><figcaption>Interlogic’s March 1982 Electronic Games advertisement, p.34, selling complete arcade and pinball machines for private home use. The stock games listed were not Interlogic developments. <a class="src-tag" href="#source-S01" aria-label="Source S01">[S01]</a></figcaption></figure>
+<p class="history-prose">At a time when consumer video-game systems were bringing the arcade experience into the living room, the distinction between buying a home adaptation and buying an actual commercial machine was considerable. Interlogic was selling the latter. A customer might telephone the Rosemont office about a reconditioned cabinet rather than buy a cartridge. The illustration offered both video and pinball equipment, and the reference to closeouts suggests a practical market for machines whose commercial owners no longer needed them. It would be an error, however, to list the four famous games on the advertisement as Interlogic productions. They were the merchandise of a dealer, whose identity happened to appear alongside the names of important games. <a class="src-tag" href="#source-S01" aria-label="Source S01">[S01]</a></p>
+<p class="history-prose">For the history of Interlogic, the advertisement also supplies a more substantial piece of evidence than a modern recreation of a logo. Its unusual company mark is arranged on two lines, with rounded lettering over a receding wireframe grid. The stacked words are legible on a rather modest advertisement amid the excitement over home video games. By 1984, joint Konami and Interlogic artwork would be using a different, more corporate presentation of the two names. The earlier graphic belongs to the period when Interlogic was operating in its own right.</p>
+<h2 id="an-independent-company-in-the-chicago-area">An independent company in the Chicago area</h2>
+<p class="history-prose">The origins of Interlogic are unusually well documented for a small conversion-kit distributor. Reporting Konami&#x27;s plans for the American market in November 1984, the Japanese trade paper Game Machine stated explicitly that Ben Har-El had established Interlogic in 1980 after working in Bally Midway&#x27;s export division. He became president of his new firm. The same report describes him as a graduate of the University of Minnesota&#x27;s graduate school and gives an indication of his linguistic background: Hebrew, German and Spanish. That experience in international business is a useful part of the story of a man who would eventually be entrusted with the distribution of Japanese games across the Americas. The report establishes the founding year, rather than a specific day of incorporation. <a class="src-tag" href="#source-S32" aria-label="Source S32">[S32]</a></p>
+<p class="history-prose">Independent American evidence places the firm in business in the same year. Cash Box reported on December 17, 1983, that Frank P. Bundra had joined Interlogic in 1980 after approximately ten years in retail and wholesale sales. He became sales manager soon afterward. The occasion for the report was his promotion to vice president. Har-El credited Bundra with helping to establish the distribution business and taking an important part in making and marketing the Roc &#x27;N Rope conversion kit. By the time of the appointment, Bundra was responsible for marketing Mega Zone, another game originating at Konami. <a class="src-tag" href="#source-S06" aria-label="Source S06">[S06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/bundra.jpg" alt="Cash Box, December 17, 1983, p.36: portrait and promotion of Frank P. Bundra. The report recalls his arrival in 1980 and role in the Roc ’N Rope and Mega Zone conversion business." width="310" height="898" loading="lazy"></button><figcaption>Cash Box, December 17, 1983, p.36: portrait and promotion of Frank P. Bundra. The report recalls his arrival in 1980 and role in the Roc ’N Rope and Mega Zone conversion business. <a class="src-tag" href="#source-S06" aria-label="Source S06">[S06]</a></figcaption></figure>
+<p class="history-prose">The company&#x27;s premises are known from contemporary advertising and directory listings: 9806 West Farragut Avenue in Rosemont, in the Chicago area. The March 1, 1982 Play Meter directory is especially useful because it names four officers and managers. Joseph M. Ritt was chairman; Ben Har-El was president; Frank Bundra was sales manager; and Isaac Kasplar was service manager. The same telephone and telex details appear in the consumer advertisement. <a class="src-tag" href="#source-S01" aria-label="Source S01">[S01]</a> <a class="src-tag" href="#source-S02" aria-label="Source S02">[S02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/directory-1982.jpg" alt="Play Meter, March 1, 1982, p.100: Interlogic’s Rosemont address and its named chairman, president, sales and service managers. Cropped to the directory entry." width="319" height="184" loading="lazy"></button><figcaption>Play Meter, March 1, 1982, p.100: Interlogic’s Rosemont address and its named chairman, president, sales and service managers. Cropped to the directory entry. <a class="src-tag" href="#source-S02" aria-label="Source S02">[S02]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/directory-cover.jpg" alt="The Play Meter directory issue cover confirms March 1, 1982, despite the 1981 footer in the directory pages. Original cover detail." width="496" height="368" loading="lazy"></button><figcaption>The Play Meter directory issue cover confirms March 1, 1982, despite the 1981 footer in the directory pages. Original cover detail. <a class="src-tag" href="#source-S03" aria-label="Source S03">[S03]</a></figcaption></figure>
+<p class="history-prose">The page is a small example of why original magazine issues matter. Its footer is dated March 1, 1981, but the cover of volume eight, number five, and the editorial masthead identify the issue as March 1, 1982. It is the latter date that belongs with the directory entry. An erroneous footer has the potential to move a documented company event an entire year earlier when somebody copies a reference from an individual scan. Here the cover, masthead and the context of the issue resolve that contradiction. <a class="src-tag" href="#source-S02" aria-label="Source S02">[S02]</a> <a class="src-tag" href="#source-S03" aria-label="Source S03">[S03]</a></p>
+<p class="history-prose">Interlogic was listed among the suppliers in the repair and service directory. It is reasonable to associate the company with that trade function and with its named service manager, without assuming what particular types of circuit-board repair were done in the Rosemont building. No company repair price list or workshop inventory has been located. The address and management team are far firmer facts than the details of the premises.</p>
+<p class="history-prose">The April 15, 1982 exhibition directory in Play Meter identifies the firm at booths 133 and 135. The description of the proposed display mentions video equipment from overseas and reconditioned equipment. That makes more sense of the combination of Har-El&#x27;s export experience, the service listing and the offer of new and used commercial games to consumers. At this point Interlogic was already operating in several parts of the business: obtaining machines, marketing them to different kinds of customer and handling equipment that had already seen service. <a class="src-tag" href="#source-S04" aria-label="Source S04">[S04]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/exhibit-1982.jpg" alt="Play Meter, April 15, 1982, p.56: booths 133 and 135, with overseas and reconditioned video equipment." width="373" height="114" loading="lazy"></button><figcaption>Play Meter, April 15, 1982, p.56: booths 133 and 135, with overseas and reconditioned video equipment. <a class="src-tag" href="#source-S04" aria-label="Source S04">[S04]</a></figcaption></figure>
+<p class="history-prose">There was a substantial difference between an enterprise like this and a video-game studio. A studio needed to create the software for the game and the hardware on which it ran. A dealer had to know which machines American buyers would want, where to obtain them, what condition they were in and how to service them. The two kinds of enterprise could work closely together, particularly where imported board sets had to be turned into something an American arcade operator could install. Interlogic&#x27;s later catalogue grew directly out of that opportunity.</p>
+<h2 id="the-economics-of-a-conversion-kit">The economics of a conversion kit</h2>
+<p class="history-prose">An operator who bought a complete video game acquired much more than its program. There was a cabinet, a monitor, a power supply, controls, a loudspeaker, coin equipment, a wiring loom and the decorative parts that made the machine recognizable. When the game&#x27;s earnings declined, those surviving pieces still had useful working lives. A conversion package made it possible to change the game while retaining a suitable cabinet and much of the installed equipment.</p>
+<p class="history-prose">This was a particularly practical approach for a firm already dealing in new and reconditioned machines. The recipient of a new title did not necessarily possess the same cabinet as the next person buying the kit. Proper instructions, adaptable art and a suitable set of electrical connections were important. A conversion sold to a dealer in Seattle might be going into a different cabinet from one sold near Chicago. A drawing of the entire machine could guide the appearance of a new installation, but the kit needed to be flexible enough to fit other suitable machines. The original instruction manuals for Roc &#x27;N Rope, Mega Zone and Pandora&#x27;s Palace preserve an unusually detailed record of precisely these issues. <a class="src-tag" href="#source-S11" aria-label="Source S11">[S11]</a> <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a> <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a> <a class="src-tag" href="#source-S19" aria-label="Source S19">[S19]</a> <a class="src-tag" href="#source-S26" aria-label="Source S26">[S26]</a></p>
+<p class="history-prose">Interlogic&#x27;s 1984 directory entry makes the nature of the business quite clear. In the February 15 issue of Play Meter, it appears under exporters and importers. Har-El and Bundra are now listed as president and vice president respectively. The other named business personnel are Carmit Har-El, credit manager, and Margaret Kurk, office manager. A short description identifies wholesale and retail trade and the distribution of conversion kits. The address is still in Rosemont. Another entry on the same page, for the Alpha-Omega Sales Company in New Jersey, lists Interlogic among the manufacturers and suppliers it represents. This is an example of the distribution network rather than evidence of a separately developed Alpha-Omega arcade title. <a class="src-tag" href="#source-S07" aria-label="Source S07">[S07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/directory-1984.jpg" alt="Play Meter, February 15, 1984, p.119. The exporters and importers directory names Har-El, Bundra, credit and office managers, and wholesale/retail conversion-kit distribution." width="263" height="167" loading="lazy"></button><figcaption>Play Meter, February 15, 1984, p.119. The exporters and importers directory names Har-El, Bundra, credit and office managers, and wholesale/retail conversion-kit distribution. <a class="src-tag" href="#source-S07" aria-label="Source S07">[S07]</a></figcaption></figure>
+<p class="history-prose">The distribution of kits was an international arrangement. Konami developed the games in Japan, supplied products for export and licensed their distribution. Interlogic had to turn that relationship into items a dealer or operator could buy, install and keep earning. These were genuine licenses, not the unofficial replacement programs that were also circulating in the arcade world. Both the factory art and surviving paperwork identify the arrangements; it is possible to connect the game, the parts supplied to the buyer and the firms responsible for them.</p>
+<h2 id="roc-n-rope">Roc &#x27;N Rope</h2>
+<p class="history-prose">The first of the three documented joint Konami and Interlogic conversions offered an entirely different challenge from the familiar space shooter. An adventurer needed to reach a magnificent bird perched above a succession of ledges. There was no straightforward jump across an empty gap. The means of progressing upward was a rope which the player launched toward the edge of a higher platform. Once attached, the rope offered a route across the screen, but the adventurer could still be pursued by enemies.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-us.jpg" alt="The original US Roc ’N Rope sales flyer (TAFA 862): Kosuka under Konami license, Interlogic distribution, kit contents and a Seattle dealer stamp. Credit: Dphower / The Arcade Flyer Archive." width="850" height="1098" loading="lazy"></button><figcaption>The original US Roc ’N Rope sales flyer (TAFA 862): Kosuka under Konami license, Interlogic distribution, kit contents and a Seattle dealer stamp. Credit: Dphower / The Arcade Flyer Archive. <a class="src-tag" href="#source-S11" aria-label="Source S11">[S11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-game.jpg" alt="Konami’s export flyer for Roc ’N Rope (TAFA 1399) includes four stage screenshots and the familiar rope-swinging adventurer against a pale pink layout. Archive original; regional date not established." width="850" height="1204" loading="lazy"></button><figcaption>Konami’s export flyer for Roc ’N Rope (TAFA 1399) includes four stage screenshots and the familiar rope-swinging adventurer against a pale pink layout. Archive original; regional date not established. <a class="src-tag" href="#source-S12" aria-label="Source S12">[S12]</a></figcaption></figure>
+<p class="history-prose">The period Konami flyer illustrates four of the stage layouts, from the earlier rocky platforms to more elaborate arrangements. The American flyer uses small drawings to explain action that can be hard to interpret in a stationary gameplay photograph. A rope extends diagonally from the adventurer to a higher section of rock. A group of prehistoric-looking opponents moves around the ledges. Use of the character&#x27;s light can briefly stop enemies and dislodge them from the rope. If foes shake the rope while the adventurer tries to move along it, the player risks a fall. Feathers offer points; the golden egg offers a temporary improvement to the adventurer&#x27;s speed and power. Reaching the Bird of Fortune advances the journey. <a class="src-tag" href="#source-S11" aria-label="Source S11">[S11]</a> <a class="src-tag" href="#source-S12" aria-label="Source S12">[S12]</a></p>
+<p class="history-prose">The distinctive concept can be assigned to a specific designer. In an interview in CONTINUE magazine in 2003, preserved online through GlitterBerri&#x27;s 2012 translation of selected excerpts, Tokuro Fujiwara recalled joining Konami in 1982. His early work included acrylic artwork and promotional leaflets, before he conceived Roc &#x27;N Rope himself. He described the practical restrictions of developing characters and scenery with limited graphics capacity and the need to use the same visual resources in more than one way. There is an interesting continuation of the idea in his later work at Capcom: Bionic Commando expanded the premise of rope-assisted movement. The testimony gives the Japanese game its individual authorship; Interlogic&#x27;s later contribution to bringing that game to American cabinets was a different kind of work. <a class="src-tag" href="#source-S14" aria-label="Source S14">[S14]</a></p>
+<p class="history-prose">There is good evidence of the game&#x27;s appearance in Japan before its American commercial promotion. Game Machine&#x27;s April 15, 1983 issue describes Konami&#x27;s first private exhibition at the Royal Hotel in Osaka on March 3. Roc &#x27;N Rope, still being tested at locations, appeared as a table machine; Konami claimed about 250 visitors to the event. Juno First was also shown, separately and for demonstration. That early March date identifies a preview, not necessarily the day the factory began shipping new games. <a class="src-tag" href="#source-S08" aria-label="Source S08">[S08]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-show.jpg" alt="Game Machine, April 15, 1983, p.26: the short notice of Konami’s March 3 Osaka private show, with Roc ’N Rope previewed as a table machine." width="434" height="618" loading="lazy"></button><figcaption>Game Machine, April 15, 1983, p.26: the short notice of Konami’s March 3 Osaka private show, with Roc ’N Rope previewed as a table machine. <a class="src-tag" href="#source-S08" aria-label="Source S08">[S08]</a></figcaption></figure>
+<p class="history-prose">On the American side of the Pacific, the December 1, 1982 Play Meter advertisement for AOE had already listed both Konami Industry and Interlogic among the exhibitors. The relationship that was about to produce Roc &#x27;N Rope was taking shape against the background of those industry events. Cash Box&#x27;s June 18, 1983 report places the American showing of the game at AOE in March and describes Interlogic&#x27;s subsequent trial of it at locations for two months. Har-El reported encouraging results, placing it among the leading ten percent of the games tested at the participating arcades. This was his company&#x27;s account of the trial; no national survey or confirmed dollar totals were supplied with that statement. <a class="src-tag" href="#source-S05" aria-label="Source S05">[S05]</a> <a class="src-tag" href="#source-S09" aria-label="Source S09">[S09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/aoe-1983.jpg" alt="Play Meter, December 1, 1982, AOE exhibitor list: Interlogic, Inc. and Konami Industry Company Ltd. are separately listed. Excerpt; the two relevant names are highlighted." width="294" height="470" loading="lazy"></button><figcaption>Play Meter, December 1, 1982, AOE exhibitor list: Interlogic, Inc. and Konami Industry Company Ltd. are separately listed. Excerpt; the two relevant names are highlighted. <a class="src-tag" href="#source-S05" aria-label="Source S05">[S05]</a></figcaption></figure>
+<p class="history-prose">The same June report identifies Interlogic&#x27;s exclusive North American sales rights and describes two ways of purchasing the licensed game: as a complete upright unit or as a conversion package. A June equipment listing puts the upright and kit in approximately June 1983 production. A game can consequently have a March private preview in Japan, a March showing in America and a documented June commercial listing in America without there being any contradiction. There is no original period shipping ledger in the available evidence to narrow the export chronology further. <a class="src-tag" href="#source-S09" aria-label="Source S09">[S09]</a> <a class="src-tag" href="#source-S10" aria-label="Source S10">[S10]</a></p>
+<p class="history-prose">The United States flyer gives a remarkably clear picture of the commercial division of labor. Kosuka Co., Ltd. is credited under licence from Konami, with the Konami copyright dated 1983. The contact for American dealer distribution is Interlogic. A dealer stamp for Music-Vend in Seattle appears on the surviving copy. The little stamp has historical value: an original manufacturer&#x27;s advertisement passed through the hands of one of the regional businesses that connected the larger distribution company with its local market. It is not necessary to assume that every American machine sold through that particular dealer. <a class="src-tag" href="#source-S11" aria-label="Source S11">[S11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-export-back.jpg" alt="Reverse of TAFA 1399 lists Konami of America’s Torrance office and its other titles. These games are not thereby attributed to Interlogic." width="850" height="1207" loading="lazy"></button><figcaption>Reverse of TAFA 1399 lists Konami of America’s Torrance office and its other titles. These games are not thereby attributed to Interlogic. <a class="src-tag" href="#source-S12" aria-label="Source S12">[S12]</a></figcaption></figure>
+<p class="history-prose">The reverse of the other Konami flyer has the address of Konami of America&#x27;s office at 20655 South Western Avenue, Suite 116, Torrance, California. It also advertises Frogger, Scramble, Super Cobra, Tutankham and Time Pilot. These were Konami&#x27;s games, but their presence on the same leaflet certainly does not establish that Interlogic supplied them. Konami had more than one commercial partner in America, as the later explicit licensing records show. <a class="src-tag" href="#source-S12" aria-label="Source S12">[S12]</a> <a class="src-tag" href="#source-S23" aria-label="Source S23">[S23]</a></p>
+<h3>What was in the Roc &#x27;N Rope kit?</h3>
+<p class="history-prose">The Interlogic-distributed instruction manual and the original American advertisement agree on the main ingredients of the package. Along with the printed circuit board came a cage for that board, a connecting harness, replacement marquee artwork and graphics for the sides and control panel. The operator received a button assembly, labels for the two start buttons and the two action buttons (rope and flash), instructions for players, the copyright seal, a manual and a registration card. This material is a reminder that a properly licensed conversion was sold as a complete package rather than merely a loose circuit board. <a class="src-tag" href="#source-S11" aria-label="Source S11">[S11]</a> <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-manual.jpg" alt="Original Roc ’N Rope conversion-kit manual cover: the game art, Kosuka license and Interlogic distribution identification." width="923" height="1394" loading="lazy"></button><figcaption>Original Roc ’N Rope conversion-kit manual cover: the game art, Kosuka license and Interlogic distribution identification. <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-contents.jpg" alt="Roc ’N Rope manual, kit inventory: PCB, cage, wiring, artwork, labels, instructions, copyright seal and registration card. Focused excerpt." width="855" height="934" loading="lazy"></button><figcaption>Roc ’N Rope manual, kit inventory: PCB, cage, wiring, artwork, labels, instructions, copyright seal and registration card. Focused excerpt. <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></figcaption></figure>
+<p class="history-prose">The technical instructions name a standard Wico eight-way joystick in the installation description even though it is not separately itemized in the kit inventory. The suitable host machine needed a color raster monitor, and the board required the existing or replacement power supply to meet the specified requirements: five volts at five amperes, minus five volts at half an ampere and twelve volts at one or two amperes. The factory recommended retaining the existing connectors where possible, so that wires could be attached to the new harness without needlessly discarding the original wiring. A self-test display helped the installer identify video, working and object memory faults. <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-technician.jpg" alt="Roc ’N Rope manufacturer’s technician instructions, including Wico joystick, power specifications and the advantages of retaining the original connectors." width="1020" height="1125" loading="lazy"></button><figcaption>Roc ’N Rope manufacturer’s technician instructions, including Wico joystick, power specifications and the advantages of retaining the original connectors. <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></figcaption></figure>
+<p class="history-prose">One of the required parts seems particularly significant in the light of Interlogic&#x27;s earlier advertisement to household customers. The later instruction manual specifically warns that the board cage must be grounded to meet commercial Class A computing-device interference requirements. A commercial video game was being integrated into an existing machine with different wiring and electrical characteristics, and the kit supplier had provided for radio-frequency interference. The warning does not imply that every cabinet purchased from Interlogic&#x27;s 1982 home-market advertisement was a suitable machine for this kit. It is an authentic contemporary statement about the intended installation, not a current electrical safety certification. <a class="src-tag" href="#source-S01" aria-label="Source S01">[S01]</a> <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-fcc.jpg" alt="The original FCC Class A warning in the Roc ’N Rope manual required the supplied grounded cage for the printed-circuit board." width="753" height="686" loading="lazy"></button><figcaption>The original FCC Class A warning in the Roc ’N Rope manual required the supplied grounded cage for the printed-circuit board. <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></figcaption></figure>
+<p class="history-prose">The DIP switch chart gives another glimpse of the customization the operator could make. The manual&#x27;s printed table describes a setting for number of players with values 3, 4, 5 or 255, where the context is operator adjustment rather than hundreds of simultaneous participants. A default difficulty of five is marked in the chart, with progressively harder settings; the final two rows both print the number 15. It provides coinage, free play, table versus upright, attract-sound selection and bonus-player adjustments. The settings shown are the original manufacturer&#x27;s documented choices; the repeated difficulty number is left as printed rather than silently repaired. <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/roc-switches.jpg" alt="Operator switch chart from the original Roc ’N Rope manual. Note that the final two difficulty rows both carry the printed number 15." width="1026" height="1281" loading="lazy"></button><figcaption>Operator switch chart from the original Roc ’N Rope manual. Note that the final two difficulty rows both carry the printed number 15. <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a></figcaption></figure>
+<p class="history-prose">In appearance and behavior, the finished conversion could resemble a brand-new machine. Yet the cabinet, monitor and much of the basic arcade equipment could go on earning after the original game had been displaced. The package was a concrete product with its own economics, installer documentation and physical identity. The following two titles would develop the same model.</p>
+<h2 id="mega-zone">Mega Zone</h2>
+<p class="history-prose">An overhead shooter built around an amphibious tank was Interlogic&#x27;s next documented Konami conversion. The angular Mega Zone lettering and very visible mechanical eyes appeared in artwork that was designed to catch the eye of a customer walking through an arcade. The game itself sent a player-controlled vehicle along waterways and over dry land while the terrain scrolled toward it. Unlike a conventional tank with tracks and a separate turret, this one relied on a single shooting command and an eight-way lever. The collection of energy items offered a remarkable improvement to the firepower of the player&#x27;s vehicle: after gathering twelve and the special power item, a spare tank could combine with the active one. Destroying the large enemy installation at the end of the course was the ultimate objective. <a class="src-tag" href="#source-S19" aria-label="Source S19">[S19]</a> <a class="src-tag" href="#source-S21" aria-label="Source S21">[S21]</a> <a class="src-tag" href="#source-S22" aria-label="Source S22">[S22]</a> <a class="src-tag" href="#source-S39" aria-label="Source S39">[S39]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-kit.jpg" alt="Factory photograph from the licensed Mega Zone conversion-kit flyer (TAFA 630): recognizable marquee, cage, controls, harness and new art." width="850" height="1095" loading="lazy"></button><figcaption>Factory photograph from the licensed Mega Zone conversion-kit flyer (TAFA 630): recognizable marquee, cage, controls, harness and new art. <a class="src-tag" href="#source-S19" aria-label="Source S19">[S19]</a></figcaption></figure>
+<figure class="inline-archive-figure pixel-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-play.png" alt="Official Arcade Archives gameplay still, cropped to the original portrait playfield: the tank follows blue waterways around a mass of foliage." width="815" height="1080" loading="lazy"></button><figcaption>Official Arcade Archives gameplay still, cropped to the original portrait playfield: the tank follows blue waterways around a mass of foliage. <a class="src-tag" href="#source-S39" aria-label="Source S39">[S39]</a></figcaption></figure>
+<p class="history-prose">Interlogic&#x27;s association with the game can be established before the end of 1983. The American Amusement and Music Operators Association exposition at the Rivergate in New Orleans ran from October 27 through October 30. The schedule is preserved in Play Meter; its January 15, 1984 review of that exhibition includes Mega Zone. Writer Gene Lewin compared its appearance with Xevious, gave it a tentative rating of five and made clear that he had not been able to play for very long. The preliminary reaction was quite different from the format of the later operator survey. It is valuable mainly for its evidence of the game at the show and an independent contemporary impression. <a class="src-tag" href="#source-S24" aria-label="Source S24">[S24]</a> <a class="src-tag" href="#source-S25" aria-label="Source S25">[S25]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-review.jpg" alt="Play Meter, January 15, 1984, printed p.61: Gene Lewin’s tentative AMOA conversion review of Mega Zone." width="374" height="273" loading="lazy"></button><figcaption>Play Meter, January 15, 1984, printed p.61: Gene Lewin’s tentative AMOA conversion review of Mega Zone. <a class="src-tag" href="#source-S25" aria-label="Source S25">[S25]</a></figcaption></figure>
+<p class="history-prose">On December 17 Cash Box described Bundra&#x27;s appointment and the new licensed Konami conversion. Bundra said the game had achieved encouraging returns during its trial period. Those claims were made before the industry had accumulated much comparative operating experience, and they must not be confused with the report concerning over ten million dollars of orders for Centuri&#x27;s Track &amp; Field elsewhere on the same printed page. No comparable sales total is available for Interlogic&#x27;s Mega Zone. <a class="src-tag" href="#source-S06" aria-label="Source S06">[S06]</a></p>
+<p class="history-prose">Original Japanese trade reports make clear why the game has sometimes been dated 1983 and sometimes 1984. Game Machine&#x27;s May 1, 1984 new-products section specifies a Japanese introduction in early March 1984. In Japan the complete table machine with an eighteen-inch display was listed at ¥520,000. The July 1 issue supplies a captioned photograph of the table and repeats that price. The amount converts at the period May 1984 exchange rate to about $2,256 then, or approximately $7,330 in today&#x27;s U.S. dollars. It is the price of the complete Japanese machine, not of the American conversion board. Konami&#x27;s original 1983 copyright and the American promotional records are compatible with a later Japanese launch. <a class="src-tag" href="#source-S21" aria-label="Source S21">[S21]</a> <a class="src-tag" href="#source-S22" aria-label="Source S22">[S22]</a> <a class="src-tag" href="#source-S35" aria-label="Source S35">[S35]</a> <a class="src-tag" href="#source-S36" aria-label="Source S36">[S36]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-table.jpg" alt="Game Machine, July 1, 1984, p.22, showing the Japanese Mega Zone tabletop with 18-inch monitor and ¥520,000 price. Overall cabinet dimensions were not given." width="355" height="562" loading="lazy"></button><figcaption>Game Machine, July 1, 1984, p.22, showing the Japanese Mega Zone tabletop with 18-inch monitor and ¥520,000 price. Overall cabinet dimensions were not given. <a class="src-tag" href="#source-S22" aria-label="Source S22">[S22]</a></figcaption></figure>
+<p class="history-prose">The July 1 issue of Game Machine contains a separate, extremely useful business report. Konami had granted Interlogic exclusive North American sales rights for Mega Zone through an arrangement to supply board sets. For Circus Charlie, the recipient of the comparable exclusive rights was Centuri. The distinction in the Japanese trade paper is explicit. A catalogue of Interlogic games should not include Circus Charlie merely because the software came from the same Japanese manufacturer or because the two licensees were both American. <a class="src-tag" href="#source-S23" aria-label="Source S23">[S23]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/license.jpg" alt="Game Machine, July 1, 1984, p.8: opening of the report documenting the separate North American licensing arrangements, Mega Zone to Interlogic and Circus Charlie to Centuri." width="1429" height="984" loading="lazy"></button><figcaption>Game Machine, July 1, 1984, p.8: opening of the report documenting the separate North American licensing arrangements, Mega Zone to Interlogic and Circus Charlie to Centuri. <a class="src-tag" href="#source-S23" aria-label="Source S23">[S23]</a></figcaption></figure>
+<p class="history-prose">The physical packaging for Mega Zone is particularly well documented. The American factory advertisement shows an actual set of components, including its wide yellow-and-blue marquee artwork, board cage and circuitry, controls, wiring, panel graphics, side art and instructions. A separate Kosuka/Interlogic flyer dated 1983 lists regional distribution contacts and offers a complete game as well as the conversion. It was possible for different customers to buy the same title in different forms. The cabinet in which somebody played Mega Zone did not necessarily come from a factory that had built it exclusively for that game. <a class="src-tag" href="#source-S19" aria-label="Source S19">[S19]</a> <a class="src-tag" href="#source-S20" aria-label="Source S20">[S20]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-us.jpg" alt="Kosuka/Interlogic original US Mega Zone sales flyer (TAFA 2545): cabinet conversion art and distribution information." width="850" height="1101" loading="lazy"></button><figcaption>Kosuka/Interlogic original US Mega Zone sales flyer (TAFA 2545): cabinet conversion art and distribution information. <a class="src-tag" href="#source-S20" aria-label="Source S20">[S20]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-install.jpg" alt="Excerpt of the original Interlogic conversion manual describing installation and preparation for new overlays." width="946" height="918" loading="lazy"></button><figcaption>Excerpt of the original Interlogic conversion manual describing installation and preparation for new overlays. <a class="src-tag" href="#source-S26" aria-label="Source S26">[S26]</a></figcaption></figure>
+<p class="history-prose">The instruction manual specifies the vertical raster monitor and the steering lever, includes two sets of control labels to accommodate the table version and describes how the old graphics should be prepared for the new decoration. Printed wiring diagrams for the upright and table arrangements show how the product could be installed in both. The routine self-test gives the technician a way of testing the game after installation. Power requirements included five volts at five amperes and twelve volts at one or two amperes. As with Roc &#x27;N Rope, the installed cabinet was not just a box of arbitrary dimensions; it had to be electrically and mechanically suitable for the new kit. <a class="src-tag" href="#source-S26" aria-label="Source S26">[S26]</a></p>
+<h3>Servicing a profitable machine</h3>
+<p class="history-prose">The most revealing piece of Interlogic&#x27;s technical material on Mega Zone is the factory service bulletin. During its original program, the behavior of a late command tower and an enemy eye could be exploited by an experienced player to prolong the game while accumulating points. The company described games that might last four to five times as long, or longer, as a result. That had obvious consequences in a business whose product was intended to earn another coin at the end of each game. A player who could keep the same game going far beyond the expected time was enjoying an advantage that a busy arcade operator might not appreciate.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-service.jpg" alt="Interlogic service bulletin: a five-chip replacement program addressing the extended-play scoring issue, present in factory kits shipped since June 1984." width="1058" height="364" loading="lazy"></button><figcaption>Interlogic service bulletin: a five-chip replacement program addressing the extended-play scoring issue, present in factory kits shipped since June 1984. <a class="src-tag" href="#source-S27" aria-label="Source S27">[S27]</a></figcaption></figure>
+<p class="history-prose">Interlogic offered a five-chip replacement update and stated that factory kits shipped from June 1984 had already included that change. The service document identifies two sets of program labels, J0 and A1, along with the chip locations. The surviving programs preserved by modern MAME research represent six versions, but the existence of a set of six preserved programs is not by itself a map of every replacement shipped to operators. No exact connection between each label set and each of the six present-day program variants has been determined. What the primary record establishes is that the American kit was supported with a factory-sanctioned update to address a specific earning-related problem. <a class="src-tag" href="#source-S27" aria-label="Source S27">[S27]</a> <a class="src-tag" href="#source-S37" aria-label="Source S37">[S37]</a></p>
+<p class="history-prose">The title screens of the preserved versions also demonstrate how much care is necessary when assigning corporate credits. Some display Konami alone; others include Konami and Interlogic together with Kosuka, and one displays Kosuka with Konami copyright. These are historical differences in the game itself rather than proof of an additional title or a separate American studio. All belong to the same documented game family. <a class="src-tag" href="#source-S37" aria-label="Source S37">[S37]</a> <a class="src-tag" href="#source-S38" aria-label="Source S38">[S38]</a></p>
+<figure class="inline-archive-figure pixel-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-brands.png" alt="Mega Zone version J title screen: Konami/Interlogic and Kosuka beside the 1983 Konami copyright. Preserved screen from Arcade Database." width="224" height="288" loading="lazy"></button><figcaption>Mega Zone version J title screen: Konami/Interlogic and Kosuka beside the 1983 Konami copyright. Preserved screen from Arcade Database. <a class="src-tag" href="#source-S38" aria-label="Source S38">[S38]</a></figcaption></figure>
+<figure class="inline-archive-figure pixel-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-kosuka.png" alt="Mega Zone version H title screen: Kosuka and Konami copyright rather than the same joint branding. Preserved screen from Arcade Database." width="224" height="288" loading="lazy"></button><figcaption>Mega Zone version H title screen: Kosuka and Konami copyright rather than the same joint branding. Preserved screen from Arcade Database. <a class="src-tag" href="#source-S38" aria-label="Source S38">[S38]</a></figcaption></figure>
+<p class="history-prose">The actual economics of buying a conversion are evident in two contemporary advertisements. North American Interstate listed Mega Zone for $645 in the March 15, 1984 issue of Play Meter, about $2,110 in today&#x27;s dollars. Nicole Manufacturing listed it for $695 in the November 1 issue, about $2,220 today. These are individual dealer offers; they do not establish a uniform national retail price or demonstrate how many conversion kits were sold. Nevertheless, they put the cost in context for an operator who had a suitable old cabinet. <a class="src-tag" href="#source-S28" aria-label="Source S28">[S28]</a> <a class="src-tag" href="#source-S29" aria-label="Source S29">[S29]</a> <a class="src-tag" href="#source-S36" aria-label="Source S36">[S36]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-price.jpg" alt="Play Meter, March 15, 1984, p.79: North American Interstate’s dealer offer for the Mega Zone kit at $645." width="357" height="424" loading="lazy"></button><figcaption>Play Meter, March 15, 1984, p.79: North American Interstate’s dealer offer for the Mega Zone kit at $645. <a class="src-tag" href="#source-S28" aria-label="Source S28">[S28]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-price-fall.jpg" alt="Play Meter, November 1, 1984, p.87: Nicole Manufacturing’s advertised $695 Mega Zone conversion kit." width="1045" height="696" loading="lazy"></button><figcaption>Play Meter, November 1, 1984, p.87: Nicole Manufacturing’s advertised $695 Mega Zone conversion kit. <a class="src-tag" href="#source-S29" aria-label="Source S29">[S29]</a></figcaption></figure>
+<p class="history-prose">There is unusually useful independent commercial evidence as well. In the National Play Meter survey of December 1, 1984, the game was ranked seventh among arcade-location conversions and third among street-location conversions. Its relative earnings ratings were 63.7 and 75.9 respectively, in different categories with different market leaders. By January 15, 1985, it was sixth among arcade conversions and fourth among street conversions, with relative figures of 70.0 and 76.2. It had appeared fourteen times in the polling record at that point. <a class="src-tag" href="#source-S30" aria-label="Source S30">[S30]</a> <a class="src-tag" href="#source-S31" aria-label="Source S31">[S31]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-poll-dec.jpg" alt="National Play Meter, December 1, 1984: arcade-location and street-location conversion earnings ratings; Mega Zone rows highlighted, not actual cash receipts." width="1231" height="615" loading="lazy"></button><figcaption>National Play Meter, December 1, 1984: arcade-location and street-location conversion earnings ratings; Mega Zone rows highlighted, not actual cash receipts. <a class="src-tag" href="#source-S30" aria-label="Source S30">[S30]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/mega-poll-jan.jpg" alt="National Play Meter, January 15, 1985: Mega Zone still sixth in arcade conversion ratings and fourth in street conversions, with fourteen survey appearances." width="1237" height="659" loading="lazy"></button><figcaption>National Play Meter, January 15, 1985: Mega Zone still sixth in arcade conversion ratings and fourth in street conversions, with fourteen survey appearances. <a class="src-tag" href="#source-S31" aria-label="Source S31">[S31]</a></figcaption></figure>
+<p class="history-prose">These chart entries are neither dollar amounts nor numbers of machines. They are also not player high-score records. What matters historically is that an independently compiled earnings survey showed the conversion still competitive more than a year after Interlogic&#x27;s initial American promotion. It had proved itself in the trade after a brief, qualified review at an exhibition and after the manufacturer had had to address one particular problem with the game.</p>
+<p class="history-prose">The <a href="mega-zone.html">separate Mega Zone history</a> examines the six preserved versions, the original GX319 hardware, the Japanese tabletop machine and subsequent preservation in more detail. Interlogic&#x27;s significance in the story is most clearly visible in the advertising, licenses, wiring instructions, dealer prices, earnings reports and the factory program update.</p>
+<h2 id="pandora-s-palace">Pandora&#x27;s Palace</h2>
+<p class="history-prose">The third specifically named joint title took the player away from the rocky cliffs of Roc &#x27;N Rope and the bright waterways of Mega Zone to the classical world. Pandora&#x27;s Palace is a platform game with a distinctive series of architectural settings. A rather small, athletic figure must make his way through the obstacles, traversing platforms and jumping to avoid danger. The American factory art depicts its hero in different costumes beside a fire. Two screens show the multilevel layouts of stages eight and six, with columns and other classical architectural shapes giving the game a character quite different from the earlier conversion titles. <a class="src-tag" href="#source-S15" aria-label="Source S15">[S15]</a> <a class="src-tag" href="#source-S18" aria-label="Source S18">[S18]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/pandora-flyer.jpg" alt="Konami/Interlogic Pandora’s Palace US flyer (TAFA 731; image 00732), with classical characters and two genuine gameplay screens. Credit: Dphower / The Arcade Flyer Archive." width="850" height="1095" loading="lazy"></button><figcaption>Konami/Interlogic Pandora’s Palace US flyer (TAFA 731; image 00732), with classical characters and two genuine gameplay screens. Credit: Dphower / The Arcade Flyer Archive. <a class="src-tag" href="#source-S15" aria-label="Source S15">[S15]</a></figcaption></figure>
+<p class="history-prose">The American Classic Arcade Museum identifies the game as a conversion kit for a vertical monitor; Interlogic was responsible for distributing it in America. The original sales flyer gives the same company affiliation, showing Konami and Interlogic jointly. The Konami copyright on the flyer is 1984. The manual&#x27;s cover carries the joint names and dates the publication 1984, while the game copyright printed on it is 1983. There is no need to assign a specific arcade release date in 1983 from that line alone. The verifiable joint American marketing and support materials belong to 1984. <a class="src-tag" href="#source-S15" aria-label="Source S15">[S15]</a> <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a> <a class="src-tag" href="#source-S18" aria-label="Source S18">[S18]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/pandora-manual.jpg" alt="Original 1984 Pandora’s Palace conversion-kit instruction manual; joint Konami and Interlogic identification." width="1067" height="1271" loading="lazy"></button><figcaption>Original 1984 Pandora’s Palace conversion-kit instruction manual; joint Konami and Interlogic identification. <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a></figcaption></figure>
+<p class="history-prose">The positioning of the game on the flyer illustrates how rapidly the operating business had accepted conversions. Whereas conversion games had been an alternative to buying new machines during 1983, the 1984 flyer presented them as the normal way to purchase new amusement equipment. This was advertising, and one would not expect a firm selling kits to express doubts about the direction of the market. But the company had begun with the sale of existing commercial machines, moved toward dedicated conversion packages, and invested in the details of giving those old machines a durable new appearance. The evolution is visible in its original material and not merely in the changing language of the publicity.</p>
+<h3>Decorative materials as engineering</h3>
+<p class="history-prose">The August 1, 1984 issue of Play Meter printed a detail of this particular kit that may interest today&#x27;s arcade restorers as much as it interested operators at the time. Interlogic was concerned with a commonplace problem on machines that had had new art installed: the edges of the little decals on the control panel could be picked away by the players. The graphics could become damaged much earlier than the life of the game, forcing the arcade to spend money replacing small labels. <a class="src-tag" href="#source-S17" aria-label="Source S17">[S17]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/panel-report.jpg" alt="Play Meter, August 1, 1984, printed p.64, describing the three-layer Lexan control-panel covering and with a photograph of the kit artwork." width="283" height="781" loading="lazy"></button><figcaption>Play Meter, August 1, 1984, printed p.64, describing the three-layer Lexan control-panel covering and with a photograph of the kit artwork. <a class="src-tag" href="#source-S17" aria-label="Source S17">[S17]</a></figcaption></figure>
+<p class="history-prose">Interlogic&#x27;s solution was to introduce a complete layered surface. The imagery at the base consisted of a four-mil silk-screened vinyl sheet featuring the Roman-column design. Over it were placed the small two-mil Mylar control and instruction decals, along with twenty optional little decorative images of the characters and related artwork. Once those were arranged around the controls, everything received a ten-mil clear suede Lexan protective covering. The small labels were now not exposed to the same degree of wear as separate stickers. A photograph accompanying the notice shows the illustrated kit artwork. The text, rather than the photograph alone, establishes the materials and the order in which they were applied. <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a> <a class="src-tag" href="#source-S17" aria-label="Source S17">[S17]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/pandora-panel.jpg" alt="Original Pandora’s Palace manual describes replacement graphics and the order of application for the three-layer protective control-panel finish." width="1022" height="1236" loading="lazy"></button><figcaption>Original Pandora’s Palace manual describes replacement graphics and the order of application for the three-layer protective control-panel finish. <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a></figcaption></figure>
+<p class="history-prose">The contemporary manual is unusually informative when read alongside the notice in the trade magazine. There is a distinction between applying the background, putting the individual graphic elements in position and fitting the clear protective layer. It cautions against trapping moisture between those stages, recommends warming the material to help obtain a clear, close fit, and describes trimming it to the openings for the controls. A separate note specifies allowing the side decals to adhere for forty-eight to seventy-two hours. The different materials and the intended order of application were an integral part of the product. Interlogic was offering more than a replacement game program; it was also addressing how the physical machine would withstand use. <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a></p>
+<p class="history-prose">The conversion package accommodated a standard upright, a mini cabinet or a cocktail table as long as a suitable vertical raster display was present. The factory supplied the wires and additional markings needed for a table setup. Four JUMP decals were provided for the alternative arrangements. The printed directions describe a marquee of one-eighth-inch acrylic that was to be cut to fit the existing game, with its protective masking still in place. This is why a Pandora&#x27;s Palace marquee can legitimately be found in differing proportions on converted machines. It would be unwise to identify a unique, dedicated cabinet plan merely from the dimensions of a single marquee. <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/pandora-diagnostic.jpg" alt="Original manual excerpt: the cut-to-fit acrylic marquee and operator diagnostic procedure, evidence of the adaptable kit rather than a dedicated cabinet plan." width="1010" height="1298" loading="lazy"></button><figcaption>Original manual excerpt: the cut-to-fit acrylic marquee and operator diagnostic procedure, evidence of the adaptable kit rather than a dedicated cabinet plan. <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a></figcaption></figure>
+<p class="history-prose">The installer could run the automatic ROM and video memory check or enter a more elaborate six-step test on power-up by using both player-start controls. The diagnostic display included crosshatch and color test facilities. The setting chart offered three, four, five or seven lives, settings for free play and coinage, bonus awards and difficulty, with an upright or table option. The supply requirements were five volts at five amperes and twelve volts at one or two amperes. The manual was intended to accompany the physical installation and allow the operator to adjust the completed machine to his location. <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/pandora-switches.jpg" alt="Pandora’s Palace factory switch settings for upright or table, life count, coinage, bonus and difficulty." width="980" height="1267" loading="lazy"></button><figcaption>Pandora’s Palace factory switch settings for upright or table, life count, coinage, bonus and difficulty. <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a></figcaption></figure>
+<p class="history-prose">There is no verified production tally for Pandora&#x27;s Palace, nor a definitive Japanese commercial launch record in the material gathered for Interlogic. It is nevertheless one of the best examples of what the American firm actually did for the conversion business. The detail of the three-layer panel was documented not only in the company&#x27;s own instructions but also in an independent contemporary trade notice. For a collector who discovers such a panel decades after its assembly, those two pages are unusually concrete evidence of its original appearance.</p>
+<h2 id="from-distributor-to-konami-itself">From distributor to Konami itself</h2>
+<p class="history-prose">The circumstances that brought Interlogic into existence were changing quite rapidly. Konami&#x27;s official overseas corporate chronology identifies January 1979 as the beginning of its exports to the United States and November 1982 as the establishment of its American affiliate. The Torrance address on the Konami leaflet is contemporary evidence of one of that affiliate&#x27;s early locations. The American subsidiary did not acquire Interlogic until nearly two years later. Its initial establishment, the founding of Interlogic by Har-El in 1980, and the later acquisition are three distinct events. <a class="src-tag" href="#source-S12" aria-label="Source S12">[S12]</a> <a class="src-tag" href="#source-S32" aria-label="Source S32">[S32]</a> <a class="src-tag" href="#source-S34" aria-label="Source S34">[S34]</a></p>
+<p class="history-prose">Multiple American licensing relationships could exist alongside the Californian office. The Japanese company originally supplied games to operators through local distribution companies, and its own American subsidiary mediated with those partners. The July 1984 report specifying separate North American rights for Mega Zone and Circus Charlie is a snapshot of the process. To a Japanese exporter it was a way to reach American markets through established channels; to the independent licensees it afforded access to a valuable supply of new software. <a class="src-tag" href="#source-S23" aria-label="Source S23">[S23]</a> <a class="src-tag" href="#source-S32" aria-label="Source S32">[S32]</a></p>
+<p class="history-prose">The decision to absorb Interlogic was announced in Japan in Game Machine&#x27;s November 15, 1984 issue. Effective October 1, Konami Inc. had appointed Har-El as president, acquired the Rosemont company, absorbed its employees and planned to relocate the American operation from California to Elk Grove Village, Illinois. Ken Ichiki, the previous American president, was to return to Konami Industry in Japan. The published report includes photographs of Konami executives Fumihiro Hishikawa and Kagemasa Kozuki with Har-El, giving a visual record of the agreement. <a class="src-tag" href="#source-S32" aria-label="Source S32">[S32]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/acquisition-jp.jpg" alt="Game Machine, November 15, 1984, p.26: photos of the agreement to absorb Interlogic, including Konami executives Fumihiro Hishikawa, Kagemasa Kozuki and Ben Har-El. Cropped signing and group images." width="475" height="825" loading="lazy"></button><figcaption>Game Machine, November 15, 1984, p.26: photos of the agreement to absorb Interlogic, including Konami executives Fumihiro Hishikawa, Kagemasa Kozuki and Ben Har-El. Cropped signing and group images. <a class="src-tag" href="#source-S32" aria-label="Source S32">[S32]</a></figcaption></figure>
+<p class="history-prose">The company explained that, at that time, exports accounted for approximately 55 percent of its software business, with North America representing about 70 percent of those exports. Those figures represent Konami&#x27;s description of its own international business, not Interlogic&#x27;s portion of it. It was a compelling reason to develop a direct distribution operation in the territory. Konami Inc. would be responsible for the company&#x27;s business across the Americas rather than working only as a link between the Japanese manufacturer and outside distributors. <a class="src-tag" href="#source-S32" aria-label="Source S32">[S32]</a></p>
+<p class="history-prose">The American trade description of the purchase appeared in the December 15, 1984 edition of Play Meter. Besides confirming Har-El&#x27;s appointment as president of Konami Inc., it named Frank Bundra as vice president. In describing the relationship before the purchase, it expressly identified three products developed commercially together: Roc &#x27;N Rope, Mega Zone and Pandora&#x27;s Palace. The magazine separately referred to the way other Konami games, such as Time Pilot, Gyruss and Time Pilot &#x27;84, had been marketed, without describing them as joint Interlogic products. <a class="src-tag" href="#source-S33" aria-label="Source S33">[S33]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/interlogic/acquisition-us.jpg" alt="Play Meter, December 15, 1984, p.9: American trade coverage of Konami’s purchase of Interlogic names the three earlier joint conversion games." width="1057" height="605" loading="lazy"></button><figcaption>Play Meter, December 15, 1984, p.9: American trade coverage of Konami’s purchase of Interlogic names the three earlier joint conversion games. <a class="src-tag" href="#source-S33" aria-label="Source S33">[S33]</a></figcaption></figure>
+<p class="history-prose">For Har-El and Bundra, the purchase therefore meant continuity of their professional roles rather than simply the disappearance of the business they had spent the preceding four years building. The distribution company was absorbed into the larger enterprise, and Konami&#x27;s American operation inherited an established team in the Chicago region. Compare that with the early 1982 trade directory: a president, a sales manager and a service manager had once stood behind a small wholesale and retail advertisement for complete arcade and pinball machines. By the end of 1984, the president and former sales manager had been entrusted with the American division of a major Japanese game company.</p>
+<h2 id="catalogue-and-attribution">Catalogue and attribution</h2>
+<p class="history-prose">The contemporary records distinguish three classes of material that a collector might encounter, each bearing Interlogic&#x27;s name for different reasons.</p>
+<h3>Licensed joint products</h3>
+<ul>
+<li><strong>Roc &#x27;N Rope (1983).</strong> Konami&#x27;s Tokuro Fujiwara conceived the game. A tabletop preview was displayed in Osaka on March 3 during location testing, and the American trade account identifies a March AOE showing and June commercial marketing. Kosuka appears under Konami license; Interlogic&#x27;s North American rights are explicitly documented. A kit and complete upright were advertised. <a class="src-tag" href="#source-S08" aria-label="Source S08">[S08]</a> <a class="src-tag" href="#source-S09" aria-label="Source S09">[S09]</a> <a class="src-tag" href="#source-S10" aria-label="Source S10">[S10]</a> <a class="src-tag" href="#source-S11" aria-label="Source S11">[S11]</a> <a class="src-tag" href="#source-S12" aria-label="Source S12">[S12]</a> <a class="src-tag" href="#source-S13" aria-label="Source S13">[S13]</a> <a class="src-tag" href="#source-S14" aria-label="Source S14">[S14]</a></li>
+<li><strong>Mega Zone (1983–84).</strong> Konami original copyright 1983, shown in America during the October 1983 AMOA event; Interlogic marketing documented by December. Japanese tabletop introduction early March 1984. Exclusive North American licensing, dealer offers, operator surveys, installation manual and replacement-program bulletin all survive. <a class="src-tag" href="#source-S06" aria-label="Source S06">[S06]</a> <a class="src-tag" href="#source-S19" aria-label="Source S19">[S19]</a> <a class="src-tag" href="#source-S20" aria-label="Source S20">[S20]</a> <a class="src-tag" href="#source-S21" aria-label="Source S21">[S21]</a> <a class="src-tag" href="#source-S22" aria-label="Source S22">[S22]</a> <a class="src-tag" href="#source-S23" aria-label="Source S23">[S23]</a> <a class="src-tag" href="#source-S24" aria-label="Source S24">[S24]</a> <a class="src-tag" href="#source-S25" aria-label="Source S25">[S25]</a> <a class="src-tag" href="#source-S26" aria-label="Source S26">[S26]</a> <a class="src-tag" href="#source-S27" aria-label="Source S27">[S27]</a> <a class="src-tag" href="#source-S28" aria-label="Source S28">[S28]</a> <a class="src-tag" href="#source-S29" aria-label="Source S29">[S29]</a> <a class="src-tag" href="#source-S30" aria-label="Source S30">[S30]</a> <a class="src-tag" href="#source-S31" aria-label="Source S31">[S31]</a></li>
+<li><strong>Pandora&#x27;s Palace (1984).</strong> Konami original copyright 1983 on the instruction manual, joint 1984 marketing and physical kit documentation. The kit&#x27;s particular application and protective control-panel treatment are recorded in Play Meter. <a class="src-tag" href="#source-S15" aria-label="Source S15">[S15]</a> <a class="src-tag" href="#source-S16" aria-label="Source S16">[S16]</a> <a class="src-tag" href="#source-S17" aria-label="Source S17">[S17]</a> <a class="src-tag" href="#source-S18" aria-label="Source S18">[S18]</a></li>
+</ul>
+<h3>Resold commercial equipment</h3>
+<p class="history-prose">The March 1982 consumer advertisement offered Asteroids, Phoenix, Space Invaders and Pac-Man alongside other unnamed video and pinball equipment, including new, used, reconditioned and closeout stock. These are resale references only. The firm also exhibited overseas and reconditioned equipment that April, and a later trade directory identifies import/export, wholesale, retail and kit distribution. There is no evidence from these notices of an Interlogic-authored edition of any of the four named games. <a class="src-tag" href="#source-S01" aria-label="Source S01">[S01]</a> <a class="src-tag" href="#source-S04" aria-label="Source S04">[S04]</a> <a class="src-tag" href="#source-S07" aria-label="Source S07">[S07]</a></p>
+<h3>Other Konami titles</h3>
+<p class="history-prose">The Konami leaflet advertises Frogger, Scramble, Super Cobra, Tutankham and Time Pilot in association with its American office. The later Japanese trade record associates Circus Charlie with Centuri, and the American purchase report distinguishes other Konami titles from the three joint products. These are not additional independent Interlogic titles. <a class="src-tag" href="#source-S12" aria-label="Source S12">[S12]</a> <a class="src-tag" href="#source-S23" aria-label="Source S23">[S23]</a> <a class="src-tag" href="#source-S33" aria-label="Source S33">[S33]</a></p>
+<p class="history-prose">The names preserved on a board, flyer, conversion manual or cabinet therefore have to be considered in their own context. A Japanese copyright notice tells us something about ownership of the game. A licensed distributor&#x27;s mark on the marquee is equally genuine evidence, yet it tells a different part of the story: the channel through which the new game reached an American cabinet. A dealer stamp tells us something about another step in that process. It is precisely because so many conversions were installed in various preexisting machines that these small pieces of documentation are important.</p>
+<p class="history-prose">Interlogic operated independently for only about four years. During that brief period, it found a market for the sale and reuse of commercial arcade hardware, marketed licensed Japanese games and helped support them in American locations. At least one survived in the earnings surveys long enough to demonstrate its commercial value long after the initial promotion. Another preserved an inventive response to the wear and tear of the control panel. And when Konami reorganized its American business, Interlogic’s employees transferred to the relocated subsidiary. It is a small company&#x27;s history, but one that can be followed through specific games, prices, people and objects rather than a bare list of names.</p>
+<h2 id="related">Related histories</h2><ul><li><a href="mega-zone.html">Mega Zone</a> · The full game profile, preserved hardware and conversion history.</li></ul>
+<h2 id="sources">Sources and preservation notes</h2><p>Original trade records, operator documentation and dated sales artwork establish the company chronology and product roles. The modern dollar approximations use the period exchange rate and November 2026 CPI-U. Selected archival excerpts and credited screenshots appear beside the claims they support; the June 1983 Cash Box text was accessible through the indexed archive but its page scans were not retrieved. Complete research originals are retained privately.</p><div class="source-list">
+<p id="source-S01"><strong>S01. Electronic Games, March 1982, printed p.34.</strong> Interlogic home-market equipment ad and authentic logo. <a href="https://www.ataricompendium.com/archives/magazines/electronic_games/electronic_games_mar82.pdf#page=34" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S02"><strong>S02. Play Meter, March 1, 1982, vol.8 no.5, printed p.100.</strong> Repair/service directory; officers and address; footer erroneously says 1981. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-03-01/PlayMeter-1982-03-01-100.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S03"><strong>S03. Play Meter, March 1, 1982, cover and masthead.</strong> Issue date confirms footer error (cover scan001, masthead scan003). <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-03-01/PlayMeter-1982-03-01-001.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S04"><strong>S04. Play Meter, April 15, 1982, p.56.</strong> Exhibition directory, booths 133 and 135. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-04-15/PlayMeter-1982-04-15-056.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S05"><strong>S05. Play Meter, December 1, 1982, archive scan057.</strong> AOE exhibit list, both Konami and Interlogic. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-12-01/PlayMeter-1982-12-01-057.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S06"><strong>S06. Cash Box, December 17, 1983, printed p.36.</strong> Bundra appointed vice president; prior career and two kits. <a href="https://retrocdn.net/images/f/f3/CashBox_US_1983-12-17.pdf#page=44" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S07"><strong>S07. Play Meter, February 15, 1984, printed p.119.</strong> Export/import directory: staff, wholesale/retail and conversion kit distribution. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-02-15/PlayMeter-1984-02-15-119.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S08"><strong>S08. Game Machine, April 15, 1983, no.210, p.26.</strong> Konami&#x27;s private Osaka exhibit March 3; location testing. <a href="https://onitama.tv/gamemachine/pdf/19830415p.pdf#page=14" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S09"><strong>S09. Cash Box, June 18, 1983, p.36.</strong> Original indexed trade report on Roc &#x27;N Rope; text accessible, original scan not retrieved. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/CB-1983-06-18.pdf#page=36" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S10"><strong>S10. Cash Box, June 18, 1983, p.39.</strong> Approximate June 1983 upright and kit production listing; indexed text. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/CB-1983-06-18.pdf#page=39" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S11"><strong>S11. Kosuka / Konami / Interlogic, Roc &#x27;N Rope US factory flyer, ©1983.</strong> TAFA 862, Dphower; distribution, equipment and game illustrations. <a href="https://flyers.arcade-museum.com/videogames/show/862" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S12"><strong>S12. Konami, Roc &#x27;N Rope flyer, TAFA 1399.</strong> Both sides: four screens, Torrance office and other game titles. <a href="https://flyers.arcade-museum.com/videogames/show/1399" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S13"><strong>S13. Konami licensed / Interlogic distributed, Roc &#x27;N Rope conversion manual, ©1983.</strong> Kit inventory, installation, settings, FCC notice. <a href="https://www.crazykong.com/manuals/RocNRope.man.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S14"><strong>S14. Tokuro Fujiwara interview, CONTINUE no.12 (2003), GlitterBerri translation (2012).</strong> Translated interview excerpts identifying designer and game conception. <a href="https://glitterberri.com/developer-interviews/tokuro-fujiwara/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S15"><strong>S15. KONAMI / Interlogic, Pandora&#x27;s Palace US factory flyer, ©1984.</strong> TAFA 731, Dphower; artwork and marketing. <a href="https://flyers.arcade-museum.com/videogames/show/731" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S16"><strong>S16. KONAMI / Interlogic, Pandora&#x27;s Palace conversion kit instruction manual, ©1984.</strong> Factory installation, marquee, controls and settings. <a href="https://crazykong.com/manuals/PandorasPalace.man.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S17"><strong>S17. Play Meter, August 1, 1984, printed p.64.</strong> Interlogic&#x27;s laminated non-peeling control-panel graphics. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-08-01/PlayMeter-1984-08-01-066.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S18"><strong>S18. American Classic Arcade Museum, Games list.</strong> Museum&#x27;s Pandora&#x27;s Palace description, Interlogic kit distribution and gameplay. <a href="https://www.classicarcademuseum.org/games" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S19"><strong>S19. Konami / Interlogic, Mega Zone conversion-kit flyer, ©1983.</strong> TAFA 630, genuine kit photo and installation components. <a href="https://flyers.arcade-museum.com/videogames/show/630" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S20"><strong>S20. Kosuka / Interlogic, Mega Zone operator flyer ©1983.</strong> TAFA 2545, regional distribution, complete machine or kit. <a href="https://flyers.arcade-museum.com/videogames/show/2545" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S21"><strong>S21. Game Machine, May 1, 1984, no.235, p.22.</strong> Japanese commercial launch early March, 18-inch tabletop price and gameplay. <a href="https://onitama.tv/gamemachine/pdf/19840501p.pdf#page=12" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S22"><strong>S22. Game Machine, July 1, 1984, no.239, p.22.</strong> Photograph and price of Japanese tabletop. <a href="https://onitama.tv/gamemachine/pdf/19840701p.pdf#page=12" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S23"><strong>S23. Game Machine, July 1, 1984, no.239, p.8.</strong> Exclusive sales rights Mega Zone to Interlogic, Circus Charlie to Centuri. <a href="https://onitama.tv/gamemachine/pdf/19840701p.pdf#page=5" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S24"><strong>S24. Play Meter, August 15, 1983, archive scan031.</strong> AMOA schedule, Rivergate in New Orleans, Oct.27–30. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-08-15/PlayMeter-1983-08-15-031.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S25"><strong>S25. Play Meter, January 15, 1984, pp.60–61.</strong> Gene Lewin&#x27;s AMOA conversion review, qualified rating. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-01-15/PlayMeter-1984-01-15-065.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S26"><strong>S26. Interlogic, Mega Zone conversion-kit instruction manual, ©1983.</strong> Inventory, cabinet installation, settings, wiring. <a href="https://www.arcade-museum.com/manuals-videogames/M/MegaZone.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S27"><strong>S27. Interlogic, Mega Zone service bulletin.</strong> Replacement program chips; factory update since June 1984. <a href="https://arcarc.xmission.com/archive/PDF_Arcade_Manuals_and_Schematics/Mega_Zone_Service_Bulletin.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S28"><strong>S28. Play Meter, March 15, 1984, p.79.</strong> North American Interstate&#x27;s $645 conversion kit listing. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-03-15/PlayMeter-1984-03-15-077.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S29"><strong>S29. Play Meter, November 1, 1984, p.87.</strong> Nicole Manufacturing $695 kit listing. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-11-01/PlayMeter-1984-11-01-085.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S30"><strong>S30. Play Meter, December 1, 1984, scan012.</strong> Operator survey rankings, arcade and street conversion categories. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-12-01/PlayMeter-1984-12-01-012.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S31"><strong>S31. Play Meter, January 15, 1985, scan012.</strong> Follow-up National Play Meter earnings survey. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1985-01-15/PlayMeter-1985-01-15-012.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S32"><strong>S32. Game Machine, November 15, 1984, no.248, p.26.</strong> Explicit 1980 founding, Oct.1 acquisition, executive photos, distribution strategy. <a href="https://onitama.tv/gamemachine/pdf/19841115p.pdf#page=14" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S33"><strong>S33. Play Meter, December 15, 1984, p.9.</strong> U.S. report of purchase, three joint products, executive continuity. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-12-15/PlayMeter-1984-12-15-009.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S34"><strong>S34. KONAMI Corporation, 2004 Form 6-K corporate chronology.</strong> American affiliate established November 1982, earlier exports, further European offices. <a href="https://www.sec.gov/Archives/edgar/data/1191141/000119312504142734/d6k.htm" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S35"><strong>S35. Federal Reserve Bank of St. Louis, FRED EXJPUS.</strong> Historical Japanese yen per U.S. dollar. <a href="https://fred.stlouisfed.org/series/EXJPUS" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S36"><strong>S36. U.S. Bureau of Labor Statistics, CPI-U via FRED.</strong> Monthly CPIAUCNS; price approximations use November 2026. <a href="https://fred.stlouisfed.org/series/CPIAUCNS" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S37"><strong>S37. MAME, Mega Zone driver megazone.cpp.</strong> Preserved hardware and program variants, inputs and settings. <a href="https://github.com/mamedev/mame/blob/master/src/mame/konami/megazone.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S38"><strong>S38. Arcade Database, Mega Zone title and gameplay screen records.</strong> Preserved six MAME variants; archival stills. <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=megazone" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-S39"><strong>S39. HAMSTER, Arcade Archives MEGA ZONE official product.</strong> Modern licensed edition, gameplay stills. <a href="https://www.arcadearchives.com/en/title/aca-399/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+</div><h2 id="contribute">Help keep the record open</h2><p>Do you have original Interlogic documentation, kit materials, cabinet records or photographs? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Interlogic">Contribute information.</a> Submissions are reviewed before publication; contributors may be credited with permission or remain anonymous.</p></article></div><footer class="footer"><div class="rights"><strong>Rights &amp; Archival Material Notice</strong><br>Arcade Side B is a noncommercial historical research and preservation project. Some archival images, scans, publications, advertisements, artwork, screenshots, manuals, trademarks, and other materials presented or linked here may remain protected by copyright or other rights. Unless specifically stated otherwise, Arcade Side B does not claim ownership of third-party material and may not have a redistribution agreement with the applicable rights holder. Materials are presented in the interest of historical documentation, research, criticism, education, and preservation. Rights holders who have concerns about material appearing here are welcome to contact Arcade Side B to request attribution, correction, restriction, or removal.</div>
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Interlogic, Inc. · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 27, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
