@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Kosuka Co., Ltd. | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Kosuka Co., Ltd. and the surviving evidence of licensed arcade conversions: Roc ’N Rope, Mega Zone and Pandora’s Palace, with Konami and Interlogic.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/kosuka.html">
+<meta property="og:title" content="Kosuka Co., Ltd. | Arcade Side B">
+<meta property="og:description" content="Kosuka Co., Ltd. and the surviving evidence of licensed arcade conversions: Roc ’N Rope, Mega Zone and Pandora’s Palace, with Konami and Interlogic.">
+<meta property="og:url" content="https://arcadesideb.com/kosuka.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kosuka Co., Ltd.", "description": "Kosuka Co., Ltd. and the surviving evidence of licensed arcade conversions: Roc ’N Rope, Mega Zone and Pandora’s Palace, with Konami and Interlogic.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/kosuka.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/kosuka/logo.png"], "datePublished": "2026-12-27", "dateModified": "2026-12-27"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+article .inline-archive-figure img{width:auto;max-width:100%;height:auto}.source-list{overflow-wrap:anywhere}.source-list li{scroll-margin-top:16px}.figure-grid figcaption{text-align:left}.table-hint{display:none;margin:8px 0}@media(max-width:760px){.table-hint{display:block}}article .table-scroll table{min-width:700px}
+</style><style>.kosuka-company-logo{margin:15px 0 0;text-align:left}.kosuka-company-logo img{width:140px;height:auto;display:block;background:#fff;border:1px solid #b9ae9a}.kosuka-company-logo figcaption{font:11px/1.4 Arial,sans-serif;color:#5b6569;margin-top:5px}.table-scroll td:nth-child(1){min-width:125px}.table-scroll td{overflow-wrap:anywhere}.table-scroll{max-width:100%;}</style><style>
+.kosuka-company-logo{margin:15px 0 0;max-width:100%}
+.kosuka-company-logo .image-enlarge{margin:0}
+.kosuka-company-logo img{width:auto;max-width:min(100%,263px);height:auto}
+.fig-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin:20px 0}
+.fig-triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fig-group .inline-archive-figure{margin:0;max-width:100%;min-width:0}
+.pixel-figure img{image-rendering:pixelated;max-width:100%;width:auto;height:auto}
+@media(max-width:620px){.fig-group,.fig-triple{grid-template-columns:1fr}}
+.rights{max-width:1180px;margin:0 auto;padding:14px 16px;color:#a2adb0;font:12px/1.6 Arial,sans-serif}
+.rights strong{color:#dfd5c2}
+</style><style>.kosuka-company-logo{max-width:100%;margin:15px 0 0}.kosuka-company-logo .image-enlarge{display:block;max-width:100%;margin:0}.kosuka-company-logo img{display:block;width:auto!important;max-width:min(100%,650px)!important;height:auto!important;object-fit:contain!important}.kosuka-company-logo figcaption{font:12px/1.5 Arial,sans-serif;color:#596269;margin-top:7px;max-width:650px}.inline-archive-figure img{height:auto;max-width:100%;object-fit:contain}</style><style>.kosuka-company-logo img{width:auto!important;max-width:100%!important;height:auto!important}.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Kosuka Co., Ltd.</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Kosuka Co., Ltd.</h1>
+<p class="deck">The obscure name on two American conversion-kit flyers and the circuit boards behind three Konami arcade games.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 27, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#the-name-at-the-foot-of-the-flyer">The name at the foot of the flyer</a><a href="#roc-n-rope-1983">Roc &#x27;N Rope — 1983</a><a href="#mega-zone-late-1983-and-1984">Mega Zone — late 1983 and 1984</a><a href="#the-five-chip-solution">The five-chip solution</a><a href="#pandora-s-palace-1984">Pandora&#x27;s Palace — 1984</a><a href="#the-end-of-the-documented-trail">The end of the documented trail</a><a href="#documented-arcade-catalogue">Documented arcade catalogue</a><a href="#related">Related histories</a><a href="#sources">Sources and preservation notes</a><a href="#contribute">Help keep the record open</a></nav><div class="sidebar-note">1983–1984 documented activity · Three Konami game associations · Original Kosuka artwork and licensing evidence.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="Kosuka company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Kosuka Co., Ltd.</div><div class="wordmark">Kosuka<span>Registered domicile not established</span></div><figure class="kosuka-company-logo"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/logo.png" alt="Kosuka Co., Ltd. — original red wordmark cropped from the 1983 Roc ’N Rope American sales flyer. No new logo was designed." width="238" height="24" loading="eager"></button><figcaption>Kosuka Co., Ltd. — original red wordmark cropped from the 1983 Roc ’N Rope American sales flyer. No new logo was designed. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">First documented</span><span class="snapshot-value">1983</span><span class="snapshot-note">Original sales flyer and manual; founding date unknown.</span></div><div class="snapshot-cell"><span class="snapshot-label">Last documented</span><span class="snapshot-value">1984</span><span class="snapshot-note">Arcade related evidence; not a verified closure date.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade associations</span><span class="snapshot-value">Three titles</span><span class="snapshot-note">Roc ’N Rope, Mega Zone and Pandora’s Palace, not three original developments.</span></div><div class="snapshot-cell"><span class="snapshot-label">Role</span><span class="snapshot-value">Licensed commercial identity</span><span class="snapshot-note">Konami design and licensing; Interlogic US distribution and support.</span></div></div></section><section class="company-story-section" id="the-name-at-the-foot-of-the-flyer"><h2>The name at the foot of the flyer</h2>
+<p class="history-prose">Look at the bottom of an original American Roc &#x27;N Rope sales flyer. Under the artwork of an explorer climbing from ledge to ledge is a relatively small red company name: Kosuka Co., Ltd. The name appears again in much the same form on the original Mega Zone promotion. Both advertisements identify Konami as the source of the license and Interlogic as the American distributor. The names are distinct. Although the games themselves are recognizably Konami products, these papers establish that Kosuka was involved in their licensed commercial presentation.</p>
+<p class="history-prose">The two documents are important because it is so easy to miss a small name at the foot of a full-page advertisement. The majority of the flyer was meant to attract an operator&#x27;s eye: the colorful art, the prospect of a new income-producing game and the promise that an old cabinet could be reused. A few lines at the bottom established the commercial identities behind that proposition. The two Kosuka notices cannot be dismissed as an isolated typographical accident.</p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/roc-flyer.jpg" alt="The American Roc ’N Rope conversion advertisement shows the explorer’s ascent, game imagery and the red Kosuka license notice at the bottom; the distributor stamp is separate." width="850" height="1098" loading="lazy"></button><figcaption>The American Roc ’N Rope conversion advertisement shows the explorer’s ascent, game imagery and the red Kosuka license notice at the bottom; the distributor stamp is separate. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/mega-flyer.jpg" alt="The original Mega Zone promotion names Kosuka in red, with Konami’s license and Interlogic’s distribution notice beneath the spacecraft artwork." width="850" height="1101" loading="lazy"></button><figcaption>The original Mega Zone promotion names Kosuka in red, with Konami’s license and Interlogic’s distribution notice beneath the spacecraft artwork. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></figcaption></figure></div>
+<p class="history-prose">The original Roc &#x27;N Rope installation manual supplies a third version of the name, this time printed in black. It confirms the Konami license and identifies Interlogic as the American distributor. The manual was meant to travel farther down the distribution chain than the advertisement: it was intended for the technician who actually installed the product. An original Roc &#x27;N Rope circuit board photographed by a collector carries a blue Kosuka Co., Ltd. label with the 1983 Konami copyright and serial number 00367. A partly overlapping Interlogic sticker is visible on the same physical board. These are separate documents and material traces, and together they place Kosuka in the actual conversion-kit business rather than merely in a modern list of game companies. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/roc-manual-cover.jpg" alt="The original Roc ’N Rope technical manual cover identifies Kosuka in a black underlined wordmark and distinguishes Konami and Interlogic." width="931" height="1200" loading="lazy"></button><figcaption>The original Roc ’N Rope technical manual cover identifies Kosuka in a black underlined wordmark and distinguishes Konami and Interlogic. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></figcaption></figure>
+<p class="history-prose">There is an independent archival clue outside the games themselves. The Strong National Museum of Play&#x27;s 2019 finding aid to its Arcade Flier Collection lists Kosuka Co., Ltd. as a separate manufacturer-name filing heading, with a 1983 Mega Zone flyer in folder 13. The guide attributes the collection material to Atari Coin-Op. That is evidence of the preservation and provenance of the flier, not evidence that Atari distributed the game. The museum&#x27;s catalog entry is a useful place for subsequent research into contemporary artwork and licensing correspondence. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></p>
+<p class="history-prose">Kosuka&#x27;s name is easier to verify on these artifacts than its incorporation, location or staff. Neither the American address printed for Interlogic nor a distributor&#x27;s stamp on the flier establishes Kosuka&#x27;s address. No independent corporate document has yet provided a firm founding date or named a director. In particular, the existence of a formal company suffix does not justify assigning the company an unverified city, factory or nationality.</p>
+</section>
+<section class="company-story-section" id="roc-n-rope-1983"><h2>Roc &#x27;N Rope — 1983</h2>
+<p class="history-prose">Konami was already developing and demonstrating Roc &#x27;N Rope in Japan before the American flyer established Kosuka&#x27;s connection. Game Machine&#x27;s English-language overseas column of April 15, 1983, records a private demonstration on March 3 at the Royal Hotel in Osaka. Konami&#x27;s own account said the title was being tried at test locations, and the machine presented at the show was a table version. The report counted some 250 visitors. It describes the product as Konami&#x27;s, and makes no claim about Kosuka&#x27;s role in creating it. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/roc-show.jpg" alt="Game Machine, April 15, 1983: headline and contemporary notice of Konami’s first Japanese Roc ’N Rope demonstration." width="289" height="456" loading="lazy"></button><figcaption>Game Machine, April 15, 1983: headline and contemporary notice of Konami’s first Japanese Roc ’N Rope demonstration. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></figcaption></figure>
+<p class="history-prose">The game was built around an unusual means of movement. An explorer must use his rope to ascend a succession of ledges, evade or disable hostile creatures and reach the great bird. Rather than leap freely between every platform, he can fire his line and use it to climb toward a higher position. A flash attack gives the player a moment&#x27;s relief from pursuers. This basic arrangement turns the positioning of the rope into a tactical tool: the player has to consider where it will land and what an enemy can do in the interval before the explorer is safe. The American instruction materials advertise the rope and flash as separate controls. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></p>
+<p class="history-prose">The designer was Tokuro Fujiwara, who later became a major creative figure at Capcom. In a 2003 interview published in the Japanese magazine Continue, translated into English by GlitterBerri in 2012, Fujiwara recalled joining Konami in 1982 after attending a design college in Osaka. His early work included graphical and promotional tasks, and he described Roc &#x27;N Rope as a game he planned from the beginning. His account refers to the difficulty of fitting an ambitious visual concept into the resources of the arcade hardware. The rope-based action later fed into his work on Bionic Commando. This is especially useful evidence in a Kosuka history: Fujiwara&#x27;s recollection locates the game&#x27;s design at Konami, without reducing the importance of the additional company names on the commercial kit. <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a></p>
+<p class="history-prose">The American marketing materials sell the game in two ways. Buyers could obtain a complete machine, or install a conversion kit in an existing cabinet. The sizeable product list is worth recording. It included the main circuit board, a metal cage for the electronics, the connecting harness, marquee artwork, side graphics, a control panel overlay, a button assembly including instruction and control decals, a new copyright seal, a technical manual and a registration card. An operator was being sold the means to change the appearance and identity of an existing machine as well as the means to make it play a different game.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/roc-kit-list.jpg" alt="The conversion-kit inventory identifies the board, harness, cage, control assembly, cabinet graphics and copyright seal. Original manual page 2, selected excerpt." width="670" height="815" loading="lazy"></button><figcaption>The conversion-kit inventory identifies the board, harness, cage, control assembly, cabinet graphics and copyright seal. Original manual page 2, selected excerpt. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></figcaption></figure>
+<p class="history-prose">The instruction manual also reflects the needs of a commercial installation. It specified comparable color raster monitor equipment, supplied control hardware and a suitable power supply with five-volt, negative-five-volt and twelve-volt rails. It advised the installer against unnecessarily severing the old connectors. It included self-test information that could identify RAM faults and specifically required the supplied circuit-board cage to be grounded in accordance with the stated American FCC compliance requirements. Interlogic was responsible for the kit support and distribution contact printed in the material. These instructions do not establish the site at which the original boards were assembled. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/roc-kit-fcc.jpg" alt="The installer’s original FCC compliance notice specified grounding the supplied circuit-board cage, rather than leaving the replacement board unshielded." width="593" height="500" loading="lazy"></button><figcaption>The installer’s original FCC compliance notice specified grounding the supplied circuit-board cage, rather than leaving the replacement board unshielded. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></figcaption></figure>
+<p class="history-prose">The chronology is not quite as straightforward as a single year in a database. Masumi Akagi&#x27;s Japanese arcade reference gives March 1983 for the domestic Konami title and April 1983 in its overseas Interlogic and Konami listings. Konami&#x27;s U.S. trademark application for ROC &#x27;N ROPE, filed June 13, 1983, claims first use in commerce on May 20, 1983. The trademark was registered September 11, 1984, under registration number 1294644. The claimed first-use date is not proof that no one saw or tested the game earlier; indeed the March Osaka show is independently documented. It does give the American trademark history a more precise date than the bare year printed on a board. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></p>
+<p class="history-prose">There is also a distinct preservation trail. MAME records the ordinary Konami release and a specifically named Kosuka-licensed version, with a third set identified as Ropeman, a bootleg. The supervised licensed version should not be grouped with the bootleg merely because its board or title presentation differed from another version. The documented hardware includes a Konami 6809-derived processor clocked at approximately 1.536 MHz and a vertically oriented game display. MAME records four-way input; the American installation documentation specifies its supplied joystick hardware. Those two facts describe software controls and the physical kit respectively. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+<p class="history-prose">In the surviving board photographs mentioned above, the identity label is unusually valuable because the serial number and printed company name can both be read. The number is evidence for one known board; it cannot reliably be extrapolated to a production total. The additional Interlogic sticker is evidence of the distribution relationship on an artifact that actually survived in the field. A 2016 collector discussion of Roc &#x27;N Rope hardware also describes this sort of Kosuka serial sticker near the connector and the Konami marking on the board. It is a useful corroborating observation, not a rule that every original board necessarily carries an intact sticker. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a></p>
+</section>
+<section class="company-story-section" id="mega-zone-late-1983-and-1984"><h2>Mega Zone — late 1983 and 1984</h2>
+<p class="history-prose">Mega Zone brought Kosuka&#x27;s name to a very different style of game. Its American flyer depicts a spacecraft flying into battle, facing angular terrain and enormous floating enemies. The game scrolls vertically through an enemy landscape; progress requires navigating the terrain while attacking enemies and fortifications. The original flyer promises a new way for a dealer to turn an existing cabinet into a new title and again identifies Kosuka, Konami and Interlogic. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<p class="history-prose">The credits on the marketing material fall into two distinct groups. The red-wordmark flyer names Kosuka in its license notice. Another, later-looking American campaign shows a mock-up of a converted machine with prominently printed Konami and Interlogic identities; its reverse has instructional screens and a 1984 copyright. Both are genuine campaign artifacts. They should not be treated as interchangeable versions of a single advertisement: one expressly identifies the extra company and the other presents Konami and Interlogic together. There is no document stating that this change in advertising necessarily marked Kosuka&#x27;s withdrawal from the business.</p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/mega-alt-front.jpg" alt="The alternate blue and red Mega Zone sales flyer (front) features a converted upright presentation and the Konami/Interlogic identity." width="850" height="1095" loading="lazy"></button><figcaption>The alternate blue and red Mega Zone sales flyer (front) features a converted upright presentation and the Konami/Interlogic identity. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/mega-alt-back.jpg" alt="Reverse of the alternate Mega Zone flyer: period screen illustrations and the 1984 conversion campaign distinguish this treatment from the earlier Kosuka-branded flyer." width="850" height="1095" loading="lazy"></button><figcaption>Reverse of the alternate Mega Zone flyer: period screen illustrations and the 1984 conversion campaign distinguish this treatment from the earlier Kosuka-branded flyer. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></figcaption></figure></div>
+<p class="history-prose">An American trade report provides a firmer chronology. In the December 17, 1983 issue of Cash Box, Frank Bundra&#x27;s promotion to vice-president of Interlogic was noted alongside the company&#x27;s current video-game business. The report identified Roc &#x27;N Rope as a previous conversion product and Mega Zone as a new conversion title. It also establishes Bundra&#x27;s earlier involvement with the firm, but does not identify him as a Kosuka officer. The contemporary report is consistent with Konami&#x27;s later American trademark filing, serial number 73470980, identifying November 29, 1983 as its claimed first-use date. That application was filed March 19, 1984 and registered June 18, 1985 under registration number 1342866. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/bundra.jpg" alt="Cash Box, December 17, 1983: Frank Bundra’s vice-president announcement identifies Interlogic’s earlier Roc ’N Rope and newer Mega Zone marketing." width="174" height="484" loading="lazy"></button><figcaption>Cash Box, December 17, 1983: Frank Bundra’s vice-president announcement identifies Interlogic’s earlier Roc ’N Rope and newer Mega Zone marketing. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">The Japanese release is documented somewhat later. In Game Machine of May 1, 1984, an illustrated new-product report describes Mega Zone and Konami&#x27;s Circus Charlie. The Japanese text states that Mega Zone was released in early March; the listed tabletop price is 520,000 yen. At the contemporary annual dollar exchange rate this is approximately $2,190 in 1984 money, or about $7,100 in today&#x27;s dollars. It is a Japanese complete-tabletop list price, not the cost of an American conversion kit. The same magazine&#x27;s July 1 product catalog contains a labeled photograph of the Mega Zone tabletop cabinet. <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-B15" aria-label="Source B15">[B15]</a> <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/mega-japan-report.jpg" alt="The original May 1, 1984 Game Machine product report (printed page 22) places Mega Zone’s domestic introduction in early March and shows Konami’s tabletop machines and game screens." width="955" height="495" loading="lazy"></button><figcaption>The original May 1, 1984 Game Machine product report (printed page 22) places Mega Zone’s domestic introduction in early March and shows Konami’s tabletop machines and game screens. <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/mega-japan-cabinet.jpg" alt="Game Machine, July 1, 1984, printed page 22: the individually captioned Mega Zone Japanese tabletop machine, recovered from the period catalogue." width="164" height="251" loading="lazy"></button><figcaption>Game Machine, July 1, 1984, printed page 22: the individually captioned Mega Zone Japanese tabletop machine, recovered from the period catalogue. <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></figcaption></figure></div>
+<p class="history-prose">Game Machine&#x27;s July 1 issue offers an important explanation of the American licensing arrangement. Its report identifies two American companies licensed to handle separate Konami products: Interlogic would have the North American commercial rights to Mega Zone, while Centuri was associated with Circus Charlie. There was no reason for an operator to regard every Konami game as coming through a single dealer or distributor. Nor is the report inconsistent with Kosuka&#x27;s name appearing on an earlier licensed Mega Zone print and board: these documents identify different roles in the commercial progress of the game. <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+<p class="history-prose">The Akagi directory offers two different overseas month assignments. In its Interlogic entry, Mega Zone is placed in November 1983; under Konami&#x27;s games via Interlogic, it is placed in January 1984. Its overseas title index follows the November date. The earlier American Cash Box article and November claimed first use support American commercial activity in 1983. The January listing may reflect a different part of distribution, but the reason for the discrepancy is not recorded. Early March is separately documented for the Japanese introduction. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></p>
+<p class="history-prose">The physical hardware is again preserved in several versions. MAME identifies version H as Konami with a Kosuka license; version J and the first unidentified revision have joint Interlogic/Kosuka license attributions. The remaining listed releases are Konami versions L, I and another unidentified version. The driver also records an observed hand-labeled GX319 H board whose code differs from the H version despite the labeling. This is a valuable warning for collectors relying on a sticker or chip lettering alone. The current six entries establish distinct preserved software, not six separately released Kosuka products. The hardware as documented uses a Konami 6809-derived main processor at roughly 1.536 MHz, with a separate Z80 and 8039-based sound subsystem. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+</section>
+<section class="company-story-section" id="the-five-chip-solution"><h2>The five-chip solution</h2>
+<p class="history-prose">One of the more revealing documents from Interlogic&#x27;s Mega Zone campaign is a brief service bulletin. The company had found that a sufficiently skilled player standing at the final part of the map could repeatedly destroy attacking eyeballs, accumulate bonus lives and extend the time of an individual game four or five times. From a player&#x27;s standpoint, expertise had been rewarded. From the operator&#x27;s standpoint, a game that remained occupied for that much longer took fewer coins, even when it was being played continuously.</p>
+<p class="history-prose">The bulletin was directed to operators with an existing installation. Interlogic offered a replacement set of five chips through its distributors, and said that all kits shipped since June 1984 already contained the change. It identified particular J- and H-marked program chip sets that had already been updated. The stated reason was to restore the earning potential of an otherwise popular conversion. The bulletin explains why a commercially distributed arcade game might be altered long after the original program was built, and why two legitimate boards can play a little differently. The document itself is undated; June 1984 is the shipment cutoff it identifies, not a verified publication date. <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/mega-bulletin.jpg" alt="Original Interlogic service bulletin, selected text area: a five-chip update addressed prolonged games; the bulletin says kits shipped since June 1984 already included it." width="584" height="515" loading="lazy"></button><figcaption>Original Interlogic service bulletin, selected text area: a five-chip update addressed prolonged games; the bulletin says kits shipped since June 1984 already included it. <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></figcaption></figure>
+<p class="history-prose">The installation manual supplies another perspective on the business. Mega Zone could use a vertically mounted raster monitor. The kit supplied a physical eight-way joystick, and the manual explained how to remove old graphics, fit new side decorations, apply the control panel graphics and prepare the new game for use. It described the acrylic material used for the individual player-instruction and button decals; the choice was intended to discourage players from picking them off. The instructions included additional decals for a table-game conversion, an important practical feature when players sat on opposite sides. The manual stressed the supplied cage&#x27;s electrical grounding and attributed its convenient two-screw opening to Interlogic&#x27;s own design. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/mega-manual-cover.jpg" alt="The 1984 Mega Zone conversion-kit manual depicts the spacecraft and bears the joint Konami/Interlogic identification." width="735" height="958" loading="lazy"></button><figcaption>The 1984 Mega Zone conversion-kit manual depicts the spacecraft and bears the joint Konami/Interlogic identification. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/mega-kit-list.jpg" alt="The Mega Zone manual’s original parts inventory records the items a distributor supplied with the board, artwork and controls." width="735" height="958" loading="lazy"></button><figcaption>The Mega Zone manual’s original parts inventory records the items a distributor supplied with the board, artwork and controls. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></figcaption></figure></div>
+<p class="history-prose">For many surviving conversion games, the cabinet now present is the work of the person who purchased and installed the kit. An advertised tabletop or upright demonstrates a manufacturer&#x27;s offering; the existence of a conversion manual explains why a machine encountered today can have the proper game art and hardware but the dimensions of an entirely different cabinet. Kosuka&#x27;s role is documented through licensed commercial artifacts, not a known catalogue of uniquely constructed Kosuka woodwork.</p>
+</section>
+<section class="company-story-section" id="pandora-s-palace-1984"><h2>Pandora&#x27;s Palace — 1984</h2>
+<p class="history-prose">A third title entered the same distribution story in 1984. Instead of a rope-based climbing game or a spacecraft shooter, Pandora&#x27;s Palace featured a comic Roman character called Lil&#x27; Caesar, whose encounter with Pandora&#x27;s box released an assortment of enemies. The colorful American flyer shows the character navigating platforms. Gameplay involves climbing, jumping and negotiating hazards within a maze-like screen of levels and poles rather than the open vertical scroll of Mega Zone. An original conversion kit manual and flyer name Konami and Interlogic. The full advertising sheet depicts the game, but its distributor&#x27;s identity does not explicitly name Kosuka. <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/pandora-flyer.jpg" alt="Pandora’s Palace original American conversion promotion: game screens, Roman characters and the joint Konami/Interlogic name." width="850" height="1095" loading="lazy"></button><figcaption>Pandora’s Palace original American conversion promotion: game screens, Roman characters and the joint Konami/Interlogic name. <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/pandora-manual-cover.jpg" alt="Original Pandora’s Palace installation manual cover, dated 1984, with the comic Roman protagonist, box and Konami/Interlogic credit." width="711" height="925" loading="lazy"></button><figcaption>Original Pandora’s Palace installation manual cover, dated 1984, with the comic Roman protagonist, box and Konami/Interlogic credit. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></figcaption></figure></div>
+<p class="history-prose">The Kosuka connection comes from preserved physical-board documentation instead. The official MAME source file for Pandora&#x27;s Palace records the label on a GX328 board as identifying Pandora&#x27;s Palace, KOSUKA, and the 1984 Konami copyright. Its game listing attributes the title to Konami and Interlogic, and its driver also records the separate processor and sound hardware. A later seller described a board with an original Kosuka license sticker; an independently viewable photograph of that particular label has not been recovered. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a></p>
+<p class="history-prose">This is better evidence than trying to assign all Interlogic titles to Kosuka. It is also different in strength from the two clearly readable original brochures for Roc &#x27;N Rope and Mega Zone. The third title belongs in the catalogue of Kosuka&#x27;s arcade associations as a specifically documented label, not as a claim that the company designed or independently marketed it.</p>
+<p class="history-prose">Interlogic was still working on practical objections to conversion kits. A Play Meter report dated August 1, 1984 describes the steps taken to protect the artwork on Pandora&#x27;s Palace&#x27;s control panel. First came a four-mil silk-screened vinyl background, then the two-mil Mylar player-instruction and button graphics, followed by a ten-mil clear suede-finish Lexan protective layer. The aim was specifically to prevent customers from picking at exposed decal edges, one of the complaints being made by operators whose converted games quickly lost their new-looking finish. The kit also included twenty small stickers featuring the game&#x27;s character and threats. <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/pandora-panel.jpg" alt="Play Meter, August 1, 1984, page 64: original photograph of the converted cabinet control-panel area and report on its three-layer decal protection." width="209" height="633" loading="lazy"></button><figcaption>Play Meter, August 1, 1984, page 64: original photograph of the converted cabinet control-panel area and report on its three-layer decal protection. <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></figcaption></figure>
+<p class="history-prose">Where Mega Zone&#x27;s service bulletin addressed a problem in the game program, the Pandora&#x27;s Palace article addressed a problem physical conversion created for the operator. Neither is a general advertisement for Kosuka as a manufacturer. Both are evidence of the considerable work being undertaken by the distributor to get licensed games into more cabinets and to keep them earning there.</p>
+<p class="history-prose">Akagi&#x27;s overseas directory lists Pandora&#x27;s Palace in March 1984 under Interlogic and May 1984 under Konami via Interlogic. Its title index follows March. A contemporary American product report establishes that the kit was in the distribution conversation by August. Without a more specific primary release announcement those months should not be turned into an invented exact day. The surviving program is dated 1984. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+</section>
+<section class="company-story-section" id="the-end-of-the-documented-trail"><h2>The end of the documented trail</h2>
+<p class="history-prose">By the end of 1984 the distribution landscape had changed. Game Machine of November 15 reported that Konami absorbed Interlogic effective October 1 and was reorganizing its marketing in North America and elsewhere in the Americas. The announcement reflected the growing importance of foreign business: Konami said approximately 55 percent of its software was exported, and roughly 70 percent of those exports went to North America. Its earlier arrangement had involved exclusive rights for Centuri on many products, with others handled through Interlogic. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/konami-absorption.jpg" alt="Game Machine, November 15, 1984, printed page 26: the group photograph and headline from the announcement of Konami’s acquisition of Interlogic." width="461" height="730" loading="lazy"></button><figcaption>Game Machine, November 15, 1984, printed page 26: the group photograph and headline from the announcement of Konami’s acquisition of Interlogic. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure>
+<p class="history-prose">The American trade magazine Play Meter&#x27;s December 15 report on the purchase makes a particularly useful point. It identifies the three specific games the two companies had produced and marketed in cooperation: Mega Zone, Roc &#x27;N Rope and Pandora&#x27;s Palace. Ben Har-El, formerly Interlogic&#x27;s owner and president, was to head the reorganized American Konami operation; Frank Bundra would continue as vice-president. The report names Konami and Interlogic, not Kosuka as an acquisition target. <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kosuka/interlogic-purchase.jpg" alt="Play Meter, December 15, 1984, page 9: portraits of Kagemas Kozuki and Ben Har-El and the report naming the three conversion games." width="633" height="345" loading="lazy"></button><figcaption>Play Meter, December 15, 1984, page 9: portraits of Kagemas Kozuki and Ben Har-El and the report naming the three conversion games. <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></figcaption></figure>
+<p class="history-prose">A company history of Kosuka can therefore be traced through the same three pieces of commercial activity, but the later corporate event should not be presented as Kosuka&#x27;s dissolution. No source reviewed here states that Kosuka was absorbed, bought by Konami, or wound down in October 1984. It remains possible that a different legal or publishing arrangement followed, and worthwhile to look for documentary evidence rather than attach a definitive end date to the last surviving arcade records.</p>
+<p class="history-prose">One intriguing but unresolved lead is the Japanese company Kosuka Shuppan, rendered コスカ出版株式会社. Original Konami Famicom Disk System manual colophons from 1986 and the catalog of the Game Preservation Society identify that name in an editing or publication role, including an early Goemon strategy guide. The name and Konami relationship make it a natural research lead. The printing and publishing evidence does not establish an identical corporate registration, common management or address with the arcade license-related Kosuka Co., Ltd. It therefore belongs in an open question, not a merged corporate history. <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></p>
+</section>
+<section class="company-story-section" id="documented-arcade-catalogue"><h2>Documented arcade catalogue</h2>
+<ul><li>Roc &#x27;N Rope (1983): Original Konami design by Tokuro Fujiwara; period American flyer and manual explicitly identify Kosuka and Interlogic. Independently photographed physical serial label and preserved licensed program. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a></li><li>Mega Zone (1983 American activity; early March 1984 Japanese launch): Period flyer names Kosuka; several preserved versions identify Kosuka or Interlogic/Kosuka together. American distributor&#x27;s original 1984 technical and commercial materials and independent trademark history establish the wider commercial arrangement. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></li><li>Pandora&#x27;s Palace (1984): Konami/Interlogic original kit advertising, manual and trade reports; independent preservation documentation records Kosuka name on a physical board label. Not yet an independently photographed Kosuka flyer or labelled board in this research. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></li></ul>
+<p class="history-prose">The three titles are the current defensible catalogue of associations, not a count of software developed by Kosuka. They demonstrate the need to keep a game&#x27;s authorship, copyright, manufacture, license and distribution distinct in the historical record. In particular, both trademark records identify Konami as owner; both Kosuka flyers acknowledge the Konami license; and contemporary reports attribute American distribution and ongoing service to Interlogic.</p>
+<p class="history-prose">The surviving evidence gives arcade collectors something concrete to look for: the period wording at the bottom of a flyer, an original conversion manual&#x27;s cover, a chip label and serial-number sticker on a board, or a later branded campaign that no longer carries the name. All are small details, but it is those details that distinguish the known arcade record of Kosuka from the generic attribution of three games to Konami alone.</p>
+</section><h2 id="related">Related histories</h2><ul><li><a href="interlogic.html">Interlogic, Inc.</a> — North American conversion-kit distribution and the later Konami acquisition.</li><li><a href="mega-zone.html">Mega Zone</a> — the scrolling shooter, its release and documented variants.</li></ul><h2 id="sources">Sources and preservation notes</h2><p>Original trade reports, sales artwork, manuals, preserved circuit-board records and trademark record mirrors are distinguished throughout. Historical U.S. dollar equivalents use the Federal Reserve period annual exchange rate and BLS CPI-U through November 2026. Private Reading Room books are cited bibliographically; no scanned pages from those books or privately referenced collector photographs are reproduced here. Selected archival illustrations are attributed to their original source.</p><div class="source-list"><p id="source-A01"><strong>A01. Roc &#x27;N Rope conversion kit instruction manual, 1983, cover and pp2–4.</strong> Primary scan; Kosuka named with Konami license and Interlogic distribution, kit contents and FCC requirements. <a href="https://www.crazykong.com/manuals/RocNRope.man.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A02"><strong>A02. Roc &#x27;N Rope original American flyer, 1983, TAFA #862.</strong> Primary color scan; independent red Kosuka wordmark and license notice, stamped Music-Vend distributor. <a href="https://flyers.arcade-museum.com/videogames/show/862" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A03"><strong>A03. Mega Zone original American flyer, 1983, TAFA #2545.</strong> Primary color scan; red Kosuka wordmark and Interlogic distributor, full game as well as conversion kit. <a href="https://flyers.arcade-museum.com/videogames/show/2545" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A04"><strong>A04. Mega Zone Konami / Interlogic flyer, TAFA #630, front and back.</strong> Primary color scan, 1984 kit campaign; catalog date 1983; company identities differ from A03. <a href="https://flyers.arcade-museum.com/videogames/show/630" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A05"><strong>A05. Game Machine #210 April 15 1983 p26, PDF leaf14.</strong> Primary English report; March 3 private show at Osaka Royal Hotel, tabletop and location tests; no Kosuka claim. <a href="https://onitama.tv/gamemachine/pdf/19830415p.pdf#page=14" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A06"><strong>A06. Cash Box Dec 17 1983 printed p36 PDF leaf44.</strong> Primary article on Bundra&#x27;s promotion and Mega Zone promotion as new Interlogic licensed kit; identifies prior marketing of Roc &#x27;N Rope. <a href="https://retrocdn.net/images/f/f3/CashBox_US_1983-12-17.pdf#page=44" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A07"><strong>A07. Game Machine #248 Nov 15 1984 p26 PDF leaf14.</strong> Primary article on Konami Inc absorption of Interlogic and direct distribution; 55% exported, 70% of exports NA; no explicit Kosuka acquisition. <a href="https://onitama.tv/gamemachine/pdf/19841115p.pdf#page=14" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A08"><strong>A08. The Strong museum Arcade Flier Collection Guide, March 2019 p13.</strong> Institutional finding aid separate Kosuka Co Ltd folder 13, Mega Zone 1983 from Atari Coin-Op. <a href="https://www.museumofplay.org/app/uploads/2021/09/Guide-to-the-Arcade-flier-collection_Library-and-Archives_031119.pdf#page=13" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A09"><strong>A09. MAME current official rocnrope.cpp, retrieved 2026-12-27.</strong> Preservation metadata distinguishes Konami Kosuka license and Ropeman bootleg; source code, no ROM. <a href="https://github.com/mamedev/mame/blob/master/src/mame/konami/rocnrope.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A10"><strong>A10. MAME current official megazone.cpp, retrieved 2026-12-27.</strong> Three licensed sets H, J, unknown version 1; named hardware observations/hand-labelled board; no ROM. <a href="https://github.com/mamedev/mame/blob/master/src/mame/konami/megazone.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A11"><strong>A11. MAME current official pandoras.cpp, retrieved 2026-12-27.</strong> Explicit documented board sticker names KOSUKA copyright Konami 1984, main attribution Konami/Interlogic. <a href="https://github.com/mamedev/mame/blob/master/src/mame/konami/pandoras.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A12"><strong>A12. Roc &#x27;N Rope surviving physical board, archived eBay listing #197451293475.</strong> Two independent angles from same listing, real visible Kosuka Co Ltd sticker serial 00367 and Konami 1983; collector photographs private reference, no acquisition. <a href="https://www.ebay.com/itm/197451293475" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A13"><strong>A13. Museum of the Game forum Sep 27 2016 Roc&#x27;n Rope PCB identification.</strong> Collector testimony on Kosuka serial sticker near edge connector, distinguishes bootlegs; no authoritative universal rule. <a href="https://forums.arcade-museum.com/threads/konami-rocn-rope-pcb-identification.386977/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A14"><strong>A14. Museum of the Game forum Jan 15 2022 Mega Zone PCB.</strong> Collector describes original Kosuka version, attachment access unavailable; no photograph claimed. <a href="https://forums.arcade-museum.com/threads/mega-zone-konami-pcb.500555/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A15"><strong>A15. Arcade Projects forum July 13 2025 listing, later edited.</strong> Seller describes original Pandora&#x27;s Palace Kosuka license sticker; sold photo no longer present; corroborating clue only. <a href="https://www.arcade-projects.com/threads/%E2%9C%A8%E2%9C%A8-xmas-price-konami-vulcan-venture-ajax-%E2%9C%A8%E2%9C%A8-labyrinth-runner-green-beret.34608/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A16"><strong>A16. Gaming Alexandria, Famicom Disk System Akumajou Dracula original manual, colophon Sept 26 1986.</strong> Separate possible same-name printing firm コスカ出版株式会社 credited editing; link to arcade Kosuka not established. <a href="https://www.gamingalexandria.com/fds/Akumajou%20Dracula/Akumajou%20Dracula%20-%20Manual.pdf#page=45" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A17"><strong>A17. Game Preservation Society catalog Kosuka Shuppan Goemon strategy guide.</strong> 1986 publishing firm romanized Kosuka Shuppan, distinct legal form; no arcade identity link. <a href="https://www.gamepres.org/catalog/?id=8814003155009" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B01"><strong>B01. Masumi Akagi, Arcade TV Game List, 2006, domestic pp27,101,104 and overseas pp120,121,158,160,163.</strong> Private Reading Room English edition; different release month entries; no Kosuka indexed; no redistributed scan. Bibliographic reference; no public scan provided.</p>
+<p id="source-B02"><strong>B02. Paul Drury, The Arcade 1971–1999, volumes 1–2.</strong> Private Reading Room full text sweep negative; no reproduction. Bibliographic reference; no public scan provided.</p>
+<p id="source-B03"><strong>B03. Pandora&#x27;s Palace original conversion-kit flyer, 1984.</strong> Konami/Interlogic logo and visual/gameplay evidence. <a href="https://flyers.arcade-museum.com/videogame-flyers/0/pandoras-palace-00732-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B04"><strong>B04. Pandora&#x27;s Palace conversion-kit manual.</strong> Original 12-page manual, kit identity and installation. <a href="https://crazykong.com/manuals/PandorasPalace.man.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B05"><strong>B05. Play Meter August 1 1984 scan 066, Lexan kit covering.</strong> Actual control panel and three-layer graphic protection, 20 decals. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-08-01/PlayMeter-1984-08-01-066.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B06"><strong>B06. Mega Zone Interlogic service bulletin.</strong> Original service sheet, five-chip update shipped since June 1984, collection rationale. <a href="https://arcarc.xmission.com/archive/PDF_Arcade_Manuals_and_Schematics/Mega_Zone_Service_Bulletin.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B07"><strong>B07. Mega Zone conversion-kit manual.</strong> Original 12 pages, operator technical support. <a href="https://files.stardustarcade.com/PDF_Arcade_Manuals_and_Schematics/Mega_Zone_Conversion_Kit.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B08"><strong>B08. Game Machine #235 May 1 1984 printed p22 PDF leaf12.</strong> Konami early March Japanese launch Mega Zone, tabletop price 520000 yen. <a href="https://onitama.tv/gamemachine/pdf/19840501p.pdf#page=12" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B09"><strong>B09. Game Machine #239 July 1 1984 printed p8 PDF leaf5.</strong> Konami North American rights for Mega Zone (Interlogic) and Circus Charlie (Centuri). <a href="https://onitama.tv/gamemachine/pdf/19840701p.pdf#page=5" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B10"><strong>B10. Game Machine #239 July 1 1984 printed p22 PDF leaf12.</strong> Mega Zone tabletop cabinet catalog image. <a href="https://onitama.tv/gamemachine/pdf/19840701p.pdf#page=12" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B11"><strong>B11. Play Meter December 15 1984 scan 009, Konami buys Interlogic.</strong> Three conversion-kit titles specifically named, corporate purchase and management. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-12-15/PlayMeter-1984-12-15-009.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B12"><strong>B12. Tokuro Fujiwara, Continue vol12 (2003), translated interview July 2012.</strong> Firsthand developer recollection, Konami design credit, later Bionic Commando. <a href="https://glitterberri.com/developer-interviews/tokuro-fujiwara/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B13"><strong>B13. ROC &#x27;N ROPE US trademark serial 73429763, public mirror.</strong> Konami ownership, May 20 1983 claimed use, date of filing and registration. <a href="https://www.trademarkelite.com/trademark/trademark-detail/73429763/ROC-N-ROPE" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B14"><strong>B14. MEGA ZONE US trademark serial 73470980, public mirror.</strong> Konami ownership, November 29 1983 claimed use, date of filing and registration. <a href="https://www.trademarkelite.com/trademark/trademark-detail/73470980/MEGA-ZONE" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B15"><strong>B15. Federal Reserve annual historical exchange rate.</strong> 1984 237.4622 JPY per USD. <a href="https://fred.stlouisfed.org/data/AEXJPUS" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B16"><strong>B16. BLS November 2026 CPI-U.</strong> 336.040 all items; annual 1984 CPI 103.9 in historical CPI tables. <a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm" rel="noopener noreferrer" target="_blank">View source.</a></p>
+</div><h2 id="contribute">Help keep the record open</h2><p>Have an original Kosuka board label, a dated company document, a conversion flyer or verified cabinet evidence? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Kosuka">Contribute information.</a> Submissions are reviewed before publication; contributors may be credited with permission or remain anonymous.</p></article></div><footer class="footer"><div class="rights"><strong>Rights &amp; Archival Material Notice</strong><br>Arcade Side B is a noncommercial historical research and preservation project. Some archival images, scans, publications, advertisements, artwork, screenshots, manuals, trademarks, and other materials presented or linked here may remain protected by copyright or other rights. Unless specifically stated otherwise, Arcade Side B does not claim ownership of third-party material and may not have a redistribution agreement with the applicable rights holder. Materials are presented in the interest of historical documentation, research, criticism, education, and preservation. Rights holders who have concerns about material appearing here are welcome to contact Arcade Side B to request attribution, correction, restriction, or removal.</div>
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Kosuka Co., Ltd. · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 27, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
