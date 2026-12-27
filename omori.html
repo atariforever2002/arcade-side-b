@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Omori Electric Co., Ltd. | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Shuttle Invader, Space Guerrilla, Battle Cross, Car Jamboree, Popper and Dodge Man: the Japanese electronics and cabinet manufacturer behind the games, its American connections and later trade history.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/omori.html">
+<meta property="og:title" content="Omori Electric Co., Ltd. | Arcade Side B">
+<meta property="og:description" content="Shuttle Invader, Space Guerrilla, Battle Cross, Car Jamboree, Popper and Dodge Man: the Japanese electronics and cabinet manufacturer behind the games, its American connections and later trade history.">
+<meta property="og:url" content="https://arcadesideb.com/omori.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Omori Electric Co., Ltd.", "description": "Shuttle Invader, Space Guerrilla, Battle Cross, Car Jamboree, Popper and Dodge Man: the Japanese electronics and cabinet manufacturer behind the games, its American connections and later trade history.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/omori.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/omori/oec-original-logo.jpg"], "datePublished": "2026-12-27", "dateModified": "2026-12-27"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+article .inline-archive-figure img{width:auto;max-width:100%;height:auto}.source-list{overflow-wrap:anywhere}.source-list li{scroll-margin-top:16px}.figure-grid figcaption{text-align:left}.table-hint{display:none;margin:8px 0}@media(max-width:760px){.table-hint{display:block}}article .table-scroll table{min-width:700px}
+</style><style>.omori-company-logo{margin:15px 0 0;text-align:left}.omori-company-logo img{width:140px;height:auto;display:block;background:#fff;border:1px solid #b9ae9a}.omori-company-logo figcaption{font:11px/1.4 Arial,sans-serif;color:#5b6569;margin-top:5px}.table-scroll td:nth-child(1){min-width:125px}.table-scroll td{overflow-wrap:anywhere}.table-scroll{max-width:100%;}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Omori Electric Co., Ltd.</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Omori Electric Co., Ltd.</h1>
+<p class="deck">Shuttle Invader, Space Guerrilla, Battle Cross, Car Jamboree, Popper and Dodge Man: the Japanese electronics and cabinet manufacturer behind the games, its American connections and later trade history.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 27, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#technical-and-historical-snapshot">Technical and historical snapshot</a><a href="#the-company-before-its-first-arcade-games">The company before its first arcade games</a><a href="#a-japanese-cabinet-maker-on-the-eve-of-the-invader-boom">A Japanese cabinet maker on the eve of the invader boom</a><a href="#space-guerrilla-the-hardware-behind-an-ambitious-early-game">Space Guerrilla: the hardware behind an ambitious early game</a><a href="#an-american-identity-omni-s-space-guerilla">An American identity: Omni&#x27;s Space Guerilla</a><a href="#sky-love-sky-way-and-space-echo-three-separate-titles">Sky Love, Sky Way and Space Echo: three separate titles</a><a href="#the-cabinet-line-much-more-than-a-generic-wooden-box">The cabinet line: much more than a generic wooden box</a><a href="#1982-the-year-of-the-shogun-and-sky-base">1982: the year of The Shogun and Sky Base</a><a href="#battle-cross-four-different-environments-in-one-machine">Battle Cross: four different environments in one machine</a><a href="#a-traffic-jam-called-car-jamboree">A traffic jam called Car Jamboree</a><a href="#popper-and-the-american-conversion-market">Popper and the American conversion market</a><a href="#dodge-man-between-a-1983-copyright-and-a-1984-show">Dodge Man: between a 1983 copyright and a 1984 show</a><a href="#after-the-best-known-video-games">After the best-known video games</a><a href="#a-business-visible-in-the-1990s-and-beyond">A business visible in the 1990s and beyond</a><a href="#what-was-on-the-company-s-own-list">What was on the company&#x27;s own list?</a><a href="#the-surviving-engineering-record">The surviving engineering record</a><a href="#catalog-of-documented-and-announced-titles">Catalog of documented and announced titles</a><a href="#other-equipment-and-third-party-software">Other equipment and third-party software</a><a href="#sources">Sources and preservation notes</a></nav><div class="sidebar-note">Japanese electronics and arcade manufacturer · 20 principal title groups with qualified leads and 15 other documented roles.</div></aside>
+<article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="Omori Electric Co., Ltd. company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">大森電気株式会社 / OEC</div><div class="wordmark">Omori Electric<span>Tokyo and Nagano, Japan</span></div><figure class="omori-company-logo"><img src="assets/omori/oec-original-logo.jpg" alt="Authentic blue boxed OEC trademark from Omori’s corporate brochure" width="140" height="73"><figcaption>Original company emblem. <a href="#source-1" class="src-tag">[1]</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Founded</span><span class="snapshot-value">1963 / 1966</span><span class="snapshot-note">Original foundation and legal incorporation, according to Omori prospectus.</span></div><div class="snapshot-cell"><span class="snapshot-label">Amusement activity</span><span class="snapshot-value">1967–1996 documented</span><span class="snapshot-note">Video-game records 1979–84; later exhibitions and New Year trade advertising.</span></div><div class="snapshot-cell"><span class="snapshot-label">Principal catalog</span><span class="snapshot-value">20 title groups</span><span class="snapshot-note">Original products, announced machines and qualified leads; not 20 independently confirmed releases.</span></div><div class="snapshot-cell"><span class="snapshot-label">Business role</span><span class="snapshot-value">Hardware and games</span><span class="snapshot-note">Original software, cabinets, boards, export and third-party equipment arrangements.</span></div></div></section>
+<div class="public-note">The corporate records establish a longer business history than the known video-game releases. Catalogue announcements, hardware manufacture and software development are distinguished throughout.</div>
+<p>A Japanese electronics manufacturer whose early space games reached the other side of the Pacific, Omori Electric is remembered today for <em>Shuttle Invader</em>, <em>Space Guerrilla</em>, <em>Sky Base</em>, <em>Battle Cross</em>, <em>Car Jamboree</em>, <em>Popper</em> and <em>Dodge Man</em>. The better-known programs represent only part of a business that built its own cabinets, exported components and served other companies in Japan&#x27;s amusement trade. An illustrated corporate prospectus supplies an unusually detailed look at the factories and staff behind those games. Japanese trade records also document the firm long after the date usually associated with its withdrawal from game development.</p>
+<h2 id="technical-and-historical-snapshot">Technical and historical snapshot</h2><ul><li><strong>Company:</strong> Omori Electric Co., Ltd. (大森電気株式会社; OEC).</li><li><strong>Founded:</strong> October 1, 1963, in Nagano Prefecture; incorporated February 18, 1966, according to its Japanese prospectus.</li><li><strong>Amusement industry entry:</strong> 1967, according to president Katsuo Omori&#x27;s account.</li><li><strong>Principal arcade office and plant:</strong> 3-3-2 Inadaira, Musashimurayama, Tokyo, documented by 1980.</li><li><strong>Second plant:</strong> Tateshina, Kitasaku District, Nagano Prefecture.</li><li><strong>Documented leadership:</strong> Katsuo Omori (大森勝雄); later representative director 大森節雄 (reading of given name not independently confirmed).</li><li><strong>Arcade software period:</strong> At least 1979–1984; continued amusement exhibitions through 1988 and contemporary trade advertising through 1996.</li><li><strong>Principal products:</strong> Video games, cocktail and upright cabinets, printed-circuit boards, IC kits, monitors, replacement parts, later medal and other electronic amusement equipment.</li><li><strong>Staff/capital:</strong> Corporate brochure records 55 employees and ¥30 million registered capital.</li><li><strong>Hardware:</strong> Early Intel 8080-type systems; OEC-5 five-board Z80 platform; later Galaxian-related and custom dual-Z80 systems.</li><li><strong>Status:</strong> No exact date of withdrawal from arcade software established. Modern registry and directory evidence strongly indicate continuity with an electronics operation in the original Nagano factory town. Legal succession remains unverified.</li></ul>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/catalog-04.jpg" alt="Katsuo Omori&#x27;s signed bilingual greeting and portrait in the company prospectus; he describes the Nagano communications-equipment business and the 1967 move into amusements." width="850" height="1201" loading="lazy"></button><figcaption>Katsuo Omori&#x27;s signed bilingual greeting and portrait in the company prospectus; he describes the Nagano communications-equipment business and the 1967 move into amusements. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a href="https://flyers.arcade-museum.com/videogames/show/4910" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/catalog-07.jpg" alt="The factory prospectus shows the Tokyo headquarters and Nagano plant, with Japanese founding and incorporation dates, company capital and staff figures." width="850" height="1201" loading="lazy"></button><figcaption>The factory prospectus shows the Tokyo headquarters and Nagano plant, with Japanese founding and incorporation dates, company capital and staff figures. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a href="https://flyers.arcade-museum.com/videogames/show/4910" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/catalog-08.jpg" alt="Continuation of Omori&#x27;s export map and operations photographs: destinations represent the company&#x27;s own promotional account rather than verified sales volumes." width="850" height="1201" loading="lazy"></button><figcaption>Continuation of Omori&#x27;s export map and operations photographs: destinations represent the company&#x27;s own promotional account rather than verified sales volumes. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a href="https://flyers.arcade-museum.com/videogames/show/4910" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="the-company-before-its-first-arcade-games">The company before its first arcade games</h2>
+<p>A prospectus catalogued by The Arcade Flyer Archive under 1982 is the most informative surviving introduction to Omori Electric. Its English opening addresses overseas prospective customers and describes a manufacturer whose roots lay in telecommunications, not in the coin-operated trade. Katsuo Omori, pictured beside his signature, dates the beginning of the business to 1963. The original work was to manufacture communication and control equipment for Japan&#x27;s telecommunications department. In 1967 the company entered amusement machinery, and it set up a Tokyo factory devoted to that line of business. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<p>The Japanese corporate information panel is particularly valuable because it distinguishes two events the English text folds into a single date. The original business began on October 1, 1963; the corporation was established on February 18, 1966. Both details appear in the same document. Omori was therefore already an established electronics business before the first games generally associated with its name. The <em>1980 Directory of Amusement Machines</em> independently dates its establishment to October 1963 and records a capitalization of thirty million yen, the same figure given in the brochure. It names Omori&#x27;s president and indicates that other amusement manufacturers were among its customers. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a></p>
+<p>By the time the brochure was prepared, the company listed two factories. The Tokyo head office and plant was a modern three-story industrial building at 3-3-2 Inadaira, Musashimurayama, labelled Factory I. Factory II was a smaller building in Tateshina, then part of Kitasaku District in Nagano Prefecture. Rather than manufacturers&#x27; drawings or artist&#x27;s impressions, the images are photographs of the actual facilities. The Tokyo plant employed 35 people and the Nagano plant 20, according to the figures on the same page. It also published its bank branches, telecommunications contacts and telephone numbers. The English text identifies the Nagano locality as Airihara; the Japanese text spells it 相原. These mundane details have proved much more useful in tracing the business than an undated list of games.</p>
+<p>Early trade coverage used a different address in Musashimurayama, Nakato 6595. The June 1979 issue of <em>Game Machine</em> names the same president and provides the same Tokyo telephone number later printed in Omori&#x27;s prospectus. A November 1980 exhibition photograph caption records the Inadaira address and the same number. Thus the business can be followed across its change of address. Whether the number changed because of a move or local readdressing has not been established. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a></p>
+<p>A particularly interesting feature of the brochure is its treatment of the factory as a whole. It does not discuss an independent team of game designers on one page and a separate manufacturer on another. The photographs place technicians at electronic test equipment, employees working on wooden cabinet bodies, and staff at an assembly station, with promotional sheets pinned up in a planning room. The planning photograph includes space-themed cabinet literature corresponding to games known from the company&#x27;s advertising. It distinguishes the technical work of checking boards and wiring from the mechanical job of assembling an amusement machine. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<p>A period sales brochure is, of course, an advertisement. It describes its own quality-control practices favourably and offers an export map of customer destinations. Neither the staff photograph nor the map proves that all the games were popular or that thousands were sold in every country pictured on the map. They do, however, show the facilities the business chose to present to prospective overseas dealers and the scale it claimed for its operations. Omori was offering more than an exchangeable board with a sticker on it. It described itself as a builder and supplier of complete amusement machines.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/directory-1980.jpg" alt="Omori&#x27;s October 1963 foundation, capital and Tokyo contact details in the 1980 Directory of Amusement Machines; selected entry." width="907" height="367" loading="lazy"></button><figcaption>Omori&#x27;s October 1963 foundation, capital and Tokyo contact details in the 1980 Directory of Amusement Machines; selected entry. <a class="src-tag" href="#source-2" aria-label="Source 2">[2]</a> <a href="https://elibrary.arcade-museum.com/magazines/j-dam/Directory-Amusement-Machines--1980/Directory-Amusement-Machines--1980-074.pdf" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/catalog-05.jpg" alt="Electronics testing, cabinet assembly and planning room photographs, alongside the original twelve announced game names in the corporate brochure." width="850" height="1201" loading="lazy"></button><figcaption>Electronics testing, cabinet assembly and planning room photographs, alongside the original twelve announced game names in the corporate brochure. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a href="https://flyers.arcade-museum.com/videogames/show/4910" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="a-japanese-cabinet-maker-on-the-eve-of-the-invader-boom">A Japanese cabinet maker on the eve of the invader boom</h2>
+<p>The arcade business in which Omori participated had a strong domestic market for compact table machines. A table could accommodate a television monitor, coin mechanism and electronics without taking up the floor space of a full upright. Players sat on either side, and the cabinet could be delivered as a complete unit or adapted for later software. The commercial advantage of a cabinet compatible with multiple kinds of video games was especially apparent once a successful title encouraged rival companies to release new boards at a rapid pace. Omori&#x27;s later catalog shows how it addressed the needs of operators and dealers; its early product reports show how it entered that competitive market.</p>
+<p>In June 1979 <em>Game Machine</em> published a survey of variations on <em>Space Invaders</em> which included two Omori machines, <em>Shuttle Invader Color</em> and <em>Shuttle Invader Part II</em>. The editors arranged them in the part of the survey concerned with products that were not listed as holding the original manufacturing permission. The distinction is important. These were commercially advertised games with differences from Taito&#x27;s original, but the contemporary classification does not support an assertion that this particular manufacturer was operating under a Taito license. The two variants have the same approval number printed alongside them, 95-1659. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<p>Photographs show the machines in Omori&#x27;s wooden tables, their front control panels visible through the rather practical black-and-white newspaper reproduction. The price of the color version was ¥670,000; Part II was cheaper at ¥480,000. At the annual exchange rate and American consumer prices of 1979, adjusted to the November 2026 purchasing-power benchmark, those numbers are equivalent to roughly $14,200 and $10,100 in today&#x27;s dollars. They were Japanese list prices for the advertised machines, not the cost of an empty wooden cabinet. It is not possible to deduce what an individual dealer paid after trade discounts. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a> <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a> <a class="src-tag" href="#source-57" aria-label="Source 57">[57]</a></p>
+<p>The reporter provides a useful description of the play. Instead of the familiar arrangement in Taito&#x27;s original, the Omori version used forty invaders laid out in five rows of eight. A UFO replaced figures in the last row. After the player cleared the formation, the new invaders appeared one row lower; after four rounds they descended no further. The scores were recorded in four digits. The color variation offered a five-digit score display and an extra attack from the UFO after the formation had been cleared. These differences meant that the increasingly crowded bottom of the screen, rather than the name painted on the board, gave an experienced player a real reason to change strategies. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a></p>
+<p>The national Media Arts Database identifies <em>Shuttle Invader Part 2</em> as an Omori Electric game from 1979 and references the same trade issue. A circuit board and the preserved program for <em>Shuttle Invader</em> provide further evidence of the company&#x27;s activity in early video hardware. The MAME source places the game in the broadly related 8080 hardware family and documents the state of its sound emulation. This should not be taken to mean that every color, Part II or Super variant is separately preserved. The company listed different variants commercially; the individual board and its preserved program have to be identified before an exact version can be claimed. <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a> <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a> <a class="src-tag" href="#source-66" aria-label="Source 66">[66]</a></p>
+<p>The early Omori game has a further significance. It predates the better-documented originals in the company&#x27;s later brochure by several years. It provides a firm point at which the shift from electrical equipment to video-game manufacture was already visible to other members of the Japanese amusement business. It also helps explain why the brochure later put the emphasis on reusable cabinets and electronic kits. Dealers encountering several different invader-type games could choose a new title without wanting an entirely new amusement room every time.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/shuttle-tables.jpg" alt="Shuttle Invader Color and Part II in actual Japanese tables, June 1, 1979; both list model number 95-1659, with distinct prices and rules." width="636" height="1602" loading="lazy"></button><figcaption>Shuttle Invader Color and Part II in actual Japanese tables, June 1, 1979; both list model number 95-1659, with distinct prices and rules. <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a href="https://onitama.tv/gamemachine/pdf/19790601p.pdf#page=6" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/shuttlei-title.jpg" alt="Preserved Shuttle Invader display: forty enemies arranged five by eight, with shelters beneath. Emulator capture; exact commercial revision unconfirmed." width="192" height="256" loading="lazy"></button><figcaption>Preserved Shuttle Invader display: forty enemies arranged five by eight, with shelters beneath. Emulator capture; exact commercial revision unconfirmed. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=shuttlei" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/shuttlei-pcb.jpg" alt="Photograph of Shuttle Invader-associated circuit boards; their physical construction is a separate source from the preserved program." width="428" height="700" loading="lazy"></button><figcaption>Photograph of Shuttle Invader-associated circuit boards; their physical construction is a separate source from the preserved program. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=shuttlei" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="space-guerrilla-the-hardware-behind-an-ambitious-early-game">Space Guerrilla: the hardware behind an ambitious early game</h2>
+<p>In November 1979, the <em>Game Machine</em> preview of the amusement exhibition named Omori&#x27;s <em>Fire Star</em>, <em>Space Guerrilla</em>, <em>Sky Love</em> and <em>Head On</em>. An Omori listing at a show is not automatically a list of the company&#x27;s own programs: the last title originated with Sega. <em>Fire Star</em> appears among the manufacturer&#x27;s later announced originals, although its precise gameplay and actual commercial introduction remain poorly documented. <em>Space Guerrilla</em> and <em>Sky Love</em> have much better surviving evidence. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></p>
+<p>Omori&#x27;s Japanese sales literature for <em>Space Guerrilla</em> combines a red science-fiction illustration, the stylized OEC emblem and a picture of the real game displayed in a table cabinet. The little screen in the flyer has a blue field and buildings below, an indication that the game was pursuing more than the standard row of invaders. Later players can see the game through the surviving program, but its advertising gives us the contemporary visual identity and physical product which cannot be recovered from the code alone. The registration mark 95-1801 associates the machine with one of Omori&#x27;s common table formats. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a></p>
+<p>There is particularly good documentation for its circuit-board assembly because an American manual survived. <em>Space Guerrilla</em> uses a Z80-based design that the MAME hardware driver describes as an arrangement of five boards mounted together. The Omni maintenance and schematic manual dated April 22, 1980 explicitly shows that assembly. The drawing is labelled with individual circuit names: SBC-A, CRTC1-A, CRTC2-A, IOC2-A and OEC-5. The first is the CPU board; CRTC1-A and CRTC2-A provide display functions including timing, color and character generation; IOC2-A is associated with input/output and part of the audio circuitry; the OEC-5 board carries the additional sound electronics. The modern driver independently documents those same names. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></p>
+<p>In an operator&#x27;s workshop, that kind of assembly mattered. A service technician could identify a section of the hardware with a label that appeared not just on a circuit board but in a printed drawing. The original manual depicts a metal chassis accommodating the stack, unlike a later single-board conversion in which most of the design is on one board. The program was powered by a 2.5 MHz Z80. Although preserved software and emulator work reproduce much of the game, both its sound and its graphics still carry imperfect-emulation qualifications in MAME. A surviving circuit board and the actual audio-circuit documentation therefore have research value independent of whether the program starts successfully. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/space-guerrilla-jp.jpg" alt="Japanese Space Guerrilla advertisement, with dramatic red illustration, OEC star emblem, cocktail cabinet and color screen inset." width="850" height="1202" loading="lazy"></button><figcaption>Japanese Space Guerrilla advertisement, with dramatic red illustration, OEC star emblem, cocktail cabinet and color screen inset. <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a href="https://flyers.arcade-museum.com/videogames/show/5457" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/spaceg-title.jpg" alt="Space Guerrilla&#x27;s preserved program displays the OEC credit and buildings beneath the playfield; modern emulation example." width="224" height="256" loading="lazy"></button><figcaption>Space Guerrilla&#x27;s preserved program displays the OEC credit and buildings beneath the playfield; modern emulation example. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=spaceg" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/space-guerrilla-manual-03.jpg" alt="Omni&#x27;s April 1980 service manual depicts the five-board assembly by its actual component labels, including OEC-5." width="893" height="1139" loading="lazy"></button><figcaption>Omni&#x27;s April 1980 service manual depicts the five-board assembly by its actual component labels, including OEC-5. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a href="https://www.arcade-museum.com/manuals-videogames/S/Space-Guerilla-ManualSchematic-Omori.pdf" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="an-american-identity-omni-s-space-guerilla">An American identity: Omni&#x27;s Space Guerilla</h2>
+<p>One of the more surprising documents in Omori&#x27;s story comes not from Japan but from Rhode Island. Omni Inc. distributed an American flyer for <em>Space Guerilla</em> in 1980. The spelling with one r in Guerilla appears consistently on the American literature. Under the boast of American manufacture is a photograph of a row of upright machines which Omni described as coming off its production line. The advertisement names its parts and service operation and gives a little account of the five phases of the game. Those claims were aimed at American amusement operators. The promotional image and the description do not, by themselves, tell us how much of the electronic platform was imported. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a></p>
+<p>The service manual fills that gap. It is marked Omni, and the circuitry identification corresponds unmistakably to Omori&#x27;s five-board OEC-5 system. The settings described in the manual include variations in the UFO appearance, a selectable initial stock of three to six ships and four available bonus-life thresholds. Those thresholds were 10,000, 30,000, 40,000 or 50,000 points. Such options were useful for a dealer adapting a title to different locations, because a difficulty or life-setting change could affect the length of games. The service documentation is concrete evidence of an Omori hardware relationship with the American <em>Space Guerilla</em>. It is stronger than the similarity of the attract screens or a database entry alone. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a></p>
+<p>It remains possible for Omni&#x27;s factory claims and Omori&#x27;s board manufacture to coexist. An American company could build or assemble the cabinet, wire in the electronics and test the machine domestically using a board assembly from Japan. The manual does not establish the terms of supply or a licensing agreement between those two concerns, and we have not located the contract. That qualification matters especially in light of another part of Omni&#x27;s later history.</p>
+<p>The 1981 federal case <em>Stern Electronics, Inc. v. Kaufman</em>, reported at 523 F. Supp. 635, documents the dispute surrounding the name <em>Scramble</em>. Omni had received nameplates bearing that title in December 1980, before the American litigation, and attached them to machines including <em>Space Guerilla</em>, <em>Space Carrier</em> and <em>Rally-X</em>. The district court noted the small number sold before March 17, 1981 and examined Omni&#x27;s later use of <em>Scramble 2</em>. The case concerned competing rights and Omni&#x27;s conduct in the American market. It was not an adjudication of Omori&#x27;s Japanese copyright or license for <em>Space Guerrilla</em>. The actual case therefore provides valuable evidence of the American commercial life of the machine without establishing that the Japanese manufacturer was a party to Omni&#x27;s nameplate decisions. <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a></p>
+<p>Keith Smith&#x27;s research on Omni and Glak, and a collector&#x27;s later photographs of Omni arcade hardware, help situate the cabinets within the American manufacturer’s broader output. They are worth consulting alongside the brochure and maintenance book. The period primary sources have particular strength here because they connect the company&#x27;s American identity to the hardware itself. An operator examining an Omni upright might have had little reason to pay attention to the Japanese board labels until repair work required looking behind the monitor. Today those labels are among the most informative parts of that cabinet. <a class="src-tag" href="#source-44" aria-label="Source 44">[44]</a> <a class="src-tag" href="#source-45" aria-label="Source 45">[45]</a></p>
+<p>Omori&#x27;s own catalog promotion claimed overseas connections reaching England, West Germany, France, Spain, Italy, South Africa, India, Taiwan, Singapore, Australia, New Zealand, Canada and the United States. The Omni documentation substantiates one of those commercial directions with a particularly detailed primary record. The map is not evidence of the volume of sales in the other countries, much less of exclusive distributors in those regions. The separate American Popper flyer, several years later, is another occasion where a named foreign commercial relationship can be documented much more precisely.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/space-guerrilla-us-front.jpg" alt="Omni&#x27;s US Space Guerilla sales sheet, with an upright and a row of cabinets described as its American production line." width="850" height="1105" loading="lazy"></button><figcaption>Omni&#x27;s US Space Guerilla sales sheet, with an upright and a row of cabinets described as its American production line. <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a href="https://flyers.arcade-museum.com/videogames/show/5453" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/space-guerrilla-manual-04.jpg" alt="Original Omni operator settings for ships, UFO appearance and bonus-score thresholds, preserved with the Omori board documentation." width="892" height="1143" loading="lazy"></button><figcaption>Original Omni operator settings for ships, UFO appearance and bonus-score thresholds, preserved with the Omori board documentation. <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a href="https://www.arcade-museum.com/manuals-videogames/S/Space-Guerilla-ManualSchematic-Omori.pdf" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="sky-love-sky-way-and-space-echo-three-separate-titles">Sky Love, Sky Way and Space Echo: three separate titles</h2>
+<p>The early Omori catalog can be confusing because its games share similar titles and space-themed artwork. <em>Sky Love</em> is documented in the November 1979 exhibition preview. The preserved Japanese flyer, catalogued as 1980, shows a blue science-fiction design and a cocktail cabinet with a small screen photograph. The MAME source associates <em>Sky Love</em> with the early 8080 group alongside <em>Shuttle Invader</em>. There is genuine surviving program evidence in addition to the announcement. <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a></p>
+<p>The name <em>Sky Way</em> came into the trade papers in October 1980. A preview of the forthcoming 18th Amusement Machine Show named both table and upright versions of it, as well as <em>Sky Love</em> in table form. The reporter described creatures diving toward a spacecraft, the scene changing as a formation was cleared, and the player&#x27;s effort to steer a capsule to a docking or landing point. The description and the prospective cabinets offered a more concrete picture of an announced machine than a title on a later list. <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a></p>
+<p>But the November 1 report of the same exhibition contains a correction. The photographer captured a real Omori booth with the partly visible letters SKY W on the wall and people sitting at a table machine. The report says the firm&#x27;s new <em>Space Echo</em> was themed around warfare in space. It then states that <em>Sky Way</em> remained unfinished. This is why the presence of a large show sign, or the display of a cabinet in prospective sales material, is not sufficient proof of a game being in production. The brochure later included <em>Sky Way</em> in a heading listing announced originals, but neither the show photo nor that heading establishes that the completed software reached operators. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a></p>
+<p>The photographer&#x27;s dated record provides substantial evidence of another Omori game, <em>Space Echo</em>. The National Art Museums&#x27; Media Arts Database, also mirrored in Japan Search, identifies it as an Omori Electric publication from October 1980, and the database specifically names this November issue of <em>Game Machine</em> as one of its sources. The game therefore has a reliable historical existence quite apart from whether collectors have recovered an authenticated program. The name occurs on other preserved programs associated with Gayton Games and Taito-derived hardware, but no matching evidence establishes that those programs are the one shown at the Omori booth. A common space-game title is not an identifier strong enough to make that association. <a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a> <a class="src-tag" href="#source-63" aria-label="Source 63">[63]</a></p>
+<p>The trade report shares an interesting observation: Omori aimed to become a maker of television games. Despite having already sold space and invader-type video games, the business was still presenting itself as one seeking a stronger position in that field. Its company brochure and successive show reports suggest ongoing investment in displays and electronics. The article cannot supply a software release that the period reporter explicitly says was incomplete. Instead, it preserves the important distinction between a contemporary preview and a report of what was actually seen.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/sky-love.jpg" alt="Omori&#x27;s blue Sky Love flyer depicts the color table and contemporary game screen beside the OEC emblem." width="850" height="1202" loading="lazy"></button><figcaption>Omori&#x27;s blue Sky Love flyer depicts the color table and contemporary game screen beside the OEC emblem. <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a href="https://flyers.arcade-museum.com/videogames/show/5456" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/skylove-title.jpg" alt="Sky Love&#x27;s monochrome preserved title display and OEC credit; modern emulator capture, not cabinet photography." width="192" height="256" loading="lazy"></button><figcaption>Sky Love&#x27;s monochrome preserved title display and OEC credit; modern emulator capture, not cabinet photography. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=skylove" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/space-echo-booth.jpg" alt="Omori&#x27;s booth at the 18th Amusement Machine Show, photographed in the November 1, 1980 report; caption identifies Space Echo and says Sky Way remained unfinished." width="470" height="638" loading="lazy"></button><figcaption>Omori&#x27;s booth at the 18th Amusement Machine Show, photographed in the November 1, 1980 report; caption identifies Space Echo and says Sky Way remained unfinished. <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a> <a href="https://onitama.tv/gamemachine/pdf/19801101p.pdf#page=6" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="the-cabinet-line-much-more-than-a-generic-wooden-box">The cabinet line: much more than a generic wooden box</h2>
+<p>The early 1980s corporate material is also a remarkably useful source for someone interested in the construction of Japanese amusement cabinets. Omori advertised electronic kits and replacement components as well as complete machines. A full-color page in its prospectus presents several versions of the physical product: a woodgrain cocktail table, a compact floor-standing upright with a plain finish and a larger upright in <em>Sky Way</em> livery. It gives the prospective dealer reasons to buy the cabinet rather than treating it as an anonymous container for whichever circuit board happened to be inside. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<p>Its table design could accommodate different screen orientations and either 14-inch or 20-inch displays. Accessible wiring and readily removed control panels, secured with screws, were intended to simplify conversion and maintenance. The prospectus also describes optional standard wiring harnesses, joystick configurations and a separate power supply. It discusses protection for the coin selector and gives a cashbox capacity expressed in coins of an overall value of up to half a million yen. The peculiar item is a useful reminder that coin storage was a physical design concern, not a suggested machine price. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<p>Omori&#x27;s original flyer for <em>The Shogun</em>, and the reverse of <em>Sky Base</em>, give dimensions for four cabinet configurations. The 14-inch table measured 860 mm wide and 560 mm deep, with adjustable height from 590 to 760 mm. Its 20-inch alternative was 880 mm wide by 610 mm deep and adjustable from 590 to 780 mm. Two upright configurations joined those tables: a mini upright at 520 mm wide, 600 mm deep and 1,380 mm tall; a full upright at 590 mm wide, 750 mm deep and 1,700 mm tall. The <em>Sky Base</em> sheet repeats the dimensions but does not give the mini upright&#x27;s height, which can be established from the corresponding <em>Shogun</em> catalog. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a></p>
+<p>Those specifications correspond to about 33.9 by 22.0 inches for the small table&#x27;s footprint, and 34.6 by 24.0 inches for the larger one. The mini upright was 20.5 inches wide and approximately 54.3 inches tall, whereas its full-size counterpart was a little over 67 inches tall. The larger cabinet would have required about 29.5 inches of floor depth. The adjustable legs of the tables allowed operators some flexibility with seating. These are dimensions printed for the entire cabinets, not measurements of individual monitor mounts or wood panels. They are sufficient to establish the broad proportions of an Omori design, but not to create exact fabrication plans without measuring an original.</p>
+<p>The <em>Marine Wars</em> flyer supplements the catalog with machine weights and electrical information. Its table is the small format with a 14-inch color monitor, given as 55 kilograms and 101 watts at 100 V AC, 50/60 Hz. The upright measures 750 mm deep, 590 mm wide and 1,700 mm high, with a reported 90 kg weight and 110 W consumption. The color Japanese advertisement also gives registration numbers associated with the 14-inch and 20-inch tables, 95-1801 and 95-2194. Later <em>Game Machine</em> advertising shows hardware identified by the second number being used for games marketed by Mikuma. An approval marking identifies a machine or format; it does not identify the developer of the software placed inside it. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a> <a class="src-tag" href="#source-64" aria-label="Source 64">[64]</a></p>
+<p>For an operator, the weight difference between the cabinets was material: approximately 121 pounds for the small table and 198 pounds for the full upright. Emptying a cashbox, servicing a monitor or replacing the logic board was complicated enough in a fully populated amusement center. Omori&#x27;s sales argument rested in part on making these jobs possible with its common hardware. The surviving front and rear flyer views also provide a practical picture of the woodgrain surface, seat-side controls and the more conventional upright control deck. An operator fitting another title would have needed suitable original panels or replacement graphics as well as the electronic components.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/catalog-06.jpg" alt="The table, mini upright and full upright in the manufacturer&#x27;s prospectus, with access and conversion features emphasized." width="850" height="1201" loading="lazy"></button><figcaption>The table, mini upright and full upright in the manufacturer&#x27;s prospectus, with access and conversion features emphasized. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a href="https://flyers.arcade-museum.com/videogames/show/4910" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/shogun-back.jpg" alt="Original English Shogun sales sheet with physical cabinet photographs and printed dimensions for its four sizes." width="952" height="1335" loading="lazy"></button><figcaption>Original English Shogun sales sheet with physical cabinet photographs and printed dimensions for its four sizes. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a href="https://flyers.arcade-museum.com/videogames/show/6230" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/sky-base-back.jpg" alt="Sky Base reverse depicts the related table and upright cabinet configurations and repeats their factory dimensions." width="850" height="1202" loading="lazy"></button><figcaption>Sky Base reverse depicts the related table and upright cabinet configurations and repeats their factory dimensions. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a href="https://flyers.arcade-museum.com/videogames/show/5455" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/catalog-01.jpg" alt="Marine Wars&#x27; original Japanese advertisement shows the woodgrain cabinet designs, registration numbers and manufacturer/distributor/agent credits." width="850" height="1202" loading="lazy"></button><figcaption>Marine Wars&#x27; original Japanese advertisement shows the woodgrain cabinet designs, registration numbers and manufacturer/distributor/agent credits. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a href="https://flyers.arcade-museum.com/videogames/show/4910" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="1982-the-year-of-the-shogun-and-sky-base">1982: the year of The Shogun and Sky Base</h2>
+<p>The Japanese trade papers allow a closer look at the contrast between two of Omori&#x27;s 1982 releases. A March 15 article describes <em>The Shogun</em> as already on sale. Its black-and-white photograph shows a full upright with the title prominently displayed across the marquee. Beside it is a cocktail table of the same design Omori promoted throughout its range. The printed screenshot is especially valuable because the maze bears little relationship to the magnificent historical-drama illustrations a designer could put on the cabinet or flyer. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p>
+<p>The game took its theme from Japanese period dramas. Instead of a conventional yellow maze character, the player controlled the Shogun&#x27;s palanquin, pursued by samurai and ninja. Controls consisted of a four-direction lever and separate attack and speed-up buttons. In the first maze, the player had to clear pine-shaped dots from the pathways and fend off samurai carrying swords or bows, avoiding two pitfalls which appeared in random locations. The second screen staged a battle before the castle gate, after which entering the gate brought the player to the third stage. Inside the enemy castle the maze was more complex and ninja could appear suddenly. The task was to reach the castle at the center.</p>
+<p>A May catalog report repeats the basic three-part structure and the same prices: the 20-inch table cost ¥580,000 and the upright ¥660,000. In today&#x27;s dollars, the figures correspond approximately to $8,100 and $9,200 respectively, on the same historical-dollar conversion basis used earlier. A trade operator could also see that the manufacturer&#x27;s own catalogue offered multiple cabinet formats, including less imposing arrangements for a small location. The March article establishes the title&#x27;s actual availability earlier than the May listing. The two pieces of evidence corroborate the product but are not two separate releases. <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a> <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a> <a class="src-tag" href="#source-57" aria-label="Source 57">[57]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></p>
+<p>The game is a useful example of one of the gaps in preservation. A complete advertisement, a clear screenshot, a contemporary description of all three scenes and physical cabinet photographs survive. A program matching Omori&#x27;s game has not been identified in MAME. Modern databases also include a different Shogun title associated with Orca. The similarity of the names does not make the programs interchangeable. The original flyer and March article give future researchers an attainable standard against which to compare a possibly unidentified board or machine.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/shogun-front.jpg" alt="The Shogun&#x27;s Japanese flyer couples period-drama imagery with screen and cabinet photos; includes the Omori manufacturer credit." width="952" height="1335" loading="lazy"></button><figcaption>The Shogun&#x27;s Japanese flyer couples period-drama imagery with screen and cabinet photos; includes the Omori manufacturer credit. <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a href="https://flyers.arcade-museum.com/videogames/show/6230" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/shogun-march-launch.jpg" alt="March 15, 1982 launch report with The Shogun table, upright, palanquin maze screen, descriptions of the three stages and Japanese list prices." width="1233" height="702" loading="lazy"></button><figcaption>March 15, 1982 launch report with The Shogun table, upright, palanquin maze screen, descriptions of the three stages and Japanese list prices. <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a> <a href="https://onitama.tv/gamemachine/pdf/19820315p.pdf#page=10" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<p><em>Sky Base</em> returned to the outer-space setting, but it is a different program from the older <em>Sky Love</em>. The original flyer includes a screenshot and a game description that sets out several dangers for the player: a black hole, meteors, flying creatures referred to as space birds and a large hostile space base. The game&#x27;s visual identity is strongly represented by the flyer artwork rather than just a list of parts. The reverse of that flyer, with the mechanical dimensions already described, situates it in the manufacturer&#x27;s standard range of equipment. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a></p>
+<p>The preserved <em>Sky Base</em> program runs on hardware related to the Galaxian and Pisces family, distinct from the five-board Space Guerrilla stack. Surviving board photography gives us another physical example from this period. By the November 1982 exhibition Omori was showing <em>Sky Base</em> beside <em>Battle Cross</em>, its new attraction, and the reporter separately mentions <em>Space Hunter</em>, made by Nihon Game. That is an unusually helpful attribution for an exhibition description because it makes clear that the company&#x27;s stand included another firm&#x27;s software. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></p>
+<p>A third product advertised in 1982 was <em>Marine Wars</em>. On the front of its Japanese flyer, a battleship and aircraft are dramatically depicted against an expanse of sea. Beneath the illustrations are photos of a woodgrain upright, brightly decorated monitor surround and control panel, and a matching table. The Japanese text describes a two-player system and gives a broad theme involving attack and intelligent defense. It does not include a sufficiently clear game screen to reconstruct the mechanics. The manufacturer&#x27;s details identify Omori as the producer of the machine; H.I. Co. is the general distributor, and Ace Jidoki is the general agent. The English language version expresses the same relationship as supply, announcement and agency. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-64" aria-label="Source 64">[64]</a></p>
+<p>This is considerably more informative than most listings which simply attach the maker&#x27;s name to <em>Marine Wars</em>. The material supports the role of Omori in putting a product on the market, but it does not explicitly identify the programmer, establish whether the other companies funded development or show who owned the software. Another <em>Marine Wars</em> was released by Konami for the Atari 2600. In the absence of an authenticated Omori arcade program or a document linking the games, the name alone is an insufficient basis for describing the home game as an arcade conversion. The original Omori advertisement is valuable precisely because it makes the company&#x27;s particular involvement in the arcade machine clear.</p>
+<p>Omori&#x27;s corporate list also includes <em>The Yakyuken</em>, an adult-oriented variation on a traditional game. The original company catalog establishes it as an announced title. The available preservation record is complicated by a surviving unauthorized or bootleg version; a matching original program has not been separately established. It belongs in the historical catalog because we can document the manufacturer&#x27;s advertisement, but promotional imagery from the adult-oriented game is not needed here to establish that fact. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></p>
+<p>A further entry, <em>Sky Parking</em>, is attributed to Omori and Logitec in Japanese bibliographic and retrospective sources with a September 1982 date. Its exact programming, controls, and marketing arrangement have not been confirmed in a direct trade announcement. Some later descriptions of the title offer considerably more detail than the documentary record presently supports. Until original product literature or an authenticated program turns up, it is best to treat it as a distinct research lead. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-65" aria-label="Source 65">[65]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/sky-base-front.jpg" alt="Sky Base&#x27;s Japanese flyer, featuring the woodgrain cabinets and a period photograph of the space-game screen." width="850" height="1202" loading="lazy"></button><figcaption>Sky Base&#x27;s Japanese flyer, featuring the woodgrain cabinets and a period photograph of the space-game screen. <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a href="https://flyers.arcade-museum.com/videogames/show/5455" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/skybase-title.jpg" alt="Modern emulator capture of the preserved Sky Base title and point chart with the Omori copyright credit." width="224" height="256" loading="lazy"></button><figcaption>Modern emulator capture of the preserved Sky Base title and point chart with the Omori copyright credit. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=skybase" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/skybase-pcb.jpg" alt="Two photographed faces of Sky Base-associated boards provide a visual reference to the original electronic layout." width="795" height="620" loading="lazy"></button><figcaption>Two photographed faces of Sky Base-associated boards provide a visual reference to the original electronic layout. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=skybase" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="battle-cross-four-different-environments-in-one-machine">Battle Cross: four different environments in one machine</h2>
+<p>Omori announced a particularly varied space game in late 1982. The photographic report from the 20th Amusement Machine Show records the company&#x27;s booth with its name printed in capital letters above the display. Among the new machines was <em>Battle Cross</em>, described as having four different patterns. A photograph of a game screen elsewhere in the same issue provides contemporary corroboration. The American trade publication <em>Play Meter</em> gave it some attention in its December coverage, mentioning attacking space adversaries and killer bees. The Japanese new-product report establishes that it went on sale in early November. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p>
+<p>In the first scene the player faced enemy spacecraft moving across the planetary expanse. The game included a gauge indicating remaining fuel, with a chance to dock the player&#x27;s machine with a mother craft. The mother craft could also bring an extra score, with the amount varying. The next part involved avoiding rock clusters and electromagnetic waves. The third transported the player into a very different environment: a honeycomb which the spacecraft could attack, destroying its cells before facing a queen bee. The fourth was a missile attack on a large enemy ship before advancing to the next round. The trade report describes increasing scores with successive scenes rather than a single repetitive wave of targets. <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a></p>
+<p>Several of the elements are individually reminiscent of themes found in other arcade shooters of the period, but the concrete thing worth noticing in <em>Battle Cross</em> is the change of environment within a single machine. The screen could depict a field of enemy vessels in one stage, rock hazards in another and the distinct honeycomb pattern in another. The player had to deal with unfamiliar targets rather than repeating identical attacks for the entire credit. Original cabinet literature offered an eight-direction lever; the game was not simply limited to the left/right motion of a traditional invader game.</p>
+<p>The report is also unusually detailed about purchase options. A dealer could order the 20-inch table at ¥580,000 or an upright at ¥610,000. An existing operator with a suitable cabinet could buy the board for ¥125,000. Those figures equate approximately to $8,100, $8,500 and $1,750 in today&#x27;s dollars. The board represented substantially less initial expenditure than the complete machine, even allowing for the necessary control wiring and graphics. The dealer still had a substantial choice to make: fit freshly purchased software to the existing equipment, or put an entire Omori machine on location. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-55" aria-label="Source 55">[55]</a> <a class="src-tag" href="#source-56" aria-label="Source 56">[56]</a> <a class="src-tag" href="#source-57" aria-label="Source 57">[57]</a></p>
+<p>The game survives in MAME and shares its driver with <em>Dodge Man</em>. Its CPU runs at approximately 2.5 MHz and the emulation documents AY-8910 sound circuitry. The platform no longer resembles the original 8080 family used for the earliest Omori games. Nevertheless, the preserved program does not completely document the appearance or behavior of the actual machine. The driver marks problems with colors and graphics, notably the star field; the cocktail presentation is not emulated despite being one of the documented commercial configurations. The flyer, board photograph and contemporary product report give future preservation work a useful visual and mechanical point of comparison. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/battle-cross-booth.jpg" alt="Omori&#x27;s photographed 1982 trade-show stand with its large company name and Battle Cross displays." width="630" height="880" loading="lazy"></button><figcaption>Omori&#x27;s photographed 1982 trade-show stand with its large company name and Battle Cross displays. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=5" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/battle-cross-period-screen.jpg" alt="Battle Cross&#x27;s period black-and-white screen photograph, published separately from the 1982 exhibition write-up." width="311" height="367" loading="lazy"></button><figcaption>Battle Cross&#x27;s period black-and-white screen photograph, published separately from the 1982 exhibition write-up. <a class="src-tag" href="#source-8" aria-label="Source 8">[8]</a> <a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=7" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/battle-cross-launch.jpg" alt="November 15, 1982 product report showing a table, an upright and game screen alongside the early-November launch description." width="1145" height="438" loading="lazy"></button><figcaption>November 15, 1982 product report showing a table, an upright and game screen alongside the early-November launch description. <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a href="https://onitama.tv/gamemachine/pdf/19821115p.pdf#page=13" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/battle-cross.jpg" alt="Original Battle Cross flyer uses blue space artwork and screen insets to advertise its four changing play environments." width="850" height="1191" loading="lazy"></button><figcaption>Original Battle Cross flyer uses blue space artwork and screen insets to advertise its four changing play environments. <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a href="https://flyers.arcade-museum.com/videogames/show/3038" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/battlex-title.jpg" alt="Preserved Battle Cross title and scoring chart; modern emulator example rather than a photograph of an original monitor." width="256" height="224" loading="lazy"></button><figcaption>Preserved Battle Cross title and scoring chart; modern emulator example rather than a photograph of an original monitor. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=battlex" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/battlex-pcb.jpg" alt="Photographed Battle Cross circuit-board assembly, distinct from the earlier stack described in the Space Guerrilla manual." width="894" height="615" loading="lazy"></button><figcaption>Photographed Battle Cross circuit-board assembly, distinct from the earlier stack described in the Space Guerrilla manual. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=battlex" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="a-traffic-jam-called-car-jamboree">A traffic jam called Car Jamboree</h2>
+<p>The same 1982 exhibition report that identifies <em>Battle Cross</em> and <em>Sky Base</em> discusses an unusual project which was not ready to play. Omori anticipated completing <em>Car Jamboree</em> in December, but according to the report the software was unfinished and the game was not exhibited as a working program. The American trade report mentions posters for the title. This is a second occasion where Omori&#x27;s booth can complicate the dating of a game: a projected completion, advertising display and actual release represent different milestones. <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a></p>
+<p>The February 15, 1983 advertisement does not leave the concept to the imagination. Across the illustrated traffic scene, on the same page as the company&#x27;s familiar OEC star emblem, it depicts five playing patterns. They feature cars together with animals, animals with bicycles and cars, animals and bulldozers, a jump stand and a pond, and a bonus pattern. The traffic scene is cheerful and chaotic, rather than an attempt to make a conventional racing simulator appear realistic. The company called the game comical and promoted it as a way of relieving stress. It is a decidedly different pitch from the imminent dangers presented on its science-fiction flyers. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a></p>
+<p>The game was publicly advertised in February 1983, consistent with its date in Akagi&#x27;s bibliography, rather than the projected December debut. Its preserved hardware is another departure from <em>Sky Base</em>. The modern driver documents two Z80 CPUs, with clocks of approximately 3.072 MHz and 1.536 MHz, and two AY-8910 sound chips running at approximately 1.536 MHz. The emulation still notes graphics and color limitations. The attract display identifies Omori, so its attribution does not depend on trying to identify which manufacturer used a particular cabinet style. Company advertising is meaningful independent evidence for the five patterns. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/car-jamboree-ad.jpg" alt="February 15, 1983 advertisement depicts chaotic traffic and names the five pictured playing patterns, with the authentic OEC star emblem." width="1800" height="1354" loading="lazy"></button><figcaption>February 15, 1983 advertisement depicts chaotic traffic and names the five pictured playing patterns, with the authentic OEC star emblem. <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a href="https://onitama.tv/gamemachine/pdf/19830215p.pdf#page=11" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/carjmbre-title.jpg" alt="Car Jamboree&#x27;s preserved scoring display and Omori credit; color and graphic limitations are documented in the current driver." width="224" height="256" loading="lazy"></button><figcaption>Car Jamboree&#x27;s preserved scoring display and Omori credit; color and graphic limitations are documented in the current driver. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=carjmbre" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="popper-and-the-american-conversion-market">Popper and the American conversion market</h2>
+<p>Omori&#x27;s <em>Popper</em> is fortunate to have both detailed instruction literature and multiple regional flyers. In the 1983 game a little character travels over rows of stands arranged in a geometry quite different from a rectangular maze. Moving over a stand changes its color. The objective is to negotiate the pattern and deal with enemies as the player makes progress. Five opponents, apples, a throwing weapon and falling objects are among the elements shown or discussed in the original instructions. Omori presented more than one pattern, including a stage in which holes in the playfield could temporarily halt the character. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<p>The American advertising introduces another commercial relationship, this time explicitly named in the printed record. Alway Electronic Components Ltd. of Hicksville, New York, was the exclusive United States licensee named in one version. Amusement Management Systems Inc. of Auburn, Washington, was identified as exclusive distributor. The word Alway has no final s in the advertisement. Unlike the earlier Omni relationship, the licensing role in the Popper material is not something we have to infer from the CPU board or the cabinet nomenclature. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a></p>
+<p>The company&#x27;s US literature offers a good example of what a video-game conversion package entailed. It specifies a vertical video board, universal harness, pinout and schematic material, an eight-direction joystick and cabinet graphics. The dealer buying the kit received more than a copy of the program. A complete-machine option appears in other literature. The instructions identify the variety of adversaries, and the bonus sequence makes collecting balloons and remaining active for thirty seconds especially rewarding. A balloon is worth 500 points and the completion award is 20,000. The patterns repeat with increased challenge. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a></p>
+<p>These details appeared in commercial documents, and the October exhibition, reported on November 1, 1983, provides further contemporary evidence. The photograph shows the game name on Omori&#x27;s booth; a separate screen photograph depicts the actual game. Unlike the earlier Sky Way example, the booth report and period display evidence are backed up by a preserved program. The company had advertised multiple different games over the preceding years, but <em>Popper</em> is one of those in which the original product, play details and distributor relationship can all be researched with primary material.</p>
+<p>Its board uses two approximately 3.072 MHz Z80 processors and two AY-8910 sound chips operating at approximately 1.536 MHz. This custom arrangement is distinguishable from the earlier 8080 games and the Galaxian-related hardware in <em>Sky Base</em>. The modern preservation status is correspondingly stronger than those of some earlier Omori products; its driver does not give it the imperfect color or graphics flags seen with several earlier pieces of software. <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/popper-us.jpg" alt="US Popper flyer with its title graphics, illustrated opponents, control hints and commercial machine offering." width="850" height="1116" loading="lazy"></button><figcaption>US Popper flyer with its title graphics, illustrated opponents, control hints and commercial machine offering. <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a href="https://flyers.arcade-museum.com/videogames/show/759" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/popper-alt.jpg" alt="Alternative US Popper flyer identifies Alway Electronic Components and Amusement Management Systems, with screen photographs and conversion-kit information." width="850" height="1105" loading="lazy"></button><figcaption>Alternative US Popper flyer identifies Alway Electronic Components and Amusement Management Systems, with screen photographs and conversion-kit information. <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a href="https://flyers.arcade-museum.com/videogames/show/5833" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/popper-eu-back.jpg" alt="Popper export instructions show multiple play patterns and bonus sequences with explanatory screen captures." width="850" height="1185" loading="lazy"></button><figcaption>Popper export instructions show multiple play patterns and bonus sequences with explanatory screen captures. <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a> <a href="https://flyers.arcade-museum.com/videogames/show/6132" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/popper-show-screen.jpg" alt="Contemporary Popper playfield photograph from the November 1, 1983 exhibition report, showing the geometric stepping stands." width="239" height="324" loading="lazy"></button><figcaption>Contemporary Popper playfield photograph from the November 1, 1983 exhibition report, showing the geometric stepping stands. <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a href="https://onitama.tv/gamemachine/pdf/19831101p.pdf#page=5" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/popper-title.jpg" alt="Modern preserved title display of Popper, with the geometric cube and Omori credit." width="224" height="264" loading="lazy"></button><figcaption>Modern preserved title display of Popper, with the geometric cube and Omori credit. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=popper" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="dodge-man-between-a-1983-copyright-and-a-1984-show">Dodge Man: between a 1983 copyright and a 1984 show</h2>
+<p>One of the last clearly documented Omori video games is <em>Dodge Man</em>. A flyer carries a 1983 copyright date, but Japanese commercial listings place it early in 1984. The original material depicts an astronaut on the surface of the moon, with hazards to be avoided and a spaceship waiting to carry the explorer to a new area. The instructions call for four-direction movement and jumping and firing. Different locations, growing enemy numbers and surface hazards give the player changing challenges while trying to return to the spacecraft. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a></p>
+<p>We found more precise independent evidence in the March 15, 1984 issue of <em>Game Machine</em>, which reports on the AOU exhibition. The reporter says Omori announced and displayed <em>Dodge Man</em> and describes its lunar-exploration theme. The astronaut progresses while attacking enemies, watching out for craters and fallen meteorites, and trying to get back to the landed ship. The following spread contains a picture of the company&#x27;s booth with its name on the overhead sign. We cannot conclusively identify the specific machine in that photograph as the Dodge Man cabinet, but the two parts of the report leave little doubt about Omori&#x27;s participation and what it presented. <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a> <a class="src-tag" href="#source-62" aria-label="Source 62">[62]</a></p>
+<p>The 1983 copyright is thus not in conflict with the 1984 show evidence. It refers to what was stated on the flyer, while the contemporary magazine records when the game was publicly shown. A February 1984 release is listed in Akagi&#x27;s reference, but our inspection did not recover an original February product notice confirming an exact release day. Notably, the November 1983 Omori booth report mentions <em>Popper</em> but does not name <em>Dodge Man</em>. The direct March documentation supplies a much stronger indication of the publication period than simply copying the date displayed by an emulator. <a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a></p>
+<p>In software preservation <em>Dodge Man</em> is grouped with <em>Battle Cross</em> under a common hardware driver, which reflects a concrete engineering relationship rather than the similarity of the two titles. Its use of Z80 and AY circuitry belongs to the company&#x27;s later designs. The driver identifies differences in the implementation and documents the preservation limitations for the original cabinet configurations. Both the promotional front and instructional reverse of the original flyer are useful references when comparing a surviving board or machine to the preserved program. <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/dodge-man-front.jpg" alt="Color Dodge Man flyer depicts the astronaut, lunar setting and several contemporary screen photographs; 1983 copyright." width="850" height="1190" loading="lazy"></button><figcaption>Color Dodge Man flyer depicts the astronaut, lunar setting and several contemporary screen photographs; 1983 copyright. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a href="https://flyers.arcade-museum.com/videogames/show/6131" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/dodge-man-back.jpg" alt="Original Dodge Man reverse explains the lunar exploration play and controller functions." width="850" height="1190" loading="lazy"></button><figcaption>Original Dodge Man reverse explains the lunar exploration play and controller functions. <a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a href="https://flyers.arcade-museum.com/videogames/show/6131" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/dodgeman-title.jpg" alt="Preserved Dodge Man title screen with the 1983 Omori copyright; the later exhibition report documents its 1984 public showing." width="256" height="224" loading="lazy"></button><figcaption>Preserved Dodge Man title screen with the 1983 Omori copyright; the later exhibition report documents its 1984 public showing. <a class="src-tag" href="#source-58" aria-label="Source 58">[58]</a> <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=dodgeman" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/dodge-man-show-booth.jpg" alt="Omori&#x27;s actual booth at the AOU show reported March 15, 1984. The individual cabinet in this picture is not identified." width="307" height="296" loading="lazy"></button><figcaption>Omori&#x27;s actual booth at the AOU show reported March 15, 1984. The individual cabinet in this picture is not identified. <a class="src-tag" href="#source-62" aria-label="Source 62">[62]</a> <a href="https://onitama.tv/gamemachine/pdf/19840315p.pdf#page=6" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="after-the-best-known-video-games">After the best-known video games</h2>
+<p>The period sources do not support a simple story of Omori closing immediately after <em>Dodge Man</em>. The 22nd Amusement Machine Show of 1984 provides evidence of a very different line of equipment. In the October 15 report, the company&#x27;s display included a table hockey game called <em>Tournament Hockey</em>, an electronic horoscope machine called <em>Constella</em>, and an intriguing hexagonal cabinet display. The reporter described the last as a group of six mini uprights topped with a decorative parasol. An accompanying photo shows the company&#x27;s stand and the white arches framing the displays. The description is sufficient to document the idea, although the photograph is not clear enough to identify the exact position of every component in the six-station arrangement. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></p>
+<p>The hexagonal unit is especially interesting in the context of the little uprights Omori had been selling. Putting six small machines into a coordinated display could make a group of games visible as a single island in an amusement floor. Two individual upright dimensions survive in other company literature, but the reporter did not give measurements for the combined installation. We therefore have evidence for a real configuration, not a basis for a woodworking drawing of the whole unit.</p>
+<p>The company&#x27;s 1985 exhibit is documented more explicitly as a supplier of physical cabinets containing other producers&#x27; software. It offered television games carrying Nichibutsu titles, including <em>Night Gal</em>, <em>Sweet Gal</em>, <em>Hana Royal</em> and <em>Royal Card</em>. It also exhibited <em>Super Six</em>, a multiplayer game credited to Alpha Denshi and Nitto Electronics. <em>Constella</em> made another appearance. The exhibition report is an object lesson in different roles within the arcade business: the cabinet supplier could display another company&#x27;s software without claiming to have developed it. The original booth photo records Omori&#x27;s continuing participation rather than proof that it programmed the entire exhibit. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></p>
+<p>By March 1986 the photographs accompanying AOU coverage showed video jukebox and quiz equipment at Omori&#x27;s stand. One pictured object has a distinctive beverage-bottle-themed exterior, although the caption does not identify its precise individual model. In February the planned booth had been numbered A-27. At the later 1986 amusement show, the company&#x27;s stated exhibition focus was medal games, in response to demand for those products. <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></p>
+<p>The 1988 AOU exhibition at the Shinjuku NS Building gives the business another documented moment in the Japanese amusement industry. A March preview identified Omori&#x27;s designated booth, B-3, and the April 1 report includes the actual booth photo and a description of its products. One was <em>Korokoro Ball</em>, a physical labyrinth in which the player manipulated a lever to tilt the surface and guide a ball into a hole. Another was a medal-accepting television cabinet outfitted with <em>Mahjong Retsuden</em>, specifically attributed to Central Denshi. The distinction between the mechanical hardware, a supplied television cabinet and third-party software is again visible in the trade report. <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p>
+<p>There were mixed exhibits even in Omori&#x27;s earlier video-game period. The 1983 booth report, for instance, describes an illuminated baseball game, <em>Go Go Baseball</em>, and other manufacturers&#x27; quiz and television products. Nearby programs included titles made by Nichibutsu and Sanki Denshi. Those titles tell us something about Omori&#x27;s commercial range, but a compiler looking merely for every game ever spotted in an Omori booth would substantially exaggerate the number of games developed by the company itself. For that reason, the catalog below separates software titles and announced products from exhibited equipment and third-party programs.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/1984-hexagonal-cabinet-booth.jpg" alt="October 1984 Omori booth with white arches. The accompanying text describes its six-mini-upright arrangement with a parasol." width="763" height="1038" loading="lazy"></button><figcaption>October 1984 Omori booth with white arches. The accompanying text describes its six-mini-upright arrangement with a parasol. <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a href="https://onitama.tv/gamemachine/pdf/19841015p.pdf#page=6" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/1985-omori-booth.jpg" alt="Omori&#x27;s 1985 stand, when the company showed cabinets carrying third-party programs and other amusement equipment." width="724" height="1033" loading="lazy"></button><figcaption>Omori&#x27;s 1985 stand, when the company showed cabinets carrying third-party programs and other amusement equipment. <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a href="https://onitama.tv/gamemachine/pdf/19851101p.pdf#page=7" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/1986-video-juke-booth.jpg" alt="1986 AOU booth photograph shows video-jukebox and quiz equipment, including a distinctive bottle-shaped enclosure." width="633" height="600" loading="lazy"></button><figcaption>1986 AOU booth photograph shows video-jukebox and quiz equipment, including a distinctive bottle-shaped enclosure. <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a href="https://onitama.tv/gamemachine/pdf/19860401p.pdf#page=6" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/GM-19880401-omori.jpg" alt="April 1988 photographed Omori exhibit, which included a tilting ball labyrinth and a medal-video cabinet with third-party software." width="689" height="753" loading="lazy"></button><figcaption>April 1988 photographed Omori exhibit, which included a tilting ball labyrinth and a medal-video cabinet with third-party software. <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a> <a href="https://onitama.tv/gamemachine/pdf/19880401p.pdf#page=6" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="a-business-visible-in-the-1990s-and-beyond">A business visible in the 1990s and beyond</h2>
+<p>The nature of the most familiar arcade games from the company makes 1984 a sensible milestone in a software timeline. It is not, however, an established endpoint for the corporation. The amusement exhibitions establish activity through 1988. Further evidence appears in three New Year&#x27;s greeting editions of <em>Game Machine</em>: January 1/15, 1991, January 1/15, 1993, and January 1/15, 1996. In each, the registered Japanese company name is the same, and the representative director is identified as 大森節雄. The publications print the same Inadaira address and Tokyo telephone number that appear in the earlier company material. The 1996 advertisement is therefore a firm late timestamp for the company&#x27;s trade presence under its historical name and location. <a class="src-tag" href="#source-27" aria-label="Source 27">[27]</a> <a class="src-tag" href="#source-28" aria-label="Source 28">[28]</a> <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a></p>
+<p>No claim is made that the firm produced another arcade video game in 1996. New Year notices are a different kind of commercial document from a product announcement. What they establish is the later presence of the business in an amusement trade publication, a named representative and continuity of its published contact details. A change in leadership from founder Katsuo Omori is visible in the records, although the exact date of that transition and the relationship between the people named in the documents have not been determined.</p>
+<p>A comparison with the original Nagano factory is intriguing. The old corporate brochure prints the plant&#x27;s telephone number as 02675 6 1092. Read using the current area code grouping it is 0267-56-1092. A current Japanese telephone directory lists that exact number for a business under the name 大森電気株式会社 in Tateshina. The government gBiz registry identifies the company under corporate number 9100001007926, at Kirihara 627, Tateshina, Nagano Prefecture. A contemporary industrial directory gives 1963 as its founding year, the same year Katsuo Omori&#x27;s prospectus states, and describes the company&#x27;s present activity in electronic parts, wiring harnesses and related work. Government science-and-technology directory information places the current company in the electronics field. The municipality&#x27;s transit information even includes a stop bearing the Omori Electric name. <a class="src-tag" href="#source-30" aria-label="Source 30">[30]</a> <a class="src-tag" href="#source-31" aria-label="Source 31">[31]</a> <a class="src-tag" href="#source-32" aria-label="Source 32">[32]</a> <a class="src-tag" href="#source-33" aria-label="Source 33">[33]</a> <a class="src-tag" href="#source-34" aria-label="Source 34">[34]</a></p>
+<p>The combination of the same town, the same telephone number, the same formal Japanese company name and the same founding year makes the connection to the historical factory strong. It is more persuasive than a matching company name alone. There is still a difference between probable business continuity and a fully documented chain of corporate changes. We have not located the records which would prove the precise legal history of the Tokyo operation, the present location within Tateshina or the decisions that ended the arcade software business. The correct description is therefore that modern evidence points to a continuing electronics operation in the Nagano factory town. An unqualified statement that Omori dissolved in 1984 would contradict the surviving trade evidence.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge illustration"><img src="assets/omori/GM-19960101-omori.jpg" alt="Omori Electric&#x27;s 1996 New Year trade advertisement retains the original Tokyo location and company name, with a later representative director." width="329" height="585" loading="lazy"></button><figcaption>Omori Electric&#x27;s 1996 New Year trade advertisement retains the original Tokyo location and company name, with a later representative director. <a class="src-tag" href="#source-29" aria-label="Source 29">[29]</a> <a href="https://onitama.tv/gamemachine/pdf/19960101p.pdf#page=15" rel="noopener" target="_blank">Source.</a></figcaption></figure>
+<h2 id="what-was-on-the-company-s-own-list">What was on the company&#x27;s own list?</h2>
+<p>The company prospectus has a simple heading listing twelve announced original amusement games. Several names on that page have virtually disappeared from present-day catalogs: <em>Tennis</em>, <em>Break Out</em>, <em>Dog Race</em> and <em>Chareng</em>. The last spelling is printed that way in the English text. It is not appropriate to silently replace it with a guessed English spelling, Japanese title or existing MAME entry. The original list also names <em>Shuttle Invader</em>, <em>Space Guerrilla</em>, <em>Sky Love</em>, <em>Sky Way</em>, <em>Fire Star</em>, <em>Sky Base</em>, <em>The Yakyuken</em> and <em>The Shogun</em>. The dates or circumstances of manufacture vary substantially across that list. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></p>
+<p>This company-produced census is valuable even when a name cannot be identified beyond it. The heading specifically refers to announced machines. It is not a sales ledger, and its inclusion of a title cannot serve as proof that a working game was finished or that the manufacturer owned every underlying invention. In the case of Sky Way, the discrepancy can be demonstrated by the actual contemporary show report. In other cases such as Chareng or Dog Race, the surviving catalog is currently the only concrete evidence we have found. A collector might someday locate a manual, advertisement, program or machine bearing one of these names. The catalog tells that collector what to look for and which company it had been associated with, without supplying a fictional gameplay account.</p>
+<p>Our role-aware catalog contains twenty principal title groups, including the variants and qualified bibliographical leads. This is not a claim of twenty separately released original Omori software programs. The evidence for the identified games ranges from direct period reports to company announcements and retrospective listings. A second register records other named amusement products, cabinet applications and third-party programs, keeping them outside the original-game count. It includes the 1979 Head On exhibition listing, the 1982 Space Hunter, later medal and electronic amusement games, and the six-station cabinet. Some of these associations would be difficult to reconstruct by looking only at ROM-set metadata. <a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a> <a class="src-tag" href="#source-14" aria-label="Source 14">[14]</a> <a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a> <a class="src-tag" href="#source-17" aria-label="Source 17">[17]</a> <a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></p>
+<h2 id="the-surviving-engineering-record">The surviving engineering record</h2>
+<p>Omori&#x27;s technical history can be traced through several quite different designs, even though the identity of most of its programmers has not yet been recovered. The surviving early <em>Shuttle Invader</em> and <em>Sky Love</em> programs use hardware related to the Intel 8080 arcade platform. <em>Space Guerrilla</em> has its distinct Z80 multiple-board stack. <em>Sky Base</em> is associated with the Galaxian/Pisces group, and in the 1982–83 period the <em>Battle Cross</em>, <em>Car Jamboree</em> and <em>Popper</em> systems show a move among different Z80 configurations. A single CPU part number is not enough to establish interchangeability. Schematics, board layout, connector wiring, video timing, controls and audio design all have to be considered. <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a> <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a> <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a> <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></p>
+<p>The exact Omni manual may prove to be one of the more useful documents for future restoration work because it names each section of the original assembly. A cabinet bearing a different export company&#x27;s name might still contain hardware which looks much like the drawings in that service manual. Conversely a <em>Space Echo</em> title screen on a board of unrelated provenance should not be identified as the Omori game simply because the label is familiar. The physical evidence and contemporary paperwork must agree.</p>
+<p>This is also why the company&#x27;s registration numbers should be retained when photographing an original cabinet. The Japanese trade pages give numbers such as 95-1659 on the Shuttle Invader machines, 95-1801 on a type of small table and 95-2194 on a later 20-inch format. The same format might be used with different third-party programs. An original approval plate, control panel, serial number, monitor label, harness or board revision can help separate the chassis manufacturer from the supplier of the software. Those distinctions are fundamental to a history of a firm that advertised both products and general-purpose manufacturing.</p>
+<p>The outstanding questions are specific. Does a complete original Sky Way board or finished program survive, as distinct from the advertised cabinet? Can the Omori Space Echo, named in the 1980 trade photo, be isolated from other titles of the same name? Which machines were actually sold as Fire Star, Tennis, Dog Race, Break Out and Chareng? What circuitry lay inside Marine Wars, and does independent evidence connect it with any other maker&#x27;s software? Does an original Shogun survive with the palanquin and three-stage maze described in March 1982? Can a documented original Yakyuken be distinguished from the bootleg represented in the preservation record? The later corporate history also warrants a closer examination of business registration and factory records if they become available.</p>
+<p>Not all of those questions are equally difficult. A photograph of a complete <em>Shogun</em> upright showing the screen from the company flyer would be a useful start; a board bearing a title and distinctive circuit layout could resolve more. The contemporary evidence means they have recognizable historical targets. Omori&#x27;s work is known today mainly because of a handful of preserved games, but the original prospectus, trade articles and service literature document the manufacturer of the machines themselves. Its story began well before the first invader-type game and the business can be followed long after its last clearly documented original video releases. Both parts belong in the history.</p>
+<h2 id="catalog-of-documented-and-announced-titles">Catalog of documented and announced titles</h2>
+<p>The accompanying table distinguishes primary documentation from qualified leads, and separates Omori&#x27;s commercial role from the state of software preservation. Original product names and date ranges are retained as the sources support them. Where a date is known from a copyright or exhibition rather than a launch announcement, the distinction is carried into the entry.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Principal commercial and announced titles"><table><thead><tr><th scope="col">Title</th><th scope="col">Date evidence</th><th scope="col">Role/evidence</th><th scope="col">Preservation status</th><th scope="col">References</th></tr></thead><tbody><tr><td>Tennis</td><td>Before c.1982</td><td>Omori announced original catalog label; no release date or attribution beyond brochure</td><td>Unidentified</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Shuttle Invader family</td><td>1979; June 1 price survey</td><td>Omori marketed/manufactured; Color and Part II in same list, Super retrospective lead</td><td>Shuttle Invader preserved; precise variant relationship open</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-3" aria-label="Source 3">[3]</a> <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a> <a class="src-tag" href="#source-54" aria-label="Source 54">[54]</a> <a class="src-tag" href="#source-66" aria-label="Source 66">[66]</a></td></tr><tr><td>Break Out</td><td>Before c.1982</td><td>Omori announced original catalog label, similarities to Atari title not proof authorized version</td><td>Unidentified</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Fire Star</td><td>November 1979 exhibit plan</td><td>Omori announced and planned show; no actual on-sale evidence</td><td>Unidentified</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></td></tr><tr><td>Space Guerrilla / Guerilla</td><td>1979 Japan; 1980 US</td><td>Omori documented board production; Omni American cabinet/kit; explicit license not recovered</td><td>Preserved spaceg; imperfect emulation</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-18" aria-label="Source 18">[18]</a> <a class="src-tag" href="#source-19" aria-label="Source 19">[19]</a> <a class="src-tag" href="#source-42" aria-label="Source 42">[42]</a> <a class="src-tag" href="#source-43" aria-label="Source 43">[43]</a> <a class="src-tag" href="#source-46" aria-label="Source 46">[46]</a></td></tr><tr><td>Sky Love</td><td>1979 exhibit; flyer archived 1980</td><td>Omori marketed; table format, separate title from Sky Way</td><td>Preserved skylove</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-20" aria-label="Source 20">[20]</a> <a class="src-tag" href="#source-51" aria-label="Source 51">[51]</a></td></tr><tr><td>Sky Way</td><td>October 1980 preview; November report says unfinished</td><td>Omori announced, planned table/upright; actual commercial release uncertain</td><td>No exact preserved program identified</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-5" aria-label="Source 5">[5]</a> <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a></td></tr><tr><td>Space Echo</td><td>October 1980 exhibition, November 1 report</td><td>Omori new video game shown; independent national database lists Oct1980</td><td>No authenticated Omori set; Gayton name collision</td><td><a class="src-tag" href="#source-53" aria-label="Source 53">[53]</a> <a class="src-tag" href="#source-59" aria-label="Source 59">[59]</a> <a class="src-tag" href="#source-63" aria-label="Source 63">[63]</a></td></tr><tr><td>Super Space Guerrilla</td><td>1980 retrospective lead</td><td>Unconfirmed Omori variant; not a proven second original release</td><td>Unidentified</td><td><a class="src-tag" href="#source-65" aria-label="Source 65">[65]</a></td></tr><tr><td>Dog Race</td><td>Before c.1982</td><td>Omori announced original list; no independently verified date or gameplay</td><td>Unidentified</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Chareng</td><td>Before c.1982</td><td>Omori announced original list; literal spelling, no independent release evidence</td><td>Unidentified</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a></td></tr><tr><td>Sky Base</td><td>1982 flyer/show; March bibliography lead</td><td>Omori manufacturer, original flyer and preserved program</td><td>Preserved skybase</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-36" aria-label="Source 36">[36]</a> <a class="src-tag" href="#source-52" aria-label="Source 52">[52]</a></td></tr><tr><td>The Yakyuken</td><td>1982 flyer and catalog</td><td>Omori advertised adult-oriented title; factual only</td><td>Bootleg preserved; original not identified</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-50" aria-label="Source 50">[50]</a></td></tr><tr><td>The Shogun</td><td>March 1982 on-sale report</td><td>Omori marketed, three scenes and two factory photo styles; not Orca Shogun</td><td>No exact preserved Omori program</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-6" aria-label="Source 6">[6]</a> <a class="src-tag" href="#source-22" aria-label="Source 22">[22]</a> <a class="src-tag" href="#source-37" aria-label="Source 37">[37]</a> <a class="src-tag" href="#source-60" aria-label="Source 60">[60]</a></td></tr><tr><td>Marine Wars</td><td>1982 flyer; August bibliography lead</td><td>Omori manufacturer/supplier; H.I. general distributor; Ace Jidoki general agent</td><td>Unidentified; no proved Konami connection</td><td><a class="src-tag" href="#source-1" aria-label="Source 1">[1]</a> <a class="src-tag" href="#source-64" aria-label="Source 64">[64]</a></td></tr><tr><td>Sky Parking</td><td>September 1982 bibliographic lead</td><td>Reported Omori/Logitec; no independent primary product confirmation</td><td>Unidentified</td><td><a class="src-tag" href="#source-21" aria-label="Source 21">[21]</a> <a class="src-tag" href="#source-65" aria-label="Source 65">[65]</a></td></tr><tr><td>Battle Cross</td><td>Early November 1982 actual report</td><td>Omori original marketed, four scenes, two cabinets and board</td><td>Preserved battlex; incomplete emulation</td><td><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-9" aria-label="Source 9">[9]</a> <a class="src-tag" href="#source-10" aria-label="Source 10">[10]</a> <a class="src-tag" href="#source-23" aria-label="Source 23">[23]</a> <a class="src-tag" href="#source-35" aria-label="Source 35">[35]</a> <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a></td></tr><tr><td>Car Jamboree</td><td>February 1983 original ad; October 1982 unfinished</td><td>Omori marketed; original five-scene ad</td><td>Preserved carjmbre; imperfect graphics/colors</td><td><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a> <a class="src-tag" href="#source-11" aria-label="Source 11">[11]</a> <a class="src-tag" href="#source-48" aria-label="Source 48">[48]</a></td></tr><tr><td>Popper</td><td>1983 flyer; November 1 actual booth report</td><td>Omori original commercial product; Alway US exclusive licensee, AMS distributor</td><td>Preserved popper</td><td><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a> <a class="src-tag" href="#source-38" aria-label="Source 38">[38]</a> <a class="src-tag" href="#source-39" aria-label="Source 39">[39]</a> <a class="src-tag" href="#source-40" aria-label="Source 40">[40]</a> <a class="src-tag" href="#source-49" aria-label="Source 49">[49]</a></td></tr><tr><td>Dodge Man</td><td>1983 copyright; March 1984 actual AOU display</td><td>Omori commercial original flyer and show; February release listing unverified exact day</td><td>Preserved dodgeman</td><td><a class="src-tag" href="#source-41" aria-label="Source 41">[41]</a> <a class="src-tag" href="#source-47" aria-label="Source 47">[47]</a> <a class="src-tag" href="#source-61" aria-label="Source 61">[61]</a> <a class="src-tag" href="#source-62" aria-label="Source 62">[62]</a></td></tr></tbody></table></div>
+<h2 id="other-equipment-and-third-party-software">Other equipment and third-party software</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Other equipment and third-party commercial roles"><table><thead><tr><th scope="col">Name</th><th scope="col">Date</th><th scope="col">Role qualification</th><th scope="col">Reference</th></tr></thead><tbody><tr><td>Head On</td><td>1979</td><td>Announced exhibit; Sega-origin title, no proof Omori software/licensing</td><td><a class="src-tag" href="#source-4" aria-label="Source 4">[4]</a></td></tr><tr><td>Space Hunter</td><td>1982</td><td>Nihon Game-made software in Omori booth</td><td><a class="src-tag" href="#source-7" aria-label="Source 7">[7]</a></td></tr><tr><td>Royal Mahjong / Golden 9</td><td>1982</td><td>Mikuma ad on Omori cabinet approval model; not Omori software</td><td><a class="src-tag" href="#source-24" aria-label="Source 24">[24]</a></td></tr><tr><td>Go Go Baseball</td><td>1983</td><td>Light-based non-video exhibit; exact manufacturing role not independently established</td><td><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>Logitec quiz</td><td>1983</td><td>Third-party TV quiz at Omori exhibit</td><td><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>Jangou Knight</td><td>1983</td><td>Nichibutsu product exhibited, not Omori development</td><td><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>Pachi Fever</td><td>1983</td><td>Sanki Denshi product exhibited, not Omori development</td><td><a class="src-tag" href="#source-25" aria-label="Source 25">[25]</a></td></tr><tr><td>Tournament Hockey</td><td>1984</td><td>Physical table amusement exhibit, not original video game</td><td><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Constella</td><td>1984–85</td><td>Computer horoscope; possible Nichibutsu earlier name, attribution uncertain</td><td><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a> <a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></td></tr><tr><td>Six-station hexagonal cabinet</td><td>1984</td><td>Company described six mini uprights and parasol; dimensions unavailable</td><td><a class="src-tag" href="#source-12" aria-label="Source 12">[12]</a></td></tr><tr><td>Night Gal / Sweet Gal / Hana Royal / Royal Card</td><td>1985</td><td>Nichibutsu software in Omori cabinets, not Omori development</td><td><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></td></tr><tr><td>Super Six</td><td>1985</td><td>Alpha Denshi and Nitto Electronics development; exhibited by Omori</td><td><a class="src-tag" href="#source-13" aria-label="Source 13">[13]</a></td></tr><tr><td>Video jukebox / quiz units</td><td>1986</td><td>Actual Omori booth, equipment focus</td><td><a class="src-tag" href="#source-15" aria-label="Source 15">[15]</a> <a class="src-tag" href="#source-16" aria-label="Source 16">[16]</a></td></tr><tr><td>Korokoro Ball</td><td>1988</td><td>Physical tilted labyrinth and ball; exhibited by Omori</td><td><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></td></tr><tr><td>Mahjong Retsuden</td><td>1988</td><td>Central Denshi software in Omori medal television cabinet</td><td><a class="src-tag" href="#source-26" aria-label="Source 26">[26]</a></td></tr></tbody></table></div>
+<h2 id="sources">Sources and preservation notes</h2>
+<p>Prices are historical Japanese list prices. Modern US dollar estimates use the annual yen-per-dollar series published by the Federal Reserve and the US annual Consumer Price Index, with the November 2026 figure of 336.040 as the modern benchmark. These are indicative purchasing-power equivalents, not today&#x27;s market value for a collectible. The conversion retains the date of the original reported price and is rounded.</p>
+<p>The illustrations are selected period photographs, flyer details, original hardware/manual images and emulator examples whose origins are individually identified. A preserved program is not proof every commercial version survives or is fully emulated. Primary source citations include the original dates and pages where known, and the National Art Museums&#x27; database and trade records are identified separately from the later secondary references. The private Akagi index served as a bibliographic lead; no pages from that private reference edition are reproduced here. All contemporary newspaper photographs and cropped source details are included for historical commentary with their source identified. Copyright in the underlying historical material belongs to its respective owners.</p>
+<p id="source-1"><strong>1. Omori company brochure six panels plus Marine Wars outer flyer (TAFA catalog 1982).</strong> Original scans 01-08; founder greeting, employee counts, factories, catalog, logo, cabinet designs, world map, Marine Wars specs and supply roles. <a href="https://flyers.arcade-museum.com/videogames/show/4910" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-2"><strong>2. 1980 Directory of Amusement Machines p223.</strong> Actual Omori corporate entry; October 1963, capital, leader, Tokyo factory. <a href="https://elibrary.arcade-museum.com/magazines/j-dam/Directory-Amusement-Machines--1980/Directory-Amusement-Machines--1980-074.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-3"><strong>3. Game Machine no120 June1 1979 p11.</strong> Shuttle variants, actual cabinet photos, prices, game differences. <a href="https://onitama.tv/gamemachine/pdf/19790601p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-4"><strong>4. Game Machine no130 Nov1 1979 p10.</strong> Fire Star, Space Guerrilla, Sky Love, Head On exhibitor list. <a href="https://onitama.tv/gamemachine/pdf/19791101p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-5"><strong>5. Game Machine no152 Oct15 1980 p10.</strong> Sky Way gameplay and two cabinet formats, Sky Love table. <a href="https://onitama.tv/gamemachine/pdf/19801015p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-6"><strong>6. Game Machine no184 Mar15 1982 p3.</strong> Shogun announcement. <a href="https://onitama.tv/gamemachine/pdf/19820315p.pdf#page=2" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-7"><strong>7. Game Machine no199 Nov1 1982 p9.</strong> Actual booth, Battle Cross, Sky Base, third-party Space Hunter, delayed Car Jamboree. <a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=5" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-8"><strong>8. Game Machine no199 Nov1 1982 p12.</strong> Actual Battle Cross period screen photo. <a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=7" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-9"><strong>9. Game Machine no203 Dec15 1982 p22.</strong> Battle Cross two actual cabinet styles, prices and gameplay. <a href="https://onitama.tv/gamemachine/pdf/19821215p.pdf#page=12" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-10"><strong>10. Play Meter Dec15 1982 printed p46.</strong> American coverage of same show, Battle Cross and Car Jamboree posters; continuation needed. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-12-15/PlayMeter-1982-12-15-046.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-11"><strong>11. Game Machine no206 Feb15 1983 p21.</strong> Car Jamboree original ad, five illustrated scenes, OEC stylized logo. <a href="https://onitama.tv/gamemachine/pdf/19830215p.pdf#page=11" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-12"><strong>12. Game Machine no246 Oct15 1984 p11.</strong> Actual booth, Tournament Hockey, Constella, six mini-upright hexagonal cabinet. <a href="https://onitama.tv/gamemachine/pdf/19841015p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-13"><strong>13. Game Machine no271 Nov1 1985 p13.</strong> Actual booth, other developers&#x27; programs in OEC cabs, Super Six and Constella. <a href="https://onitama.tv/gamemachine/pdf/19851101p.pdf#page=7" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-14"><strong>14. Game Machine no278 Feb15 1986 p2.</strong> AOU planned booth A-27. <a href="https://onitama.tv/gamemachine/pdf/19860215p.pdf#page=2" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-15"><strong>15. Game Machine no281 Apr1 1986 p11.</strong> Actual video juke and quiz booth. <a href="https://onitama.tv/gamemachine/pdf/19860401p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-16"><strong>16. Game Machine no294 Oct15 1986 p10.</strong> Medal-zone exhibitor plan. <a href="https://onitama.tv/gamemachine/pdf/19861015p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-17"><strong>17. Game Machine no327 Mar1 1988 p13.</strong> AOU Expo 88 planned booth B-3. <a href="https://onitama.tv/gamemachine/pdf/19880301p.pdf#page=7" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-18"><strong>18. Original Japanese Space Guerrilla flyer.</strong> Red Japanese flyer, green star OEC mark, color screen and cocktail. <a href="https://flyers.arcade-museum.com/videogames/show/5457" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-19"><strong>19. Original U.S. Omni Space Guerilla flyer.</strong> 1980 U.S. release claims, assembly photo, 5-stage gameplay. <a href="https://flyers.arcade-museum.com/videogames/show/5453" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-20"><strong>20. Original Japanese Sky Love flyer.</strong> Blue title art, cabinet and screen photo. <a href="https://flyers.arcade-museum.com/videogames/show/5456" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-21"><strong>21. Masumi Akagi, Arcade TV Game List: Domestic and Overseas Edition 1971–2005 (2006) — bibliographic reference.</strong> Release-month research lead, bibliographic reference only.</p>
+<p id="source-22"><strong>22. Game Machine #187 May1 1982 p18.</strong> Shogun gameplay and list pricing; cabinet photos. <a href="https://onitama.tv/gamemachine/pdf/19820501p.pdf#page=10" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-23"><strong>23. Game Machine #200 Nov15 1982 p25.</strong> Battle Cross early November introduction, four scenes, prices, cabinet photos. <a href="https://onitama.tv/gamemachine/pdf/19821115p.pdf#page=13" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-24"><strong>24. Game Machine #202 Dec1 1982 p25.</strong> Mikuma ad and Omori cabinet approval model 95-2194. <a href="https://onitama.tv/gamemachine/pdf/19821201p.pdf#page=13" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-25"><strong>25. Game Machine #223 Nov1 1983 p9,12.</strong> Omori booth and Popper; third-party games; separate leaf7 photo. <a href="https://onitama.tv/gamemachine/pdf/19831101p.pdf#page=5" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-26"><strong>26. Game Machine #329 April1 1988 p11.</strong> Omori AOU booth, Korokoro Ball, Central Denshi software in medal cabinet. <a href="https://onitama.tv/gamemachine/pdf/19880401p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-27"><strong>27. Game Machine #395 Jan1 1991 p30.</strong> New Year ad corporate name, Tokyo address and director. <a href="https://onitama.tv/gamemachine/pdf/19910101p.pdf#page=16" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-28"><strong>28. Game Machine #441 Jan1 1993 p28.</strong> Same company, address and director. <a href="https://onitama.tv/gamemachine/pdf/19930101p.pdf#page=15" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-29"><strong>29. Game Machine #510 Jan1 1996 p28.</strong> Same company, address and director. <a href="https://onitama.tv/gamemachine/pdf/19960101p.pdf#page=15" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-30"><strong>30. Corporate registry gBiz.</strong> Same corporate name, Tateshina Kirihara 627, Nagano. <a href="https://info.gbiz.go.jp/hojin/ichiran?hojinBango=9100001007926" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-31"><strong>31. Modern phone directory.</strong> Exact match of original brochure Nagano factory telephone. <a href="https://www.mapion.co.jp/phonebook/M26039/20324/22030177477/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-32"><strong>32. Modern industry directory.</strong> 1963 foundation, present electronics activities; secondary. <a href="https://clip-corporation.com/column/service-nagano/61/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-33"><strong>33. JST J-GLOBAL.</strong> Company electronics category. <a href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201105008062565553" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-34"><strong>34. Tateshina municipal transit map.</strong> Company-named stop. <a href="https://www.town.tateshina.nagano.jp/material/files/group/3/riyouhouhou.pdf#page=2" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-35"><strong>35. Original Battle Cross flyer.</strong> Original title artwork, game. <a href="https://flyers.arcade-museum.com/videogames/show/3038" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-36"><strong>36. Original Sky Base flyer front/back.</strong> Original descriptions, cabinet diagrams/dimensions. <a href="https://flyers.arcade-museum.com/videogames/show/5455" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-37"><strong>37. Original The Shogun flyer front/back.</strong> Original controls and four cabinet dimensions. <a href="https://flyers.arcade-museum.com/videogames/show/6230" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-38"><strong>38. Original Popper US flyer.</strong> Original title art and complete machine. <a href="https://flyers.arcade-museum.com/videogames/show/759" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-39"><strong>39. Original alternate Popper flyer.</strong> Alway exclusive licensee, AMS distributor, conversion hardware. <a href="https://flyers.arcade-museum.com/videogames/show/5833" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-40"><strong>40. Original Popper export flyer front/back.</strong> Gameplay and original title artwork. <a href="https://flyers.arcade-museum.com/videogames/show/6132" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-41"><strong>41. Original Dodge Man flyer front/back.</strong> Copyright 1983, controls and game. <a href="https://flyers.arcade-museum.com/videogames/show/6131" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-42"><strong>42. Original Omni Space Guerrilla manual (12 pages April22 1980).</strong> Exact full PDF separately; five-board OEC-5 stack, chassis, options. <a href="https://www.arcade-museum.com/manuals-videogames/S/Space-Guerilla-ManualSchematic-Omori.pdf" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-43"><strong>43. Stern v Kaufman 523 F.Supp.635 1981.</strong> Primary court record Omni Scramble nameplate history. <a href="https://law.justia.com/cases/federal/district-courts/FSupp/523/635/2298329/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-44"><strong>44. Keith Smith Omni/Glak research.</strong> Secondary history. <a href="https://allincolorforaquarter.blogspot.com/2014/01/the-tangled-history-of.html" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-45"><strong>45. Rotheblog Omni physical cabinets.</strong> Firsthand photos/context. <a href="https://www.rotheblog.com/2017/02/classic-arcade-games/space-guerrilla-and-moon-figther-from-omni-inc/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-46"><strong>46. MAME Space Guerrilla source.</strong> Hardware labels, status. <a href="https://github.com/mamedev/mame/blob/master/src/mame/omori/spaceg.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-47"><strong>47. MAME Battle Cross and Dodge Man source.</strong> Hardware and status. <a href="https://github.com/mamedev/mame/blob/master/src/mame/omori/battlex.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-48"><strong>48. MAME Car Jamboree source.</strong> Hardware and status. <a href="https://github.com/mamedev/mame/blob/master/src/mame/omori/carjmbre.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-49"><strong>49. MAME Popper source.</strong> Hardware and status. <a href="https://github.com/mamedev/mame/blob/master/src/mame/omori/popper.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-50"><strong>50. MAME Yakyuken source.</strong> Bootleg only. <a href="https://github.com/mamedev/mame/blob/master/src/mame/omori/yakyuken.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-51"><strong>51. MAME 8080 source.</strong> Shuttle/Skylove. <a href="https://github.com/mamedev/mame/blob/master/src/mame/midw8080/8080bw.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-52"><strong>52. MAME Galaxian source.</strong> Sky Base; separate titles. <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/galaxian.cpp" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-53"><strong>53. Media Arts DB Space Echo.</strong> Oct1980 Omori; Game Machine #153 reference to verify. <a href="https://mediaarts-db.artmuseums.go.jp/id/M732534" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-54"><strong>54. Media Arts DB Shuttle Part II.</strong> Period listing. <a href="https://mediaarts-db.artmuseums.go.jp/id/M732387" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-55"><strong>55. FRED annual JPY/USD rate.</strong> Yearly exchange rates. <a href="https://fred.stlouisfed.org/data/AEXJPUS" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-56"><strong>56. BLS historical CPI.</strong> Annual CPI 1979–1983. <a href="https://www.bls.gov/cpi/tables/historical-cpi-u-201707.pdf#page=4" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-57"><strong>57. BLS current CPI.</strong> Nov2026 CPI. <a href="https://www.bls.gov/news.release/cpi.nr0.htm" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-58"><strong>58. ArcadeItalia MAME database.</strong> Modern emulator examples and PCB photographs. Individual figure links use the exact ArcadeItalia set identifier. <a href="https://adb.arcadeitalia.net/" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-59"><strong>59. Game Machine #153 November 1 1980 p10.</strong> Actual Omori booth; Space Echo exhibited, Sky Way unfinished. <a href="https://onitama.tv/gamemachine/pdf/19801101p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-60"><strong>60. Game Machine #184 March 15 1982 p18.</strong> Actual The Shogun on-sale report; controls, three scenes, prices and both cabinet photos. <a href="https://onitama.tv/gamemachine/pdf/19820315p.pdf#page=10" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-61"><strong>61. Game Machine #232 March 15 1984 p8.</strong> Dodge Man announced and exhibited at AOU, lunar premise. <a href="https://onitama.tv/gamemachine/pdf/19840315p.pdf#page=5" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-62"><strong>62. Game Machine #232 March 15 1984 p10.</strong> Actual Omori booth photo. <a href="https://onitama.tv/gamemachine/pdf/19840315p.pdf#page=6" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-63"><strong>63. Japan Search: Space Echo.</strong> National museum metadata corroborates October 1980 and Omori. <a href="https://jpsearch.go.jp/item/madb_game-M732534" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-64"><strong>64. Original Marine Wars independent flyer entry.</strong> Same Marine Wars artwork as corporate brochure; original manufacturing/distribution credits. <a href="https://flyers.arcade-museum.com/videogames/show/5454" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-65"><strong>65. Japanese retrospective arcade game survey index.</strong> Secondary leads for Super Space Guerrilla and Sky Parking; not conclusive. <a href="https://bgm.sub.jp/80/80GAME.html" rel="noopener" target="_blank">View source.</a></p>
+<p id="source-66"><strong>66. Shuttle Invader original PCB capture description.</strong> Firsthand 2024 board capture documentation, no audio or video reused. <a href="https://www.youtube.com/watch?v=2u5iDBMlJYg" rel="noopener" target="_blank">View source.</a></p>
+</article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Omori Electric Co., Ltd. · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 27, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
