@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Valadon Automation | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Valadon Automation: French industrial origins in 1977, Le Bagnard / Bagman, Stern and Taito licensing, Pickin’, Super Bagman, Tehkan’s 1985 Tank Busters, and a landmark copyright ruling.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/valadon-automation.html">
+<meta property="og:title" content="Valadon Automation | Arcade Side B">
+<meta property="og:description" content="Valadon Automation: French industrial origins in 1977, Le Bagnard / Bagman, Stern and Taito licensing, Pickin’, Super Bagman, Tehkan’s 1985 Tank Busters, and a landmark copyright ruling.">
+<meta property="og:url" content="https://arcadesideb.com/valadon-automation.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Valadon Automation", "description": "Valadon Automation: French industrial origins in 1977, Le Bagnard / Bagman, Stern and Taito licensing, Pickin’, Super Bagman, Tehkan’s 1985 Tank Busters, and a landmark copyright ruling.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/valadon-automation.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/valadon-automation/header.png"], "datePublished": "2026-12-28"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.valadon-facts{margin:0;display:grid;gap:9px}.valadon-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.valadon-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.valadon-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="upl.html" rel="prev" aria-label="Previous company: UPL">← Previous Company</a><a href="veb-polytechnik.html" rel="next" aria-label="Next company: VEB Polytechnik">Next Company →</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a> › <a href="companies.html">Companies</a> › Valadon Automation</div><section class="hero"><div class="eyebrow">Company history</div><h1>Valadon Automation</h1><p class="deck">A French industrial-electronics firm made arcade history with a three-screen mine, an international licensing network and a case that helped establish the place of video games in French copyright law.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 28, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#from-concrete-mixers-to-coin-operated-games">From concrete mixers to coin-operated games</a><a href="#the-copying-era-and-a-landmark-french-court-case">The copying era and a landmark French court case</a><a href="#le-bagnard-the-prisoner-s-three-screen-mine">Le Bagnard: the prisoner&#x27;s three-screen mine</a><a href="#a-character-a-comic-and-a-recognizable-company-mark">A character, a comic and a recognizable company mark</a><a href="#the-american-agreement-and-the-importance-of-three-different-dates">The American agreement and the importance of three different dates</a><a href="#bagman-finds-a-japanese-audience">Bagman finds a Japanese audience</a><a href="#hardware-cabinets-and-the-service-drawer">Hardware, cabinets and the service drawer</a><a href="#pickin-and-the-spanish-connection">Pickin’ and the Spanish connection</a><a href="#super-bagman-five-screens-and-a-new-commercial-choice">Super Bagman: five screens and a new commercial choice</a><a href="#tank-busters-a-documented-1985-japanese-release">Tank Busters: a documented 1985 Japanese release</a><a href="#a-catalog-with-different-kinds-of-authorship">A catalog with different kinds of authorship</a><a href="#returning-to-the-industrial-world">Returning to the industrial world</a><a href="#what-remains-to-be-rescued">What remains to be rescued</a><a href="#related">Related histories</a><a href="#sources">Sources and preservation notes</a><a href="#contribute">Help keep the record open</a></nav><div class="sidebar-note">1977–2015 industrial business · 1980–85 arcade activity · France, America, Spain and Japan</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="Valadon Automation company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">S.A. Valadon Automation</div><div class="wordmark">Valadon Automation<span>Crissey, Saône-et-Loire, France</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">1977</span><span class="snapshot-note">Created January 1, 1977. Original industrial process automation business.</span></div><div class="snapshot-cell"><span class="snapshot-label">End</span><span class="snapshot-value">1985 arcade activity; 2015 cessation</span><span class="snapshot-note">Official dissolution notice and register: June 2015.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade output</span><span class="snapshot-value">4 documented original action/puzzle titles</span><span class="snapshot-note">Le Bagnard / Bagman, Pickin’, Super Bagman and Tank Busters; other roles are separately classified.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company role</span><span class="snapshot-value">Developer / board supplier / licensee</span><span class="snapshot-note">René Pierre, Stern, Taito, ITISA and Tehkan connections.</span></div></div></section><div class="overview-box"><h2>Technical snapshot</h2><dl class="valadon-facts"><div><dt>Company</dt><dd>S.A. Valadon Automation (VA), France <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></dd></div><div><dt>Founded</dt><dd>1977; original industrial process automation business <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></dd></div><div><dt>Arcade period</dt><dd>Documented 1980–1985; later industrial business continued until 2015 <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></dd></div><div><dt>Historical location</dt><dd>Crissey industrial zone near Chalon-sur-Saône, Saône-et-Loire; 25 rue des Confréries on 1982 flyer <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></dd></div><div><dt>Founder and programmer</dt><dd>Alain Valadon; Jacques Brissé, programmer and scenario designer <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></dd></div><div><dt>Principal original video games</dt><dd>Le Bagnard / Bagman (1982), Pickin’ (1983), Super Bagman (1984), Tank Busters (1985) <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></dd></div><div><dt>Partners and markets</dt><dd>René Pierre (France); Stern Electronics (US); Taito (Japan via Stern); ITISA (Spain and reciprocal French license); Tehkan (Japan) <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a> <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a> <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a> <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a></dd></div><div><dt>Additional preserved associations</dt><dd>Millpac, Condor, Super Draw Poker; French Botanic license; Squash board attribution remains provisional <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></dd></div><div><dt>Notable hardware</dt><dd>Z80-based Bagman family, speech synthesis, vertically oriented raster screen; separate dual-Z80 Tank Busters platform <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></dd></div><div><dt>Legal milestone</dt><dd>French Cour de cassation judgment 7 March 1986, appeal 84-93.509; copyright ruling and remand, not final infringement judgment <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></dd></div></dl></div><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge original Valadon logo"><img src="assets/valadon-automation/header.png" alt="Original orange VA monogram cropped from the higher-resolution 1982 Le Bagnard export flyer. Historical artwork, not a modern reconstruction." width="177" height="64" loading="eager"></button><figcaption>Original orange VA monogram cropped from the higher-resolution 1982 Le Bagnard export flyer. Historical artwork, not a modern reconstruction. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure><section class="company-story-section" id="from-concrete-mixers-to-coin-operated-games"><h2>From concrete mixers to coin-operated games</h2>
+<p class="history-prose">Imagine the offices of an electronics shop in the industrial zone of Crissey, just north of Chalon-sur-Saône. Its customers wanted machinery that could do a job reliably, without someone having to stand beside it and constantly intervene. Its work involved neither animated characters nor game cabinets. Yet a few years later, a little man with a striped prison uniform was running through three interconnected mine screens on machines carrying the same company&#x27;s name in France, Germany, America and Japan. That was the extraordinary detour taken by Valadon Automation. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/bagnard-front.jpg" alt="Le Bagnard, 1982 export flyer front: the prisoner, guard and mine railway establish the original French title and game setting." width="850" height="1197" loading="lazy"></button><figcaption>Le Bagnard, 1982 export flyer front: the prisoner, guard and mine railway establish the original French title and game setting. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">The chronology starts earlier than the arcade catalogs might suggest. The official French enterprise register records the creation of SA Valadon Automation on January 1, 1977, under SIREN 311 314 736. Its establishment was in Crissey, postal code 71530. The entry&#x27;s present classification is industrial process-control equipment, consistent with the story recalled by the company&#x27;s former employees; it does not mean the registration document contains a detailed list of its activities in 1977. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></p>
+<p class="history-prose">The history of those activities comes from William Audureau&#x27;s 2018 reporting for Le Monde. Audureau spoke with Jacques Brissé, the programmer behind Le Bagnard, former Valadon employee Viviane Walter, and Claude Pierre, associated with the neighboring amusement-equipment business René Pierre. Brissé recalled that Alain Valadon&#x27;s company initially made electronics for the automation of concrete batching plants. There is a wonderfully ordinary industrial logic to that origin: control an electromechanical process, take signals from input devices, process them consistently, and produce an output. An arcade machine involves many of the same general electronics disciplines, although its requirements for real-time pictures, sound and interaction differ enormously from machinery on a factory floor. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<p class="history-prose">A customer in the same area provided the route into amusement games. René Pierre was already making and distributing equipment for cafés and other coin-operated venues, especially billiard and football tables. When it sought electronic counting equipment for its table-football machines, Valadon had the appropriate skills. What began with arithmetic and displays in an electromechanical machine developed into a relationship with the newer video business. The separate firms should not be collapsed into one entity: René Pierre&#x27;s commercial connections and Valadon&#x27;s electronics operation complemented one another. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<p class="history-prose">This distinction matters when looking at French arcade cabinets. A name on a board may identify the electronics supplier, while the wooden enclosure and installation were produced or arranged by another firm. A cabinet could outlive several different games. Valadon&#x27;s original flyers show its product as a board as well as the game concept; photographs of French cabinets prepared by another amusement business are not necessarily photographs of a Valadon-built enclosure. The evidence supports a partnership, not attribution of every René Pierre machine to Valadon. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<p class="history-prose">Alain Valadon was more than a name on the company registration. Brissé remembered him participating in creative work, including drawings and music, and described how he himself learned the unfamiliar business of making a game. His background was electronics, not an established video-game programming department. The machines imported from elsewhere offered examples of how a display and controls could work, but it was up to the small team to turn them into an original design. It is worth keeping that situation in mind when examining the resulting games. The remarkable accomplishment was not merely building a circuit. It was getting an entire playable world to behave within the circuit&#x27;s limitations. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+</section>
+<section class="company-story-section" id="the-copying-era-and-a-landmark-french-court-case"><h2>The copying era and a landmark French court case</h2>
+<p class="history-prose">The first arcade entries associated with Valadon are very different in provenance from its later original designs. Millpac is recorded under the company by Akagi in 1980. The current MAME Centipede source preserves a set named millpac and credits Valadon with a question-marked bootleg classification. A separate Phoenix-family entry, condorva, likewise carries Valadon&#x27;s name in that source&#x27;s attribution. These are preservation labels describing a relationship to existing software; neither is a signed licensing agreement or a legal determination. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+<p class="history-prose">It has been said that Millpac copied Atari&#x27;s Millipede. That identification appears in a modern French retrospective, but the preserved game is cataloged in the Centipede driver and the 1980 year agrees with Akagi&#x27;s directory. Millipede was Atari&#x27;s later sequel. On the evidence currently available, the Centipede relationship is the better description. Likewise, the mere existence of a Valadon-associated Condor does not mean Valadon created Phoenix, nor does it establish that other similarly named Condor boards and cabinets all came from the French firm. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+<p class="history-prose">The early arcade business made board copying enormously tempting. Local importers and operators wanted a reliable supply of a hit product, and a manufacturer with electronics expertise could reproduce or adapt parts of a game without organizing an entirely new design project. Brissé&#x27;s retrospective account puts an Atari dispute around 1981 among the events that motivated the move to original games. In this history we have something more concrete than a general recollection, however: an actual French court decision. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></p>
+<p class="history-prose">On March 7, 1986, the full court of the Cour de cassation issued a ruling in case 84-93.509. Atari Inc. and Atari Ireland had accused Valadon Automation and another individual of exploiting identical video games in France. A Paris appeals court had previously rejected the relevant copyright argument in its judgment of June 4, 1984. The higher court overturned that judgment. Its reasoning recognized the possibility of copyright protection for original video-game material, including fixed images, animated sequences, sounds and software, irrespective of a court&#x27;s assessment of artistic merit. The case was sent back for reconsideration. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></p>
+<p class="history-prose">This is a significant piece of contemporaneous primary evidence. It is not a ruling that all versions of a particular game were infringing or a record of a final monetary judgment against Valadon. The available decision does not identify the individual products with enough specificity for us to attach a particular game name to every allegation. A modern catalog&#x27;s bootleg label and a company&#x27;s involvement in litigation are related kinds of evidence, but each answers a different question. We will leave the eventual result of the remanded case open rather than silently promote an allegation into a verdict. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></p>
+<p class="history-prose">The case is also a reminder that the development of video games as a cultural medium was occurring alongside a change in how the medium&#x27;s authorship was understood in law. A program made for a coin-operated machine could have an entirely commercial purpose, but that did not automatically make the images, animation, sound and code unprotectable. Valadon happened to be at the center of that discussion in France. Its own subsequent arcade designs make its position particularly interesting: the industrial company had itself invested in creative work that could travel through a series of licensed international markets. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a></p>
+</section>
+<section class="company-story-section" id="le-bagnard-the-prisoner-s-three-screen-mine"><h2>Le Bagnard: the prisoner&#x27;s three-screen mine</h2>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/bagnard-back.jpg" alt="The German-language reverse, with a twelve-panel illustrated sequence signed J. J. Bravard, screen photographs and the original VA logo." width="850" height="1206" loading="lazy"></button><figcaption>The German-language reverse, with a twelve-panel illustrated sequence signed J. J. Bravard, screen photographs and the original VA logo. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure>
+<p class="history-prose">Valadon&#x27;s best-known original creation was Le Bagnard, a title that evokes a convict sentenced to hard labor. In the English-language market the prisoner became Bagman. The name and scenarios differ in wording between regional materials, but the player is controlling a mischievous jailbird returning to a mine in pursuit of hidden money bags. He has a wheelbarrow to collect them in and very little time to spare. The original 1982 flyer gives an unusually good view of how the company wanted operators and players to understand the story. The artist didn&#x27;t just produce a title; the illustrated sequence shows how elements of the game fit together. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<p class="history-prose">The mine is drawn in cross-section. Instead of clearing a single room, the player moves through three adjacent screens, linked by passages at different heights and by infrastructure that takes him between levels. There are routes across the surface, shafts, ladders, elevator platforms and moving ore carts. Nothing forces the player to advance from left to right and leave completed areas behind. The bags are scattered through the mine, and the player can return through previously visited sections as the collection progresses. The layout plays more like a small connected environment than a collection of independent obstacles. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<p class="history-prose">The objective is to bring the bags to the wheelbarrow before their bonus counter expires. The bag carrier moves more slowly, so a path that is comfortable empty-handed is not necessarily comfortable on the way back. The wheelbarrow is itself movable. Stern&#x27;s operating manual makes the unusual point that Bagman can travel horizontally from rack to rack with or without it. The machine&#x27;s most important object is therefore also a variable in the puzzle. Carrying the receptacle closer to a group of bags can reduce the number of long trips, but putting it in a poor position could make retrieving the next deposit harder. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/manual-gameplay.jpg" alt="Stern’s factory gameplay instructions, printed page 1: the action button has several functions and each deposit renews the bonus timer." width="805" height="1015" loading="lazy"></button><figcaption>Stern’s factory gameplay instructions, printed page 1: the action button has several functions and each deposit renews the bonus timer. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/bagnard-screen-strip.jpg" alt="The export sheet shows the title and three adjacent mine screens. These are original small printed photographs, not freshly generated emulator screenshots." width="635" height="211" loading="lazy"></button><figcaption>The export sheet shows the title and three adjacent mine screens. These are original small printed photographs, not freshly generated emulator screenshots. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure></div>
+<p class="history-prose">The four-direction joystick and one action function make a deceptively economical control arrangement. The joystick moves the prisoner along the horizontal passageways and up and down ladders; the action button lets him pick up or set down a money bag or pickaxe, move the wheelbarrow, make a deposit, and grasp or release a ceiling beam above the moving carts. Some control panels duplicate the action button on either side, as the contemporary Video Games review and Stern wiring diagram indicate. That does not mean there are two independent actions: the original game has one action function accessible from either button. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></p>
+<p class="history-prose">There is a good reason for the beam function. The ore carts are a moving hazard if the player simply stands in their path, but a change in position can let the prisoner board the cart instead. The elevators work differently from a conventional jumping platform. The jailbird has to be aligned with a usable platform rather than assuming he can cross the empty shaft. The player&#x27;s decisions are partly spatial and partly time-based, because a path that is clear at one moment can be blocked by an approaching cart, a closing gap, or a guard a few seconds later. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<p class="history-prose">The bonus is central. Stern&#x27;s manual explains that putting a bag in the wheelbarrow awards its remaining timed bonus and restarts the countdown. If the timer expires before the next successful deposit, a life is lost. Other scoring comes from walking horizontally and temporarily stunning guards. This is why a reasonable first game involves planning a sequence of reachable bags, rather than trying immediately to collect the farthest or most valuable bag. The more difficult route can wait until the player has a fresh bonus clock and a sensible position for the wheelbarrow. The historical review likewise recommended using the available screens and moving the wheelbarrow strategically. These are tips derived from the contemporary rules and review, not claims of a personal playtest. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></p>
+<p class="history-prose">A blue bonus bag is a special problem. The 1983 review distinguishes it from the regular bags because its value and weight make it a different proposition. The player has to balance the additional return against the effort of getting it back safely. Carrying a pickaxe, meanwhile, means not carrying a bag. The game&#x27;s central decisions are frequently about what to take and when to stop pursuing a tempting objective. It is an appealing departure from a design in which the player simply gathers every visible collectible on contact. <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<p class="history-prose">The guards also move through the mine, and their position is not always visible when Bagman is on another screen. Brissé described to Le Monde a design in which the guards&#x27; ability to detect the player was influenced by sight or sound. This was demanding work for an early arcade system: the machine had to retain enough state to make the environment feel connected, even when not all of it was on the display. The effect was more important than a fashionable term for the underlying programming. The player must remember and predict where the guards are, instead of treating the edge of a screen as a complete reset. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<p class="history-prose">It is easy to appreciate the game as a series of decisions rather than simply a difficult platformer. The mine is not especially large in modern terms, but three screens with their own partially hidden activity were enough to produce a sense of place. Bagman&#x27;s individual tools are simple, yet they work together in a very specific arrangement. In particular, the wheelbarrow and the timed deposit connect the scoring system directly with the layout. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></p>
+</section>
+<section class="company-story-section" id="a-character-a-comic-and-a-recognizable-company-mark"><h2>A character, a comic and a recognizable company mark</h2>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/va-logo.jpg" alt="Orange and white Valadon Automation monogram from the 1982 flyer. Original printed mark, enlarged only by the web display." width="177" height="64" loading="lazy"></button><figcaption>Orange and white Valadon Automation monogram from the 1982 flyer. Original printed mark, enlarged only by the web display. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/va-logo-japan.jpg" alt="The grayscale VA mark on the 1985 Japanese Tank Busters flyer confirms its use beside Tehkan in Japan." width="90" height="31" loading="lazy"></button><figcaption>The grayscale VA mark on the 1985 Japanese Tank Busters flyer confirms its use beside Tehkan in Japan. <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a></figcaption></figure></div>
+<p class="history-prose">The visual material has a distinctive identity that survives even when the cabinet is missing. On the front of the German export sheet, Le Bagnard is rendered in large outlined letters over an illustration of the prisoner and the mine. The reverse uses a color comic, with the giant title repeated and a German subtitle referring to Joe and his sacks of gold. Alongside a series of game-screen pictures is a photograph of the actual board. At the bottom of the page, the orange rectangular VA logo incorporates a stylized circuit element between the letters. The black text gives the historical address as 25 rue des Confréries, Z.I. de Crissey. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<p class="history-prose">On a small scan this address is surprisingly easy to misread. The higher-resolution reproduction distinguishes the number 25 clearly. The legal register independently confirms the street and locality, though it is not the source of the building number. The distinction is useful because the flyer ties the arcade product to the same industrial area that is named in official records. We can identify a period business address without making any inference about the current occupants or use of the site. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<p class="history-prose">The original German-export comic ends with the signature J. J. Bravard. French retrospective sources identify the artist as Jean-Jacques Bravard. This is a welcome credit because the comic is a distinctive part of the game&#x27;s personality. Grospixels points readers to an earlier French interview account, and 16 Couleurs expressly names Bravard in its caption. Neither retrospective is an original artist contract, and we have not inspected the underlying interview issue in full. The printed signature and named retrospective provenance together support this credit for the export comic, rather than an unsupported claim that Bravard drew every regional item. <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a> <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/stern-front.jpg" alt="Stern’s 1983 American flyer recasts the original mine-game comic with a red Bagman title on yellow." width="775" height="1000" loading="lazy"></button><figcaption>Stern’s 1983 American flyer recasts the original mine-game comic with a red Bagman title on yellow. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/stern-back.jpg" alt="The American sales sheet depicts the yellow-sided upright, explains the controls and explicitly credits S.A. Valadon Automation." width="850" height="1095" loading="lazy"></button><figcaption>The American sales sheet depicts the yellow-sided upright, explains the controls and explicitly credits S.A. Valadon Automation. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure></div>
+<p class="history-prose">The American flyer differs in design and emphasis. Stern&#x27;s Bagman is presented in a red English-language title, yellow color scheme and a comic adapted for its market, with an illustrated upright on the reverse. The sales material depicts the action in a direct sequence: the convict, the bag, the mine&#x27;s features and the goal. The player who does not know the game could understand the controls from a glance at the cabinet or advertisement. That is particularly valuable for a machine whose single action function has so many context-dependent uses. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+<p class="history-prose">The US artwork is not an alternative title for a different program created by Stern. The lower part of the sales sheet specifically credits the license from S.A. Valadon Automation in France. Stern contextualized the imported design for an American operator, manufactured or marketed the product through its own commercial structure and published the installation document that explains how to operate it. Those contributions matter, and so does the French origin of the game. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+</section>
+<section class="company-story-section" id="the-american-agreement-and-the-importance-of-three-different-dates"><h2>The American agreement and the importance of three different dates</h2>
+<p class="history-prose">In Brissé&#x27;s recollection, the company&#x27;s decision to pursue the American market was not an automatic success. Le Monde reports a Stern agreement reached at a December 1981 trade show for $200,000, following an unsuccessful approach to another potential partner. That reported payment provides a sense of the commercial significance of the export relationship to a small industrial company. It is an interview-based figure, not a copy of the original contract, and we do not know all the terms or the precise payment schedule. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<p class="history-prose">At the annual US consumer price index for 1981, 90.9, and the November 2026 index of 336.040, $200,000 then corresponds to approximately $739,000 in current US purchasing power. This gives an American reader a more useful sense of scale than simply reading the historical amount. It does not establish manufacturing profits or a modern intellectual-property valuation. <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></p>
+<p class="history-prose">The year 1982 on the Valadon flyer is clear, despite the earlier negotiation and the later American advertisements. The original European title and copyright date identify the product, whereas the dated trade reports identify the point when a distributor had hardware to send to operators. The commercial sequence is visible when we put several pieces of paper side by side. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></p>
+<p class="history-prose">Cash Box&#x27;s February 12, 1983 issue reported that Stern was sample-shipping Bagman to distributors. Gary Stern had announced reductions of about 15 to 20 percent on video games, and the French-licensed game was described as the first upright in the new lower-price arrangement. This was not simply a developer&#x27;s catalog date. It was a report from the part of the industry concerned with getting machines into locations. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+<p class="history-prose">On March 5, Cash Box announced production and explicitly identified the Valadon license. The report described the controls and the mine and explained the use of a pull-out logic assembly for easier servicing. A May 21 retrospective included Bagman among Stern&#x27;s introduced amusement machines, and the year&#x27;s December review again placed its release in March. The evidence can therefore support an early-1983 US production and distribution window even when a game title screen displays 1982. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a></p>
+<p class="history-prose">Two practical price references survive in the period classified index. The June 25 and September 3, 1983 issues both list Bagman at $1,495. At 1983 CPI of 99.6, that is roughly $5,044 today. The amount comes from classified equipment listings rather than Stern&#x27;s factory suggested retail price. The listings are useful context for the actual coin-operated equipment market, but we cannot establish the precise condition, age or deal terms of every listed game from the indexed excerpts alone. <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a> <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></p>
+<p class="history-prose">The company was operating at a substantial scale compared with its beginnings. Audureau&#x27;s report gives a 1983 turnover of 11.9 million French francs. Using the average of Federal Reserve monthly exchange rates for 1983, about 7.622 francs to the dollar, that corresponds to about $1.56 million at the time, or $5.27 million in November 2026 US purchasing power. That is reported turnover for the business, not a demonstrated sales total for Bagman, nor profit or a valuation. The company continued to have an industrial identity, and the sources do not isolate revenue by arcade product. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B21" aria-label="Source B21">[B21]</a> <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></p>
+</section>
+<section class="company-story-section" id="bagman-finds-a-japanese-audience"><h2>Bagman finds a Japanese audience</h2>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/taito-launch.jpg" alt="Game Machine, June 1, 1983, printed page 23: Taito introduces Bagman in Japan, illustrated with a table cabinet and original screen photograph." width="1145" height="1142" loading="lazy"></button><figcaption>Game Machine, June 1, 1983, printed page 23: Taito introduces Bagman in Japan, illustrated with a table cabinet and original screen photograph. <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/taito-ad.jpg" alt="Taito’s June 1, 1983 advertisement uses Stern’s Bagman character art and explicitly identifies the Stern license; the original ad also carries other Taito products." width="1103" height="1598" loading="lazy"></button><figcaption>Taito’s June 1, 1983 advertisement uses Stern’s Bagman character art and explicitly identifies the Stern license; the original ad also carries other Taito products. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a></figcaption></figure></div>
+<p class="history-prose">The Japanese evidence is particularly instructive because it establishes a third stage of the international chain. Game Machine&#x27;s issue of June 1, 1983, printed page 23, reported that Bagman had been licensed for manufacture in Japan by Taito from Stern, and was introduced in early May. The report actually shows a table-style machine and a screen image. Its text specifies sale of the board alone at a list price of 120,000 yen, rather than the price and specifications of a uniquely Valadon-built Japanese table cabinet. The concluding columns at the lower right of the printed page contain that figure. At the 1983 annual exchange rate of 237.5535 yen to the US dollar and the corresponding US CPI change, this is about $505 then, or $1,704 today. <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a> <a class="src-tag" href="#source-B22" aria-label="Source B22">[B22]</a> <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/taito-price.jpg" alt="The conclusion of the Japanese product report gives a board-only list price of 120,000 yen. Its text continues at the lower right of the printed page." width="285" height="716" loading="lazy"></button><figcaption>The conclusion of the Japanese product report gives a board-only list price of 120,000 yen. Its text continues at the lower right of the printed page. <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></figcaption></figure>
+<p class="history-prose">The accompanying Taito advertisement, printed on page 31 of the same issue, identifies Stern Electronics&#x27; license in the promotional material. So the presence of Taito&#x27;s logo in Japan does not require assuming a separate, direct contract between the French company and Taito. The evidence is consistent with Valadon as original developer, Stern as the US licensee, and Taito as its Japanese sublicensee or manufacturing partner for the title. The preserved Japanese program also credits Stern and Taito on its title screen, strengthening that interpretation. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+<p class="history-prose">In Japan the design was not confined to a short promotional appearance. The June 15, 1983 Game Machine operator survey places Bagman third among new table games, with a rating of 6.00, behind Mappy and Star Jacker. This was a competitive field. Mappy&#x27;s presence provides some sense of the audience for compact, distinctive action games; the French mine game had to compete with established Japanese production. <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/taito-chart-june.jpg" alt="Game Machine survey, June 15, 1983, printed page 27: Bagman is third among newly introduced table games, rating 6.00." width="1124" height="1600" loading="lazy"></button><figcaption>Game Machine survey, June 15, 1983, printed page 27: Bagman is third among newly introduced table games, rating 6.00. <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/taito-chart-july.jpg" alt="July 15, 1983 operator survey, printed page 37: Bagman ties Birdie King 2 for third among established table games, 6.28." width="1123" height="1600" loading="lazy"></button><figcaption>July 15, 1983 operator survey, printed page 37: Bagman ties Birdie King 2 for third among established table games, 6.28. <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a></figcaption></figure></div>
+<p class="history-prose">By July 15, the operator survey listed it equal third with Birdie King 2 in the established table-game category, at 6.28. This is not a unit-sales ranking or an absolute earnings figure: the surveys were ratings, and the two results belong to different categories. Nevertheless, the movement from the new-games survey to the established-games survey is useful evidence that the machine had entered the normal operating market. <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a> <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a></p>
+<p class="history-prose">Akagi&#x27;s later directory independently lists the Japanese Taito release in May 1983. Its Valadon section places the original title in 1982, while its Stern section dates the American one to February 1983. When combined with the actual trade reports, these entries make sense rather than conflict. They represent regional distribution stages of a common design. <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+</section>
+<section class="company-story-section" id="hardware-cabinets-and-the-service-drawer"><h2>Hardware, cabinets and the service drawer</h2>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/manual-cover.jpg" alt="Stern Bagman Installation &amp; Operation, document 126-10-200-M, bearing the manufacturer’s Elk Grove Village address." width="1020" height="1400" loading="lazy"></button><figcaption>Stern Bagman Installation &amp; Operation, document 126-10-200-M, bearing the manufacturer’s Elk Grove Village address. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/manual-cabinet.jpg" alt="Factory exploded cabinet assembly drawing, printed page 3. Individual glass, controls, doors and service parts are identified, but exterior dimensions are not supplied." width="895" height="1035" loading="lazy"></button><figcaption>Factory exploded cabinet assembly drawing, printed page 3. Individual glass, controls, doors and service parts are identified, but exterior dimensions are not supplied. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure></div>
+<p class="history-prose">The US upright is especially interesting because of how its manufacturer thought about service. A working arcade location did not care solely about how expressive the game looked on the screen. The operator needed to be able to reach parts quickly and get a broken machine working again. Stern&#x27;s installation and operation manual, document 126-10-200-M, depicts the cabinet components individually. A separate front door and rear door, monitor and marquee glass, control panel, joystick assembly and coin equipment all have distinct part references. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+<p class="history-prose">The game board and electronics could be reached through a front service drawer, a design highlighted in the production announcement. Jim Groom&#x27;s modern collector restoration describes the same arrangement in an actual surviving Stern cabinet. Groom found the cabinet quite narrow, reporting a width of about 22 inches, with a distinctive open space around the rear upper support. That is a collector-reported width of one survivor, not an authenticated factory specification for all Stern cabinets. We have not verified its overall depth, height or complete woodworking geometry, and are not publishing a cut plan based on a photograph. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a> <a class="src-tag" href="#source-B17" aria-label="Source B17">[B17]</a></p>
+<p class="history-prose">The original German flyer does give dimensions, but for something different. The circuit board is specified at 250 by 370 millimeters, about 9.84 by 14.57 inches. That is a valuable factory dimension for identifying and mounting the board; it does not describe the outside of the machine. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/bagnard-board.jpg" alt="Original sales-sheet board photograph with 250 × 370 mm dimensions. Those numbers identify the circuit board, not the cabinet." width="178" height="239" loading="lazy"></button><figcaption>Original sales-sheet board photograph with 250 × 370 mm dimensions. Those numbers identify the circuit board, not the cabinet. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure>
+<p class="history-prose">The current MAME source for the Bagman family supplies a more detailed description of its preserved electronics. An 18.432 MHz reference clock is divided by six for the Z80 processor, yielding approximately 3.072 MHz. The screen dot clock is 6.144 MHz, with total timing of 384 by 264 and an active 256 by 224 raster before cabinet rotation. The displayed game is portrait-oriented; the original sets and some licensed variants specify different rotation directions. These are values from preservation code, not an independent oscilloscope measurement of an original board in this research. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></p>
+<p class="history-prose">The system combines graphics, sound and control logic with a separate speech implementation. The AY-3-8910 sound device is modeled at 1.536 MHz in the Bagman configuration. Speech is separate from its ordinary generated sound. That combination gave the little prisoner expressive audio responses beyond the more usual discrete arcade noises. Brissé&#x27;s later recollection and surviving code provide complementary evidence of that feature; no protected audio recordings or musical transcription are included here. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/manual-settings.jpg" alt="Original factory settings chart shows lives, difficulty, coin settings, language, bonus threshold and freeze mode." width="850" height="975" loading="lazy"></button><figcaption>Original factory settings chart shows lives, difficulty, coin settings, language, bonus threshold and freeze mode. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure>
+<p class="history-prose">The original operating manual also tells us what an owner could change. The switch table includes two to five lives with three set at the factory, one or two coins per play, four difficulty grades, an English or French language option, bonus award thresholds of 30,000 or 40,000 points, and a service freeze mode. The language switch is a revealing physical feature of an exported game. It was not necessary to assume that every French-speaking market required an entirely new program, even though multiple regional versions do survive. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+<p class="history-prose">Preservation builds distinguish the French Le Bagnard sets, a number of Stern revisions and the Japanese Taito version. The current MAME source identifies Stern A5 and A4, and an A3 version for which the exact behavior of possible protection circuitry remains uncertain. Spanish ITISA-marked sets appear in 1982 and 1983 forms and are assigned the opposite display rotation, ROT90 rather than ROT270 for the originals. This is a good example of why one surviving ROM set cannot stand in for all of the historical hardware or cabinet configurations. It can be an excellent basis for comparison, provided we keep the set name and limitations attached to the conclusions. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+</section>
+<section class="company-story-section" id="pickin-and-the-spanish-connection"><h2>Pickin’ and the Spanish connection</h2>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/pickin-flyer.jpg" alt="ITISA’s period Spanish multi-title circuit-board sales sheet includes Valadon’s Pickin’, evidence of regional distribution." width="543" height="768" loading="lazy"></button><figcaption>ITISA’s period Spanish multi-title circuit-board sales sheet includes Valadon’s Pickin’, evidence of regional distribution. <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a></figcaption></figure>
+<p class="history-prose">The next documented original Valadon game had a radically different premise. Pickin’ appeared in 1983, with a puzzle built around moving colored blocks into corresponding areas on a field. It asks the player to arrange objects while avoiding two troublesome characters, a disruptor that can move the pieces around and a second enemy that threatens the player directly. The resulting problem is not merely to push a block to a colored destination, but to maintain the arrangement against an adversary that can undo the work. <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+<p class="history-prose">The original Spanish board sales flyer is especially valuable because it places Pickin’ alongside other products offered by ITISA Electronics. It demonstrates that Valadon&#x27;s international business was broader than one Stern agreement, and that a distributor could market boards from several origins. A Spanish flyer is not proof that the Spanish company originally designed the game. The surviving program is cataloged as Valadon&#x27;s Pickin’, and both the manufacturer directory and MAME source associate it with the French firm. <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a> <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+<p class="history-prose">Pickin’ retains some of the logic family used by Bagman, though the preservation configuration differs in sound and inputs. Its eight-direction controls contrast with the four-direction mine movement, and the source models two AY devices at 1.5 MHz. Both games use a vertically oriented raster and a Z80 processor, but the second turns that general platform toward a different kind of interaction. The designer of Pickin’ had to handle an arrangement of moving objects, changing state and enemies rather than a platform traveller carrying bags around a connected mine. It is not a Bagman sequel simply because it is documented in the same preservation driver. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a> <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></p>
+<p class="history-prose">The reciprocal side of the Spanish relationship is better established in the case of Botanic. The Spanish archive Recreativas.org records the title as an ITISA development and identifies Henk Spits with circuitry, visuals and sound, and José Morillas and Josep M. Petit with programming. The original game was presented in Spain at FER 83. The archive&#x27;s account includes material contributed by programmer Morillas. Its history also identifies the French Valadon connection as a license arrangement. These are distinct contributions by different companies, and we should not assign Botanic&#x27;s original design to Valadon. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/botanic-flyer.jpg" alt="Original Botanic flyer preserved at Recreativas.org, contributed by programmer José Morillas. The Spanish original was developed by ITISA." width="561" height="772" loading="lazy"></button><figcaption>Original Botanic flyer preserved at Recreativas.org, contributed by programmer José Morillas. The Spanish original was developed by ITISA. <a class="src-tag" href="#source-A31" aria-label="Source A31">[A31]</a></figcaption></figure>
+<p class="history-prose">The surviving programs offer specific corroboration. MAME identifies a 1983 ITISA English/Spanish game, a variant running on converted Bagman hardware, and a French version attributed to ITISA with a Valadon Automation license in 1984. The French adaptation therefore has an appropriate place in a Valadon company history, but the Spanish creators deserve the original development credit. The existence of the conversion also shows why it is worth examining actual boards and hardware labels as well as the game title. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a></p>
+<p class="history-prose">Squash presents a trickier problem. An indexed Citylan collector entry describes a surviving PCB marked Valadon Automation copyright 1983 with wording referring to manufacture under license from GECAS in Milan, while the program is reported to identify ITISA in 1984 and contain a greeting signed by Pepe Petit and Henk. We have not independently obtained the underlying board photograph, so the exact markings remain a collector&#x27;s reported observation. The current preservation driver identifies Squash as ITISA, and the commercial relationship inferred from the board should remain qualified. It is a promising clue to reused or licensed hardware, not conclusive proof that Valadon produced or authored the Spanish game, or that GECAS had a particular direct contract with the French firm. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<p class="history-prose">The same discipline applies to Super Draw Poker. The 1983 preserved sets are credited differently: the first names Valadon Automation with a Stern Electronics license, the second names Valadon Automation and Jeutel, and the third is cataloged as a bootleg. No contemporary contract, original Valadon cabinet sheet or documented terms establishing how the French businesses worked together have been located here. Super Draw Poker is therefore a documented program attribution and possible business link, rather than a confirmed original Valadon design. It is also a different coin-operated product category from the action games on which the core arcade history rests. <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+</section>
+<section class="company-story-section" id="super-bagman-five-screens-and-a-new-commercial-choice"><h2>Super Bagman: five screens and a new commercial choice</h2>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/super-main-front.jpg" alt="Stern’s 1984 Super Bagman flyer front makes the expanded sequel unmistakable through a repeated red and white title." width="591" height="768" loading="lazy"></button><figcaption>Stern’s 1984 Super Bagman flyer front makes the expanded sequel unmistakable through a repeated red and white title. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/super-main-back.jpg" alt="The reverse advertises five screens per rack, a complete upright and a kit, and prints the French license credit." width="596" height="768" loading="lazy"></button><figcaption>The reverse advertises five screens per rack, a complete upright and a kit, and prints the French license credit. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a></figcaption></figure></div>
+<p class="history-prose">Super Bagman was no mere renamed original. Stern&#x27;s 1984 flyer makes the increase in size one of its selling points: five screens per rack, rather than the original mine&#x27;s three. The broader operation introduces stairs, an escalator, other objects and a second captive character who can be released for a bonus life. The controls still use a four-direction joystick, but now include an additional function for the new game elements. The original&#x27;s balance of movement, hazards, timed collection and the movable wheelbarrow is still recognizable in the expanded concept. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></p>
+<p class="history-prose">The preservation source confirms that the sequel belongs to the same hardware family. Its input configuration adds another function to the original controls; one relevant line indicates the additional button doubles as a start function in the original configuration. That is a reminder of the ingenuity with which arcade designs reused existing wiring and logic. It does not imply that all machines had identical control-panel layouts. The actual dedicated and kit forms are more reliable evidence of an operator&#x27;s choices. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+<p class="history-prose">The sequel&#x27;s chronological record has the same regional complication as Bagman&#x27;s. Akagi&#x27;s Valadon entry places it in April 1984, while its Stern entry uses June. The May 19, 1984 Cash Box report explicitly names Stern&#x27;s production of the sequel under a Valadon license. The article calls Bagman a successful predecessor, an indication of how Stern presented the new product to trade readers. It does not supply an exact production run, and no independently verified machine shipment total has been found. <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/super-alt-front.jpg" alt="Alternate yellow 1984 folded mailer uses a playful cartoon prisoner and Stern’s Super Bagman title." width="773" height="1000" loading="lazy"></button><figcaption>Alternate yellow 1984 folded mailer uses a playful cartoon prisoner and Stern’s Super Bagman title. <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/super-alt-back.jpg" alt="The alternate mailer makes an economic pitch for purchasing the dedicated game rather than using a conversion kit." width="773" height="1000" loading="lazy"></button><figcaption>The alternate mailer makes an economic pitch for purchasing the dedicated game rather than using a conversion kit. <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a></figcaption></figure></div>
+<p class="history-prose">The two surviving original Stern sales pieces show different ways of persuading operators to invest. The black and red flyer is visually bold, setting the word SUPER repeatedly above the character. The reverse shows a complete upright and explicitly offers a conversion kit. Its other side of the business is more evident in the yellow mailer: Stern argues that a dedicated game can be obtained for a little more than the cost of a conversion kit and the value of the cabinet that would have to be converted. No actual dollar price is visible on these sheets. But the sales argument captures the increasingly difficult economics of the industry in the middle of the decade. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a> <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a></p>
+<p class="history-prose">A reseller could offer an operator a board and graphics to reuse hardware already standing in a location, or sell an entire purpose-built package. The complete machine makes a stronger first impression if the artwork clearly signals that the newly installed game is different. The conversion is attractive when the operator wants a smaller investment and has a suitable donor cabinet. Stern&#x27;s flyers show that both strategies were relevant to the same Valadon game. They do not demonstrate that either form was always superior in actual operating returns. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a> <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/super-spanish-flyer.jpg" alt="ITISA’s Spanish multi-title flyer places Super Bagman with Mach 9 and Black Out, an original record of its local marketing." width="543" height="768" loading="lazy"></button><figcaption>ITISA’s Spanish multi-title flyer places Super Bagman with Mach 9 and Black Out, an original record of its local marketing. <a class="src-tag" href="#source-A32" aria-label="Source A32">[A32]</a></figcaption></figure>
+<p class="history-prose">Another period issue of the Spanish story appears on an ITISA sales sheet promoting Super Bagman alongside Mach 9 and Black Out. The Spanish preserved version differs from the original French and American sets in its color PROM information, and current preservation source warns that its colors have not been correctly decoded. A surviving Spanish game board or cabinet can consequently provide evidence that a modern screenshot may not capture accurately. This is one of the strongest reasons to keep the paper and the physical hardware in view when comparing games across countries. <a class="src-tag" href="#source-A32" aria-label="Source A32">[A32]</a> <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+<p class="history-prose">There are two version labels in the French program family, one identified as version 5 and an older one tentatively identified as version 3. There is also the US Stern-licensed set and the ITISA Spain set. The question mark on the older revision is significant, and the actual commercial order of every French or exported revision has not been established. A preservation list is an extremely useful research guide, but it should not be rewritten into a certain production chronology when its own curators identify an uncertainty. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+</section>
+<section class="company-story-section" id="tank-busters-a-documented-1985-japanese-release"><h2>Tank Busters: a documented 1985 Japanese release</h2>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/tank-front.jpg" alt="The 1985 Tehkan color flyer gives Tank Busters its Japanese commercial identity, with an inset original game-screen photograph." width="711" height="1000" loading="lazy"></button><figcaption>The 1985 Tehkan color flyer gives Tank Busters its Japanese commercial identity, with an inset original game-screen photograph. <a class="src-tag" href="#source-A28" aria-label="Source A28">[A28]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/tank-back.jpg" alt="Tehkan’s reverse with controls and pattern diagram, two original screen photographs, and small VA mark alongside the Tehkan identity." width="711" height="1000" loading="lazy"></button><figcaption>Tehkan’s reverse with controls and pattern diagram, two original screen photographs, and small VA mark alongside the Tehkan identity. <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a></figcaption></figure></div>
+<p class="history-prose">The final confirmed original arcade title in Akagi&#x27;s Valadon section is Tank Busters. It is easy to think of the small French studio as purely the home of a peculiar mine game and its sequel. Yet the 1985 title takes a different form: an overhead action game with multiple patterns, a vehicle, scrolling scenery and a fuel mechanic. A bonus stage introduces a change of on-screen vehicle. The original Japanese sheet is bright, colorful and explicitly co-branded with Tehkan and the VA mark. <a class="src-tag" href="#source-A28" aria-label="Source A28">[A28]</a> <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+<p class="history-prose">The Japanese marketing report is decisive about the release. Game Machine issue no. 259 of May 1, 1985, printed page 17, identifies Tehkan&#x27;s game and states that it was released on April 19. The board-only dealer price is 99,800 yen. The report explains the five patterns and bonus stages and includes a screen picture. This puts the title firmly in the commercial market in Japan, instead of relying on the copyright year found in a modern database. <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/tank-launch.jpg" alt="Game Machine, May 1, 1985, printed page 17: Tehkan’s April 19 Tank Busters board release and 99,800-yen price." width="833" height="527" loading="lazy"></button><figcaption>Game Machine, May 1, 1985, printed page 17: Tehkan’s April 19 Tank Busters board release and 99,800-yen price. <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a></figcaption></figure>
+<p class="history-prose">A second issue, July 1, repeats the 99,800 yen board price in its equipment catalog and points back to issue no. 259. At the Federal Reserve&#x27;s 1985 annual rate of 238.4673 yen to the dollar, the historical amount is roughly $419. Adjusting from the 1985 US CPI of 107.6 to November 2026 gives about $1,307 in today&#x27;s purchasing power. That was a Japanese dealer price for a board, not the price of an entire cabinet. <a class="src-tag" href="#source-A26" aria-label="Source A26">[A26]</a> <a class="src-tag" href="#source-B22" aria-label="Source B22">[B22]</a> <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/tank-catalog.jpg" alt="July 1 equipment catalog, printed page 20: Tank Busters is listed again at 99,800 yen for a board. The table pictured is an illustrative market configuration." width="128" height="255" loading="lazy"></button><figcaption>July 1 equipment catalog, printed page 20: Tank Busters is listed again at 99,800 yen for a board. The table pictured is an illustrative market configuration. <a class="src-tag" href="#source-A26" aria-label="Source A26">[A26]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/tank-chart.jpg" alt="Game Machine operator survey, July 1, 1985, printed page 25: Tank Busters is tenth among table videos with a 5.50 rating." width="800" height="1141" loading="lazy"></button><figcaption>Game Machine operator survey, July 1, 1985, printed page 25: Tank Busters is tenth among table videos with a 5.50 rating. <a class="src-tag" href="#source-A27" aria-label="Source A27">[A27]</a></figcaption></figure></div>
+<p class="history-prose">In the same July issue, the operator survey ranked the game tenth among table video games, with a rating of 5.50. Precisely as with Bagman, the number is an operator rating, not a count of cabinets manufactured or sold. It gives a record of the game after its introduction in an actual operating market. <a class="src-tag" href="#source-A27" aria-label="Source A27">[A27]</a></p>
+<p class="history-prose">The published Japanese flyer depicts an eight-direction lever, a button for rotating the on-screen vehicle&#x27;s representation and a button for its principal action. The title&#x27;s different control arrangement and five patterns show how far it had departed mechanically from the money-bag puzzle. The underlying preservation source is a separate driver, and the board identifiers 6009-A and 6009-B are recorded there. Its dual Z80 configuration uses a 14.318181 MHz reference, divided by two and four for approximately 7.159 and 3.580 MHz respectively, with the AY sound clock modeled at one-sixteenth of that reference. The current source uses a 60 Hz model with an acknowledged imperfection in the vertical-blanking timing. Again, these numbers are a preservation configuration, not fresh measurements of the original French or Japanese hardware. <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></p>
+<p class="history-prose">Le Monde&#x27;s interview account mentions a later tank-themed project that was abandoned. That recollection should not be ignored, but neither can it invalidate the contemporaneous reports demonstrating commercial release of Tank Busters. It is not established that the interview referred to precisely the same program or the same stage of the project. Valadon may have canceled another effort, an earlier design or a particular intended production arrangement. The evidence we have can say that Tehkan marketed Tank Busters in Japan in April 1985; it cannot confidently resolve what was canceled in the programmer&#x27;s recollection. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a> <a class="src-tag" href="#source-A26" aria-label="Source A26">[A26]</a></p>
+</section>
+<section class="company-story-section" id="a-catalog-with-different-kinds-of-authorship"><h2>A catalog with different kinds of authorship</h2>
+<p class="history-prose">The surviving catalog is small, but the company&#x27;s roles within it are varied. A useful inventory needs to separate original programs, regional adaptations, licensed products and preservation attributions. Here is the evidence-based arcade chronology as it currently stands. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a> <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a> <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+<ul class="history-catalog"><li>1980 — Millpac: Valadon-associated Centipede derivative, listed in Akagi and in the MAME Centipede driver; exact license or legal disposition not proved.</li><li>1980 — Condor: Valadon-associated Phoenix derivative in preservation code; no independent Valadon sales sheet or proof of an authorized license.</li><li>1982 — Le Bagnard / Bagman: original French design, regional artwork and licensed distribution; Stern US shipments early 1983, Taito Japanese introduction May 1983, and ITISA Spain sets.</li><li>1983 — Pickin’: French original puzzle-action design with period Spanish ITISA marketing evidence.</li><li>1983 — Super Draw Poker: preserved Valadon/Stern and Valadon/Jeutel program attributions, exact commercial roles unresolved.</li><li>1983–84 — Botanic: ITISA original developed in Spain; French version under Valadon license in 1984 and Bagman hardware conversion preserved.</li><li>1984 — Super Bagman: original follow-up, licensed to Stern and ITISA with documented dedicated and conversion form in the United States.</li><li>1984 — Squash: ITISA program attribution with a reported Valadon-marked board; further physical and commercial evidence needed before confirming a Valadon role.</li><li>1985 — Tank Busters: Valadon-attributed original with Japanese Tehkan co-branded marketing and documented April 19 board release.</li></ul>
+<p class="history-prose">This is not a claim that Valadon originally designed nine different arcade video games. The entries count different kinds of documented associations, including a video-poker product and unclear hardware cases. The best-supported original action and puzzle titles are the four in the technical snapshot. The remaining entries illustrate the company&#x27;s involvement with the broader market for board manufacture, conversion and licensing. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+<p class="history-prose">The French and Spanish archive material makes the reciprocal relationship especially valuable. It is quite possible to encounter a Spanish-distributed Valadon design, a French-distributed ITISA design, or a circuit board carrying a company&#x27;s name without that company being the sole creative author. One commercial path in the opposite direction does not establish every other path through the network. Period flyers, original manuals, documented product reports and preserved copyright screens are useful in combination because their roles overlap without being identical. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a> <a class="src-tag" href="#source-A31" aria-label="Source A31">[A31]</a> <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+</section>
+<section class="company-story-section" id="returning-to-the-industrial-world"><h2>Returning to the industrial world</h2>
+<p class="history-prose">The last substantial arcade evidence recovered here dates to 1985. French retrospectives explain that Valadon subsequently returned to its original industrial work, and that is consistent with what Brissé and former employees told Le Monde years later. The 1986 court judgment should not be misinterpreted as indicating that the game business was still flourishing at the time. Legal proceedings can continue well after the business decisions that prompted them. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a></p>
+<p class="history-prose">For roughly another three decades the company name remained connected with automated industrial equipment. The company register records cessation on June 30, 2015. The official BODACC announcement of June 16 that year, notice 1170, reports a dissolution in connection with the consolidation of the shares in a single holder. This is not a bankruptcy report. It gives a firm legal-event anchor for the end of the independent entity; it does not tell us that the arcade games were produced until then. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/valadon-automation/dissolution.jpg" alt="Official BODACC notice 1170, June 16, 2015, records dissolution after all shares were consolidated in one holder. Cropped to company notice alone." width="621" height="86" loading="lazy"></button><figcaption>Official BODACC notice 1170, June 16, 2015, records dissolution after all shares were consolidated in one holder. Cropped to company notice alone. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></figcaption></figure>
+<p class="history-prose">Le Monde described the industrial operation passing into the Vinci/Actemium organization and interviewed Viviane Walter, who had continued there. That testimony is particularly valuable because the company&#x27;s name has not survived in the way a currently active arcade brand might. Its earlier products and the experience of the people who worked on them can be documented separately from the later industrial operation. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<p class="history-prose">The name itself remained remarkably recognizable. The 1982 flyer carries the orange VA mark, while the 1985 Japanese flyer carries a small grayscale version beside Tehkan. Few original logos from small arcade-related electronics firms have such neat corroboration on printed documents from two different countries and years. Preserving both marks is useful for future identification of labels and boards, especially when there is no clear cabinet artwork or title screen. The original scans and cropped marks have been preserved together. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a></p>
+</section>
+<section class="company-story-section" id="what-remains-to-be-rescued"><h2>What remains to be rescued</h2>
+<p class="history-prose">There are far more surviving names and variations than there are complete original manufacturing records. The original Stern manual provides a detailed cabinet component drawing, but not a factory dimensioned side profile. A collector&#x27;s reported width from one surviving machine is the one specific cabinet measurement available here. The factory circuit-board measurements on the German flyer are useful but should never be turned into cabinet measurements. A complete set of authenticated cabinet photographs and dimensions, particularly for French and Spanish machines, would make a meaningful addition to the preservation record. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a></p>
+<p class="history-prose">Likewise, the French Conservatoire National du Jeu Vidéo lists a Valadon-Brissé fund among its collections. The conservatory&#x27;s description of its regional digitization project states that the initial funding constraints led it to focus on another collection rather than include this fund. We have not examined the underlying material and cannot claim what particular drawings, program documentation or correspondence can be found within it. But the existence of a named institutional collection offers a better avenue for future serious research than indefinitely repeating uncertain online claims. <a class="src-tag" href="#source-B18" aria-label="Source B18">[B18]</a> <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></p>
+<p class="history-prose">The most important unresolved questions concern the first local production dates and numbers manufactured, the exact role of René Pierre in particular cabinet installations, contractual arrangements with Stern and ITISA, and the board and program relationships behind the additional names in preservation databases. The provenance of any newly discovered item should be recorded at the time: whether it is an authentic machine, a contemporary conversion, a later repair, a loaned photograph or a derivative display. An unmarked reproduction or a scan with no source history is less helpful to the next researcher than a modest but well-attributed fragment.</p>
+<p class="history-prose">Valadon&#x27;s story deserves attention precisely because the company was not built around the glamour of a worldwide game brand. It began with industrial electronics, found a local amusement partner, and created an unusual arcade design whose original paper trail reaches four countries. The original programmer&#x27;s testimony, the 1986 legal decision, the Stern factory material and actual Japanese trade reports each preserve a different part of that record. The beauty of the case is that those documents can still be made to speak to one another. An apparent disagreement over a year turns into a real international release chronology; an unexplained wordmark becomes a clue to a regional relationship; a familiar title becomes the product of a particular group of people working within the limits of early arcade hardware.</p>
+<p class="history-prose">The little convict is a memorable character, but his mine is only half the story. That character emerged from a real electronics business in Crissey, and for a short while its products traveled far beyond the industrial estate where they began. We know considerably more about that journey than a bare list of game titles conveys. There is still room for other evidence, and it is important to keep that door open.</p>
+</section>
+<section class="company-story-section" id="related"><h2>Related histories</h2><ul><li><a href="jeutel.html">Jeutel</a> — another French manufacturer with a preserved Super Draw Poker connection.</li><li><a href="tecfri.html">Tecfri</a> — Spanish arcade developers and conversion activity.</li><li><a href="centuri.html">Centuri</a> — the American localization and licensing business behind several imported arcade titles.</li><li><a href="amstar-electronics.html">Amstar Electronics Corporation</a> — the original Phoenix licensing trail.</li></ul></section><section class="company-story-section" id="sources"><h2>Sources and preservation notes</h2><p>Contemporary trade papers, original German, American, Spanish and Japanese marketing material, a factory manual and official French business and legal records form the foundation of the article. Akagi’s directory was consulted in the private Reading Room; no private book pages are reproduced. Historical money figures are approximate US purchasing power using period exchange and CPI. The photographs and scans of period printing are credited to their source collections; original material remains the property of the respective rights holders. No hands-on gameplay test is claimed.</p><div class="source-list"><p class="source-entry" id="source-A01"><strong>A01 · French enterprise register, SA Valadon Automation, SIREN 311314736</strong> (Official register API, company creation and cessation). <a href="https://recherche-entreprises.api.gouv.fr/search?q=311314736" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A02"><strong>A02 · BODACC B, no. 113, notice 1170</strong> (16 June 2015, printed p. 42). <a href="https://www.bodacc.fr/telechargements/COMMERCIALES/PDF/B/BODACC-B_20150113_0001_p000.pdf#page=42" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A03"><strong>A03 · William Audureau, En Saône-et-Loire, sur les traces des premiers jeux vidéo français</strong> (Le Monde, 15 February 2018; interviews with Jacques Brissé, Viviane Walter and Claude Pierre). <a href="https://www.lemonde.fr/pixels/visuel/2018/02/15/en-saone-et-loire-sur-les-traces-des-premiers-jeux-video-francais_5257496_4408996.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A04"><strong>A04 · Cour de cassation, Assemblée plénière, appeal 84-93.509</strong> (7 March 1986, official judgment). <a href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000007016935/" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A05"><strong>A05 · Valadon Automation, Le Bagnard</strong> (1982 German export flyer, TAFA no. 2205, Dphower collection). <a href="https://flyers.arcade-museum.com/videogames/show/2205" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A06"><strong>A06 · Valadon Automation, Le Bagnard, higher-resolution front</strong> (1982 period illustration preserved by 16 Couleurs, credited to TAFA). <a href="https://16couleurs.wordpress.com/wp-content/uploads/2016/09/valadon_le_bagnard_flyer_1.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A07"><strong>A07 · Valadon Automation, Le Bagnard, higher-resolution reverse</strong> (1982 export advertisement, historical address and board dimensions). <a href="https://16couleurs.wordpress.com/wp-content/uploads/2016/09/valadon_le_bagnard_flyer_2.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A08"><strong>A08 · Stern/Seeburg, Bagman</strong> (1983 US flyer, TAFA no. 84, Dphower). <a href="https://flyers.arcade-museum.com/videogames/show/84" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A09"><strong>A09 · Stern/Seeburg, Bagman, cabinet sales sheet</strong> (1983 period flyer, higher-resolution scan preserved by 16 Couleurs). <a href="https://16couleurs.wordpress.com/wp-content/uploads/2016/09/valadon_bagman_cabinet.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A10"><strong>A10 · Stern Electronics, Bagman Installation &amp; Operation</strong> (Factory document 126-10-200-M, 11 pages). <a href="https://www.coinopstuff.com/manuals/stern-bagman-installation-and-operation.pdf" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A11"><strong>A11 · Cash Box, Around the Route</strong> (12 February 1983, p. 31, sample shipments and pricing). <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/CB-1983-02-12.pdf#page=31" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A12"><strong>A12 · Cash Box, Stern announces Bagman production</strong> (5 March 1983, p. 34). <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/CB-1983-03-05.pdf#page=34" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A13"><strong>A13 · Cash Box, In Review</strong> (21 May 1983, p. 46, contemporary retrospective). <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/Cash-Box-1983-05-21.pdf#page=46" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A14"><strong>A14 · Cash Box, equipment classified</strong> (25 June 1983, p. 38, indexed period listing). <a href="https://retrocdn.net/images/2/26/CashBox_US_1983-06-25.pdf#page=38" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A15"><strong>A15 · Cash Box, equipment classified</strong> (3 September 1983, p. 30, indexed period listing). <a href="https://retrocdn.net/images/e/e2/CashBox_US_1983-09-03.pdf#page=30" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A16"><strong>A16 · Cash Box, year in review</strong> (17 December 1983, p. 41). <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1983/CB-1983-12-17.pdf#page=41" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A17"><strong>A17 · Video Games, Stern’s Bagman</strong> (August 1983, p. 37, period gameplay review). <a href="https://www.ataricompendium.com/archives/magazines/video_games/video_games_aug83.pdf#page=37" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A18"><strong>A18 · Game Machine no. 213, Bagman product report</strong> (1 June 1983, printed p. 23 / PDF page 12). <a href="https://onitama.tv/gamemachine/pdf/19830601p.pdf#page=12" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A19"><strong>A19 · Game Machine no. 213, Taito advertisement</strong> (1 June 1983, printed p. 31 / PDF page 16). <a href="https://onitama.tv/gamemachine/pdf/19830601p.pdf#page=16" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A20"><strong>A20 · Game Machine no. 214, operator survey</strong> (15 June 1983, printed p. 27 / PDF page 14). <a href="https://onitama.tv/gamemachine/pdf/19830615p.pdf#page=14" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A21"><strong>A21 · Game Machine no. 216, operator survey</strong> (15 July 1983, printed p. 37 / PDF page 19). <a href="https://onitama.tv/gamemachine/pdf/19830715p.pdf#page=19" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A22"><strong>A22 · Cash Box, Stern produces Super Bagman</strong> (19 May 1984, p. 33). <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1984/CB-1984-05-19.pdf#page=33" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A23"><strong>A23 · Stern, Super Bagman, original US flyer</strong> (1984, TAFA no. 2231, Dphower collection). <a href="https://flyers.arcade-museum.com/videogames/show/2231" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A24"><strong>A24 · Stern, Super Bagman, alternate US mailer</strong> (1984, TAFA no. 2420, Dphower collection). <a href="https://flyers.arcade-museum.com/videogames/show/2420" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A25"><strong>A25 · Game Machine no. 259, Tank Busters product report</strong> (1 May 1985, printed p. 17 / PDF page 9). <a href="https://onitama.tv/gamemachine/pdf/19850501p.pdf#page=9" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A26"><strong>A26 · Game Machine no. 263, dealer catalog</strong> (1 July 1985, printed p. 20 / PDF page 11). <a href="https://onitama.tv/gamemachine/pdf/19850701p.pdf#page=11" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A27"><strong>A27 · Game Machine no. 263, operator survey</strong> (1 July 1985, printed p. 25 / PDF page 13). <a href="https://onitama.tv/gamemachine/pdf/19850701p.pdf#page=13" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A28"><strong>A28 · Tehkan, Tank Busters Japanese flyer</strong> (1985 period front, community scan). <a href="https://images.launchbox-app.com/d0745c69-2fe9-48a1-920f-792a05e1c9df.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A29"><strong>A29 · Tehkan, Tank Busters Japanese flyer</strong> (1985 period reverse, community scan). <a href="https://images.launchbox-app.com/778e1353-7b76-408c-b95d-8d0ed4df2f2f.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A30"><strong>A30 · ITISA Electronics, Pickin’ and other circuit boards</strong> (Period Spanish sales flyer, Recreativas.org collection). <a href="https://img.recreativas.org/f/pickin-d2827.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A31"><strong>A31 · ITISA Electronics, Botanic</strong> (Period sales flyer, contributed by programmer José Morillas, Recreativas.org collection). <a href="https://img.recreativas.org/f/botanic-f4006.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A32"><strong>A32 · ITISA Electronics, Mach 9 / Black Out / Super Bagman</strong> (Period Spanish flyer, Recreativas.org collection). <a href="https://img.recreativas.org/f/mach-9-d2862.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B01"><strong>B01 · Recreativas.org, Botanic</strong> (Participant-supplied Spanish developer history and French licensing). <a href="https://www.recreativas.org/botanic-449-itisa-electronics" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B02"><strong>B02 · Recreativas.org, Super Bagman</strong> (Spanish release and surviving cabinet / circuit board documentation). <a href="https://www.recreativas.org/super-bagman-1165-itisa-electronics" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B03"><strong>B03 · Recreativas.org, ITISA Electronics</strong> (Company catalog and game records). <a href="https://www.recreativas.org/empresas/itisa-electronics-319/juegos/g/" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B04"><strong>B04 · MAME project, bagman.cpp and family</strong> (Current preservation source, regional sets and machine configuration). <a href="https://github.com/mamedev/mame/blob/master/src/mame/valadon/bagman.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B05"><strong>B05 · MAME project, bagman.h</strong> (Clock and display geometry definitions). <a href="https://github.com/mamedev/mame/blob/master/src/mame/valadon/bagman.h" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B06"><strong>B06 · MAME project, tankbust.cpp</strong> (Board identities and preservation configuration). <a href="https://github.com/mamedev/mame/blob/master/src/mame/valadon/tankbust.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B07"><strong>B07 · MAME project, centiped.cpp</strong> (Millpac preserved derivative attribution). <a href="https://github.com/mamedev/mame/blob/master/src/mame/atari/centiped.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B08"><strong>B08 · MAME project, phoenix.cpp</strong> (Condor Valadon attribution). <a href="https://github.com/mamedev/mame/blob/master/src/mame/phoenix/phoenix.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B09"><strong>B09 · MAME project, supdrapo.cpp</strong> (Super Draw Poker sets, Valadon, Stern and Jeutel credits). <a href="https://github.com/mamedev/mame/blob/master/src/mame/stern/supdrapo.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B10"><strong>B10 · Citylan, Squash (Itisa)</strong> (Indexed collector&#x27;s reported board markings; direct image not independently obtained). <a href="https://citylan.it/index.php/Squash_%28Itisa%29" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B11"><strong>B11 · Grospixels, Le Bagnard</strong> (Jean-Pierre Bouchot, 4 September 2020; notes on gameplay and historical interviews). <a href="https://grospixels.com/site/bagnard.php" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B12"><strong>B12 · 16 Couleurs, Valadon Automation</strong> (21 September 2016, secondary discussion and period flyer scans; distinguish from original evidence). <a href="https://16couleurs.wordpress.com/2016/09/21/valadon-automation-les-pionniers-de-larcade-made-in-france/" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B13"><strong>B13 · Museum of the Game, Pickin’</strong> (Game rules and collector catalog). <a href="https://www.arcade-museum.com/Videogame/pickin" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B14"><strong>B14 · Museum of the Game, Super Bagman</strong> (Game rules; original designer identified in body of entry). <a href="https://www.arcade-museum.com/Videogame/super-bagman" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B15"><strong>B15 · Museum of the Game, Bagman</strong> (Game catalog and surviving cabinet records). <a href="https://www.arcade-museum.com/Videogame/bagman" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B16"><strong>B16 · Jim Groom, Robotron, Bagman and Condor</strong> (2022 collector&#x27;s original cabinet and reported width). <a href="https://bavatuesdays.com/robotron-bagman-and-condor-join-the-bavacade/" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B17"><strong>B17 · Jim Groom, Bagging the Bagman</strong> (2022 documented cabinet restoration). <a href="https://bavatuesdays.com/bagging-the-bagman/" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B18"><strong>B18 · Conservatoire National du Jeu Vidéo, Fonds documentaires</strong> (Fonds Valadon-Brissé collection listed). <a href="https://www.cnjv.fr/fonds/" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B19"><strong>B19 · CNJV, Partager la mémoire du jeu vidéo</strong> (Digitization project scope, Valadon-Brissé initially deferred). <a href="https://www.cnjv.fr/projet-partager-la-m%C3%A9moire-du-jeu-vid%C3%A9o/" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B20"><strong>B20 · Masumi Akagi, Arcade TV Game List: Domestic and Overseas Edition (1971–2005)</strong> (2006, pp. 42, 49, 87, 92, 136, 139, 146, 158, 160, 166, 167; bibliographic reference; private Reading Room copy). Bibliographic reference; no public scan provided.</p>
+<p class="source-entry" id="source-B21"><strong>B21 · Federal Reserve Bank of St. Louis, French Francs to US Dollar</strong> (Major historical exchange rates, 1983 mean). <a href="https://fred.stlouisfed.org/data/EXFRUS" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B22"><strong>B22 · Federal Reserve Bank of St. Louis, Japanese Yen to US Dollar</strong> (1983 and 1985 annual exchange rates). <a href="https://fred.stlouisfed.org/data/AEXJPUS" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B23"><strong>B23 · US Bureau of Labor Statistics, historical CPI-U</strong> (Annual averages 1981, 1983, 1985 and November 2026). <a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202611.pdf" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B24"><strong>B24 · US Bureau of Labor Statistics, November 2026 CPI</strong> (10 December 2026 release). <a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm" target="_blank" rel="noopener noreferrer">View source.</a></p></div></section><h2 id="contribute">Help keep the record open</h2><p>Do you have original Valadon documents, authenticated Le Bagnard cabinet photographs, circuit boards with legible labels, dated operator records or archival accounts of the French, American, Spanish or Japanese games? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Valadon%20Automation">Contribute information.</a> Submissions are reviewed before publication; contributors may be credited with permission or remain anonymous.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Valadon Automation · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 28, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
