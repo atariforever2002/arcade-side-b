@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Epos Corporation | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The Alabama developer behind Megadon, Catapult, The Glob, Tristar hardware and Cardinal Amusement Products’ original arcade conversion kits.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/epos.html">
+<meta property="og:title" content="Epos Corporation | Arcade Side B">
+<meta property="og:description" content="The Alabama developer behind Megadon, Catapult, The Glob, Tristar hardware and Cardinal Amusement Products’ original arcade conversion kits.">
+<meta property="og:url" content="https://arcadesideb.com/epos.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Epos Corporation", "description": "The Alabama developer behind Megadon, Catapult, The Glob, Tristar hardware and Cardinal Amusement Products’ original arcade conversion kits.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/epos.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/epos/logo.jpg"], "datePublished": "2026-12-27"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Epos Corporation</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Epos Corporation</h1>
+<p class="deck">Alabama&#x27;s arcade conversion specialist: the two Photar games, the strange journey of The Glob, the Tristar computer boards, and the Cardinal kits that were designed to give yesterday&#x27;s cabinet a second life.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 27, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#the-name-on-the-board">The name on the board</a><a href="#the-photar-partnership">The Photar partnership</a><a href="#a-blue-blob-in-a-japanese-trade-show">A blue blob in a Japanese trade show</a><a href="#super-glob-beastie-feastie-and-the-arcade-charts">Super Glob, Beastie Feastie and the arcade charts</a><a href="#other-magic-conversion-releases">Other Magic conversion releases</a><a href="#tristar-8000-and-9000">Tristar 8000 and 9000</a><a href="#cardinal-s-conversion-business">Cardinal&#x27;s conversion business</a><a href="#the-preserved-game-catalog">The preserved game catalog</a><a href="#after-the-arcade">After the arcade</a><a href="#what-remains-to-be-found">What remains to be found</a><a href="#related">Related histories</a><a href="#sources">Sources and preservation notes</a><a href="#contribute">Help keep the record open</a></nav><div class="sidebar-note">1982–85 arcade activity · Auburn, Alabama · original game software, boards and conversion kits</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="Epos Corporation company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">EPOS Corporation / Cardinal Amusement Products division</div><div class="wordmark">Epos Corporation<span>Auburn, Alabama, United States</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">1982 documented</span><span class="snapshot-note">Founded: 1982 according to the company&#x27;s 2004 acquisition announcement. A later transcription of a January 1985 trade feature suggests activity in 1981, before the documented founding date.</span></div><div class="snapshot-cell"><span class="snapshot-label">End</span><span class="snapshot-value">1985 (arcade activity)</span><span class="snapshot-note">Last confirmed arcade activity: 1985; the reported end of Cardinal&#x27;s kit business in December 1985 is not the end of Epos itself.</span><span class="snapshot-note">Corporate continuity: Epos remained in Auburn, Alabama, moving into computer communications and payment technology; acquired by Tier Technologies effective June 1, 2004.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">13 named programs</span><span class="snapshot-note">Thirteen named arcade programs are documented in the current MAME records, including related versions and alternative presentations; the number of independent designs was smaller.</span><span class="snapshot-note">Known platforms: EPOS Tristar 8000 and 9000; conversions for Pac-Man and Donkey Kong/Donkey Kong Junior hardware. At least two of the surviving original program revisions have incomplete or bad dumps.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Developer / kit manufacturer</span><span class="snapshot-note">Roles: original software design, game logic boards, conversion kits, licensing and amusement hardware.</span><span class="snapshot-note">Principal arcade brand: Cardinal Amusement Products, 507 Stage Road, Auburn, Alabama. Photar Industries of Palm Bay, Florida, and Magic Conversion Co./Magic Electronics of Alabama and Rhode Island marketed related products.</span></div></div></section><div class="public-note">This history distinguishes the Alabama developer EPOS Corporation from the manufacturers and distributors that put its games on the market. Cardinal Amusement Products was its own division; Photar and Magic were separate commercial partners.</div><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/logo.jpg" alt="Cardinal Amusement Products, the original red bird and wordmark from the four-game brochure. Cardinal was explicitly identified as a division of EPOS Corporation." width="200" height="65" loading="lazy"></button><figcaption>Cardinal Amusement Products, the original red bird and wordmark from the four-game brochure. Cardinal was explicitly identified as a division of EPOS Corporation. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure><section class="company-story-section" id="the-name-on-the-board"><h2>The name on the board</h2>
+<p class="history-prose">It is easy to spend quite a while examining a surviving Glob cabinet without encountering the name of the company that wrote the game. Its marquee depicts a blue character with an extraordinary appetite; its instruction sheet names the manufacturer and distributor; its cabinet might still be wearing the woodgrain panels that belonged to an earlier life. The small print on the program&#x27;s title screen, however, identifies Epos Corporation. A photograph of a surviving circuit board associated with the game supplies another clue. On the edge of the board, beside the mounting holes and the rows of integrated circuits, are the words EPOS TRISTAR 8000. The matching board designation is present on the manufacturing drawings in the original IGMO instruction manual. Three quite different objects, a program, a board and a service document, point back to the same company. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a> <a class="src-tag" href="#source-R09" aria-label="Source R09">[R09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/tristar-board.jpg" alt="Surviving Tristar 8000 PCB photographed in the LaunchBox community gallery. The company name and assembly designation on the edge agree with the service manual." width="958" height="782" loading="lazy"></button><figcaption>Surviving Tristar 8000 PCB photographed in the LaunchBox community gallery. The company name and assembly designation on the edge agree with the service manual. <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></figcaption></figure>
+<p class="history-prose">Epos was based in Auburn, Alabama, rather than the Californian and Chicago industrial centers associated with many familiar American coin-operated games. It had relationships with game businesses in Florida and Rhode Island, and a connection to an electronics manufacturer in Huntsville. That geographical spread helps explain why the company&#x27;s small catalog can be hard to reconstruct from the brands on game advertisements. Epos is credited as developer on a 1982 Photar flyer, while Cardinal&#x27;s later catalog plainly identifies Cardinal Amusement Products as a division of Epos. The original IGMO manual instead names Magic Conversion Co. as manufacturer; its wiring assembly documents establish the Epos hardware underneath. These are not contradictory identities. The companies performed different parts of a game&#x27;s development, manufacture, promotion and sale. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+<p class="history-prose">The founding date deserves similar care. Tier Technologies&#x27; 2004 acquisition announcement explicitly dates the Auburn company&#x27;s founding to 1982. Keith Smith, in a discussion accompanying Jeff Rothe&#x27;s research on Magic and Eagle Conversions, identified a January 1985 RePlay article that described the Epos business as beginning in 1981, with Fred Byrd and Tim Johnson involved. Smith also reported that Epos initially worked in computer peripherals, including printer buffers, before entering amusement software and supplying subassemblies for other manufacturers. The original January 1985 issue has not been available for direct inspection for this history. A formative period in 1981 followed by a formal corporate establishment in 1982 is plausible, but the distinction has not been established by an original Alabama incorporation certificate. The evidence supports 1982 as a documented founding year; 1981 remains a reported earlier beginning. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/epos-label.jpg" alt="Detail of the EPOS TRISTAR 8000 circuit-board identification, rotated for reading; this is a board marking rather than a verified company logo." width="277" height="36" loading="lazy"></button><figcaption>Detail of the EPOS TRISTAR 8000 circuit-board identification, rotated for reading; this is a board marking rather than a verified company logo. <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></figcaption></figure>
+<p class="history-prose">What can be independently established is that Epos retained a continuing corporate identity beyond its arcade years. Cardinal&#x27;s own advertised business address was 507 Stage Road, Auburn, with a local telephone number and a separate toll-free sales line. The Florida Division of Corporations&#x27; later foreign registration P18089, which cross-references Epos Corporation and Auburn Technology Corporation, supplies precisely the same Stage Road address and post-office box. The filing names officers whose names recur in the 2004 merger agreement. The Florida withdrawal in 1991 concerns that out-of-state registration, not necessarily an Alabama corporate dissolution. It is an unusually useful check on which of several similarly named computer companies was behind the amusement games. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/cardinal-division.jpg" alt="The foot of the original Cardinal brochure identifies the Alabama business address and Epos corporate division." width="850" height="105" loading="lazy"></button><figcaption>The foot of the original Cardinal brochure identifies the Alabama business address and Epos corporate division. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="the-photar-partnership"><h2>The Photar partnership</h2>
+<p class="history-prose">The earliest unmistakable evidence of the arcade business is on two printed Photar promotions for Megadon. Photar Industries Inc. operated at 650 Hudson Avenue in Palm Bay, Florida, on that state&#x27;s Atlantic coast. One flyer emphasized the game and cabinet features separately; the alternate pictured the cabinet beneath a spectacular starship-shaped logo. The developer credit on the latter gives EPOS its correct spelling. The other flyer has a slightly different spelling in its text, but the program&#x27;s enlarged attract-mode image on the reverse explicitly credits Epos Corporation and bears the year 1982. There is no serious ambiguity about the identity of the developer. Photar was the named commercial brand. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/megadon-upright.jpg" alt="Photar’s original Megadon flyer shows a woodgrain upright, blue panel and decorated sides; the actual outer dimensions are not given." width="238" height="562" loading="lazy"></button><figcaption>Photar’s original Megadon flyer shows a woodgrain upright, blue panel and decorated sides; the actual outer dimensions are not given. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></figcaption></figure>
+<p class="history-prose">Megadon was an unusual attempt to put a space game inside a maze. In the original illustrations the little spacecraft moves through a rectangular arena whose walls and internal barriers change from one level to the next. There is a fuel gauge at the bottom of the display. Cosmic creatures inhabit the arena, and the rules printed on the rear of the flyer assign ordinary enemy creatures fifty points apiece, a variable reward to the large pursuing adversary, and no points to a smaller indestructible obstacle. The displayed screens are evidence of actual visual layouts, not merely the imagination of a flyer illustrator. They show arenas with narrow channels, rectangular rooms, cross-shaped obstacles and open expanses. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/megadon-screen.jpg" alt="Copyright strip from the original Megadon attract-screen illustration: the program identifies Epos Corporation, 1982." width="510" height="73" loading="lazy"></button><figcaption>Copyright strip from the original Megadon attract-screen illustration: the program identifies Epos Corporation, 1982. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></figcaption></figure>
+<p class="history-prose">Photar emphasized 255 levels of play. This was a substantial marketing claim at a time when a player might have been accustomed to memorizing a few repeating patterns. An especially interesting feature was a choice after a game ended: begin the game afresh, or continue from a previously reached level with the accumulated score. The game could therefore cater to a visitor who wanted to start over and a customer who wanted to return to a particular challenge. The flyer also promoted a dedicated contest setting and safeguards intended to make competition meaningful. The MAME driver independently documents a selectable arcade or contest mode and adjustments to fuel consumption, enemy rate of fire, the speed of rotation and the behavior of the Erg opponent. The operator could change more than simply the number of lives. Those settings survived even though Photar&#x27;s production and tournament history is much harder to document. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/megadon-levels.jpg" alt="Four example Megadon layouts on the reverse of the flyer show the changing barriers, enemies and fuel gauge." width="761" height="224" loading="lazy"></button><figcaption>Four example Megadon layouts on the reverse of the flyer show the changing barriers, enemies and fuel gauge. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></figcaption></figure>
+<p class="history-prose">There is one feature of the Megadon cabinet that particularly rewards looking closely at the photograph: it is an actual manufactured upright, not a stylized concept. A large blue control-panel overlay surrounds a central directional control, with illuminated buttons arranged for players who favor either hand. The sides have printed space-themed decoration rather than a mere title sticker on bare wood. Photar&#x27;s list of cabinet features identifies four lockable means of access: operators could reach the coin mechanisms, collect earnings, slide the electronics out for maintenance and access the monitor at the rear. Ribbon cables were intended to simplify the wiring and replacement of components, and a test unit could be supplied as an option. The alternate flyer even mentions a matching optional overhead monitor. Its intended display arrangement would make an interesting object of further research, but neither flyer establishes its dimensions or the number purchased. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/megadon-title.jpg" alt="The alternate 1982 Megadon artwork features the original title and illustrated spacecraft." width="667" height="211" loading="lazy"></button><figcaption>The alternate 1982 Megadon artwork features the original title and illustrated spacecraft. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></figcaption></figure>
+<p class="history-prose">The early Epos commercial strategy is visible here. Photar was offering both a finished machine and a design built to be converted or serviced conveniently. Some conversion strategies of the period depended on sourcing compatible Japanese circuit boards and providing the graphic dressings separately. Epos could provide original programs for an American platform and its distributor could sell the entire assembly. That division of labor would remain visible when the company began producing games much different from space shooters.</p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/photar-logo.jpg" alt="Authentic Photar Industries logo, from the alternate Megadon promotion. Photar was the Florida commercial partner." width="272" height="118" loading="lazy"></button><figcaption>Authentic Photar Industries logo, from the alternate Megadon promotion. Photar was the Florida commercial partner. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/catapult-title.jpg" alt="Catapult’s original 1982 flyer title, drawn in a deliberately playful storybook style." width="814" height="190" loading="lazy"></button><figcaption>Catapult’s original 1982 flyer title, drawn in a deliberately playful storybook style. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></figcaption></figure></div>
+<p class="history-prose">Catapult is a case in point. Photar&#x27;s original full-color sales sheet depicts an exasperated dog surrounded by cats who have nearly demolished a house. One is tearing up a chair, another has attacked the furnishings on a table, another sits triumphantly in the bath. Bruno is the playable dog in the commercial description. The point is to eject the unruly animals before they have completely destroyed his owner&#x27;s furnishings. It is the sort of peculiar cartoon premise that Epos enthusiasts wish was more fully preserved. At the bottom of the advertisement, the 1982 Photar copyright appears beside a direct acknowledgment of Epos as originator. Chuck Ryan is identified as Photar&#x27;s marketing director. These are useful primary details, especially because Catapult has not been playable in its preserved original form to the degree that Megadon has. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/catapult-bruno.jpg" alt="Original Photar artwork shows Bruno amid the furniture-destroying cats. The original program is not preserved in a fully working state." width="842" height="737" loading="lazy"></button><figcaption>Original Photar artwork shows Bruno amid the furniture-destroying cats. The original program is not preserved in a fully working state. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></figcaption></figure>
+<p class="history-prose">A May 1, 1983 advertisement in Play Meter supports actual commercial distribution of both titles. Games Galore identified itself as the authorized Photar distributor for Texas and Oklahoma, and named Catapult and Megadon among the products supplied. It also handled unrelated games from Tago Electronics, which places Photar&#x27;s products within the ordinary multi-manufacturer distributor channel rather than a purely speculative catalog. Masumi Akagi&#x27;s directory places Megadon in November 1982 and Catapult in March 1983 under Photar. Those separate listings complement the 1982 copyright evidence rather than resolve the exact day of release. The first public playable Catapult machine might have predated its commercial listing. An original dated operator invoice or test-location report could narrow it further. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/catapult-credit.jpg" alt="Small-print evidence from the Catapult flyer: Photar copyright and Epos originator credit." width="272" height="39" loading="lazy"></button><figcaption>Small-print evidence from the Catapult flyer: Photar copyright and Epos originator credit. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></figcaption></figure>
+<p class="history-prose">Unfortunately, the preserved Catapult program is marked nonworking in the present MAME source because of a bad program dump. A 2026 collector discussion describes attempts to understand the damaged program and recover a sense of its intended behavior. That is encouraging preservation work, but it does not erase the distinction between a reconstructed approximation and an authenticated working original. We can document what the developers sold and advertised while remaining careful about what has actually survived. No cabinet measurements, production totals or original individual programmer credit are currently established. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-R12" aria-label="Source R12">[R12]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/photar-distributor.jpg" alt="Games Galore advertisement, Play Meter, May 1, 1983. The distributor specifically advertised both Photar titles in Texas and Oklahoma." width="846" height="822" loading="lazy"></button><figcaption>Games Galore advertisement, Play Meter, May 1, 1983. The distributor specifically advertised both Photar titles in Texas and Oklahoma. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="a-blue-blob-in-a-japanese-trade-show"><h2>A blue blob in a Japanese trade show</h2>
+<p class="history-prose">The Glob is probably the most recognizable name in the Epos game list, even if few people recognize the company&#x27;s name. The character is a soft blue creature with a large mouth and an equally large appetite. The game takes place in a building containing floors, corridors, elevators and several kinds of hungry-looking opponents. Instead of eating dots along a fixed maze, the player has to travel between floors and contend with the timing of the lifts. The elevators themselves become part of the strategy. The instructions and surviving control panel name two buttons, one to summon a lift and another to energize the character. The ability to attach to the ceiling offers a way of avoiding or catching a pursuing opponent, but drawing on that ability costs energy. A route that seems safe when first examined may become unsafe as an enemy emerges or the lift moves. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-R07" aria-label="Source R07">[R07]</a> <a class="src-tag" href="#source-R09" aria-label="Source R09">[R09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-flyer-title.jpg" alt="The Glob’s original yellow sales flyer, title and blue lead character. Source: original flyer scan in the LaunchBox community archive." width="804" height="191" loading="lazy"></button><figcaption>The Glob’s original yellow sales flyer, title and blue lead character. Source: original flyer scan in the LaunchBox community archive. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">One appealing detail is the way the original arcade graphic art explains the interactions visually. The illustrated characters around the border of the flyer are the mob in the game, including a crocodile, frog, rabbit, monkey and pig. Individual cartoon scenes depict the Glob eating fruit, calling an elevator, being trapped or caught by an opponent. The cabinet&#x27;s monitor-surround graphics serve a similar instructional purpose. A customer standing in front of an unfamiliar converted machine could learn some of the rules before inserting a coin. The control panel carries another set of graphics, two differently labeled buttons on each side of the joystick, and large player-start buttons. Rather than a pair of separate players at the same time, this arrangement accommodates alternate turns and different hand positions. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-R05" aria-label="Source R05">[R05]</a> <a class="src-tag" href="#source-R07" aria-label="Source R07">[R07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-flyer-controls.jpg" alt="Illustrated game scenarios from the period Glob sales flyer explain lifts, snacks and enemies visually." width="741" height="1094" loading="lazy"></button><figcaption>Illustrated game scenarios from the period Glob sales flyer explain lifts, snacks and enemies visually. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">The commercial story was not limited to the American market. The November 15, 1983 issue of Play Meter devoted a page to the newest Magic Conversions release, with photographs from the NCCOA exhibition in Japan. One photograph shows company president Kevin McIntyre with customers; the other shows a Glob cabinet, its title artwork and character graphics already in place. The reporter regarded the direction of travel as noteworthy: American-built conversion hardware was being demonstrated in a Japanese exhibition, when the usual trade pattern brought many Japanese designs in the opposite direction. McIntyre said that he intended to arrange a Japanese license. No executed licensing contract has been located; it is evidence of his plan, not proof that the Japanese agreement was ultimately completed. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-distributor.jpg" alt="The physical flyer distinguishes the original Magic Conversion Co. manufacturer box and the applied Magic Electronics distributor information; selected lower area." width="1218" height="601" loading="lazy"></button><figcaption>The physical flyer distinguishes the original Magic Conversion Co. manufacturer box and the applied Magic Electronics distributor information; selected lower area. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">It is worth distinguishing this mention from later histories that emphasize the American AMOA trade show. The contemporary report specifically names the NCCOA Japanese show for The Glob and says that the company expected to introduce two additional games at AMOA. The original yellow flyer likewise makes a promotional reference to an October Tokyo show. Akagi&#x27;s overseas directory places The Glob under Magic Electronics in October 1983. Taken together, these sources give the 1983 date a stronger foundation than an undated database entry. A federal trademark index mirror additionally records a claimed first commercial use on September 1, 1983, and an October 14 application for the title under Magic Conversion Co. The registration was issued September 18, 1984 (number 1296501). Its recorded owner was an Alabama partnership in Millbrook. The registration was eventually canceled in February 1991. The original government trademark document was not retrieved directly; these details are identified as indexed record findings, and a trademark does not independently establish software authorship or who owned the game&#x27;s copyright. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-president.jpg" alt="Kevin McIntyre, center, talks with customers at the Japanese trade show; period photograph in Play Meter, November 15, 1983, p. 49." width="565" height="913" loading="lazy"></button><figcaption>Kevin McIntyre, center, talks with customers at the Japanese trade show; period photograph in Play Meter, November 15, 1983, p. 49. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></figcaption></figure>
+<p class="history-prose">In the trade interview, McIntyre also explained the economic appeal of the product. He stressed that the system included built-in diagnostics and that the company furnished schematics to service personnel. Rather than a cassette system, the conversion used interchangeable program memories. Magic furnished the visual pieces for the cabinet, including the header, monitor surround and control panel overlays, and new wiring harnesses. He believed a bad-looking conversion could drive away players. The flyer makes much the same point in a checklist: a main game board, harness, marquee overlay, panel overlay and button assemblies are accompanied by instruction material, a copyright seal and a technical manual. A complete machine was also available. The description even notes the possibility of converting a Defender cabinet because of the monitor arrangement. That statement is evidence of the range of potential conversions discussed at the show; it does not mean the Epos programs simply used Defender&#x27;s motherboard. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-tokyo-cabinet.jpg" alt="The Glob cabinet actually photographed at the Japanese exhibition, Play Meter, November 15, 1983, p. 49." width="558" height="913" loading="lazy"></button><figcaption>The Glob cabinet actually photographed at the Japanese exhibition, Play Meter, November 15, 1983, p. 49. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></figcaption></figure>
+<p class="history-prose">The flyer helps explain the confusing corporate names in later databases. The main manufacturing box names Magic Conversion Co. and an Alabama telephone number; an applied distributor label names Magic Electronics at 820 Elmwood Avenue in Providence, Rhode Island. The subsequent original IGMO manual names Magic Conversion Co. as manufacturer while giving that same Providence address. The physical pieces are more informative than any simple assumption that all names meant one corporation. In his detailed work on Omni, Glak, Eagle and Magic, Keith Smith describes the commercial network and distinguishes the company behind the software from those marketing it. Jeff Rothe&#x27;s research also identifies the multiple overlapping trade names and physical artwork. These histories are valuable leads, but some suggested motives and corporate transitions have not been verified with contracts or original registrations. The evidence here supports a developer/manufacturer/distributor distinction, not a claim about unrecorded private agreements. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-R01" aria-label="Source R01">[R01]</a> <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-panel.jpg" alt="Surviving Glob control panel, with mirrored Call Elevator and Energize buttons, central joystick and illustrated instructions. Community archive photograph." width="1500" height="479" loading="lazy"></button><figcaption>Surviving Glob control panel, with mirrored Call Elevator and Energize buttons, central joystick and illustrated instructions. Community archive photograph. <a class="src-tag" href="#source-R07" aria-label="Source R07">[R07]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="super-glob-beastie-feastie-and-the-arcade-charts"><h2>Super Glob, Beastie Feastie and the arcade charts</h2>
+<p class="history-prose">The three games in the Glob family are sometimes treated as aliases for a single program. There is good reason: the basic elevator-and-snack pattern is easily recognized in all three. Nevertheless, surviving screenshots and trade material show separate title presentations. The 1984 product directory in Play Meter distinguishes The Glob from Super Glob, describing the latter as a faster and more difficult version. Its illustration is not an ordinary screenshot but a picture of the game as presented to the amusement trade. The preserved Super Glob title has a differently styled title treatment and the actual maze graphics differ from those in the earlier Glob screen. The current MAME source groups the related programs together, but notes that the revised software has an updated service mode and that some earlier Glob sets appear to differ chiefly by a bug fix. A database parent name is a convention for organizing preservation; it should not be read as a claim about which machine appeared first in arcades. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-R09" aria-label="Source R09">[R09]</a> <a class="src-tag" href="#source-R10" aria-label="Source R10">[R10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-cabinet.jpg" alt="Surviving Glob upright in a photographed installed configuration, with red monitor surround and blue lower cabinet; source LaunchBox community gallery." width="673" height="1500" loading="lazy"></button><figcaption>Surviving Glob upright in a photographed installed configuration, with red monitor surround and blue lower cabinet; source LaunchBox community gallery. <a class="src-tag" href="#source-R05" aria-label="Source R05">[R05]</a></figcaption></figure>
+<p class="history-prose">Beastie Feastie was marketed through Cardinal. Its marquee retains much of the cartoon menagerie but substitutes a different central character, smiling broadly and holding food. The color scheme and new title convey a recognizable relationship without looking exactly like The Glob. The trade directory in June 1985 identifies the format as both a Pac-Man or vertical raster conversion and supplies the character&#x27;s name, Toby. Cardinal&#x27;s own flyer advertised the conversion at $295, about $920 in current U.S. purchasing power, using the circa-1985 inflation basis. The company presented it as a way to return a worn-out Pac-Man to productive service. The poster&#x27;s practical message is as memorable as its funny title. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-R08" aria-label="Source R08">[R08]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/superglob-cabinet.jpg" alt="An orange Super Glob upright with installed marquee, control panel and monitor surround. Community archive photo, not a measured factory cabinet drawing." width="695" height="1500" loading="lazy"></button><figcaption>An orange Super Glob upright with installed marquee, control panel and monitor surround. Community archive photo, not a measured factory cabinet drawing. <a class="src-tag" href="#source-R06" aria-label="Source R06">[R06]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-screen.jpg" alt="The Glob screen shows the 1983 Epos copyright and elevator-maze structure." width="236" height="272" loading="lazy"></button><figcaption>The Glob screen shows the 1983 Epos copyright and elevator-maze structure. <a class="src-tag" href="#source-R09" aria-label="Source R09">[R09]</a></figcaption></figure></div>
+<p class="history-prose">Akagi&#x27;s directory and the current driver both place Beastie Feastie in 1984. The March 1986 Play Meter illustration directory, on the other hand, labels Beastie Feastie and Drakton as 1985 products. The June 1985 directory confirms marketing in that year, not necessarily the year in which the first programs were made or sold. A 1984 software date and continued commercial promotion in 1985 can quite naturally coexist. The same 1986 directory explicitly identifies The Glob as a 1983 Magic Electronics game. This is why the program credits, trade catalog and advertisements have each been kept separate in the chronology. <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a> <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/superglob-screen.jpg" alt="Super Glob preserved title screen, with different graphics and promotional-style title treatment." width="236" height="272" loading="lazy"></button><figcaption>Super Glob preserved title screen, with different graphics and promotional-style title treatment. <a class="src-tag" href="#source-R10" aria-label="Source R10">[R10]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/beastie-screen.jpg" alt="Beastie Feastie’s preserved title presentation, distinct from The Glob and Super Glob." width="236" height="272" loading="lazy"></button><figcaption>Beastie Feastie’s preserved title presentation, distinct from The Glob and Super Glob. <a class="src-tag" href="#source-R11" aria-label="Source R11">[R11]</a></figcaption></figure></div>
+<p class="history-prose">There is at least one quantitative contemporary record of The Glob&#x27;s market presence. In the December 1, 1984 National Play Meter survey, The Glob, credited to Magic Conversions, appears eighteenth among conversion games in street locations. Its rating was 35.5 relative to the leader&#x27;s 100, and the chart listed five appearances in the poll. That is not a production or absolute earnings figure. It is a relative operator survey and should be understood on those terms. An earlier dealer advertisement in January 1984 offered the kit for $696 (about $2,250 today, rounded), while a February listing included it among other conversion titles without a specific quoted price. Dealers and kit configurations plainly mattered. It would be wrong to interpret an advertised price as a standard factory price, and just as wrong to infer sales totals from the rank. <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a> <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/beastie-marquee.jpg" alt="Beastie Feastie physical marquee photograph, with the Cardinal imprint and surviving operator sticker; community gallery." width="1200" height="438" loading="lazy"></button><figcaption>Beastie Feastie physical marquee photograph, with the Cardinal imprint and surviving operator sticker; community gallery. <a class="src-tag" href="#source-R08" aria-label="Source R08">[R08]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-price.jpg" alt="Selected dealer-advertisement pricing rows from Play Meter, January 15, 1984, printed p. 93, including The Glob conversion kit." width="1089" height="199" loading="lazy"></button><figcaption>Selected dealer-advertisement pricing rows from Play Meter, January 15, 1984, printed p. 93, including The Glob conversion kit. <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></figcaption></figure></div>
+<p class="history-prose">For collectors, comparisons of surviving machines can be unusually revealing. One photographed Super Glob is installed in an orange-finished upright with a yellow-lit marquee and bright monitor surround. A surviving Glob upright has a blue lower cabinet and red-and-yellow artwork, while its wide front panel provides a control layout that can be examined independently of the machine. The preserved Beastie Feastie marquee shows a different central character and carries a Cardinal label at its lower edge; an operator&#x27;s sticker remains visible at the top. Because these are community-gallery photographs rather than verified factory catalog measurement drawings, the images establish examples of installed artwork and the current configuration of the surviving machines, not a universal cabinet design. <a class="src-tag" href="#source-R03" aria-label="Source R03">[R03]</a> <a class="src-tag" href="#source-R05" aria-label="Source R05">[R05]</a> <a class="src-tag" href="#source-R06" aria-label="Source R06">[R06]</a> <a class="src-tag" href="#source-R07" aria-label="Source R07">[R07]</a> <a class="src-tag" href="#source-R08" aria-label="Source R08">[R08]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/glob-chart.jpg" alt="Selected lower street-location conversion chart from the December 1, 1984 National Play Meter, where The Glob appears." width="598" height="620" loading="lazy"></button><figcaption>Selected lower street-location conversion chart from the December 1, 1984 National Play Meter, where The Glob appears. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="other-magic-conversion-releases"><h2>Other Magic conversion releases</h2>
+<p class="history-prose">Eeekk! took the cartoon-house idea in a direction that feels particularly characteristic of this group of developers. A haunted house becomes a multi-floor game whose dangers include mischievous creatures. Keith Smith&#x27;s account describes the player as a ghost attempting to clear the house of the Fantum Gang. The June 1984 Play Meter product directory directly establishes a Pac-Man conversion advertised with thirty phases. Akagi lists Eeekk under Magic Electronics in November 1983, and the MAME program records preserve an original Tristar-based version dated 1983, plus a separate Pac-Man conversion dated 1984. The game may be represented by different physical hardware even though its title is the same. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-R01" aria-label="Source R01">[R01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/magic-kit-list.jpg" alt="The Magic Conversion entries in Play Meter’s June 1, 1984 directory distinguish Eeekk, The Glob and Super Glob." width="390" height="429" loading="lazy"></button><figcaption>The Magic Conversion entries in Play Meter’s June 1, 1984 directory distinguish Eeekk, The Glob and Super Glob. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></figcaption></figure>
+<p class="history-prose">An interesting detail emerges from the Epos driver settings. The machine gives an operator eight selectable difficulty levels, and the extra-life score depends on the selected difficulty. In a low range the threshold is between 20,000 and 90,000; the upper range changes that to 100,000 to 170,000. This means that a comparison between two players&#x27; experiences on different machines can be complicated by a setting that is invisible to a casual observer. It also means that the small original service system had meaningful commercial functions beyond mere electrical diagnostics. The operator controlled challenge and game longevity. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/revenger-art.jpg" alt="Original Revenger 84 flyer illustration and title, attributed to Magic Electronics." width="842" height="788" loading="lazy"></button><figcaption>Original Revenger 84 flyer illustration and title, attributed to Magic Electronics. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></figcaption></figure>
+<p class="history-prose">Another Magic product represented a different visual and commercial direction. The highly colored Revenger 84 promotional sheet shows a spacecraft, alien figures and a green gridded landscape. It bears a specific announced release date of June 15, 1984, and promises ninety-six phases, a modular kit and a series of progressively demanding challenges. The advertised full year of development is a marketing claim, not an independently established programming schedule. Akagi&#x27;s directory also places Revenger 84 in June 1984. Current MAME source distinguishes two Tristar 9000 program revisions; the earlier one is incomplete or damaged and marked nonworking. The arcade software documentation is sufficient to distinguish revisions, while a surviving original kit manual would be useful to clarify the relationships between the advertised phases and the actual level sequence. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<p class="history-prose">IGMO offers one of the better surviving service documents. The original Magic Conversion Co. instruction manual identifies the manufacturer and Providence address on its cover. Within it are installation, control, switch and diagnostic details, as well as the technological basis of a plan to install new games cheaply in the future. Keith Smith describes its player quest as an attempt to rescue a captive princess, and the present MAME driver recognizes two separate action inputs in addition to the directional controls. One of the developers&#x27; choices in this game was an explicit move button; the driver notes that the move button must be held for walking. That is an unusually revealing control distinction which could easily be lost in a terse database synopsis. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-R01" aria-label="Source R01">[R01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/revenger-date.jpg" alt="Date box from the Revenger 84 flyer announces June 15, with the Magic Electronics contact details beside it." width="736" height="176" loading="lazy"></button><figcaption>Date box from the Revenger 84 flyer announces June 15, with the Magic Electronics contact details beside it. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></figcaption></figure>
+<p class="history-prose">The date is less straightforward. The preserved game is catalogued as 1984 in MAME, and Smith&#x27;s history places its commercial release in August 1984. Akagi&#x27;s directory has an anomalous entry giving August 1982 under Magic Electronics. With the rest of the evidence for Magic&#x27;s activities and its later conversion platform, the earlier date should not be silently accepted as definitive. An original announcing trade page has not yet been found that settles the exact date. The most defensible working date remains 1984, with the contradictory entry recorded for a future investigation. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-R01" aria-label="Source R01">[R01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/igmo-cover.jpg" alt="Selected cover title and manufacturer details from the original IGMO instruction manual, preserved by the Museum of the Game." width="773" height="1030" loading="lazy"></button><figcaption>Selected cover title and manufacturer details from the original IGMO instruction manual, preserved by the Museum of the Game. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="tristar-8000-and-9000"><h2>Tristar 8000 and 9000</h2>
+<p class="history-prose">The IGMO manual goes much further than identifying a game. Its diagnostic menu makes the company strategy visible. An operator opens the software diagnostic system with a button inside the cabinet, then uses the regular joystick and fire control to choose the various tests. The available checks include the current switch settings, color table, working memory, video memory, program ROM checksums, monitor convergence and button inputs. An automatic self-test runs at power-on. In a business where a stopped game occupies valuable floor space without earning anything, this sort of self-contained test interface had real value. The person repairing the machine did not always need special equipment to narrow down a malfunction before ordering a replacement part. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/igmo-diagnostics.jpg" alt="The IGMO service menu documents an operator-accessible set of diagnostic routines; excerpt from the original manual." width="784" height="686" loading="lazy"></button><figcaption>The IGMO service menu documents an operator-accessible set of diagnostic routines; excerpt from the original manual. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure>
+<p class="history-prose">The manual goes on to describe a separate ID module. IGMO itself did not need the extra module; its harness was deliberately prepared for the next conversion. The future kit was to involve replacement program memories and the corresponding identification component rather than a complete new board. These instructions are historical evidence of an interchangeability plan. Whether every announced replacement module reached operators is a different question. The original drawing and parts pages identify an EPOS TRISTAR 8000 printed wiring assembly by the number 5050507, with SCI Systems Inc., Huntsville, Alabama, named on the manufacturing records. A surviving board photograph bears the corresponding number and the Tristar branding. The matching documentation and physical object establish a platform supplying more than one title. This is particularly helpful evidence in a business often known chiefly from screenshots. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></p>
+<p class="history-prose">The current MAME preservation driver specifies an 11 MHz crystal for the Tristar 8000, a Zilog Z80 processor running at 2.75 MHz and an AY-3-8912 sound generator running at 687.5 kHz, with a mono speaker. An active raster of 272 by 236 pixels is rotated for the vertical games. From the documented timing parameters, the nominal refresh rate is roughly 60.56 Hz. The palette contains 32 entries, with an original programmable read-only color table. The MAME source comments expressly tie clock and timing calculations to the IGMO schematic. The arcade hardware here is sufficiently well documented to explain the system without having to rely on a modern guess based on its screen appearance. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/igmo-operator-panel.jpg" alt="The service document shows how the two action buttons, directional lever and player controls were intended to be arranged." width="940" height="586" loading="lazy"></button><figcaption>The service document shows how the two action buttons, directional lever and player controls were intended to be arranged. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure>
+<p class="history-prose">The later Tristar 9000 should not be confused with the 8000. Its documented 22.1184 MHz crystal divides down to a 2.7648 MHz Z80 clock, and the measured sound chip frequency is 691.2 kHz for the AY-3-8910. The machine has programmable palette RAM rather than the earlier fixed color PROM, a peripheral interface and nonvolatile memory. The driver uses a nominal 60 Hz raster refresh with the vertical blanking details explicitly described as approximate. The visible raster remains 272 by 236. There is more to a machine revision than a faster processor, and the two Tristar families demonstrate that particularly well: very similar CPU speed, substantially different supporting architecture. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<p class="history-prose">The preservation source also identifies a limitation that is easy to overlook when cataloguing these games: in its service-mode commentary it records imperfect diagnostic behavior for some Tristar 9000 games. The Tristar 8000&#x27;s Super Glob color test has a timing effect not fully modeled, even though both color halves use the same palette. The driver lists specific nonworking Catapult and earlier Revenger sets. None of this is a reason to discount the considerable preservation effort. It is a reason to state the limits rather than assume the original hardware was accurately reconstructed merely because an attract screen appears. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/tristar-assembly-label.jpg" alt="Selected manufacturing-drawing identification area for the EPOS Tristar 8000 printed wiring assembly, SCI Systems, Huntsville; cropped, not a complete schematic." width="191" height="120" loading="lazy"></button><figcaption>Selected manufacturing-drawing identification area for the EPOS Tristar 8000 printed wiring assembly, SCI Systems, Huntsville; cropped, not a complete schematic. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="cardinal-s-conversion-business"><h2>Cardinal&#x27;s conversion business</h2>
+<p class="history-prose">Cardinal&#x27;s red bird emblem appears beside the large red lettering CARDINAL on original marketing material. Below it, in much smaller black type, the four-title flyer identifies the amusement products business as a division of Epos Corp. The omission of Epos from the large print makes sense: Cardinal was the brand that prospective operators and distributors were expected to remember. The company offered a game to put into an old Pac-Man cabinet, two products for Donkey Kong and Donkey Kong Junior, and a four-in-one card game for suitable upright or cocktail raster equipment. Although these were quite different experiences on screen, on the commercial side they were all about using an existing machine again. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/cardinal-catalog.jpg" alt="Original Cardinal four-game brochure title artwork identifies Street Heat, Drakton, Beastie Feastie and The Dealer; selected catalog section, not a cabinet photograph." width="561" height="997" loading="lazy"></button><figcaption>Original Cardinal four-game brochure title artwork identifies Street Heat, Drakton, Beastie Feastie and The Dealer; selected catalog section, not a cabinet photograph. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure>
+<p class="history-prose">Drakton was advertised for the Nintendo cabinets and as a universal conversion. The June 1985 Play Meter product directory describes piloting the Drakton fighter through eight galaxies and encountering opponents along the way. MAME preserves separate DK and DK Junior conversion sets, both dated 1984. Like Beastie Feastie, the game was still being marketed during 1985, when the trade directory printed its photograph and description. The later directory&#x27;s 1985 label therefore need not displace the earlier program and Akagi dates. The physical format mattered to the customer: compatible kits gave a route to a new game without requiring the same type of cabinet as the original Tristar 8000. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/streetheat-kit.jpg" alt="Cardinal’s original Street Heat title and steering-wheel conversion hardware illustration." width="782" height="752" loading="lazy"></button><figcaption>Cardinal’s original Street Heat title and steering-wheel conversion hardware illustration. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></figcaption></figure>
+<p class="history-prose">Street Heat is particularly interesting to a restorer. Instead of the standard joystick-centered panel of a Donkey Kong machine, the kit could give the customer a small steering wheel. The original flyer describes a police-car game that takes the player through city traffic and country roads, avoiding hazards and other cars. It specifies a satellite board, a new marquee, control panel overlay, wheel and wheel mount, associated harness, switches and service documentation. The four-game brochure says the steering wheel was optional, while the dedicated Street Heat promotion includes it as part of the kit. The exact package offered therefore depended on the advertisement or configuration. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/streetheat-revised.jpg" alt="Improved Street Heat promotion, with revised-edition headline and game imagery; original Cardinal art from 1985." width="786" height="802" loading="lazy"></button><figcaption>Improved Street Heat promotion, with revised-edition headline and game imagery; original Cardinal art from 1985. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></figcaption></figure>
+<p class="history-prose">A separate flyer for the improved Street Heat explicitly acknowledges an earlier version. Cardinal claimed its changes supplied extra bonus levels, more scenes, perspective improvements, revised game play and reworked audio. The revised product was marketed at the same price. This is unusually useful evidence of an upgrade strategy that goes beyond an emulator&#x27;s arbitrary revision label. The current driver preserves two Street Heat sets, tentatively labeling one newer and the other older. The contemporary advertisements confirm that such a revision was sold; they do not establish which precise preserved program set corresponds to which advertisement. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/cardinal-trade.jpg" alt="Cardinal’s entries in the June 1, 1985 Play Meter product directory: Beastie Feastie, Drakton and Street Heat." width="362" height="1500" loading="lazy"></button><figcaption>Cardinal’s entries in the June 1, 1985 Play Meter product directory: Beastie Feastie, Drakton and Street Heat. <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a></figcaption></figure>
+<p class="history-prose">The fourth Cardinal title has a very different appeal from a car chase or animated monster. The company&#x27;s original brochure names The Dealer as a four-in-one card-game system featuring blackjack, hi-lo, joker poker and five-card stud. It was offered as a $495 conversion, approximately $1,550 today, for compatible upright or cocktail raster games. The operator evidently could use the same installed cabinet and monitor to present several familiar card games. The MAME source groups The Dealer on Tristar 9000 hardware. This name should not be confused with Epos&#x27;s earlier Boardwalk Casino and Atlantic City Action Pac-Man conversion records, which the preservation source groups as a separate related pair. The three labels belong to the same company&#x27;s broader diversification into card-game formats, but they do not necessarily represent the same game program. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/drakton-directory.jpg" alt="Drakton’s original directory cabinet photograph as reproduced in Play Meter, March 15, 1986." width="385" height="474" loading="lazy"></button><figcaption>Drakton’s original directory cabinet photograph as reproduced in Play Meter, March 15, 1986. <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a></figcaption></figure>
+<p class="history-prose">The catalog was in circulation by at least the mid-1980s, and its products were advertised to operators as reasonably affordable. Cash Box listed Cardinal among the announced exhibitors for Amusement Showcase International, March 1–3, 1985. Play Meter&#x27;s May trade report identifies the FAVA show in Miami and specifically notes that Cardinal displayed Beastie Feastie, Street Heat and Drakton. One operator interviewed for the story expressed an interest in trying the games and liked both the price and the play experience. The contemporary account suggests why a small kit company could find opportunities even when fewer operators wanted to invest large sums in entire new cabinets. It cannot tell us how many actual orders Cardinal received at the exhibition. <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a> <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/epos/beastie-directory.jpg" alt="Beastie Feastie’s cabinet photograph in the 1986 Play Meter directory, with Cardinal attribution." width="383" height="527" loading="lazy"></button><figcaption>Beastie Feastie’s cabinet photograph in the 1986 Play Meter directory, with Cardinal attribution. <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="the-preserved-game-catalog"><h2>The preserved game catalog</h2>
+<p class="history-prose">The present MAME records identify thirteen names associated with the Epos-developed arcade programs. It is better to list the commercial names than try to turn the number of preserved configurations into an exact number of independent game designs. Revision sets, closely related titles and alternative hardware builds are part of preservation, rather than proof of thirteen completely separate design efforts. The following chronology combines the period sources with the named program records. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<ul class="history-list"><li class="history-prose">1982: Megadon, promoted by Photar Industries and developed by Epos. The original flyer credits Epos&#x27;s software copyright in 1982.</li><li class="history-prose">1982–83: Catapult, originated by Epos for Photar. Copyright 1982; the Akagi listing occurs in March 1983 and distributor advertising survives from May 1983. Current original program dump is nonworking.</li><li class="history-prose">1983: The Glob, developed by Epos and promoted by Magic Conversion Co./Magic Electronics. Several Tristar and Pac-Man-platform versions are preserved, including one specifically naming a Magic license.</li><li class="history-prose">1983–84: Super Glob, the enhanced Glob-family presentation; preserved programs dated 1983 with the documented faster version advertised in the June 1984 directory.</li><li class="history-prose">1983–84: Eeekk!, original platform and later Pac-Man conversion; the trade-directory entry in June 1984 advertises thirty phases.</li><li class="history-prose">1983: Boardwalk Casino and Atlantic City Action, two closely related preserved Epos card-game records on the Pac-Man platform. Their exact distribution and release chronology have not been established from a period invoice or original flyer.</li><li class="history-prose">1984: Revenger 84; announced June 15, two revisions recorded on Tristar 9000. One earlier dump is nonworking.</li><li class="history-prose">1984: IGMO, Tristar 8000, with Magic instruction manual and an unresolved anomalous earlier database listing.</li><li class="history-prose">1984: The Dealer, Tristar 9000, multi-card-game conversion subsequently advertised by Cardinal.</li><li class="history-prose">1984–85: Beastie Feastie, the Cardinal marketed variant of the Glob-family games, with both Tristar 9000 and Pac-Man-hardware versions.</li><li class="history-prose">1984–85: Drakton, two Nintendo conversions, promoted through Cardinal.</li><li class="history-prose">1985: Street Heat, including the revised kit documented in an original advertisement.</li></ul>
+<p class="history-prose">The arcade program entries can be counted with considerably more certainty: twelve Tristar entries in the current Epos driver, nine Pac-Man-platform entries explicitly credited to Epos (including the license-specific Glob set), and four entries in the Nintendo driver for the two conversions. That gives twenty-five Epos-attributed emulated set descriptions, not twenty-five separate games. Two additional Super Glob sets are expressly identified as bootlegs in the Pac-Man driver, one German Software Labor version and one Elsys Software version. They complicate the surviving artwork and software trails, but should not be credited as new Epos output. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+<p class="history-prose">The card-game family illustrates why the program-set distinction matters. The Boardwalk Casino records describe the components of a daughterboard associated with a Pac-Man conversion; its program labels contain the commercial name itself. Atlantic City Action uses a closely related configuration. This is a stronger hardware affiliation than simply identifying both titles as card games, yet it still tells us little about the precise relationship of the different commercial offers. Conversely, the Tristar The Dealer is advertised with four named card games and occupies its own entry in the 9000 driver. The software, daughtercard and advertisements leave enough evidence to recognize the families while keeping the less certain business chronology open. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></p>
+</section>
+<section class="company-story-section" id="after-the-arcade"><h2>After the arcade</h2>
+<p class="history-prose">For a company that appears to have concentrated so much talent and effort into compatible arcade conversions, the period of documented commercial activity in the game business was surprisingly short. Keith Smith, commenting on Rothe&#x27;s history, cited a December 1985 report in RePlay saying that Cardinal was withdrawing from the video-game kit trade, liquidating inventory while intending to continue service to established customers. The account reportedly attributed the decision partly to difficulty establishing Street Heat in distributor channels. The original December RePlay page was not available for direct inspection, so the report of Cardinal&#x27;s withdrawal must remain attributed to Smith&#x27;s reading rather than presented as an independently inspected company announcement. It is compatible with the 1985 concentration of advertisements and the documentation of later games in retrospective directories. <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a> <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a></p>
+<p class="history-prose">More importantly, even if the withdrawal is confirmed, there was no necessary final day for Epos Corporation itself. The arcade operation was only one line of business. A City of Auburn industrial development report records a 1999 project by EPOS Corporation, identifying its products as computer hardware and software, attributing $2.1 million in capital investment (about $4.2 million today) and forty jobs to the development. These figures describe that specific project, not the company&#x27;s total historical revenue or workforce. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+<p class="history-prose">A press release filed with the Securities and Exchange Commission on June 1, 2004 follows the company much further. Tier Technologies announced its agreement to acquire the Auburn business, then a supplier of communications and electronic transaction-processing products. The release stated that EPOS had more than 800 clients and named Michael A. Lawler as chairman and president. Examples of its work included automated telephone systems and institutional payment technologies, a far cry from lifting a blue cartoon character to the next floor of its maze. The acquisition announcement supplies the explicit founding statement, 1982, which helps place the earlier arcade history of this largely forgotten developer in context. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a></p>
+<p class="history-prose">The actual May 28, 2004 merger agreement and annual report provide more formal confirmation. The names James F. Byrd, Edward R. Graf, Timothy A. Johnson and Michael A. Lawler recur as participating shareholders, connecting the contemporary officers in Florida&#x27;s corporate registration to the later transaction. The annual report says that the purchase became effective June 1 and involved approximately $20.1 million, consisting of around $15.6 million in cash and $4.5 million in shares. These were 2004 dollars, equivalent to roughly $36 million in purchasing power using the same current CPI basis. The transaction cannot be used as an estimate of what its old arcade properties alone were worth; it principally concerned the communications and transaction business that Epos had become. <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a> <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+</section>
+<section class="company-story-section" id="what-remains-to-be-found"><h2>What remains to be found</h2>
+<p class="history-prose">There are several gaps in this history that good surviving documentation might close. Original Alabama incorporation papers could distinguish the precise legal start from the 1981 date reported retrospectively by Keith Smith. A clean copy of January and December 1985 RePlay would strengthen the record of both the entry into and departure from the arcade conversion trade. The original licensing and copyright records for the Epos programs and the distributor relationships would be particularly valuable, because surviving advertisements and titles identify roles without necessarily establishing contractual ownership. No unsupported account of a copyright dispute is necessary to explain why both the Glob family and the Cardinal name appear in the record. <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-R01" aria-label="Source R01">[R01]</a> <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a></p>
+<p class="history-prose">A surviving untouched Catapult board might be among the most important of the physical discoveries possible. Its commercial flyer and distributor promotion establish that the game was offered, but an authenticated working original program remains incomplete in the preservation record. An IGMO invoice or product bulletin could settle the conflicting dates; an original Street Heat kit with revision-marked chips and corresponding paperwork might resolve which version corresponds with the two advertised releases. Measured Photar cabinets, an example of the optional overhead monitor, clear early Epos title branding and individual design credits would each add a different kind of evidence. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+<p class="history-prose">The existing evidence is already enough to understand why the arcade games of this Alabama company are worth distinguishing from its distributors&#x27; much longer catalogs. It designed original unusual games, documented a modular American computer board, then sold products designed around the realities of maintaining an arcade route. The Glob&#x27;s colorful control panel, the IGMO manual&#x27;s promise of a new memory and module rather than an entire replacement assembly, and the revised Street Heat advertisement illustrate the same idea in three forms: what mattered to the operator was not just which game was new, but how easily that game could take the place of one that had stopped earning quarters.</p>
+</section><h2 id="related">Related histories</h2><ul><li><a href="interlogic.html">Interlogic Inc.</a> — North American conversion kits and licensing relationships.</li><li><a href="zilec.html">Zilec Electronics</a> — British developers and the international kit business.</li><li><a href="artic.html">Artic Electronics / ATW</a> — the conversion business and original arcade software.</li></ul><h2 id="sources">Sources and preservation notes</h2><p>Historical U.S. prices are converted using annual U.S. CPI and the November 2026 comparison; values are rounded and approximate. Gallery stills and original period manufacturer and trade material are attributed individually.</p><div class="source-list"><p id="source-A01"><strong>A01. Photar Industries, Megadon two-sided sales flyer, 1982 (Dphower collection).</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2513" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A02"><strong>A02. Photar Industries, Megadon alternate sales flyer, 1982.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/4483" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A03"><strong>A03. Photar Industries, Catapult sales flyer, copyright 1982 (Dphower collection).</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2468" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A04"><strong>A04. Play Meter, May 1, 1983, Games Galore advertisement, scan 57.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1983-May-01/57" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A05"><strong>A05. Play Meter, November 15, 1983, p. 49, The Glob introduction.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-11-15/PlayMeter-1983-11-15-049.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A06"><strong>A06. Magic Conversion Co., The Glob sales flyer, original artwork preserved in community gallery.</strong> <a href="https://images.launchbox-app.com/4cd4badf-1248-4616-9eae-9ff8f4d2228d.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A07"><strong>A07. Play Meter, June 1, 1984, p. 58, Magic Conversion kit directory.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-06-01/PlayMeter-1984-06-01-058.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A08"><strong>A08. Magic Electronics, Revenger 84 sales flyer, 1984, announced June 15 release.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/844" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A09"><strong>A09. Magic Conversion Co., IGMO instruction manual, 14 pages, including Epos Tristar 8000 drawings.</strong> <a href="https://www.arcade-museum.com/manuals-videogames/I/Igmo.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A10"><strong>A10. Cardinal Amusement Products, Video Games by Cardinal sales flyer (undated).</strong> <a href="https://flyers.arcade-museum.com/videogames/show/5142" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A11"><strong>A11. Cardinal Amusement Products, Street Heat conversion kit flyer.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/1996" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A12"><strong>A12. Cardinal Amusement Products, improved Street Heat flyer, 1985.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/4472" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A13"><strong>A13. Play Meter, June 1, 1985, p. 20, Cardinal product directory.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1985-06-01/PlayMeter-1985-06-01-020.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A14"><strong>A14. Play Meter, May 15, 1985, FAVA trade show, printed p. 23 (scan 21).</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1985-05-15/PlayMeter-1985-05-15-021.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A15"><strong>A15. Play Meter, May 15, 1985, Cardinal display, printed p. 25 (scan 23).</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1985-05-15/PlayMeter-1985-05-15-023.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A16"><strong>A16. Cash Box, March 2, 1985, p. 34, ASI exhibitor list.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1985/CB-1985-03-02.pdf#page=34" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A17"><strong>A17. Play Meter, January 15, 1984, printed p. 93, distributor pricing advertisement.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-01-15/PlayMeter-1984-01-15-095.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A18"><strong>A18. Play Meter, February 1, 1984, distributor inventory, scan 113.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-02-01/PlayMeter-1984-02-01-113.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A19"><strong>A19. Play Meter, December 1, 1984, p. 12, National Play Meter chart.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1984-12-01/PlayMeter-1984-12-01-012.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A20"><strong>A20. Play Meter, March 15, 1986, p. 39, Cardinal directory photographs.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-039.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A21"><strong>A21. Play Meter, March 15, 1986, p. 43, Magic Electronics directory.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-043.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B01"><strong>B01. U.S. SEC, Tier Technologies acquisition announcement, June 1, 2004, Exhibit 99.1.</strong> <a href="https://www.sec.gov/Archives/edgar/data/1045150/000115752304005452/a4655293ex991.txt" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B02"><strong>B02. U.S. SEC, Agreement and Plan of Merger, May 28, 2004, Exhibit 10.46.</strong> <a href="https://www.sec.gov/Archives/edgar/data/1045150/000110465904024584/a04-9631_1ex10d46.htm" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B03"><strong>B03. U.S. SEC, Tier Technologies 2004 annual report, acquisition accounting.</strong> <a href="https://www.sec.gov/Archives/edgar/data/1045150/000120677404001781/tt908725.htm" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B04"><strong>B04. City of Auburn, Alabama, industrial development budget, 1999 EPOS entry.</strong> <a href="https://archive.auburnalabama.org/media/departments/conversion/BudgetDir/Budget/Budgetweb.pdf#page=15" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B05"><strong>B05. Florida Division of Corporations, foreign registration P18089, Auburn Technology Corporation / EPOS Corporation.</strong> <a href="https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResults?Detail=FL.DOS.Corporations.Shared.Contracts.FilingRecord&amp;InquiryDirectionType=PreviousRecord&amp;InquiryType=EntityName&amp;ListNameOrder=EPOS+P180890&amp;SearchNameOrder=EPOSAKFOUNDATION+N160000038090&amp;SearchTerm=EPORIO+USA+LLC" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B06"><strong>B06. Trademark record mirror, THE GLOB, U.S. serial 73448039, registration 1296501 (original TSDR not retrieved).</strong> <a href="https://furm.com/trademarks/the-glob-73448039" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B07"><strong>B07. MAME project, Epos Tristar 8000/9000 driver and program-set documentation.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/epos.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B08"><strong>B08. MAME project, Pac-Man driver, Epos conversion program-set and board records.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/pacman/pacman.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B09"><strong>B09. MAME project, Donkey Kong driver, Epos Drakton and Street Heat conversion sets.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/nintendo/dkong.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-B10"><strong>B10. Masumi Akagi, Arcade TV Game List: Domestic and Overseas Edition (1971–2005), 2006, pp. 113, 123, 129, 162 and alphabetical index.</strong> Bibliographic source; no private copy reproduced.</p>
+<p id="source-B11"><strong>B11. U.S. Bureau of Labor Statistics, CPI-U historical data, inflation used for rounded price equivalents.</strong> <a href="https://data.bls.gov/timeseries/CUUR0000SA0" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R01"><strong>R01. Keith Smith, The Tangled History of Omni/Glak/Eagle/Magic Electronics, Part 2, 2014.</strong> <a href="https://allincolorforaquarter.blogspot.com/2014/02/the-tangled-history-of.html" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R02"><strong>R02. Jeff Rothe, Eagle Conversions and Magic Electronics, 2013, and Keith Smith comments citing January and December 1985 RePlay.</strong> <a href="https://www.rotheblog.com/2013/08/arcade-history/eagle-conversions-magic-electronics-and-crazy-mazey/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R03"><strong>R03. LaunchBox community archive, The Glob family gallery (individual images attributed in captions).</strong> <a href="https://gamesdb.launchbox-app.com/games/images/39280-the-glob" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R04"><strong>R04. LaunchBox community archive, photographed Epos Tristar 8000 PCB.</strong> <a href="https://images.launchbox-app.com/fb1077ba-e61a-4b53-8e51-66c6952d0498.png" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R05"><strong>R05. LaunchBox community archive, The Glob upright.</strong> <a href="https://images.launchbox-app.com/477212e3-4952-45c5-8aa0-f2bd1e73ae8d.png" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R06"><strong>R06. LaunchBox community archive, Super Glob upright.</strong> <a href="https://images.launchbox-app.com/r2_6cbd4cd1-3286-4578-bf28-19bb54b0ae7d.png" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R07"><strong>R07. LaunchBox community archive, The Glob control panel.</strong> <a href="https://images.launchbox-app.com/204d396d-70af-4c86-9043-e0bc1f43882f.png" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R08"><strong>R08. LaunchBox community archive, Beastie Feastie marquee photograph.</strong> <a href="https://images.launchbox-app.com/1874b76c-eaf2-4795-8aa6-7ebf3293440c.png" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R09"><strong>R09. LaunchBox community archive, The Glob title screen.</strong> <a href="https://images.launchbox-app.com/3115c638-4b30-43f5-a270-eb1e3170d01e.png" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R10"><strong>R10. LaunchBox community archive, Super Glob title screen.</strong> <a href="https://images.launchbox-app.com/d29f43c8-038c-400b-9106-de4e8e7a499e.png" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R11"><strong>R11. LaunchBox community archive, Beastie Feastie title screen.</strong> <a href="https://images.launchbox-app.com/9da64b44-97b6-4206-ab01-eae940aebdc0.png" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R12"><strong>R12. Museum of the Game, Catapult preservation discussion (collector research; not confirmed original working program).</strong> <a href="https://forums.arcade-museum.com/threads/catapult-by-epos-photar.566723/" rel="noopener noreferrer" target="_blank">View source.</a></p>
+</div><p>Images resized or cropped for historical reference; original material remains the property of the respective rights holders.</p><h2 id="contribute">Help keep the record open</h2><p>Have an authenticated Catapult board, original Epos or Cardinal manual, measured Photar cabinet, dated corporate record or firsthand development credit? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Epos%20Corporation">Contribute information.</a> Submissions are reviewed before publication; contributors may be credited with permission or remain anonymous.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Epos Corporation · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 27, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
