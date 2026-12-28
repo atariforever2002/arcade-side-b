@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Kaneko | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Kaneko Seisakusho (1980), international arcade licensing, Fly Boy, Boggy ’84, B.Rap Boys, AX, Super Kaneko NOVA, original arcade history and preservation evidence.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/kaneko.html">
+<meta property="og:title" content="Kaneko | Arcade Side B">
+<meta property="og:description" content="Kaneko Seisakusho (1980), international arcade licensing, Fly Boy, Boggy ’84, B.Rap Boys, AX, Super Kaneko NOVA, original arcade history and preservation evidence.">
+<meta property="og:url" content="https://arcadesideb.com/kaneko.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kaneko", "description": "Kaneko Seisakusho (1980), international arcade licensing, Fly Boy, Boggy ’84, B.Rap Boys, AX, Super Kaneko NOVA, original arcade history and preservation evidence.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/kaneko.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/kaneko/header.png"], "datePublished": "2026-12-28"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.kaneko-facts{margin:0;display:grid;gap:9px}.kaneko-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.kaneko-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.kaneko-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="jeutel.html" rel="prev" aria-label="Previous company: Jeutel">← Previous Company</a><a href="kitronix.html" rel="next" aria-label="Next company: Kitronix">Next Company →</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a> › <a href="companies.html">Companies</a> › Kaneko</div><section class="hero"><div class="eyebrow">Company history</div><h1>Kaneko</h1><p class="deck">From Fly Boy and the Taito licensing years to B.Rap Boys, interchangeable AX boards and Super Kaneko NOVA: the story of Hiroshi Kaneko’s arcade company, including three intriguing preservation leads.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 28, 2026 · Last updated: December 28, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#from-a-small-japanese-electronics-company-to-an-arcade-developer">From a small Japanese electronics company to an arcade developer</a><a href="#red-clash-and-fly-boy-the-hidden-name-in-the-licensing-chain">Red Clash and Fly Boy: the hidden name in the licensing chain</a><a href="#jump-coaster-boggy-and-fighting-roller">Jump Coaster, Boggy and Fighting Roller</a><a href="#ring-fighter-sports-games-and-a-billiards-experiment">Ring Fighter, sports games and a billiards experiment</a><a href="#the-last-years-of-the-long-taito-association">The last years of the long Taito association</a><a href="#sega-namco-and-a-company-of-its-own-in-america">Sega, Namco and a company of its own in America</a><a href="#the-berlin-wall-magical-crystals-and-the-american-street-games">The Berlin Wall, Magical Crystals and the American street games</a><a href="#fighting-and-shooting-under-separate-names">Fighting and shooting, under separate names</a><a href="#ax-the-business-of-selling-the-next-game">AX: the business of selling the next game</a><a href="#bonk-s-adventure-a-platform-character-with-two-ticket-dispensers">Bonk&#x27;s Adventure: a platform character with two ticket dispensers</a><a href="#super-kaneko-nova-a-cartridge-for-the-operator">Super Kaneko NOVA: a cartridge for the operator</a><a href="#the-commercial-catalogue-and-a-lost-export-game">The commercial catalogue and a lost export game</a><a href="#the-1999-website-final-releases-and-the-business-dispute">The 1999 website, final releases and the business dispute</a><a href="#a-catalogue-to-keep-open">A catalogue to keep open</a><a href="#related">Related histories</a><a href="#sources">Sources and preservation notes</a><a href="#contribute">Help keep the record open</a></nav><div class="sidebar-note">Founded June 1980 · Japan and international markets · arcade development through 2002 documented</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="Kaneko company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Kaneko Seisakusho Co., Ltd. / Kaneko Co., Ltd.</div><div class="wordmark">Kaneko<span>Nerima and Mitaka, Tokyo, Japan</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Founded</span><span class="snapshot-value">June 1980</span><span class="snapshot-note">Minami-Oizumi, Nerima, Tokyo; moved to Mitaka in December 1994.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade activity</span><span class="snapshot-value">1981–2002 documented</span><span class="snapshot-note">First preserved program year 1981; exact legal cessation unverified.</span></div><div class="snapshot-cell"><span class="snapshot-label">Hardware</span><span class="snapshot-value">AX / Super NOVA</span><span class="snapshot-note">Interchangeable ROM boards; later SH-2 cartridge platform.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company role</span><span class="snapshot-value">Developer / manufacturer</span><span class="snapshot-note">Taito, Atari, Sega, Namco, Sammy and regional partners; own USA subsidiary from 1990.</span></div></div></section><div class="overview-box"><h2>Technical snapshot</h2><dl class="kaneko-facts"><div><dt>Company</dt><dd>Kaneko Seisakusho Co., Ltd. (株式会社金子製作所), renamed Kaneko Co., Ltd. (株式会社カネコ) in December 1996 <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></dd></div><div><dt>Founded</dt><dd>June 1980, Minami-Oizumi, Nerima, Tokyo; exact day not corroborated <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-B34" aria-label="Source B34">[B34]</a></dd></div><div><dt>Arcade activity</dt><dd>Programs dated from 1981; documented arcade software through 2002 <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a></dd></div><div><dt>Historical locations</dt><dd>Nerima (1980), Shakujiidai, Nerima (January 1983), Shimorenjaku, Mitaka (December 1994) <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></dd></div><div><dt>Founder and representative</dt><dd>Hiroshi Kaneko (金子浩), also named inventor on U.S. patent 6,167,562 <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a></dd></div><div><dt>Primary role</dt><dd>Arcade development, manufacture, hardware development and licensed distribution; also consumer software and industrial electronics <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></dd></div><div><dt>Representative games</dt><dd>Red Clash, Fly Boy, Boggy ’84, Super Qix, Kageki, DJ Boy, Air Buster, The Berlin Wall, B.Rap Boys, Great 1000 Mile Rally and Cyvern <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a> <a class="src-tag" href="#source-A28" aria-label="Source A28">[A28]</a> <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a></dd></div><div><dt>Distribution</dt><dd>Taito, Tehkan/Tecmo, Atari/UAI, Williams, Romstar, Sega, Namco, American Sammy, Atlus, Chugai Boyeki and Kaneko USA <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a> <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a> <a class="src-tag" href="#source-A28" aria-label="Source A28">[A28]</a> <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a> <a class="src-tag" href="#source-A31" aria-label="Source A31">[A31]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></dd></div><div><dt>Hardware</dt><dd>Several Z80 and 68000 families; AX interchangeable ROM system; SH-2 Super Kaneko NOVA cartridge platform <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B21" aria-label="Source B21">[B21]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a></dd></div><div><dt>End of company</dt><dd>Exact legal cessation not verified; a signed August 12, 2004 message concerns pending litigation, not a bankruptcy certificate <a class="src-tag" href="#source-B35" aria-label="Source B35">[B35]</a></dd></div></dl></div><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge original Kaneko logo"><img src="assets/kaneko/header.png" alt="Original red-and-white Kaneko corporate wordmark, cropped from Sammy’s period advertisement in Game Machine, November 1, 1992, no. 437, printed p. 12. © original advertiser; Amusement Press, Inc. No modern reconstruction." width="292" height="79" loading="eager"></button><figcaption>Original red-and-white Kaneko corporate wordmark, cropped from Sammy’s period advertisement in Game Machine, November 1, 1992, no. 437, printed p. 12. © original advertiser; Amusement Press, Inc. No modern reconstruction. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></figcaption></figure><section class="company-story-section" id="from-a-small-japanese-electronics-company-to-an-arcade-developer"><h2>From a small Japanese electronics company to an arcade developer</h2>
+<p class="history-prose">A photograph in an early May 1992 issue of Game Machine shows two men standing beside a brightly decorated B.Rap Boys machine on an American exhibition floor. The man on the left is Hiroshi Kaneko, president of the Japanese firm. On the right is Martin Glazman, president of its United States subsidiary. Behind them is a cabinet carrying the name of a company that, a decade earlier, had often been known to arcade operators only through games sold by other manufacturers. The photograph captures Kaneko at a particular point in that transition: it could finally market its own software under its own name internationally. <a class="src-tag" href="#source-A33" aria-label="Source A33">[A33]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/kaneko-acme92.jpg" alt="Hiroshi Kaneko (left) and Martin Glazman (right) at the Kaneko USA stand, beside B.Rap Boys, Game Machine, May 1, 1992, no. 425, p. 9. © Amusement Press, Inc." width="1006" height="752" loading="lazy"></button><figcaption>Hiroshi Kaneko (left) and Martin Glazman (right) at the Kaneko USA stand, beside B.Rap Boys, Game Machine, May 1, 1992, no. 425, p. 9. © Amusement Press, Inc. <a class="src-tag" href="#source-A33" aria-label="Source A33">[A33]</a></figcaption></figure>
+<p class="history-prose">The company&#x27;s original Japanese website supplies a firmer starting point than the release-year estimates commonly found in game databases. The archived company overview states that Kaneko Seisakusho Co., Ltd. was established in June 1980 in Minami-Oizumi, in Tokyo&#x27;s Nerima ward. It moved to Shakujiidai, still within Nerima, in January 1983. Mitaka enters the recorded story much later: Kaneko moved its offices to Shimorenjaku in December 1994. Two years after that, in December 1996, the company shortened its legal name to Kaneko Co., Ltd. The January 1996 trade greetings still use the earlier company name, as do the original licensed game programs, circuit boards and advertisements. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-B18" aria-label="Source B18">[B18]</a></p>
+<p class="history-prose">These are statements from the company itself, preserved in the archive of its later site. A publicly accessible transcription of the Tokyo District Court case concerning its later business disputes independently describes the anonymized plaintiff as a company founded in 1980 by its representative, and identifies electronics and game development among its activities. The matching case number and the company&#x27;s publicly identified court case provide useful corroboration. Neither record establishes the specific founding day sometimes printed in modern accounts. June 1980 is the defensible date. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-B34" aria-label="Source B34">[B34]</a></p>
+<p class="history-prose">According to the company overview, Kaneko&#x27;s work included development of microcomputer-based equipment for industry and the planning, development and sale of commercial video games. Its eventual customer list names Sony, Taito, Namco, Nintendo, Sega Enterprises and NEC. Those names tell us something about the scale of the contacts it built over the years, but a list of major customers is not a contract register. It cannot establish the work performed for each company or the year that relationship began. Equally, it would be a mistake to treat an archived corporate profile written in the early 2000s as an audited picture of a startup in 1980. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></p>
+<p class="history-prose">The arcade business was a natural opportunity for a specialist electronics company. For an operator, a game had to be an appliance as well as entertainment. It needed a reliable circuit board, predictable inputs, a picture that could be maintained with available monitor equipment, a coin system and a program that would continue to operate for thousands of plays. What appeared to the public as a small animated figure on a display involved a considerable amount of coordination among software, circuitry and sales. Kaneko&#x27;s history is unusually revealing because the firm performed different parts of this work at different times. In the early period, it made a considerable number of games for established firms; after 1990, its own distribution and eventually its own interchangeable hardware became much more visible. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A31" aria-label="Source A31">[A31]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></p>
+</section>
+<section class="company-story-section" id="red-clash-and-fly-boy-the-hidden-name-in-the-licensing-chain"><h2>Red Clash and Fly Boy: the hidden name in the licensing chain</h2>
+<p class="history-prose">Red Clash supplies one of the earliest pieces of surviving arcade-program evidence. MAME&#x27;s current Universal-family driver identifies a 1981 Kaneko set as well as versions licensed to Tehkan and an American Suntronics version dated 1982. Akagi&#x27;s release directory records Red Clash in the American market in May 1982 under American Suntronics, and a Japanese entry in October 1982 through the Tecmo/Tehkan business. The versions&#x27; copyright dates and market introductions answer different questions. In particular, the 1981 program date tells us the game existed in some form in 1981; it does not establish the exact commercial shipment date in every territory. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/red-clash-front.jpg" alt="American Suntronics’ Red Clash sales flyer, 1982, with the ULTIMATES brand and an upright cabinet; an American marketing identity distinct from the Japanese developer." width="850" height="1092" loading="lazy"></button><figcaption>American Suntronics’ Red Clash sales flyer, 1982, with the ULTIMATES brand and an upright cabinet; an American marketing identity distinct from the Japanese developer. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/red-clash-back.jpg" alt="Red Clash reverse: the original dealer-facing specifications identify the display, controls and product-line arrangement." width="850" height="1092" loading="lazy"></button><figcaption>Red Clash reverse: the original dealer-facing specifications identify the display, controls and product-line arrangement. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></figcaption></figure></div>
+<p class="history-prose">American Suntronics&#x27; actual flyer makes the commercial arrangement easier to picture. The front introduces Red Clash under its ULTIMATES line, using an attractively decorated upright. The reverse describes the controls and monitor of the product being sold. To an American operator receiving that sales literature, the product was American Suntronics&#x27; offering; the Japanese software developer need not have been prominent in the sales pitch. The eight-way joystick and automatic firing made it a straightforward product to install and explain. The survival of the licensed sets and the contemporary advertisement allow us to reconstruct the relationship without assuming that one corporate name on the artwork represents the entire design and manufacturing history. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></p>
+<p class="history-prose">Fly Boy, sold by Taito in Japan in 1982, is a rather different proposition. A May 15, 1982 product report in Game Machine illustrates a tabletop machine and shows the actual screen. The player is a hang glider attempting a long flight through a series of obstacles. The joystick adjusts the glider’s movement; aircraft, birds and other hazards appear. A timed button press helps defeat airborne obstacles; bonus markers can be collected along the route, but the underlying task is flying safely to a landing point within the allotted time. The report describes nine patterns, scenery that changes along the journey and the rewards for making it through. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/fly-boy.jpg" alt="Fly Boy’s tabletop machine and screen photograph, Game Machine, May 15, 1982, no. 188, p. 13; original Japanese report. © Amusement Press, Inc." width="815" height="1100" loading="lazy"></button><figcaption>Fly Boy’s tabletop machine and screen photograph, Game Machine, May 15, 1982, no. 188, p. 13; original Japanese report. © Amusement Press, Inc. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">That has a different flavor from the shooters that dominated many early arcade locations. The designers still gave the player a target to reach instead of simply providing a continuous series of enemies to destroy. The terrain was part of that idea: the graphics need to communicate the progress of the journey, the hazards ahead and the location at which a landing becomes possible. The original report explicitly describes the tabletop version as a twenty-inch machine priced at ¥600,000. At the May 1982 exchange rate that was approximately $2,532 in the money of its day, or about $8,880 in November 2026 US purchasing power. This is a Japanese complete-machine price, not an estimate of what an American conversion board cost. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-B36" aria-label="Source B36">[B36]</a> <a class="src-tag" href="#source-B37" aria-label="Source B37">[B37]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/fast-freddie.jpg" alt="Fast Freddie export sales sheet, copyright 1982 Atari, with the upright machine and explicit Kaneko Seisakusho license / UAI distribution text." width="835" height="1100" loading="lazy"></button><figcaption>Fast Freddie export sales sheet, copyright 1982 Atari, with the upright machine and explicit Kaneko Seisakusho license / UAI distribution text. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure>
+<p class="history-prose">The American incarnation was Fast Freddie. We have both the original Atari sales advertisement from October 15, 1982 and a separate original promotional sheet with export distribution details. The latter explicitly identifies the license from Kaneko Seisakusho and describes the territory rights of Universe Affiliated International and its named subsidiaries, including the United States, Canada, Caribbean and South America. Atari marketed the game, but Kaneko&#x27;s name is present in the actual commercial document. The flyer also describes adjustments for three or five lives, four bonus settings and sixteen coin arrangements. These modest choices mattered to an operator who needed to configure the same game for different locations and local currency practices. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+<p class="history-prose">An exceptionally useful additional contemporary source turns up in the November 15, 1982 English-language Overseas Readers Column of Game Machine. Its report places Kaneko&#x27;s grant of overseas manufacturing rights to Atari in early June 1982. It explains Atari&#x27;s authorization of UAI to handle exclusive United States sales, identifies Atari&#x27;s intended direct European distribution, and records that Kaneko had sold Fly Boy boards on a nonexclusive licensed basis to both Taito and Sega. The same brief report says that Kaneko had earlier sold its own Red Clash game to Tehkan. This is unusually explicit contemporary confirmation of the developer&#x27;s business relationships from the first years of its arcade work. It also means it would be incomplete to describe Fly Boy as solely a Taito Japanese product. <a class="src-tag" href="#source-A36" aria-label="Source A36">[A36]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/atari-license-headline.jpg" alt="Contemporary English-language headline in Game Machine no. 200, printed p. 29, November 15, 1982; the report verifies Atari’s overseas manufacturing license directly. © Amusement Press, Inc." width="1100" height="194" loading="lazy"></button><figcaption>Contemporary English-language headline in Game Machine no. 200, printed p. 29, November 15, 1982; the report verifies Atari’s overseas manufacturing license directly. © Amusement Press, Inc. <a class="src-tag" href="#source-A36" aria-label="Source A36">[A36]</a></figcaption></figure>
+<p class="history-prose">Akagi places Fast Freddie&#x27;s American market entry in December 1982, two months after that period advertisement. There is no serious contradiction here. Promotion could precede a formal introduction, and an underlying game could already have been available in Japan before Atari sold its version abroad. In the current MAME source, Fast Freddie and Fly Boy are separately named, with the Atari license attached to the American version. The name of the developer is therefore supported from two unlike kinds of original evidence, the game program&#x27;s preserved identity and the period sales document. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+<p class="history-prose">These earliest games also show why Kaneko is more interesting than its name recognition suggests. A person who began collecting American arcade games in the 1980s might remember a Suntronics cabinet or the Atari version of Fast Freddie without realizing that the two designs led back to the same fledgling shop in Tokyo. The original makers and sellers sometimes had very different public faces. Identifying those relationships is part of establishing an accurate game catalogue.</p>
+</section>
+<section class="company-story-section" id="jump-coaster-boggy-and-fighting-roller"><h2>Jump Coaster, Boggy and Fighting Roller</h2>
+<p class="history-prose">Kaneko&#x27;s relationship with Taito becomes easier to see in the preserved record after Fly Boy. Jump Coaster, advertised by Taito in the June 1, 1983 issue of Game Machine and described in the June 15 issue, is a game built around a thief collecting money bags on a network of platforms and tracks. The guard figures and the trolley-like transport give the player reasons to work in different parts of the screen. The product report includes a picture of the complete tabletop form and the game itself. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/jump-coaster-ad.jpg" alt="Taito’s Jump Coaster advertisement, Game Machine, June 1, 1983, p. 31; three screen photographs showing the platform layout. © Amusement Press, Inc." width="1075" height="737" loading="lazy"></button><figcaption>Taito’s Jump Coaster advertisement, Game Machine, June 1, 1983, p. 31; three screen photographs showing the platform layout. © Amusement Press, Inc. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/jump-coaster-table.jpg" alt="Jump Coaster tabletop and game image in the original product report, Game Machine, June 15, 1983, p. 13. © Amusement Press, Inc." width="972" height="917" loading="lazy"></button><figcaption>Jump Coaster tabletop and game image in the original product report, Game Machine, June 15, 1983, p. 13. © Amusement Press, Inc. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></figcaption></figure></div>
+<p class="history-prose">The display is an excellent example of how much information a small early raster screen could convey. Hills, paths, rails and levels of a structure are expressed with quite simple lines. The player can see when a bag is accessible and when an approaching enemy or vehicle may interrupt the route. The challenge comes from reading that geography and the timing of the moving characters. It is sufficiently different from Fly Boy that there is no reason to treat the games as variations on a single theme simply because the hardware and commercial partners overlap.</p>
+<p class="history-prose">The modern preservation record expressly distinguishes a world Jump Coaster program carrying Kaneko Electronics&#x27; name from the Taito-licensed program. The same family of MAME machine definitions includes Boggy ’84, another small platform game. Akagi groups it under Kaneko with the name Boggy ’83. The surviving arcade program actually prints Boggy ’84 on its title screen, although the catalogued year is 1983. Those are worth recording together. A historian should not correct the name on the game to fit the year or force the advertising title to match a later database field. The individual Boggy ’84 history on this site explores that problem in more detail. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<p class="history-prose">The 21st Amusement Machine Show provides evidence of another branch of the company&#x27;s development work. In the November 1, 1983 Game Machine exhibition issue, Taito&#x27;s booth appears in the photographic coverage. Elsewhere in the same number, there is a group of tiny game screens from the show. Two adjacent photographs are particularly useful: one is Fighting Roller with Kaneko Seisakusho identified beneath it, and the other is Can Kick Kid, attributed in the photograph&#x27;s caption to Taito. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/taito-booth.jpg" alt="Taito’s exhibit photograph and caption, Game Machine, November 1, 1983, no. 223, p. 11; the show report documents the setting for the two games. © Amusement Press, Inc." width="1100" height="627" loading="lazy"></button><figcaption>Taito’s exhibit photograph and caption, Game Machine, November 1, 1983, no. 223, p. 11; the show report documents the setting for the two games. © Amusement Press, Inc. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/roller-and-kick.jpg" alt="Fighting Roller (left, Kaneko Seisakusho) next to Can Kick Kid (right, Taito), actual screenshots from the 21st AM Show, Game Machine, November 1, 1983, no. 223, p. 12. © Amusement Press, Inc." width="862" height="711" loading="lazy"></button><figcaption>Fighting Roller (left, Kaneko Seisakusho) next to Can Kick Kid (right, Taito), actual screenshots from the 21st AM Show, Game Machine, November 1, 1983, no. 223, p. 12. © Amusement Press, Inc. <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a></figcaption></figure></div>
+<p class="history-prose">The Fighting Roller photograph is a remarkably recognizable view of its perspective track, with figures arranged ahead of the player. This is not a conventional side-view platform game. A skater moves through a course viewed as though the player&#x27;s eyes were looking toward a distant horizon. The player must judge speed and direction as the moving road seems to draw toward the bottom of the screen. The surviving software also includes two versions of Roller Aces credited with a Williams license. The layouts and screen orientations differ. MAME&#x27;s dedicated driver distinguishes these rather than giving every regional version an identical title and orientation. <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a></p>
+<p class="history-prose">Can Kick Kid is more tantalizing. Its screen is visible, with a road and vehicles occupying the available playfield. There is no identifiable named Can Kick Kid or Kan Kick Kid set in the current MAME master list. Akagi&#x27;s Japanese manufacturer directory includes the title under Kaneko, while the original photograph credits Taito. This is evidence of an association and of an actual exhibited game, not sufficient proof of an exact division of design work or of the production quantity. It is also not the same as some later soccer or ball-kicking titles with similar names. The game remains a preservation lead, with a genuine 1983 image to seek on any surviving board or cabinet. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-B38" aria-label="Source B38">[B38]</a></p>
+<p class="history-prose">That distinction is particularly important for an obscure manufacturer. A single short appearance in a magazine might be the only identifiable evidence of a game today. It can give us a name, a photograph and a commercial context, even when the game program is not yet preserved and we cannot establish when or if all the advertised features reached production.</p>
+</section>
+<section class="company-story-section" id="ring-fighter-sports-games-and-a-billiards-experiment"><h2>Ring Fighter, sports games and a billiards experiment</h2>
+<p class="history-prose">In the mid-1980s the variety increased. In June 1984, Game Machine printed a product report on two Taito games, Victorious Nine and Ring Fighter. The photograph shows the tabletop machine and distinct screen images. The companion advertisement depicts boxing controls, including straight punches and uppercuts, and describes one-minute rounds within a three-round match. Akagi&#x27;s entry dates Ring Fighter to May, which fits the June period promotion. The title reached third in a contemporary table-video operator ranking with an overall rating of 7.50. A high rating reflects the operators surveyed, not the total number of boards sold. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a> <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a> <a class="src-tag" href="#source-A37" aria-label="Source A37">[A37]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/ring-fighter.jpg" alt="Ring Fighter and Victorious Nine in Taito’s original report, Game Machine, June 15, 1984, no. 238, p. 21: tabletop photograph with two distinct game screens. © Amusement Press, Inc." width="1100" height="947" loading="lazy"></button><figcaption>Ring Fighter and Victorious Nine in Taito’s original report, Game Machine, June 15, 1984, no. 238, p. 21: tabletop photograph with two distinct game screens. © Amusement Press, Inc. <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/ring-fighter-ad.jpg" alt="Ring Fighter sales artwork and original control description, Game Machine, June 15, 1984, p. 27. The neighboring baseball product is a separate machine. © Amusement Press, Inc." width="774" height="1100" loading="lazy"></button><figcaption>Ring Fighter sales artwork and original control description, Game Machine, June 15, 1984, p. 27. The neighboring baseball product is a separate machine. © Amusement Press, Inc. <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a></figcaption></figure></div>
+<p class="history-prose">The surviving program family makes the relationship more interesting than a single boxing title might suggest. VS Gong Fight is attributed by MAME to Kaneko; two Ring Fighter revisions are credited as Kaneko under Taito license. The original VS Gong Fight still has imperfect colors and unemulated protection in the current driver. The software is preserved to a meaningful extent, but that does not guarantee that a modern image of it matches a factory machine. The archived original photographs are valuable precisely because they were taken while those machines were being marketed. <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></p>
+<p class="history-prose">The catalogue also includes the 1985 Samurai Nihon-Ichi, Lady Master of Kung Fu and Go Go Mr. Yamaguchi. MAME preserves more than one Samurai Nihon-Ichi set and several similarly related martial-arts games. The combination of alternative names, licensed programs and different regional releases is a reason to keep related products together in a technical family while treating their individual commercial identities separately. The 1985 Samurai Nihon-Ichi is not Sega&#x27;s earlier Samurai, and the appearance of Wood Place&#x27;s Mission 660 in the same MAME driver does not establish that Kaneko made it. Drivers frequently group electrically related machines, regardless of which company wrote the programs. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a></p>
+<p class="history-prose">There was a sports side to the partnership as well. Ping Pong King, recorded under Kaneko and Taito in 1985, appeared at third (having previously been first) in the Game Machine table-video chart dated August 1, 1985. The published rating was 7.22. This is a separate game from the better-known Konami Ping Pong, rather than another regional title for the latter. For the Japanese operator, a sports game could often be installed in the same general class of tabletop cabinet as a maze or shooting game, though the controls might differ. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/ping-pong-chart.jpg" alt="August 1, 1985 Japanese table-video operator chart: Ping Pong King appears at third, after its previous first place. Game Machine, p. 25. © Amusement Press, Inc." width="1050" height="1100" loading="lazy"></button><figcaption>August 1, 1985 Japanese table-video operator chart: Ping Pong King appears at third, after its previous first place. Game Machine, p. 25. © Amusement Press, Inc. <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></figcaption></figure>
+<p class="history-prose">Prebillian provides a particularly good example of Kaneko experimenting with those controls. The Game Machine January 1, 1987 report gives the Japanese release as December 20, 1986 through Taito. The game brings aspects of billiards to a succession of arcade puzzles. The white ball is the player&#x27;s instrument, not a little person or a ship. The player aims at colored balls, pockets targets and removes obstructions. There are enemies of a sort, but their presence complicates the billiards task rather than replacing it. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/prebillian.jpg" alt="Original Prebillian product report and screen, Game Machine, January 1, 1987, no. 299, p. 25; the kit’s dial and plunger set it apart from ordinary joystick games. © Amusement Press, Inc." width="1100" height="959" loading="lazy"></button><figcaption>Original Prebillian product report and screen, Game Machine, January 1, 1987, no. 299, p. 25; the kit’s dial and plunger set it apart from ordinary joystick games. © Amusement Press, Inc. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a></figcaption></figure>
+<p class="history-prose">The actual controls are more unusual than the picture might suggest. A dial determines the direction in which the ball should roll, with the desired path represented by a dotted indicator, and a plunger sets the shot in motion. The article identifies fifty rounds, each with conditions governing the number of shots and the objects to pocket. Obstacles must sometimes be removed before the target becomes reachable. For an arcade game, such a mechanism asks the player to think ahead as well as execute a physical shot. The original kit, sold with the special controls and circuit board, carried a ¥116,000 operator price, approximately $716 in December 1986 or $2,180 in November 2026 purchasing power. <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a> <a class="src-tag" href="#source-B36" aria-label="Source B36">[B36]</a> <a class="src-tag" href="#source-B37" aria-label="Source B37">[B37]</a></p>
+<p class="history-prose">Hot Smash belongs to the next phase of that hardware family, alongside Super Qix. Super Qix extends the idea of capturing and filling parts of an initially empty screen. The central tension is territorial: reach a safe line as an enemy sweeps the playfield, then decide how aggressively to take the next piece. It makes sense that a development company familiar with economical early board designs could produce both action contests and more thoughtful variants out of similar tools. The current source recognizes several Super Qix revisions and a Romstar license, while contemporary Japanese charts place the game at seventh in the May 1, 1987 issue and eleventh two weeks later. The ratings demonstrate that the product had an audience in Japan distinct from its eventual reputation abroad. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a> <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a> <a class="src-tag" href="#source-A38" aria-label="Source A38">[A38]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/super-qix-chart.jpg" alt="Game Machine, May 1, 1987, p. 25; early Super Qix entry in the Japanese earnings survey. This is a relative rating, not a sales total. © Amusement Press, Inc." width="854" height="1100" loading="lazy"></button><figcaption>Game Machine, May 1, 1987, p. 25; early Super Qix entry in the Japanese earnings survey. This is a relative rating, not a sales total. © Amusement Press, Inc. <a class="src-tag" href="#source-A21" aria-label="Source A21">[A21]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="the-last-years-of-the-long-taito-association"><h2>The last years of the long Taito association</h2>
+<p class="history-prose">Dr. Toppel&#x27;s Exploration Team has one of the more colorful premises of Kaneko&#x27;s 1980s period. Taito&#x27;s original report in Game Machine on March 15, 1988 depicts a frog-shaped research vessel sent to investigate abnormal organisms in a great river on a strange planet. The scrolling field proceeds vertically, and certain areas have maze-like sections. The board incorporates a second button that changes the behavior of additional firing craft obtained through bell items. Up to five can join the vessel, allowing it to attack in different formations; the article describes seven rounds, boss encounters and other item effects. <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/dr-toppel.jpg" alt="Dr. Toppel’s screen along with the original report heading, Game Machine, March 15, 1988, no. 328, p. 17. © Amusement Press, Inc." width="1100" height="929" loading="lazy"></button><figcaption>Dr. Toppel’s screen along with the original report heading, Game Machine, March 15, 1988, no. 328, p. 17. © Amusement Press, Inc. <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a></figcaption></figure>
+<p class="history-prose">The report places Japanese release in mid-March 1988. MAME&#x27;s current program descriptions date some of the Dr. Toppel sets to 1987, so both years should appear in a careful catalogue. The earlier date can be associated with the underlying program and the later with the documented commercial introduction in Japan. The original board-only operator price was ¥128,000, equivalent to approximately $1,007 at the March 1988 exchange rate and around $2,900 in November 2026 dollars. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a> <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a> <a class="src-tag" href="#source-B36" aria-label="Source B36">[B36]</a> <a class="src-tag" href="#source-B37" aria-label="Source B37">[B37]</a></p>
+<p class="history-prose">Only a short time later, on March 22, 1988, came Kageki. The next issue of Game Machine gives that precise date. It describes a fighting game in which the player faces a succession of ten different opponents, each with a distinctive look or manner of fighting. There is an eight-direction lever and a pair of buttons for straight and jab punches. Pressing both makes the player duck. Timing is essential: the player must watch the opponent&#x27;s movement, land attacks and avoid being put down. The row of waiting opponents is part of the scene in the actual game photograph. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/kageki.jpg" alt="Kageki’s original product report image and headline, Game Machine, April 1, 1988, no. 329, p. 20. © Amusement Press, Inc." width="473" height="1100" loading="lazy"></button><figcaption>Kageki’s original product report image and headline, Game Machine, April 1, 1988, no. 329, p. 20. © Amusement Press, Inc. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/dr-toppel-kageki-catalogue.jpg" alt="The May 15, 1988 catalogue on printed p. 16 repeats the board prices for Kageki and Dr. Toppel. The two Hot Rod machines between them belong to Sega. © Amusement Press, Inc." width="1100" height="626" loading="lazy"></button><figcaption>The May 15, 1988 catalogue on printed p. 16 repeats the board prices for Kageki and Dr. Toppel. The two Hot Rod machines between them belong to Sega. © Amusement Press, Inc. <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a></figcaption></figure></div>
+<p class="history-prose">Kageki cost ¥148,000 as a board-only product, about $1,164 at the time or $3,360 in November 2026 money. The May 15 catalogue repeats both Kageki&#x27;s and Dr. Toppel&#x27;s board prices. Those photographs are separated by illustrations of Sega&#x27;s Hot Rod cabinets. They are an instructive reminder of why a compiled magazine page cannot be treated as a single product advertisement. The Aero Table 26 is a documented Sega Hot Rod cabinet, not a Kaneko boxing cabinet. <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a> <a class="src-tag" href="#source-A24" aria-label="Source A24">[A24]</a> <a class="src-tag" href="#source-B36" aria-label="Source B36">[B36]</a> <a class="src-tag" href="#source-B37" aria-label="Source B37">[B37]</a></p>
+<p class="history-prose">Kageki reached the United States under Romstar, a distributor whose catalogues and software licenses provide a separate trail of early imported arcade games. The surviving sets identify the Japanese, world and American versions. In 1988 a Japanese table-video chart listed it among the better-rated games, and it likewise appeared in the international operator rankings. Its existence in more than one form matters to the hardware collector: different title or copyright data can be meaningful evidence of the intended market. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a></p>
+<p class="history-prose">Kabuki-Z and Heavy Unit continued the broadening of the catalogue during the latter part of 1988. The former is credited to Kaneko and Taito in the preserved regional sets. The latter appears in several Japanese and American forms; the machine definitions note both earlier and later program or board variants. Akagi places Heavy Unit&#x27;s Japanese release in November 1988 through Taito and its American introduction in 1989 through Grand Products. Here too, an American distributor&#x27;s name is part of the software&#x27;s commercial history without assigning it the original development role. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a> <a class="src-tag" href="#source-A26" aria-label="Source A26">[A26]</a></p>
+<p class="history-prose">Taken together, the years with Taito yielded an unlikely mixture of games: hang gliding, skating, screen puzzles, boxing, extreme sports and shooting. Many became familiar through Taito&#x27;s brand rather than Kaneko&#x27;s. The surviving photographs and code make it possible to follow the developer&#x27;s work across those boundaries, instead of treating each new licensed game as a wholly unrelated product.</p>
+</section>
+<section class="company-story-section" id="sega-namco-and-a-company-of-its-own-in-america"><h2>Sega, Namco and a company of its own in America</h2>
+<p class="history-prose">DJ Boy came in 1989, the name of its developer and Sega appearing together in the Game Machine chart dated November 1. At seventh place with a rating of 7.14, the game was competing alongside several of the most familiar companies of the day. Unlike a conventional fighting game, DJ Boy sends skaters through an urban scene. The sense of movement comes from the characters&#x27; unusual way of traveling, as they dodge and fight around them. It takes the earlier fascination with roller-based movement and applies it to a side-scrolling action game built around street imagery. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A27" aria-label="Source A27">[A27]</a> <a class="src-tag" href="#source-A28" aria-label="Source A28">[A28]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/dj-boy-chart.jpg" alt="DJ Boy in the November 1, 1989 Game Machine table-video ranking, p. 29; the maker listing pairs Kaneko and Sega. © Amusement Press, Inc." width="844" height="1100" loading="lazy"></button><figcaption>DJ Boy in the November 1, 1989 Game Machine table-video ranking, p. 29; the maker listing pairs Kaneko and Sega. © Amusement Press, Inc. <a class="src-tag" href="#source-A27" aria-label="Source A27">[A27]</a></figcaption></figure>
+<p class="history-prose">The game has a particularly complicated export identity. The program definitions distinguish the Japanese Sega-licensed version, world release and American Sammy license. The American software even contains Williams-related logo material. The existence of such graphics in a program can suggest a planned or negotiated marketing arrangement, but it does not establish a completed Williams distribution contract. For a company expanding toward direct sales, there might be quite different circumstances behind the final American license and the branding carried by the Japanese release. <a class="src-tag" href="#source-A28" aria-label="Source A28">[A28]</a></p>
+<p class="history-prose">Air Buster is the next strong example. The Japanese version, licensed to Namco, had program build markings from December 1989, while the Japanese directory puts the market introduction in January 1990. An actual March 1, 1990 Game Machine table-video survey gives Air Buster third place on its debut, with a rating of 8.29; March 15 has it fifth at 7.57. The historical ratings do not quantify shipments, but they show the game was generating operator feedback at the beginning of 1990. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a> <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a> <a class="src-tag" href="#source-A39" aria-label="Source A39">[A39]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/air-buster-chart.jpg" alt="Air Buster’s chart debut in Game Machine, March 1, 1990, p. 29, credits Kaneko and Namco. © Amusement Press, Inc." width="1096" height="1100" loading="lazy"></button><figcaption>Air Buster’s chart debut in Game Machine, March 1, 1990, p. 29, credits Kaneko and Namco. © Amusement Press, Inc. <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a></figcaption></figure>
+<p class="history-prose">The game is a horizontally scrolling space shooter with vivid backgrounds, waves of enemies, power-ups and changing scenery. The system uses three 6 MHz Z80 processors covered in MAME&#x27;s Air Buster source, distinct from the later 68000 and SH-2 platforms. Players progressing through the moving terrain must read the layout of hazards as well as manage their fire, an action structure familiar to players who encountered any of the numerous scrolling shooters in arcades of the period. In the US, Akagi associates Air Buster with Sharp Image in April 1990, another example of the different channels through which Kaneko&#x27;s work reached arcade locations. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a></p>
+<p class="history-prose">In the autumn of 1990, Kaneko took an important step toward having its own American corporate identity. The original November 15, 1990 Game Machine report states that Kaneko USA Ltd. started operations on October 1, 1990. The new office was at 1370 Busch Parkway in Buffalo Grove, Illinois, in the Chicago area. Hiroshi Kaneko served as chairman. Martin Glazman, described as having substantial amusement-industry experience and a background as sales vice-president at Williams Electronics, was appointed president. The December 1 English-language column repeats the establishment and intended markets. <a class="src-tag" href="#source-A31" aria-label="Source A31">[A31]</a> <a class="src-tag" href="#source-A32" aria-label="Source A32">[A32]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/usa-president.jpg" alt="Martin Glazman’s portrait in Game Machine, November 15, 1990, no. 392, p. 17. The adjacent headline identifies the new American subsidiary. © Amusement Press, Inc." width="992" height="900" loading="lazy"></button><figcaption>Martin Glazman’s portrait in Game Machine, November 15, 1990, no. 392, p. 17. The adjacent headline identifies the new American subsidiary. © Amusement Press, Inc. <a class="src-tag" href="#source-A31" aria-label="Source A31">[A31]</a></figcaption></figure>
+<p class="history-prose">The choice of Glazman is understandable in light of the company&#x27;s circumstances: Kaneko knew game development, but needed a sales operation familiar with the way the North American amusement business worked. The Japanese report says the new company handled both commercial and consumer products. DJ Boy for the Sega Genesis was part of the consumer plan, with Gals Panic associated with the arcade line. Neither field was automatically the same business; retail console distribution and coin-operated conversions required different relationships. <a class="src-tag" href="#source-A31" aria-label="Source A31">[A31]</a> <a class="src-tag" href="#source-A32" aria-label="Source A32">[A32]</a></p>
+<p class="history-prose">An April 13, 1991 Cash Box article on the ACME show provides evidence of the young subsidiary in public, displaying The Berlin Wall with sales staff. The 1992 photograph of Kaneko and Glazman beside B.Rap Boys then puts the two executives together in a booth with the new generation of product. These are more useful markers of the firm&#x27;s actual commercial presence than a general description saying that Kaneko began making games under its own name after 1990. <a class="src-tag" href="#source-A33" aria-label="Source A33">[A33]</a> <a class="src-tag" href="#source-A35" aria-label="Source A35">[A35]</a></p>
+</section>
+<section class="company-story-section" id="the-berlin-wall-magical-crystals-and-the-american-street-games"><h2>The Berlin Wall, Magical Crystals and the American street games</h2>
+<p class="history-prose">The Berlin Wall is a wonderful example of Kaneko&#x27;s next direction. Its 1991 American flyer combines photographs and imagery of Berlin with illustrated arcade gameplay. This is a block-based two-player action game rather than a simulation of the city. The player controls a little character with a tool for changing the blocks: dig openings, allow rivals to tumble into them, fill the holes and move to a new position. The mystery button introduces another possible action. The challenge evolves out of who can use and remake the floor faster. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/berlin-wall.jpg" alt="The 1991 American Berlin Wall flyer uses reunited-city imagery, full-width title artwork and game screens to introduce the original arcade design." width="770" height="1100" loading="lazy"></button><figcaption>The 1991 American Berlin Wall flyer uses reunited-city imagery, full-width title artwork and game screens to introduce the original arcade design. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/berlin-wall-rules.jpg" alt="Original Berlin Wall reverse explains the dig/fill/mystery controls and eight different power-up effects." width="770" height="1100" loading="lazy"></button><figcaption>Original Berlin Wall reverse explains the dig/fill/mystery controls and eight different power-up effects. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a></figcaption></figure></div>
+<p class="history-prose">Kaneko supplied an unusually informative reverse to its sales flyer. Along with pictured examples of the dig and fill process, the sheet gives instructions involving the letters in the company name, collecting them to earn another character. It illustrates a wide assortment of special effects. It also makes clear that the game uses a horizontal monitor and supports interaction between two players. The front&#x27;s statement about a charitable contribution to relief for disaster victims through the Red Cross Society of Japan should be treated as a promise in the original advertisement, not independent proof of the amount actually donated. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a></p>
+<p class="history-prose">The original European combined flyer markets The Berlin Wall through the same sheet as Magical Crystals. The latter uses a different fantasy playfield and is itself a game for two interactive players. Both are readily intelligible to an operator with conventional joysticks and buttons. This is an interesting pairing of game concepts at a time when a sales organization had to convince customers to carry more than one new title. MAME separately identifies a Korean Berlin Wall program licensed to Inter, and a Japanese Magical Crystals program licensed to Atlus. The build data include versions from December 1991 and January 1992; those are not necessarily precise release dates. Akagi records the Japanese Magical Crystals market appearance through Atlus in September 1991. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/magical-crystals.jpg" alt="European sales flyer introduces Magical Crystals and The Berlin Wall together; the two horizontal games were marketed as complementary titles." width="778" height="1100" loading="lazy"></button><figcaption>European sales flyer introduces Magical Crystals and The Berlin Wall together; the two horizontal games were marketed as complementary titles. <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a></figcaption></figure>
+<p class="history-prose">Gals Panic, another of the products associated with the growing American operation, developed the screen-capture idea into a commercially distinct line. It used revealing images as the reward for completing areas of the screen, an adult-oriented market and presentation that should be documented accurately without reproducing its imagery. The core mechanical problem nevertheless draws on a recognizably established arcade tradition: enclose safe areas while avoiding opponents, and weigh the risk of exposing a line for longer against the advantage of capturing a larger section. The original Gals Panic ranked sixth in the March 1, 1991 Japanese Game Machine table-video chart and was credited to Kaneko and Taito. Its preserved sets include protected and unprotected variants. <a class="src-tag" href="#source-A34" aria-label="Source A34">[A34]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></p>
+<p class="history-prose">In contrast, B.Rap Boys elaborated the urban action theme of DJ Boy. The Japanese 1992 flyer gives the game a particularly American-styled look, with three young street-sport characters on skates, a skateboard and a bicycle. They advance through an action scene, engaging enemies and making use of the objects around them. The modes and character appearance provide another reminder that Kaneko was learning how to market its work to players beyond the home territory. <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/brap-boys.jpg" alt="The Japanese B.Rap Boys flyer emphasizes the three street-sport characters and an American-inspired visual identity." width="615" height="874" loading="lazy"></button><figcaption>The Japanese B.Rap Boys flyer emphasizes the three street-sport characters and an American-inspired visual identity. <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a></figcaption></figure>
+<p class="history-prose">The existence of several B.Rap Boys Special programs suggests the product was revised, not simply translated. The MAME source distinguishes older and newer world versions and Japanese and US builds. Those particular revisions are recording evidence in their own right. Whether changes affected a given encounter or difficulty in the factory depends on the actual revision, and is not something that can safely be deduced from the title alone. The original photograph of the company&#x27;s exhibition machine, taken before the game was a collector&#x27;s item, is a companion to those preserved ROM identities. <a class="src-tag" href="#source-A33" aria-label="Source A33">[A33]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+</section>
+<section class="company-story-section" id="fighting-and-shooting-under-separate-names"><h2>Fighting and shooting, under separate names</h2>
+<p class="history-prose">In late 1992, a Japanese advertisement in Game Machine presents two products: Fujiyama Buster (Shogun Warriors in the export material) and Bakuretsu Breaker (Explosive Breaker outside Japan). It bears Sammy&#x27;s company information and the KANEKO logo. The small rights and business line is unusually explicit. Sammy is the selling company and Kaneko Seisakusho is the developer and manufacturer. This is a more useful guide to the actual licensing relationship than a game list assigning the title to one organization without explanation. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/sammy-license.jpg" alt="Sammy’s original Japanese advertisement specifies Sammy as distributor and Kaneko as developer/manufacturer; Game Machine, November 1, 1992, no. 437, p. 12. © original advertiser; Amusement Press, Inc." width="1100" height="301" loading="lazy"></button><figcaption>Sammy’s original Japanese advertisement specifies Sammy as distributor and Kaneko as developer/manufacturer; Game Machine, November 1, 1992, no. 437, p. 12. © original advertiser; Amusement Press, Inc. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></figcaption></figure>
+<p class="history-prose">Shogun Warriors follows the fighting game into a world of theatrical Japanese martial arts characters. The original flyer depicts a roster of exaggerated fighters and examples of the game screen. The player has a joystick and four action buttons, giving the fighting system a fairly different feel from the two-button straight-and-jab arrangement described for Kageki. Its export sales material alternates the Shogun Warriors identity with the Japanese Fujiyama Buster name. The modern preserved sets distinguish world, Japanese and US programs rather than generally treating the names as entirely separate games. <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/shogun-warriors.jpg" alt="Shogun Warriors export flyer uses the alternative Fujiyama Buster title and depicts its tournament-fighting roster and game screens." width="779" height="1100" loading="lazy"></button><figcaption>Shogun Warriors export flyer uses the alternative Fujiyama Buster title and depicts its tournament-fighting roster and game screens. <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></figcaption></figure>
+<p class="history-prose">Explosive Breaker, meanwhile, takes the designer back to a vertically scrolling shooter. Its original flyer shows military-themed craft and game pictures, advertising the choice of fighters, eight-way directional control and simultaneous two-player action. The Japanese advertisement gives the Bakuretsu Breaker title and the reciprocal export flyer renders it as Explosive Breaker. It is separate from the martial-arts game despite sharing a sales page and elements of the electronics family. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/explosive-breaker.jpg" alt="Explosive Breaker export flyer advertises two simultaneous players, a choice of craft and the eight-way control scheme." width="773" height="1100" loading="lazy"></button><figcaption>Explosive Breaker export flyer advertises two simultaneous players, a choice of craft and the eight-way control scheme. <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></figcaption></figure>
+<p class="history-prose">One useful feature of the surviving 68000-era board documentation is that related hardware can be compared across these products. The machine configurations in MAME&#x27;s kaneko16 source use different variants of the Motorola 68000 architecture, typically clocked at 12 or 16 MHz, with varying sound circuits. Some machines use one OKI sample chip while others use more than one or different circuitry. The configuration is not identical for every game grouped under the driver. Likewise, software such as A.I.&#x27;s Blaze On and the Wing Force prototype can appear in the same source because of related board arrangements. The A.I. and Atlus credits remain explicit; their inclusion in the board family is not a reason to present them as Kaneko designs. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<p class="history-prose">The same care is needed with the Gals Panic series. The sequel Gals Panic II is separately preserved, including versions using one board or two boards, a Korean release attributed to a Karam Trading license, different European language forms, a Quiz Version and a Special Edition. Several entries have unemulated protection and are marked not working in current MAME. It is tempting to make a library appear more complete by listing every named set as playable. That would obscure an important technical fact: preserved data and functional emulation are not equivalent. <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+</section>
+<section class="company-story-section" id="ax-the-business-of-selling-the-next-game"><h2>AX: the business of selling the next game</h2>
+<p class="history-prose">By the mid-1990s, Kaneko&#x27;s original sales material reflects a growing interest in allowing operators to keep hardware and change software. The August 1, 1998 Game Machine retrospective on system boards explicitly lists Kaneko AX among previously released systems. It gives its commercial span from July 1994 to May 1995, five pieces of software, and ROM exchange as the replacement method. That was a shorter catalogue than the far more ambitious Super NOVA proposal that followed it, but it establishes the existence of the earlier interchangeable board business in period trade records. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/ax-list.jpg" alt="Game Machine, August 1, 1998, no. 569, p. 10; earlier interchangeable systems include Kaneko AX, five ROM titles in the 1994–95 interval. © Amusement Press, Inc." width="1100" height="552" loading="lazy"></button><figcaption>Game Machine, August 1, 1998, no. 569, p. 10; earlier interchangeable systems include Kaneko AX, five ROM titles in the 1994–95 interval. © Amusement Press, Inc. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></figcaption></figure>
+<p class="history-prose">Blood Warrior, known in Japan as Oedo Fight, makes the case visually. The period European flyer depicts digitized-looking martial artists, examples of the software, and the system board sales information. This was a distinct fighting game from Shogun Warriors, with a more photorealistic presentation. The currently preserved Japanese programs include bloodless and bloodshed variants, in addition to Blood Warrior. This makes the region and exact setting worth documenting as part of a restoration, even if two machines are capable of loading programs from the same broad board family. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/blood-warrior.jpg" alt="Blood Warrior’s 1994 UK advertisement promotes digitized martial artists and its interchangeable system board." width="776" height="1100" loading="lazy"></button><figcaption>Blood Warrior’s 1994 UK advertisement promotes digitized martial artists and its interchangeable system board. <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a></figcaption></figure>
+<p class="history-prose">Great 1000 Mile Rally is particularly valuable to the cabinet collector because the American sales material illustrates the complete visual identity of the product and makes the economics of the board arrangement explicit. Chugai Boyeki (America) Corp., located in Commack, New York, advertises a road racing game in which players can choose from ten cars and twelve tracks. The flyer depicts a machine with a checkered-color scheme, a steering wheel and a racing-themed title above the display. This is primary evidence of a marketed cabinet design. The page does not provide exact woodworking dimensions, and the illustrated machine alone is not a measured plan. <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/rally.jpg" alt="Great 1000 Mile Rally’s US sales flyer from Chugai Boyeki (America), with the checkered cabinet, steering wheel and modular sub-board sales pitch." width="839" height="1100" loading="lazy"></button><figcaption>Great 1000 Mile Rally’s US sales flyer from Chugai Boyeki (America), with the checkered cabinet, steering wheel and modular sub-board sales pitch. <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></figcaption></figure>
+<p class="history-prose">Kaneko&#x27;s offer was that the operator needed to purchase only the sub-board to run other software in the same line. Instead of another complete cabinet and a largely redundant circuit board, the operator could substitute the appropriate program on the system hardware. A steering-wheel game still depended on physical controls and suitable installation, of course. It could not always be swapped for another title simply by changing the software; the advertised hardware saving had to be weighed against control conversions and any changes in who was likely to play. <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></p>
+<p class="history-prose">The names and build dates preserved in MAME make the racing family a worthwhile study. The 1994 set data include program identifiers dated May 10, May 26, June 13 and July 18, as well as distinct Evolution and U.S.A. versions dated September 6. One Taiwan version has a Jinwei PCB designation, marked as potentially a bootleg in the source. The dates are build information, not automatically market release dates, and a PCB label can denote a local source instead of a wholly different manufacturer. The 1995 sequel likewise has several different program dates and versions for the American market. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/rally-packin.jpg" alt="A European period dual flyer pairs the racing game with Packin’ Bang Bang, marked as forthcoming; the distributor lines give practical evidence of regional relationships." width="773" height="1100" loading="lazy"></button><figcaption>A European period dual flyer pairs the racing game with Packin’ Bang Bang, marked as forthcoming; the distributor lines give practical evidence of regional relationships. <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></figcaption></figure>
+<p class="history-prose">A further original flyer pairs the racing line with Packin’ Bang Bang. The latter is depicted as a colorful vertical-format action or puzzle-style game with round figures and explosive action, and is advertised as forthcoming. Current MAME identifies a Pack&#x27;n Bang Bang standard set and a prototype, with imperfect graphics. That is an unusually effective example of surviving evidence on both sides of a project: the sales literature shows the intended product, while the preservation work establishes identifiable program versions and the limitations of current display accuracy. We have not found a production ledger or an operator shipment total for it. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<p class="history-prose">Kaneko&#x27;s later market had another important regional partner in Chugai Boyeki. The American Rally flyer uses the Commack address, while the dual advertisement carries regional distributor information for both Kaneko and Chugai Boyeki. The Japanese directory names other selling organizations for several AX-era products. The original dealer documents confirm that the relationships were not merely names on a database page. Along with later operator rankings, they show actual product marketing and some commercial presence even as the extent and precise end of the company&#x27;s own US office became harder to trace. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a> <a class="src-tag" href="#source-B15" aria-label="Source B15">[B15]</a> <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a></p>
+</section>
+<section class="company-story-section" id="bonk-s-adventure-a-platform-character-with-two-ticket-dispensers"><h2>Bonk&#x27;s Adventure: a platform character with two ticket dispensers</h2>
+<p class="history-prose">Bonk&#x27;s Adventure, or B.C. Kid in Europe and PC Genjin in Japan, is an appealing outlier within the AX-era catalogue because its identity is better known as a home game. Kaneko&#x27;s arcade program was licensed from Hudson Soft and Red, as identified in MAME&#x27;s set descriptions. The European flyer explicitly calls the product an arcade version and takes advantage of the existing public familiarity with the character. The original color sheet has a crowded illustration of animals, characters and platforms. It looks quite unlike the digitized combat of Blood Warrior or the photographed racing imagery. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/bc-kid.jpg" alt="The original B.C. Kid arcade flyer front shows the Hudson/Red character adapted into a coin-operated two-player platform game." width="776" height="1100" loading="lazy"></button><figcaption>The original B.C. Kid arcade flyer front shows the Hudson/Red character adapted into a coin-operated two-player platform game. <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/bc-kid-rules.jpg" alt="The reverse of the B.C. Kid flyer specifies 28 courses, independent player continuations, head-to-head modes and two ticket dispensers." width="776" height="1100" loading="lazy"></button><figcaption>The reverse of the B.C. Kid flyer specifies 28 courses, independent player continuations, head-to-head modes and two ticket dispensers. <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></figcaption></figure></div>
+<p class="history-prose">There was a specific operator angle to the arcade conversion beyond adapting the character. The reverse of the period B.C. Kid flyer specifies twenty-eight courses with varied paths. The mechanical game features independent continuations, and players are able to co-operate or compete. It also lists two eight-way joysticks, two action buttons for each player and two ticket dispensers. The player uses head strikes to defeat enemies and move toward the goal. A game known for its character and platform movement could thus be adapted into the ticket-redemption segment, a different commercial environment and audience from conventional video-machine locations. <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></p>
+<p class="history-prose">An August 1994 Play Meter correction to the magazine&#x27;s manufacturer guide identifies Kaneko USA and explicitly mentions Bonk&#x27;s Adventure equipped with a ticket dispenser, making the unusual feature much more than a later collector recollection. The flyer itself is from the 1994 era, and MAME&#x27;s main program is dated 1994. Yet Akagi places the Japanese and US arcade market entries in 1995. Rather than making one date override all others, we can document promotion and underlying program by 1994 and the later regional directory entries as different types of commercial evidence. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/bonk-trade.jpg" alt="August 1994 Play Meter, printed p. 32, directory correction identifies Kaneko USA and the ticket-dispensing arcade Bonk product." width="271" height="309" loading="lazy"></button><figcaption>August 1994 Play Meter, printed p. 32, directory correction identifies Kaneko USA and the ticket-dispensing arcade Bonk product. <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></figcaption></figure>
+<p class="history-prose">It is also a useful corrective to the sometimes repeated idea that Kaneko USA&#x27;s entire coin-operated business abruptly ended in 1994. The original literature names Chugai Boyeki and Kaneko; the 1994 Play Meter notice still supplies Kaneko USA contact information. The Japanese directory lists several US Kaneko-branded coin-op introductions into 1995, including the Rally sequel and Bonk. In the October 1, 1995 Game Machine report reproducing a US RePlay software survey, Great 1000 Mile Rally is seventh and Gals Panic II eighth. The December 15, 1995 report places the two games seventh and sixth in its international new-game list. Availability, earnings in locations, brand identity and legal corporate status are different facts. These documents do not prove that the Buffalo Grove office continued unchanged until the end of 1995, but they do establish that Kaneko-branded coin-op products remained commercially visible. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a> <a class="src-tag" href="#source-B15" aria-label="Source B15">[B15]</a> <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a></p>
+<p class="history-prose">In 1995, Kaneko also used the Jackie Chan name for two martial-arts products, The Kung-Fu Master and Fists of Fire. The surviving technical definitions identify two 16 MHz 68000 processors and a Yamaha YMZ280B sample sound device. The twin-processor configuration and the sound system are a distinct implementation from the entry-level 1980s games and also differ from the upcoming SH-2 NOVA. These were increasingly elaborate arcade systems for a changing market, rather than a succession of interchangeable game designs on a single 1982 board. <a class="src-tag" href="#source-B17" aria-label="Source B17">[B17]</a></p>
+</section>
+<section class="company-story-section" id="super-kaneko-nova-a-cartridge-for-the-operator"><h2>Super Kaneko NOVA: a cartridge for the operator</h2>
+<p class="history-prose">Kaneko&#x27;s late-1990s project pursued modularity much more extensively. The company&#x27;s original statement about the Super NOVA plan dates the beginnings of the program to 1993 and the substantial development effort to about 1995. The company dates completion of the project to 1997, although the period commercial catalogue identifies a first game in September 1996. A base board could reach arcade production before all contemplated authoring tools and other software features of a larger development effort were complete. This accounts for the evidently overlapping years. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a> <a class="src-tag" href="#source-B33" aria-label="Source B33">[B33]</a></p>
+<p class="history-prose">The original corporate hardware specification provides an unusually clear description of the main board. It names a Hitachi SH-2 processor operating at 28.636 MHz, a 7.159 MHz video dot clock and a 320 by 240 pixel display. The hardware contained dedicated circuits for drawing flexible sprites and background layers, allowing effects such as enlargement, rotation, blending and variation of brightness. The company&#x27;s original component summary lists proprietary chips including DENEB and ALTAIR, the Yamaha YMZ280 PCM sound device, a TA8210 amplifier and other support circuitry. <a class="src-tag" href="#source-B21" aria-label="Source B21">[B21]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/nova-board.jpg" alt="Kaneko’s own archived technical page shows the original NOVA motherboard. The plate is small but the connectors and circuit layout are visible." width="222" height="150" loading="lazy"></button><figcaption>Kaneko’s own archived technical page shows the original NOVA motherboard. The plate is small but the connectors and circuit layout are visible. <a class="src-tag" href="#source-B21" aria-label="Source B21">[B21]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/nova-brochure.jpg" alt="Super Kaneko NOVA 1997 brochure cover exposes the motherboard and removable cassette; the bottom-right dated quotation sets the ROM cassette price and free board loan." width="788" height="1100" loading="lazy"></button><figcaption>Super Kaneko NOVA 1997 brochure cover exposes the motherboard and removable cassette; the bottom-right dated quotation sets the ROM cassette price and free board loan. <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></figcaption></figure></div>
+<p class="history-prose">The surviving software and hardware preservation record complements those specifications. MAME&#x27;s current Super NOVA source identifies a motherboard marked MAIN-BOARD-A, NEP-16, with actual part markings. It describes the removable game ROM board and region-specific BIOS arrangements. Japan used a white cartridge, Europe light blue, the United States dark blue, Asia green and Korea red. The regions were not freely interchangeable. This distinction is especially relevant if a collector locates a brightly colored cartridge at an auction. The color is not a decorative choice: it signals the intended region and the boot environment the associated program expects. <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/nova-expansion.jpg" alt="The brochure’s rear technical panel depicts the removable cassette architecture and proposed expansion from two-dimensional to three-dimensional capabilities." width="788" height="1100" loading="lazy"></button><figcaption>The brochure’s rear technical panel depicts the removable cassette architecture and proposed expansion from two-dimensional to three-dimensional capabilities. <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></figcaption></figure>
+<p class="history-prose">The approach was useful to an arcade operator with several supported games. The more expensive common hardware stayed within the cabinet, and the manufacturer supplied a removable cassette containing game data. Actual 1997 commercial artwork shows a silver-white cartridge sitting over a dark circuit board. In contrast to a conversion kit with a loose stack of circuit boards and wiring, this was marketed as a purposeful system with a standardized form. However, the brochures&#x27; references to expansion and future 3D performance should not be read as evidence that every proposed expansion was actually shipped. The original specifications and the preserved hardware are better guides to what was demonstrably implemented. <a class="src-tag" href="#source-B21" aria-label="Source B21">[B21]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a> <a class="src-tag" href="#source-B26" aria-label="Source B26">[B26]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/nova-sales.jpg" alt="Period 1997 NOVA system sales flyer centers the base board and cassette, presenting aggressive pricing as an operator advantage." width="782" height="1100" loading="lazy"></button><figcaption>Period 1997 NOVA system sales flyer centers the base board and cassette, presenting aggressive pricing as an operator advantage. <a class="src-tag" href="#source-B26" aria-label="Source B26">[B26]</a></figcaption></figure>
+<p class="history-prose">The January 31, 1997 price printed on the original brochure was ¥78,000 for the ROM cassette, with the main board loaned free of charge. That cassette price is the equivalent of about $662 at the time or $1,400 in November 2026 US purchasing power. This is structurally different from Fly Boy&#x27;s ¥600,000 complete tabletop machine of 1982 and the board-only prices in the late 1980s. A game could represent an expenditure of only the cassette cost when the necessary hardware was supplied under an advertised loan arrangement. It doesn&#x27;t establish that the board was free in all contracts or in every regional market. <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a> <a class="src-tag" href="#source-B36" aria-label="Source B36">[B36]</a> <a class="src-tag" href="#source-B37" aria-label="Source B37">[B37]</a></p>
+<p class="history-prose">The ambition was to make the hardware an environment for software developers as well as an economical package for operators. Kaneko&#x27;s website describes an authoring workflow in which dedicated equipment and a data-management computer supported editing, previsualization and sequencing through a pair of displays and input tools. The aim was to let artists and game creators see graphics and motion close to the quality of the finished system without repeatedly waiting for an entire program to be completed. In addition, a library in C was intended to make commonly used operations easier to implement. <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a> <a class="src-tag" href="#source-B22" aria-label="Source B22">[B22]</a> <a class="src-tag" href="#source-B34" aria-label="Source B34">[B34]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/patent-cover.jpg" alt="Cover of US patent 6,167,562, issued December 26, 2000, identifies inventor Hiroshi Kaneko and both assignees." width="749" height="1100" loading="lazy"></button><figcaption>Cover of US patent 6,167,562, issued December 26, 2000, identifies inventor Hiroshi Kaneko and both assignees. <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/patent-diagram.jpg" alt="An early sheet of the actual patent drawings shows the components involved in the authoring system, rather than a generic modern hardware diagram." width="749" height="1100" loading="lazy"></button><figcaption>An early sheet of the actual patent drawings shows the components involved in the authoring system, rather than a generic modern hardware diagram. <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a></figcaption></figure></div>
+<p class="history-prose">A concrete piece of evidence survives in the US Patent and Trademark Office publication for patent 6,167,562. It identifies Hiroshi Kaneko as the inventor and Kaneko Co., Ltd. together with Hitachi Software Engineering Co., Ltd. as the assignees. The filing date is May 8, 1997, claiming Japanese priority from May 8, 1996. The US patent issued December 26, 2000. Its numerous apparatus and process drawings provide an actual record of the technical development concept. They also establish a named inventor and the association between the two companies in a way that a general hardware inventory cannot. <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a></p>
+<p class="history-prose">The commercial target should be treated with some caution. Kaneko described intended participation by twenty-six third-party software companies and a goal of twenty to thirty releases per year. Those numbers express the scope of the proposal; they are not a count of the number of finished games published, nor documentary proof that every company actually released products. The independent commercial catalogue tells a more modest and interesting story about the machine&#x27;s real adoption. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a></p>
+</section>
+<section class="company-story-section" id="the-commercial-catalogue-and-a-lost-export-game"><h2>The commercial catalogue and a lost export game</h2>
+<p class="history-prose">In the August 1, 1998 issue of Game Machine, the industry&#x27;s several interchangeable systems were surveyed side by side. The original printed pages make the chronology of Kaneko&#x27;s commercial hardware rather more concrete than a retrospective list of all named MAME entries. Its NOVA section begins with Gals Panic 4 in September 1996, followed by Jan Jan Paradise in December of that year, a two-player block-breaker in January 1997, Gals Panic S in April, and then a curious entry for Yuki Buta Man-P in May. Sengeki Striker follows in July, Jan Jan Paradise 2 in December and Cyvern in February 1998. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/nova-list.jpg" alt="The counterpart on printed p. 11 lists eight NOVA titles through Cyvern, including Yuki Buta Man-P in May 1997 for export only. © Amusement Press, Inc." width="949" height="592" loading="lazy"></button><figcaption>The counterpart on printed p. 11 lists eight NOVA titles through Cyvern, including Yuki Buta Man-P in May 1997 for export only. © Amusement Press, Inc. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></figcaption></figure>
+<p class="history-prose">The Yuki Buta Man-P line is especially interesting because after its title it says that the game was for overseas markets only. The original chart therefore records an export-only commercial listing in May 1997, not simply the fact that a Japanese prototype was exhibited. Neither is it proof that a particular number of cartridges shipped or that any survive. A search of the current MAME master machine list has not established an identifiably named set for it. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B38" aria-label="Source B38">[B38]</a></p>
+<p class="history-prose">The independent record matters because there is also exceptionally good original promotional material. The March 1, 1997 issue of Game Machine contains a full-page color advertisement announcing Yuki Buta Man-P as an AOU exhibit. It depicts a cartoony pig in winter clothing, other characters moving over snowy slopes, and advertises up to four simultaneous players and snowboarding. The actual four-page software and hardware brochure from the same period includes screen images and a separate software-catalogue page dedicated to the title. A game whose original cabinet or program cannot presently be positively identified in the preservation record thus has several independent pieces of period evidence that can help an owner identify an unusual cartridge. <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a> <a class="src-tag" href="#source-B25" aria-label="Source B25">[B25]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/yuki-aou.jpg" alt="Yuki Buta Man-P AOU exhibit advertisement, Game Machine, March 1, 1997, no. 536, p. 25; snowboarding and four-player support are explicitly advertised. © original advertiser; Amusement Press, Inc." width="779" height="1100" loading="lazy"></button><figcaption>Yuki Buta Man-P AOU exhibit advertisement, Game Machine, March 1, 1997, no. 536, p. 25; snowboarding and four-player support are explicitly advertised. © original advertiser; Amusement Press, Inc. <a class="src-tag" href="#source-B25" aria-label="Source B25">[B25]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/yuki-catalogue.jpg" alt="The 1997 spring software catalogue depicts Yuki Buta Man-P’s screenshots, characters and the advertised new NOVA lineup." width="724" height="1100" loading="lazy"></button><figcaption>The 1997 spring software catalogue depicts Yuki Buta Man-P’s screenshots, characters and the advertised new NOVA lineup. <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></figcaption></figure></div>
+<p class="history-prose">There is an important difference between saying that it never existed, that a prototype existed, and that there is a dated period commercial export listing. The advertisement establishes what the company was showing, the software catalogue documents the promoted features and the later independent trade report establishes a claimed commercial market and month. What remains unknown is whether any surviving example can be tied to a particular factory revision or sale. It would be a fascinating piece to study if the actual game hardware should surface.</p>
+<p class="history-prose">The wider NOVA catalogue also demonstrates that a platform manufacturer is not necessarily its software&#x27;s sole developer. Jan Jan Paradise and its sequel, as well as the mahjong games Otome Ryouran and Tel Jan, are attributed to Electro Design in the current MAME machine definitions. VS Block Breaker, also known in Japan as Saru-Kani-Hamu-Zou, identifies Kaneko and Mediaworks; Puzz Loop, a game based around directing colored objects into a moving chain, is associated with Mitchell, even though its program runs on NOVA. Puzz Loop is especially useful to preservationists because versions of it have been identified for all the known cartridge regions. There are multiple European revisions and a separate Korean bootleg variant. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a></p>
+<p class="history-prose">Sengeki Striker, a vertical scrolling shooter, is credited jointly to Kaneko and Warashi in the game definitions. The original Japanese flyer advertised ¥98,000 and a free hardware loan on a limited basis. This cassette cost about $849 at the July 1997 exchange rate, or the equivalent of $1,780 in November 2026 purchasing power. The printed promise that a profitable location could promptly recover its investment, of course, was sales promotion rather than an independently verified revenue figure. The reverse outlines the attack patterns, powered-up weapons and a charged boost shot. <a class="src-tag" href="#source-B27" aria-label="Source B27">[B27]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a> <a class="src-tag" href="#source-B36" aria-label="Source B36">[B36]</a> <a class="src-tag" href="#source-B37" aria-label="Source B37">[B37]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/sengeki-front.jpg" alt="Sengeki Striker’s original leaflet advertises the ¥98,000 cassette alongside a hardware-loan promotion and the NOVA system mark." width="779" height="1100" loading="lazy"></button><figcaption>Sengeki Striker’s original leaflet advertises the ¥98,000 cassette alongside a hardware-loan promotion and the NOVA system mark. <a class="src-tag" href="#source-B27" aria-label="Source B27">[B27]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/sengeki-back.jpg" alt="The reverse describes charged boost shots and a range of item effects; the vertical shooter was a distinct Warashi-associated design." width="779" height="1100" loading="lazy"></button><figcaption>The reverse describes charged boost shots and a range of item effects; the vertical shooter was a distinct Warashi-associated design. <a class="src-tag" href="#source-B27" aria-label="Source B27">[B27]</a></figcaption></figure></div>
+<p class="history-prose">Cyvern: The Dragon Weapons, released in the 1998 period, was one of the strongest expressions of Kaneko&#x27;s own contribution to the platform. It substitutes a kind of dragon-shaped attack craft for a more familiar aircraft. The vertically oriented scrolling display lets the player see oncoming formations and larger obstacles before attempting to navigate them. The original April 1, 1998 Game Machine AOU coverage includes an unmistakable small picture of a Cyvern screen, with the Kaneko name in the caption. The independent system-board catalogue from August gives its prior February date. The surviving Japanese and United States program sets confirm that this was one of the games intended for the regional cartridge architecture. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B28" aria-label="Source B28">[B28]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/cyvern-aou.jpg" alt="Cyvern screenshot, Game Machine, April 1, 1998, no. 561, p. 8, covering the AOU Expo. © Amusement Press, Inc." width="396" height="572" loading="lazy"></button><figcaption>Cyvern screenshot, Game Machine, April 1, 1998, no. 561, p. 8, covering the AOU Expo. © Amusement Press, Inc. <a class="src-tag" href="#source-B28" aria-label="Source B28">[B28]</a></figcaption></figure>
+<p class="history-prose">At the same exhibition is another unexpected Kaneko photograph: a screen captioned Ano Ko ni Touch (あのこにタッチ), showing a train-like image across the screen. We can read the name and manufacturer&#x27;s credit in the original Game Machine scan, but this is a different piece of evidence from that for Yuki Buta Man-P. There is no matching named preservation set identified and no confirmed commercial release date in the available documents. We should therefore call it a Kaneko exhibit or project, not add it casually to a list of shipped arcade games. <a class="src-tag" href="#source-B28" aria-label="Source B28">[B28]</a> <a class="src-tag" href="#source-B38" aria-label="Source B38">[B38]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/ano-ko-aou.jpg" alt="Ano Ko ni Touch, the neighboring Kaneko exhibit screen with its train motif. Game Machine, April 1, 1998, no. 561, p. 8. No preserved named set identified. © Amusement Press, Inc." width="492" height="460" loading="lazy"></button><figcaption>Ano Ko ni Touch, the neighboring Kaneko exhibit screen with its train motif. Game Machine, April 1, 1998, no. 561, p. 8. No preserved named set identified. © Amusement Press, Inc. <a class="src-tag" href="#source-B28" aria-label="Source B28">[B28]</a></figcaption></figure>
+<p class="history-prose">The two obscure games bracket the system&#x27;s relatively visible history. One is documented in a brochure, exhibition and retrospective commercial list. The other appears in an actual exhibition screen photograph. Both are more informative than a name on an uncredited list, but neither proves a particular program revision has survived. The original printed images can assist a future identification, perhaps of a cartridge whose labeled housing has been lost or altered.</p>
+</section>
+<section class="company-story-section" id="the-1999-website-final-releases-and-the-business-dispute"><h2>The 1999 website, final releases and the business dispute</h2>
+<p class="history-prose">Kaneko&#x27;s original commercial site is preserved from around the turn of the millennium. It provides a small yet valuable glimpse of a manufacturer trying to support arcade games after they had left the factory. The archived home page identifies the opening of the site on March 31, 1999. Its product page captured on October 5 of that year gives a precise release date for Panic Street: October 5, 1999, with a standard play rate of ¥100. It also advertises compatibility with the Super Kaneko Dial service. At the October 1999 exchange rate, ¥100 was approximately 94 cents, equivalent to about $1.89 in November 2026 dollars. <a class="src-tag" href="#source-B30" aria-label="Source B30">[B30]</a> <a class="src-tag" href="#source-B31" aria-label="Source B31">[B31]</a> <a class="src-tag" href="#source-B36" aria-label="Source B36">[B36]</a> <a class="src-tag" href="#source-B37" aria-label="Source B37">[B37]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/kaneko/kaneko-1997-logo.jpg" alt="The original 1997 corporate mark includes the Japanese name above Kaneko’s red-and-white lettering; no modern reconstruction." width="144" height="58" loading="lazy"></button><figcaption>The original 1997 corporate mark includes the Japanese name above Kaneko’s red-and-white lettering; no modern reconstruction. <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a></figcaption></figure>
+<p class="history-prose">The network-related material on that website and in the recruitment page suggests development beyond the core mechanics of the game. The company advertised services linking certain products and sought personnel in digital content, production planning, software development and network communication. Its consumer software was listed separately from commercial games. It is easy today to think of a vintage arcade company narrowly as a collection of playable ROM images; in the 1999 corporate documents there is a whole planned business around the game and its continuing relationship with the customer. <a class="src-tag" href="#source-B30" aria-label="Source B30">[B30]</a> <a class="src-tag" href="#source-B31" aria-label="Source B31">[B31]</a> <a class="src-tag" href="#source-B32" aria-label="Source B32">[B32]</a></p>
+<p class="history-prose">Other late products include Sen-Know and Guts&#x27;n, credited to Kaneko and Kouyousha, which should not obscure the separate creative roles of those involved. The surviving list includes later Korean or Asian releases and regional variants, with a distinct Gals Panic S3 program dated 2002. Akagi gives a Japanese market listing in July 2002 via Able. The catalogue stretches further than the simple sequence of the first eight releases in the 1998 trade survey. In the current MAME driver the graphics of NOVA games remain imperfect, and its development notes mention sprite scale, screen fade and layering issues. The existence of a downloadable program list therefore does not eliminate the need for documentation of the actual machine&#x27;s operation. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a></p>
+<p class="history-prose">Behind those games, the organization had become involved in a lengthy civil dispute. Kaneko&#x27;s own later website states that it filed a suit in July 2001 relating to the NOVA project and its relationships with Hitachi and Hitachi Software Engineering. That account is an interested party&#x27;s description, not proof of its allegations. The publicly accessible transcription of the Tokyo District Court judgment in case 2001 (Wa) 15628 records both sides&#x27; positions and dismisses the claims, with some actions dismissed as inadmissible. It describes the 1993 emergence of the NOVA concept, the collaboration with Hitachi Software beginning in the mid-1990s, and a later photo-sticker business venture. The original jointly assigned patent independently corroborates the technical relationship without proving any allegation of infringement, wrongdoing or monetary liability. <a class="src-tag" href="#source-B23" aria-label="Source B23">[B23]</a> <a class="src-tag" href="#source-B33" aria-label="Source B33">[B33]</a> <a class="src-tag" href="#source-B34" aria-label="Source B34">[B34]</a></p>
+<p class="history-prose">The judge&#x27;s account distinguishes the entire software development project from the commercial base board. That distinction is worth preserving because the public arcade record itself shows that the base hardware was being offered and software was appearing from 1996 onward, even while the more ambitious development plan and associated business relationships were disputed. A history of Kaneko should not replace primary product documentation with a summary of a protracted civil case. <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B20" aria-label="Source B20">[B20]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a> <a class="src-tag" href="#source-B34" aria-label="Source B34">[B34]</a></p>
+<p class="history-prose">An August 12, 2004 notice signed by Hiroshi Kaneko and preserved on the company&#x27;s later website describes its financial difficulties and the ongoing appeal in Tokyo High Court (2003 (Ne) 1941). It does not state that the company filed for bankruptcy on August 12. The precise outcome of that appeal and the date of legal cessation have not been independently verified. The original corporate message is the strongest available evidence of what the company was publicly saying at the time. Treating that date as an administrative termination record would go beyond what the document actually contains. <a class="src-tag" href="#source-B35" aria-label="Source B35">[B35]</a></p>
+</section>
+<section class="company-story-section" id="a-catalogue-to-keep-open"><h2>A catalogue to keep open</h2>
+<p class="history-prose">The following is a chronological selection of arcade families supported by the period papers, manufacturer records and the current preservation source. It deliberately groups related versions instead of counting every MAME clone as a unique commercial game. Where the developer and licensee differ, the distinction is retained. Program years and regional release dates may differ, and an independently documented show exhibit is not necessarily a production release.</p>
+<ul class="history-catalog"><li>1981–82: Red Clash (Kaneko; Tehkan licensed variants and American Suntronics); Fly Boy (Taito, Japan, 1982) and the Atari/UAI Fast Freddie export release. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></li><li>1983: Jump Coaster (Kaneko and Taito); Boggy ’83 / Boggy ’84; Fighting Roller and Roller Aces (Taito and Williams licenses); Can Kick Kid (exhibited, Kaneko association in Akagi, Taito credited in a photograph, no known named preserved set). <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a></li><li>1984–85: VS Gong Fight / Ring Fighter, Samurai Nihon-Ichi, Go Go Mr. Yamaguchi, Lady Master of Kung Fu and related versions, and Ping Pong King. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a> <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></li><li>1986–88: Prebillian, Hot Smash, Super Qix, Dr. Toppel&#x27;s Exploration Team, Kageki, Kabuki-Z, Heavy Unit. Japanese Taito distribution and some localized licenses, including Romstar. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A19" aria-label="Source A19">[A19]</a> <a class="src-tag" href="#source-A20" aria-label="Source A20">[A20]</a> <a class="src-tag" href="#source-A22" aria-label="Source A22">[A22]</a> <a class="src-tag" href="#source-A23" aria-label="Source A23">[A23]</a> <a class="src-tag" href="#source-A25" aria-label="Source A25">[A25]</a> <a class="src-tag" href="#source-A26" aria-label="Source A26">[A26]</a></li><li>1989–90: DJ Boy (Sega and American Sammy licenses); Air Buster (Namco and US Sharp Image); Gals Panic (early 1990 release era, Taito and Kaneko). <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A27" aria-label="Source A27">[A27]</a> <a class="src-tag" href="#source-A28" aria-label="Source A28">[A28]</a> <a class="src-tag" href="#source-A29" aria-label="Source A29">[A29]</a> <a class="src-tag" href="#source-A30" aria-label="Source A30">[A30]</a> <a class="src-tag" href="#source-A34" aria-label="Source A34">[A34]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></li><li>1991–92: The Berlin Wall, Magical Crystals (Atlus license in Japan), B.Rap Boys and Special variants, Shogun Warriors / Fujiyama Buster, Explosive Breaker / Bakuretsu Breaker. <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a> <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></li><li>1993–95: Gals Panic II and Quiz/Special variants; Blood Warrior / Oedo Fight, Great 1000 Mile Rally and sequel, Pack&#x27;n Bang Bang, B.C. Kid / Bonk&#x27;s Adventure (Hudson / Red license), Jackie Chan – The Kung-Fu Master and Fists of Fire. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a> <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a> <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a> <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a> <a class="src-tag" href="#source-B17" aria-label="Source B17">[B17]</a> <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></li><li>1996–98 Super NOVA: Gals Panic 4 and S, Jan Jan Paradise 1/2 (Electro Design), VS Block Breaker (Mediaworks), Yuki Buta Man-P (May 1997 export listing; preservation unverified), Sengeki Striker (Warashi), Cyvern, Puzz Loop (Mitchell), VS Mahjong Otome Ryouran (Electro Design), Ano Ko ni Touch (AOU exhibit, production unverified). <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a> <a class="src-tag" href="#source-B25" aria-label="Source B25">[B25]</a> <a class="src-tag" href="#source-B27" aria-label="Source B27">[B27]</a> <a class="src-tag" href="#source-B28" aria-label="Source B28">[B28]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a> <a class="src-tag" href="#source-B38" aria-label="Source B38">[B38]</a></li><li>1999–2002: Gals Panic S2, Panic Street, Tel Jan (Electro Design), Sen-Know and Guts&#x27;n (Kouyousha), Gals Panic S3 and regional rereleases. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B29" aria-label="Source B29">[B29]</a> <a class="src-tag" href="#source-B31" aria-label="Source B31">[B31]</a></li></ul>
+<p class="history-prose">Two other technical links merit explicit caution. Jump Kun, an identifiable 1984 Kaneko prototype, shares a preservation driver with Taito&#x27;s Pit &amp; Run. It does not establish Kaneko as the original author of Pit &amp; Run. Likewise, A.I.&#x27;s Blaze On and its Wing Force prototype appear in the broader Kaneko 68000 source without the manufacturer having necessarily performed the game development. A preservation driver is an electrical and software organization tool. It is not a ledger of the intellectual ownership of all compatible games. <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B39" aria-label="Source B39">[B39]</a></p>
+<p class="history-prose">The age of these records makes a small difference of attribution important. A red-letter logo on a game flyer identifies genuine marketing by an organization. A screen copyright identifies an edition of a program. A board label can identify the manufacturer or intended market; a dealer&#x27;s address identifies one route by which a machine reached an operator. When several of these records survive, they can help a collector identify the original cabinet, replacement controls and other parts needed to return a machine to service. Kaneko&#x27;s story is full of those comparisons.</p>
+<p class="history-prose">The two original logos that survive in the period Sammy advertisement and the later NOVA sales brochure also let us see the business on its own terms. Despite the transformation of the company name from Kaneko Seisakusho to Kaneko Co., Ltd., a recognizable design set its products apart. Much of the work still had other publishers&#x27; labels attached, as it had in 1982, but the firm had built the tools and commercial channels to promote an entire hardware ecosystem under that same red mark.</p>
+<p class="history-prose">There is still work to do on the company. Detailed domestic shipment records would help resolve the exact introduction of some early programs, including the variants of Red Clash and Boggy. Service manuals, factory board labels and genuine operator paperwork would clarify the later AX and NOVA trade arrangements. Perhaps most interestingly, original hardware identified with Can Kick Kid, Yuki Buta Man-P and Ano Ko ni Touch would allow us to study the actual gameplay of titles presently known substantially through period images and commercial notices. None needs an invented story to make it worth preserving. The photographs, names, dates and genuine unanswered questions are interesting enough. <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a> <a class="src-tag" href="#source-B24" aria-label="Source B24">[B24]</a> <a class="src-tag" href="#source-B28" aria-label="Source B28">[B28]</a> <a class="src-tag" href="#source-B38" aria-label="Source B38">[B38]</a></p>
+</section>
+<section class="company-story-section" id="related"><h2>Related histories</h2><ul><li><a href="boggy-84.html">Boggy ’84</a> — Kaneko’s early platform game and its regional credits.</li><li><a href="pit-and-run.html">Pit &amp; Run</a> — a separate Taito game whose preservation driver also contains the distinct Kaneko Jump Kun prototype; not a shared authorship claim.</li><li><a href="kosuka.html">Kosuka Co., Ltd.</a> — another example of the period arcade licensing business, distinct from Kaneko.</li></ul></section><section class="company-story-section" id="sources"><h2>Sources and preservation notes</h2><p>Original Japanese and American period trade papers, regional manufacturer flyers, archived first-party company records and technical documentation, patent and court records, and current MAME metadata form the foundation of this history. The Akagi directory was consulted in the private Reading Room; no private book pages are reproduced. Historical prices are approximate US purchasing power using the period exchange rate and November 2026 CPI. The credited period artwork remains the property of its respective rights holders. No hands-on gameplay test is claimed.</p><div class="source-list"><p class="source-entry" id="source-A01"><strong>A01 · Kaneko Co., Ltd., company overview</strong> (First-party company profile, archived 9 March 2005; legal names, addresses, capitalization and founding month). <a href="https://web.archive.org/web/20050309165731/http://www.i-s.ne.jp:80/kaneko/about/gaiyou.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A02"><strong>A02 · Kaneko Co., Ltd., corporate product history</strong> (First-party timeline, archived 9 March 2005; distinguishes arcade and consumer products). <a href="https://web.archive.org/web/20050309170110/http://www.i-s.ne.jp:80/kaneko/about/history.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A03"><strong>A03 · Masumi Akagi, Arcade TV Game List: Domestic and Overseas Edition, 1971–2005</strong> (2006, printed pp. 23, 109, 111, 121; consulted in private Reading Room; factual cross-check, not reproduced). Bibliographic reference; no public scan provided.</p>
+<p class="source-entry" id="source-A04"><strong>A04 · MAME current source: zerohour</strong> (Red Clash regional and licensed sets). <a href="https://github.com/mamedev/mame/blob/master/src/mame/universal/zerohour.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A05"><strong>A05 · American Suntronics, Red Clash</strong> (Original 1982 US flyer front and reverse; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/3240" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A06"><strong>A06 · Game Machine, 1982-05-15</strong> (Printed p. 13, PDF p. 7; Fly Boy contemporary Taito product report. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19820515p.pdf#page=7" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A07"><strong>A07 · MAME current source: fastfred</strong> (Fly Boy, Atari license, Jump Coaster, Boggy title metadata). <a href="https://github.com/mamedev/mame/blob/master/src/mame/galaxian/fastfred.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A08"><strong>A08 · Atari, Fast Freddie advertisement</strong> (Play Meter, 15 October 1982, PDF p. 15; original sales advertisement). <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1982-10-15/PlayMeter-1982-10-15-015.pdf" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A09"><strong>A09 · Atari / Universe Affiliated International, Fast Freddie</strong> (Original export flyer copyright 1982; Kaneko license and sales territory). <a href="https://flyers.arcade-museum.com/videogame-flyers/4/fast-freddie-04375-01.jpg" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A10"><strong>A10 · Game Machine, 1983-06-01</strong> (Printed p. 31, PDF p. 16; Taito Jump Coaster advertisement. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19830601p.pdf#page=16" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A11"><strong>A11 · Game Machine, 1983-06-15</strong> (Printed p. 13, PDF p. 7; Jump Coaster product report. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19830615p.pdf#page=7" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A12"><strong>A12 · Game Machine, 1983-11-01</strong> (Printed p. 11, PDF p. 6; 21st Amusement Machine Show, Taito booth. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19831101p.pdf#page=6" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A13"><strong>A13 · Game Machine, 1983-11-01</strong> (Printed p. 12, PDF p. 7; Fighting Roller and Can Kick Kid original screenshots. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19831101p.pdf#page=7" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A14"><strong>A14 · MAME current source: rollrace</strong> (Fighting Roller, Roller Aces Williams licensed variants). <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/rollrace.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A15"><strong>A15 · Game Machine, 1984-06-15</strong> (Printed p. 21, PDF p. 11; Ring Fighter / Victorious Nine report. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19840615p.pdf#page=11" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A16"><strong>A16 · Game Machine, 1984-06-15</strong> (Printed p. 27, PDF p. 14; Taito Ring Fighter advertisement and original rules. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19840615p.pdf#page=14" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A17"><strong>A17 · MAME current source: tsamurai</strong> (Samurai Nihon-Ichi, Lady Master, Go Go Mr. Yamaguchi; related board variants). <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/tsamurai.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A18"><strong>A18 · Game Machine, 1985-08-01</strong> (Printed p. 25, PDF p. 13; Ping Pong King earnings-survey rating. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19850801p.pdf#page=13" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A19"><strong>A19 · Game Machine, 1987-01-01</strong> (Printed p. 25, PDF p. 13; Prebillian launch report, control panel, kit price. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19870101p.pdf#page=13" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A20"><strong>A20 · MAME current source: superqix</strong> (Prebillian, Hot Smash, Super Qix set history). <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/superqix.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A21"><strong>A21 · Game Machine, 1987-05-01</strong> (Printed p. 25, PDF p. 13; Super Qix table-video chart. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19870501p.pdf#page=13" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A22"><strong>A22 · Game Machine, 1988-03-15</strong> (Printed p. 17, PDF p. 9; Dr. Toppel exploration-shooter product report. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19880315p.pdf#page=9" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A23"><strong>A23 · Game Machine, 1988-04-01</strong> (Printed p. 20, PDF p. 11; Kageki March 22 release and PCB price. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19880401p.pdf#page=11" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A24"><strong>A24 · Game Machine, 1988-05-15</strong> (Printed p. 16, PDF p. 9; Catalogue #52, Dr. Toppel and Kageki prices. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19880515p.pdf#page=9" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A25"><strong>A25 · MAME current source: tnzs</strong> (Dr. Toppel and Kageki regional versions; Kabuki-Z). <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/tnzs.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A26"><strong>A26 · MAME current source: hvyunit</strong> (Heavy Unit regional sets and hardware). <a href="https://github.com/mamedev/mame/blob/master/src/mame/kaneko/hvyunit.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A27"><strong>A27 · Game Machine, 1989-11-01</strong> (Printed p. 29, PDF p. 15; DJ Boy operator chart, Kaneko/Sega. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19891101p.pdf#page=15" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A28"><strong>A28 · MAME current source: djboy</strong> (DJ Boy 1989/1990, Japanese Sega and American Sammy licensed software). <a href="https://github.com/mamedev/mame/blob/master/src/mame/kaneko/djboy.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A29"><strong>A29 · Game Machine, 1990-03-01</strong> (Printed p. 29, PDF p. 15; Air Buster operator chart. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19900301p.pdf#page=15" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A30"><strong>A30 · MAME current source: airbustr</strong> (Air Buster Namco license, build identifiers, hardware). <a href="https://github.com/mamedev/mame/blob/master/src/mame/kaneko/airbustr.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A31"><strong>A31 · Game Machine, 1990-11-15</strong> (Printed p. 17, PDF p. 9; Kaneko USA establishment and Martin Glazman. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19901115p.pdf#page=9" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A32"><strong>A32 · Game Machine, 1990-12-01</strong> (Printed p. 30, PDF p. 16; Overseas Readers Column, English report of USA subsidiary. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19901201p.pdf#page=16" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A33"><strong>A33 · Game Machine, 1992-05-01</strong> (Printed p. 9, PDF p. 5; ACME 1992, Hiroshi Kaneko and Martin Glazman photographed. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19920501p.pdf#page=5" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A34"><strong>A34 · Game Machine, 1991-03-01</strong> (Printed p. 29, PDF p. 15; Gals Panic operator chart, Kaneko/Taito. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19910301p.pdf#page=15" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A35"><strong>A35 · Cash Box, ACME 1991 exhibition</strong> (13 April 1991, p. 25; The Berlin Wall at Kaneko booth). <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/90s/1991/CB-1991-04-13.pdf#page=25" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A36"><strong>A36 · Game Machine, 1982-11-15</strong> (No. 200, printed p. 29 / PDF p. 15, Overseas Readers Column: Atari rights in early June 1982, nonexclusive Taito/Sega boards, Red Clash sale to Tehkan. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19821115p.pdf#page=15" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A37"><strong>A37 · Game Machine, 1984-06-15</strong> (Printed p. 25, PDF p. 13; Ring Fighter operator chart. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19840615p.pdf#page=13" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A38"><strong>A38 · Game Machine, 1987-05-15</strong> (Printed p. 21, PDF p. 11; Super Qix operator chart. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19870515p.pdf#page=11" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-A39"><strong>A39 · Game Machine, 1990-03-15</strong> (Printed p. 25, PDF p. 13; follow-up Air Buster operator chart. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19900315p.pdf#page=13" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B01"><strong>B01 · Kaneko, The Berlin Wall</strong> (Original 1991 US flyer, front and reverse; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/1878" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B02"><strong>B02 · Kaneko, Magical Crystals / The Berlin Wall</strong> (Original 1991 European combined flyer; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/5191" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B03"><strong>B03 · Kaneko, B.Rap Boys</strong> (Original 1992 Japanese color flyer; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/2682" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B04"><strong>B04 · Game Machine, 1992-11-01</strong> (Printed p. 12, PDF p. 7; Sammy advertisement states distributor and Kaneko developer/manufacturer. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19921101p.pdf#page=7" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B05"><strong>B05 · Kaneko, Shogun Warriors</strong> (Original 1992 European flyer; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/5321" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B06"><strong>B06 · Kaneko, Explosive Breaker</strong> (Original 1992 European flyer; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/5531" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B07"><strong>B07 · MAME current source: kaneko16</strong> (Berlin Wall, Magical Crystals, B.Rap Boys, Shogun Warriors, Explosive Breaker, A.I. titles, AX-era variants). <a href="https://github.com/mamedev/mame/blob/master/src/mame/kaneko/kaneko16.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B08"><strong>B08 · MAME current source: galpanic</strong> (Original Gals Panic, four preserved program sets). <a href="https://github.com/mamedev/mame/blob/master/src/mame/kaneko/galpanic.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B09"><strong>B09 · MAME current source: galpani2</strong> (Gals Panic II, Quiz and Special; protection and current flags). <a href="https://github.com/mamedev/mame/blob/master/src/mame/kaneko/galpani2.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B10"><strong>B10 · Kaneko / Chugai Boyeki, Great 1000 Mile Rally</strong> (Original 1994 American sales flyer; modular system board and cabinet; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/1987" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B11"><strong>B11 · Kaneko / Chugai Boyeki, Great 1000 Mile Rally / Packin’ Bang Bang</strong> (Original 1994 European dual-game advertisement; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/5535" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B12"><strong>B12 · Kaneko, Blood Warrior</strong> (Original UK 1994 period flyer; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/2686" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B13"><strong>B13 · Kaneko, B.C. Kid: Arcade Version</strong> (Original 1994 UK flyer front and reverse; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/2685" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B14"><strong>B14 · Play Meter, directory correction</strong> (August 1994, printed p. 32; identifies Bonk arcade ticket dispenser and Kaneko USA). <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1994-08/PlayMeter-1994-08-032.pdf" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B15"><strong>B15 · Game Machine, 1995-10-01</strong> (Printed p. 7, PDF p. 4; RePlay US software operator survey. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19951001p.pdf#page=4" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B16"><strong>B16 · Game Machine, 1995-12-15</strong> (Printed pp. 24–25, PDF p. 13; RePlay US new-game survey. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19951215p.pdf#page=13" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B17"><strong>B17 · MAME current source: jchan</strong> (Jackie Chan Kung-Fu Master and Fists of Fire). <a href="https://github.com/mamedev/mame/blob/master/src/mame/kaneko/jchan.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B18"><strong>B18 · Game Machine, 1996-01-01</strong> (Printed pp. 28–29, PDF p. 15; New Year trade greetings; pre-rename company name. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19960101p.pdf#page=15" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B19"><strong>B19 · Game Machine, 1998-08-01</strong> (Printed pp. 10–11, PDF p. 6; Commercial modular-platform catalogue, AX and NOVA releases through February 1998. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19980801p.pdf#page=6" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B20"><strong>B20 · Kaneko Co., Ltd., Super NOVA plan</strong> (Original company development plan, archived 9 April 2005). <a href="https://web.archive.org/web/20050409043208/http://www.i-s.ne.jp:80/kaneko/about/novakeikaku.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B21"><strong>B21 · Kaneko Co., Ltd., NOVA board specifications</strong> (First-party technical drawing and board photograph, archived 9 March 2005). <a href="https://web.archive.org/web/20050309170256/http://www.i-s.ne.jp:80/kaneko/about/novabord.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B22"><strong>B22 · Kaneko Co., Ltd., authoring tools</strong> (First-party description of workflow, archived 9 March 2005). <a href="https://web.archive.org/web/20050309170354/http://www.i-s.ne.jp:80/kaneko/about/authoring.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B23"><strong>B23 · U.S. patent 6,167,562</strong> (Hiroshi Kaneko, Kaneko Co., Ltd. and Hitachi Software Engineering; application 8 May 1997, grant 26 December 2000). <a href="https://patentimages.storage.googleapis.com/6e/5f/31/15bfd8f7591e90/US6167562.pdf" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B24"><strong>B24 · Kaneko, Super Kaneko NOVA / Yuki Buta Man-P</strong> (Original four-page 1997 sales brochure, hardware and software pricing as of 31 January; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/3447" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B25"><strong>B25 · Game Machine, 1997-03-01</strong> (Printed p. 25, PDF p. 13; Original AOU Yuki Buta Man-P color advertisement. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19970301p.pdf#page=13" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B26"><strong>B26 · Kaneko, Super Kaneko Nova System</strong> (Original Japanese 1997 board sales advertisement; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/3444" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B27"><strong>B27 · Kaneko, Sengeki Striker</strong> (Original 1997 Japanese sales flyer front and reverse; International Arcade Museum / TAFA). <a href="https://flyers.arcade-museum.com/videogames/show/3442" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B28"><strong>B28 · Game Machine, 1998-04-01</strong> (Printed p. 8, PDF p. 5; AOU screenshots: Cyvern and Ano Ko ni Touch. © Amusement Press, Inc.). <a href="https://onitama.tv/gamemachine/pdf/19980401p.pdf#page=5" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B29"><strong>B29 · MAME current source: suprnova</strong> (SKNS system hardware, regional cartridge BIOS, software metadata and current imperfect graphics flags). <a href="https://github.com/mamedev/mame/blob/master/src/mame/kaneko/suprnova.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B30"><strong>B30 · Kaneko, archived official home page</strong> (Original commercial home page captured 2 May 2000, site opened 31 March 1999). <a href="https://web.archive.org/web/20000502152735/http://www.kanekosystem.co.jp:80/" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B31"><strong>B31 · Kaneko, original products page</strong> (5 October 1999; Panic Street precise release, standard play price and service). <a href="https://web.archive.org/web/19991005204547/http://www.kanekosystem.co.jp:80/products/index.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B32"><strong>B32 · Kaneko, personnel recruitment</strong> (11 November 1999, archived official website; technical roles). <a href="https://web.archive.org/web/19991111044716/http://www.kanekosystem.co.jp:80/recruit.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B33"><strong>B33 · Kaneko, Super NOVA results</strong> (Archived company retrospective; disputed litigation context, not independent adjudication). <a href="https://web.archive.org/web/20050309165815/http://www.i-s.ne.jp:80/kaneko/about/novaresult.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B34"><strong>B34 · Tokyo District Court, 2001 (Wa) 15628</strong> (Public judgment transcription; anonymized plaintiff, matched case number, contested claims and dismissal). <a href="https://minorusan.net/l/%E6%9D%B1%E4%BA%AC%E5%9C%B0%E6%96%B9%E8%A3%81%E5%88%A4%E6%89%80%20%E5%B9%B3%E6%88%90%EF%BC%91%EF%BC%93%E5%B9%B4%EF%BC%88%E3%83%AF%EF%BC%89%EF%BC%91%EF%BC%95%EF%BC%96%EF%BC%92%EF%BC%98%E5%8F%B7%20%E5%88%A4%E6%B1%BA" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B35"><strong>B35 · Kaneko official litigation update</strong> (Signed 12 August 2004, archived 28 September 2005; Tokyo High Court appeal pending). <a href="https://web.archive.org/web/20050928151713/http://www.i-s.ne.jp:80/kaneko/main.html" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B36"><strong>B36 · Federal Reserve exchange rate: Japanese yen per US dollar (EXJPUS)</strong> (Monthly historical exchange rates; FRED). <a href="https://fred.stlouisfed.org/series/EXJPUS" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B37"><strong>B37 · BLS CPI-U all items, unadjusted (CPIAUCNS)</strong> (Monthly inflation; November 2026 reference index 336.040; FRED). <a href="https://fred.stlouisfed.org/series/CPIAUCNS" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B38"><strong>B38 · MAME master machine list</strong> (Current named machine metadata; no named Yuki Buta Man-P, Can Kick Kid or Ano Ko ni Touch sets identified). <a href="https://github.com/mamedev/mame/blob/master/src/mame/mame.lst" target="_blank" rel="noopener noreferrer">View source.</a></p>
+<p class="source-entry" id="source-B39"><strong>B39 · MAME current source: pitnrun</strong> (Separate Jump Kun Kaneko prototype; not evidence of authorship of Pit &amp; Run). <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/pitnrun.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p></div></section><h2 id="contribute">Help keep the record open</h2><p>Do you have original Kaneko flyers, factory manuals, cabinet measurements, labeled circuit boards, regional software records, or evidence of Can Kick Kid, Yuki Buta Man-P or Ano Ko ni Touch? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Kaneko">Contribute information.</a> Submissions are reviewed before publication; contributors may be credited with permission or remain anonymous.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Kaneko · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 28, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
