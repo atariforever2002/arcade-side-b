@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Tecmo / Tehkan | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Tecmo and Tehkan arcade history: original games, the World Cup trackball, Tecmo Bowl and Sound Lava cabinets, foreign licensing and documented corporate lineage.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/tecmo-tehkan.html">
+<meta property="og:title" content="Tecmo / Tehkan | Arcade Side B">
+<meta property="og:description" content="Tecmo and Tehkan arcade history: original games, the World Cup trackball, Tecmo Bowl and Sound Lava cabinets, foreign licensing and documented corporate lineage.">
+<meta property="og:url" content="https://arcadesideb.com/tecmo-tehkan.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tecmo / Tehkan", "description": "Tecmo and Tehkan arcade history: original games, the World Cup trackball, Tecmo Bowl and Sound Lava cabinets, foreign licensing and documented corporate lineage.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://arcadesideb.com/tecmo-tehkan.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style><style>article .source-list li{font:14px/1.45 Arial,Helvetica,sans-serif;margin:8px 0} article .overview-box li{font:16px/1.5 Arial,Helvetica,sans-serif} article .source-list a{overflow-wrap:anywhere}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="tecfri.html" rel="prev" aria-label="Previous company: Tecfri">← Previous Company</a><a href="techstar.html" rel="next" aria-label="Next company: Techstar">Next Company →</a></nav>
+<div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › Tecmo / Tehkan</div><section class="hero"><div class="eyebrow">Company history</div><h1>Tecmo / Tehkan</h1><p class="deck">From early equipment distribution to original arcade software, panoramic football cabinets and three-dimensional competition. Factory records, developer testimony, licensed board evidence and legal documents.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 28, 2026 · Last updated: December 28, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Technical snapshot</a><a href="#three-origins-rather-than-one">Three origins rather than one</a><a href="#an-arcade-supplier-before-it-was-a-designer">An arcade supplier before it was a designer</a><a href="#pleiads-from-selling-games-to-making-them">Pleiads: from selling games to making them</a><a href="#swimmer-and-the-people-who-made-it-work">Swimmer and the people who made it work</a><a href="#the-existing-board-as-a-valuable-asset">The existing board as a valuable asset</a><a href="#bomb-jack-star-force-and-design-experimentation">Bomb Jack, Star Force and design experimentation</a><a href="#more-than-video-games">More than video games</a><a href="#pinball-translated-into-video">Pinball translated into video</a><a href="#two-advertisements-two-names-one-soccer-game">Two advertisements, two names, one soccer game</a><a href="#world-cup-the-physical-engineering-of-sport">World Cup: the physical engineering of sport</a><a href="#rygar-and-solomon-s-key-two-different-kinds-of-action">Rygar and Solomon&#x27;s Key: two different kinds of action</a><a href="#tecmo-bowl-and-a-panoramic-arcade-cabinet">Tecmo Bowl and a panoramic arcade cabinet</a><a href="#sound-lava-two-factory-dimensions-one-overall-envelope">Sound Lava: two factory dimensions, one overall envelope</a><a href="#a-wider-field-of-action-and-further-markets">A wider field of action and further markets</a><a href="#world-cup-90-and-the-commercial-business-of-the-1990s">World Cup &#x27;90 and the commercial business of the 1990s</a><a href="#later-systems-new-developers-and-the-three-dimensional-arcade">Later systems, new developers and the three-dimensional arcade</a><a href="#gallop-racer-s-journey-through-the-courts">Gallop Racer&#x27;s journey through the courts</a><a href="#arcade-chronology-with-roles">Arcade chronology with roles</a><a href="#the-end-of-the-original-legal-company">The end of the original legal company</a><a href="#what-survives-and-what-does-not">What survives, and what does not</a><a href="#source-and-price-methodology">Source and price methodology</a><a href="#related-histories">Related Arcade Side B histories</a><a href="#references">References</a></nav><div class="sidebar-note">Tokyo, Japan · operational roots 1964 · Original games, conversion kits, cabinet manufacturing and publishing.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><div class="overview-box"><h2 id="technical">Technical snapshot</h2>
+<ul>
+<li><strong>Names:</strong> Teikoku Kanzai (1964 predecessor); Tehkan (テーカン, commercial name from 1977); Tecmo (テクモ, commercial name from January 8, 1986).</li>
+<li><strong>Country and business:</strong> Japan; Tokyo headquarters and Chiba amusement/manufacturing operations. Early equipment and facility operation, original game development, PCB conversions, overseas licensing and third-party publishing.</li>
+<li><strong>Operational and legal roots:</strong> September 1964 business predecessor; July 31, 1967 separate corporation; April 19, 1985 operating successor; April 1, 1987 formal merger.</li>
+<li><strong>First documented original video game:</strong> Pleiads / Pleiades (1981).</li>
+<li><strong>Selected original games:</strong> Swimmer, Guzzler, Senjyo, Bomb Jack, Star Force, Gridiron Fight, Pinball Action, Tehkan World Cup, Rygar, Solomon&#x27;s Key, Gemini Wing, Tecmo Bowl, Silkworm, Ninja Gaiden, Wild Fang, World Cup &#x27;90, Raiga, Final Star Force, Ganbare Ginkun, Deroon DeroDero, Angel Eyes, Gallop Racer and Dead or Alive.</li>
+<li><strong>Hardware:</strong> Several distinct Z80 arcade families; 68000 Tecmo16 and Tecmo System; later Sony-derived ZN/TPS, Sega MODEL 2 and NAOMI. Physical cabinetry, controls and regional versions differ.</li>
+<li><strong>Legal ending:</strong> 2009 group integration; former Tecmo dissolved April 1, 2010; separate new studio absorbed April 1, 2011. Brand continued.</li>
+<li><strong>Preservation:</strong> Original trade photographs, manuals, factory cabinet notices, licensing evidence, developer interviews, legal filings and modern open-source hardware documentation.</li>
+</ul></div>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/tecmo-logo.png" alt="Original red TECMO wordmark, from the February 15, 1986 World Cup sales advertisement." width="464" height="143" loading="lazy"></button><figcaption>Original red TECMO wordmark, from the February 15, 1986 World Cup sales advertisement. <a href="#S17">[Source 17]</a></figcaption></figure>
+<h2 id="three-origins-rather-than-one">Three origins rather than one</h2>
+<p class="history-prose">A conventional reference to Tecmo having been founded in 1967 is not entirely wrong, but it obscures the distinction between the operating amusement enterprise and the separate legal corporation that later absorbed it. The company&#x27;s own securities report of June 25, 2009 establishes the sequence. It identifies three entities whose histories converge in the company that arcade players subsequently knew as Tecmo. [<a href="#S01">S01</a>]</p>
+<p class="history-prose">The oldest was Teikoku Kanzai, founded in September 1964 and renamed Tehkan in October 1977. It became the company that developed, manufactured, sold and exported commercial amusement equipment and operated amusement facilities. The modern group&#x27;s historical presentation dates its first directly operated amusement establishment to 1970, at a bowling alley in Anegasaki, Chiba. A 2001 Game Machine article independently identifies this 1964 origin. The business of operating games and selling amusement devices predates the development of original arcade video software. [<a href="#S01">S01</a>–<a href="#S04">S04</a>]</p>
+<p class="history-prose">The second was Nippon Yacht, incorporated July 31, 1967 to make and sell small yachts. It adopted the name Tehkan Electronics December 6, 1982. This legal lineage explains descriptions of Tecmo as a company established in 1967, sometimes accompanied by the assertion that it began by selling boats. The filing makes clear that the yacht company and the amusement business were separate entities before the later legal reorganization. [<a href="#S01">S01</a>]</p>
+<p class="history-prose">A third corporation was established April 19, 1985, named Tehkan and capitalized at ¥60 million, about $749,000 in contemporary U.S. buying power. In June the older amusement company transferred the game and facility business to it, together with the American subsidiary and the Ichikawa factory in Chiba. The former entity later appears under the name Meizendo in the official record. The operating successor adopted Tecmo as its name January 8, 1986. On April 1, 1987 the 1967 corporation absorbed the 1985 Tecmo to adjust the nominal share denomination and retained the Tecmo name. Tecmo&#x27;s own report expressly distinguishes the formally surviving company from the operating company that was the substantial survivor. [<a href="#S01">S01</a>, <a href="#S15">S15</a>, <a href="#S16">S16</a>, <a href="#S24">S24</a>, <a href="#S25">S25</a>, <a href="#S60">S60</a>]</p>
+<p class="history-prose">For the history of its arcade games, these are different milestones: the business roots in 1964, the subsequent commercial identity in 1977, an unrelated legal corporation founded in 1967, a new operating enterprise in 1985, a new public name in 1986 and the legal merger in 1987. The distinctions make sense of otherwise puzzling dates on boards, sales print and business records.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/official-timeline.webp" alt="The group&#x27;s official 2025 company history graphic dates the first amusement location, original video game and later 3D arcade milestones." width="1700" height="1202" loading="lazy"></button><figcaption>The group&#x27;s official 2025 company history graphic dates the first amusement location, original video game and later 3D arcade milestones. <a href="#S02">[Source 02]</a></figcaption></figure>
+<h2 id="an-arcade-supplier-before-it-was-a-designer">An arcade supplier before it was a designer</h2>
+<p class="history-prose">A large original Tehkan advertisement, published on April 1, 1979, is an unusually revealing snapshot of the business before the first documented original game. The showroom catalogue offers Space Stranger, Space Fever, Space King, tabletop Gee Bee, upright Gee Bee and upright Super Breakout; Triple Break is also mentioned. The advertisement explicitly offers products from multiple companies and names its Tokyo showroom in Sumida and its Nagoya office. [<a href="#S05">S05</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/showroom.webp" alt="April 1, 1979 showroom advertisement: six machine forms, including table and upright Gee Bee, before Tehkan&#x27;s first documented original game." width="1700" height="1318" loading="lazy"></button><figcaption>April 1, 1979 showroom advertisement: six machine forms, including table and upright Gee Bee, before Tehkan&#x27;s first documented original game. <a href="#S05">[Source 05]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/tree-logo.png" alt="Original tree emblem and Japanese Tehkan wordmark, extracted from the 1979 showroom advertisement." width="613" height="110" loading="lazy"></button><figcaption>Original tree emblem and Japanese Tehkan wordmark, extracted from the 1979 showroom advertisement. <a href="#S05">[Source 05]</a></figcaption></figure>
+<p class="history-prose">The equipment photographs are quite distinct: a white-topped Space Fever table, separate table and full-height Gee Bee cabinets, and the comparatively large upright that houses Super Breakout. These are machines that an operator might select for quite different locations. A shop fitted with stools and tables did not necessarily have the same floor-space requirements as an amusement establishment filled with tall uprights. A company handling all these products should have had practical reasons to understand installation and service as well as the appeal of the games.</p>
+<p class="history-prose">Nintendo&#x27;s Space Fever, Namco&#x27;s Gee Bee and Atari&#x27;s Super Breakout do not thereby become original Tehkan software. The advertisement makes clear the distinction between selling a product and being the company that created it. This matters in the later Tecmo histories as well: dozens of software products sold by the company came from independent developers. The same supplier could support the commercialization of another firm&#x27;s work and develop its own games.</p>
+<p class="history-prose">The corporate filing records establishment of the Ichikawa factory in September 1980, and U.S. TEHKAN, INC. in January 1981. These establish a manufacturing base and overseas business presence before much of the company&#x27;s original software output. [<a href="#S01">S01</a>, <a href="#S12">S12</a>]</p>
+<h2 id="pleiads-from-selling-games-to-making-them">Pleiads: from selling games to making them</h2>
+<p class="history-prose">April 1981 brought a substantial new step. The April 15 trade advertisement shows Pleiads upright and tabletop cabinets alongside Route 16, The Shinobi and Putting Mate. English identifying text names Tehkan International Corporation. Pleiads occupies prominent space, but the companion games are not automatically Tehkan developments simply because they were promoted on its sales page. [<a href="#S06">S06</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/pleiads-ad.webp" alt="April 1981 advertisement presents the original Pleiads in multiple cabinet forms alongside other games marketed by Tehkan." width="1189" height="1700" loading="lazy"></button><figcaption>April 1981 advertisement presents the original Pleiads in multiple cabinet forms alongside other games marketed by Tehkan. <a href="#S06">[Source 06]</a></figcaption></figure>
+<p class="history-prose">The June 15 trade report specifically identifies Pleiads as the company&#x27;s first original video game. The player uses a lever and firing button throughout four different scenes rather than fighting only one repeated formation. The Japanese table machine had a 20-inch monitor and price of ¥500,000, about $8,270 today; an upright was originally made to order with its price not yet established. By September the Japanese listed price of the upright was ¥600,000, about $9,430 using the exchange rate and inflation applicable to that month. These figures refer to different original cabinet offers, not collector prices or guaranteed U.S. distributor rates. [<a href="#S07">S07</a>, <a href="#S20">S20</a>, <a href="#S24">S24</a>, <a href="#S25">S25</a>, <a href="#S60">S60</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/pleiads-report.webp" alt="June 1981 new-product report establishes Pleiads as Tehkan&#x27;s first original and gives the table-machine price and monitor." width="1700" height="1062" loading="lazy"></button><figcaption>June 1981 new-product report establishes Pleiads as Tehkan&#x27;s first original and gives the table-machine price and monitor. <a href="#S07">[Source 07]</a></figcaption></figure>
+<p class="history-prose">The official chronology dates Pleiads to April 1981; the April advertising and June product report explain why the trade date and a reference directory&#x27;s June listing do not necessarily coincide. Overseas evidence complicates matters further: our earlier standalone Pleiades research identified May 1981 Spanish manufacture authorization for IRECSA and the agreement for North American distribution by Centuri. Promotion, licensing, test operation and general delivery are distinct activities. There is no reason to invent one exact global release day in order to reconcile them. [<a href="#S03">S03</a>, <a href="#S06">S06</a>, <a href="#S07">S07</a>, <a href="#S19">S19</a>, <a href="#S20">S20</a>]</p>
+<p class="history-prose">The Pleiads and Pleiades title forms refer to the same original game family, but surviving cabinet packaging is a separate issue. A Japanese tabletop, order-built upright, Spanish licensed cabinet and American Centuri installation can all play related software while having separate factory origins and their own commercial histories. This is among the reasons why surviving labels and factory photographs deserve attention even when a game has long been preserved electronically.</p>
+<h2 id="swimmer-and-the-people-who-made-it-work">Swimmer and the people who made it work</h2>
+<p class="history-prose">In 1982 the original Swimmer changed the pace and subject of the company&#x27;s software. The player navigates an obstacle-filled watercourse and uses the diving control to avoid threats. The August product report photographs the Japanese table machine and describes the directional and dive controls. The colorful November advertisement illustrates the changing scenes. [<a href="#S08">S08</a>, <a href="#S09">S09</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/swimmer-report.webp" alt="August 1982 report depicts the tabletop Swimmer and describes the controls." width="1700" height="1638" loading="lazy"></button><figcaption>August 1982 report depicts the tabletop Swimmer and describes the controls. <a href="#S08">[Source 08]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/swimmer-ad.webp" alt="November 1982 illustrated Swimmer advertisement, showing changing game scenes and Tehkan branding." width="1700" height="1226" loading="lazy"></button><figcaption>November 1982 illustrated Swimmer advertisement, showing changing game scenes and Tehkan branding. <a href="#S09">[Source 09]</a></figcaption></figure>
+<p class="history-prose">The 2007 interview with programmer Ishizuka adds the people behind this game. He remembered encountering Naoya Harano at a Pleiads location test in Tehkan&#x27;s Kinshicho arcade. He taught himself assembly programming using machines including the TK-80 and Apple II. Initially he and two hardware colleagues were the core of a very small group; he recalled seven or eight months of work on Swimmer and recruiting his schoolmate Ryuichi Nishizawa into the operation. That personal recollection is not an exact payroll record, but it supplies the human scale absent from factory advertisements. [<a href="#S27">S27</a>]</p>
+<p class="history-prose">Designer Michitaka Tsuruta, in separately published interviews, describes working part-time on Swimmer graphics and debugging before proposing a game of his own. The division of tasks was more complex than a generic development credit. Rie Ishizuka contributed graphics, and individuals did design, technical and testing work that cannot simply be inferred from the company name. Tehkan&#x27;s directly operated amusement locations were a natural setting in which it could observe a design in use rather than rely entirely on the experiences of programmers who already knew the rules.</p>
+<p class="history-prose">The transfer of Swimmer to overseas manufacture is unusually well documented. The English news column of Game Machine September 15, 1982 says Centuri acquired manufacturing rights on July 13 for both North and South America; the American announcement followed on August 20. The October Cash Box trade report describes Centuri&#x27;s American cabinet and controls. The same report states that Tehkan would supply Centuri with the program circuit boards and anticipated a mid-September U.S. release. It also identifies ENV as the exclusive circuit-board sales licensee in West Germany and Ruffer &amp; Deith Ltd. in Britain. These latter arrangements concerned board sales, not the identical manufacturing-rights grant given to Centuri. It wasn&#x27;t merely an informal appearance on a reseller&#x27;s list, and it would be misleading to narrow the rights to the United States when the original report specifically names a larger territory. [<a href="#S29">S29</a>, <a href="#S30">S30</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/swimmer-license.webp" alt="September 1982 English-language report identifies Centuri&#x27;s license to manufacture Swimmer for North and South America and German and British board licensees." width="842" height="742" loading="lazy"></button><figcaption>September 1982 English-language report identifies Centuri&#x27;s license to manufacture Swimmer for North and South America and German and British board licensees. <a href="#S29">[Source 29]</a></figcaption></figure>
+<h2 id="the-existing-board-as-a-valuable-asset">The existing board as a valuable asset</h2>
+<p class="history-prose">Tsuruta subsequently proposed Guzzler. Instead of navigating swimming obstacles, the player steers an animated character through a maze with fire-producing enemies, collecting the resources necessary to extinguish fires. Different artistic ideas do not automatically require an entirely new machine. Tehkan&#x27;s June 1, 1983 advertisement offered a particularly direct conversion service: an existing Swimmer board could be sent in for modification, involving a new sub-board. It also illustrates Lava Color upright and table versions. [<a href="#S26">S26</a>, <a href="#S27">S27</a>, <a href="#S31">S31</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/guzzler-conversion.webp" alt="June 1983 original Guzzler sales advertisement offers conversion of an existing Swimmer board; Lava Color upright and table machines are shown." width="1700" height="1305" loading="lazy"></button><figcaption>June 1983 original Guzzler sales advertisement offers conversion of an existing Swimmer board; Lava Color upright and table machines are shown. <a href="#S31">[Source 31]</a></figcaption></figure>
+<p class="history-prose">This is an original record of the commercial value of reuse. An operator who bought Swimmer already had the cabinet, display, wiring and physical installation. If they could refresh the game without replacing the complete machine, there was a financial reason to use Tehkan again. Conversely, every older compatible cabinet became a prospective market for the next original. American trade listings and the Centuri retrospective archive also record Guzzler in kit form. The signed manufacturing-rights agreement recovered for Swimmer was not recovered for Guzzler, so the latter&#x27;s exact U.S. contractual path remains less certain. [<a href="#S32">S32</a>, <a href="#S33">S33</a>]</p>
+<p class="history-prose">Senjyo represents another distinct direction: the 1983 perspective battlefield game places targets at different apparent depths and asks players to respond as threats approach. The December 1 Game Machine product report identifies the original Japanese machine and illustrates its display. Ishizuka remembered programming moving characters on Guzzler and Senjyo while Rie worked on backgrounds. Kazutoshi Ueda entered around this period, according to staff recollections. [<a href="#S10">S10</a>, <a href="#S21">S21</a>, <a href="#S27">S27</a>, <a href="#S28">S28</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/senjyo-report.webp" alt="December 1983 trade report on Senjyo, with the tabletop cabinet and game screen." width="1680" height="1700" loading="lazy"></button><figcaption>December 1983 trade report on Senjyo, with the tabletop cabinet and game screen. <a href="#S10">[Source 10]</a></figcaption></figure>
+<p class="history-prose">Senjyo is also an important architectural predecessor for Star Force. The latter is a vertically scrolling shooter with an overhead viewpoint; the related board hardware did not compel its designers to repeat Senjyo&#x27;s perspective. The same or related platform could support a shooter with quite different visual conventions, or even a maze-platform action game such as Baluba-Louk. The design transfer and the identity of an actual developer are separate questions. [<a href="#S21">S21</a>, <a href="#S22">S22</a>, <a href="#S43">S43</a>]</p>
+<h2 id="bomb-jack-star-force-and-design-experimentation">Bomb Jack, Star Force and design experimentation</h2>
+<p class="history-prose">Tsuruta&#x27;s description of Bomb Jack&#x27;s development is a particularly nice illustration of the evolution from an idea to a playable original. An earlier balloon concept gave way to a mechanic that lets a jumping hero regulate the fall through repeated button use, with Ueda contributing to that refinement. The resulting game allows a player to float long enough to reach an unexpectedly placed bomb, then land on a platform or move away from an approaching hazard. The score depends on more than finding all the targets: timing and sequence determine what a particularly effective route through them looks like. Staff tested arrangements and enemy behavior repeatedly. [<a href="#S26">S26</a>]</p>
+<p class="history-prose">The backgrounds are themselves an example of an arcade business decision. Tsuruta recalled management encouraging recognizable landmarks to draw the attention of people watching the game. Rie Ishizuka contributed graphics, and Tsukasa Masuko created the sphinx background among his other tasks. A customer passing the cabinet could recognize some of the scenery without yet understanding the game&#x27;s scoring. The attraction was not just the player&#x27;s next move; it was also what the machine looked like to someone standing a few feet away.</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/bombjack-show.webp" alt="March 21, 1984 Tehkan new-product exhibition photograph, reported May 1 alongside its Bomb Jack announcement." width="829" height="824" loading="lazy"></button><figcaption>March 21, 1984 Tehkan new-product exhibition photograph, reported May 1 alongside its Bomb Jack announcement. <a href="#S34">[Source 34]</a></figcaption></figure>
+<p class="history-prose">Star Force, advertised in the Japanese trade press in October 1984, moves in another direction through related hardware. The player&#x27;s spacecraft advances over patterned installations and a star-filled field, with opportunities for scoring depending on the order and timing of attacks. New terrain and targets appear as the screen scrolls. Original advertising and a contemporary trade-show account document the title. The modern hardware source connects the architecture to Senjyo, not to a single generic standard used by every subsequent Tecmo game. [<a href="#S35">S35</a>, <a href="#S36">S36</a>, <a href="#S43">S43</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/starforce-ad.webp" alt="October 1984 original Star Force color advertisement." width="1700" height="1211" loading="lazy"></button><figcaption>October 1984 original Star Force color advertisement. <a href="#S35">[Source 35]</a></figcaption></figure>
+<p class="history-prose">The caption directly under the October 15, 1984 booth photograph specifies a development and conversion strategy: Tehkan would install a sub-board and exchange the CPU on the Senjyo board to produce successive new games, with Star Force as the first example. The same caption identifies Taxi Driver as developed by Seibu Lease, and mentions Bomb Jack and the Tele Gacha prize machine. This is direct period evidence of a technical relationship and a product-sales strategy, beyond resemblance of modern board descriptions. [<a href="#S36">S36</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/starforce-board.webp" alt="October 1984 AM show Tehkan booth: the original caption explicitly explains Senjyo CPU and sub-board conversion as a route to Star Force." width="551" height="906" loading="lazy"></button><figcaption>October 1984 AM show Tehkan booth: the original caption explicitly explains Senjyo CPU and sub-board conversion as a route to Star Force. <a href="#S36">[Source 36]</a></figcaption></figure>
+<p class="history-prose">The international distribution of both games has left physical evidence in Spain. Recreativas&#x27; catalogue includes Tecfri&#x27;s period Bomb Jack advertising, a surviving board with localized Spanish material, and separate Star Force advertising and a Spanish manual cover. The photographs of Star Force boards and original manuals establish local manufacture under license rather than simply showing that somebody imported a Japanese copy. [<a href="#S38">S38</a>, <a href="#S39">S39</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/tecfri-bombjack-ad.webp" alt="Original Spanish magazine Bomb Jack announcement for Tecfri, preserved by Recreativas (Revista Azar and Associació A.R.C.A.D.E. archive)." width="654" height="462" loading="lazy"></button><figcaption>Original Spanish magazine Bomb Jack announcement for Tecfri, preserved by Recreativas (Revista Azar and Associació A.R.C.A.D.E. archive). <a href="#S38">[Source 38]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/tecfri-bombjack-pcb.webp" alt="Surviving Tecfri licensed Bomb Jack board with localized markings, documented by Recreativas." width="1024" height="768" loading="lazy"></button><figcaption>Surviving Tecfri licensed Bomb Jack board with localized markings, documented by Recreativas. <a href="#S38">[Source 38]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/tecfri-starforce-flyer.webp" alt="Original Tecfri Star Force Spanish sales flyer, preserved by Recreativas / Associació A.R.C.A.D.E." width="826" height="1169" loading="lazy"></button><figcaption>Original Tecfri Star Force Spanish sales flyer, preserved by Recreativas / Associació A.R.C.A.D.E. <a href="#S39">[Source 39]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/tecfri-starforce-board.webp" alt="Original Spanish Star Force circuit board photograph, credited to Arcadehacker via Recreativas." width="1280" height="938" loading="lazy"></button><figcaption>Original Spanish Star Force circuit board photograph, credited to Arcadehacker via Recreativas. <a href="#S39">[Source 39]</a></figcaption></figure>
+<p class="history-prose">For a collector identifying a machine, a locally manufactured board label and a distinct instruction card supply evidence beyond a familiar title screen. A machine containing the game might be a local licensed manufacture in a generic cabinet, a foreign import, an older cabinet altered for the game, or a modern restoration. Their software can look almost identical while the equipment history differs considerably. The Spanish records are examples of actual regional production, corroborating the international business relationships otherwise visible in Japanese sales print.</p>
+<h2 id="more-than-video-games">More than video games</h2>
+<p class="history-prose">The February 1, 1985 newspaper advertisement reveals the larger amusement business surrounding the video software. Tehkan&#x27;s medal lineup includes TK Poker, TK Golden Match, TK Twenty-One, TK Poker Slot and TK Golden 8 Lines. Another section offers Sega&#x27;s Super Derby. The products appeared in the same sales channels as the game boards, but the Sega title should not be counted as internally developed Tehkan software. [<a href="#S11">S11</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/medal-line.webp" alt="February 1985 original Tehkan medal equipment advertisement, including marketed Sega Super Derby in lower panel." width="1180" height="1700" loading="lazy"></button><figcaption>February 1985 original Tehkan medal equipment advertisement, including marketed Sega Super Derby in lower panel. <a href="#S11">[Source 11]</a></figcaption></figure>
+<p class="history-prose">The March 1985 trade report describes the strengthening of the company&#x27;s American office near Los Angeles, moving staff and seeking a more direct sales approach. The legal record dates the subsidiary to January 1981, so the new initiative was an expansion, not its first existence. In April 1986 the American Play Meter directory identifies president T. Kakihara, managing director Nobuteru Osada, director Ken Nakata and sales/service manager R. Akaishi in the Japanese business, with World Cup, Gridiron Fight, Pinball Action, Star Force and Bomb Jack among the products represented. [<a href="#S01">S01</a>, <a href="#S12">S12</a>, <a href="#S75">S75</a>]</p>
+<p class="history-prose">At the 23rd Amusement Machine Show in November 1985 the Japanese trade press describes Gridiron Fight, Pinball Action, Star Force and Bomb Jack on Tehkan&#x27;s stand, but also lists two Graphic Techno reference exhibits: The X and 領空侵犯, provisionally romanized Ryōkū Shinpan (an intrusion into airspace). These are descriptions of reference displays, not documented commercial launches. The precise contents of the exhibited versions, subsequent production and surviving program copies are unresolved. It is worth retaining the names as trade-show leads without filling in unsupported details. [<a href="#S13">S13</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/show-1985.webp" alt="23rd Amusement Machine Show, reported November 1985; Tehkan booth and original caption listing Graphic Techno reference exhibits." width="660" height="961" loading="lazy"></button><figcaption>23rd Amusement Machine Show, reported November 1985; Tehkan booth and original caption listing Graphic Techno reference exhibits. <a href="#S13">[Source 13]</a></figcaption></figure>
+<h2 id="pinball-translated-into-video">Pinball translated into video</h2>
+<p class="history-prose">Tehkan&#x27;s October 1985 advertisement for Pinball Action illustrates a familiar mechanical attraction transformed into a set of virtual fields. Besides the principal pinball area it depicts three colored action fields, accessible by making corresponding targets open a warp route. The shake button represents the physical technique of moving a pinball machine, using an electrical action instead of actually displacing the cabinet. [<a href="#S68">S68</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/pinball-action.webp" alt="October 1985 original Pinball Action advertisement depicts colored action fields and the simulated shake control." width="1170" height="1700" loading="lazy"></button><figcaption>October 1985 original Pinball Action advertisement depicts colored action fields and the simulated shake control. <a href="#S68">[Source 68]</a></figcaption></figure>
+<p class="history-prose">A mechanical pinball playfield is constrained by its physical geometry, switches and moving parts. This program could change whole playfield arrangements and targets, while still inviting the player to carry over the intuitive functions of pinball controls. The December 1, 1985 Game Machine survey ranked it ninth in the table-video category at 6.20. A software pinball game had found a visible place among competitive arcade products; the rating is not total revenue, machine shipments or monetary sales. [<a href="#S69">S69</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/pinball-chart.webp" alt="December 1985 operator survey showing Pinball Action at ninth with 6.20 rating." width="1172" height="1700" loading="lazy"></button><figcaption>December 1985 operator survey showing Pinball Action at ninth with 6.20 rating. <a href="#S69">[Source 69]</a></figcaption></figure>
+<h2 id="two-advertisements-two-names-one-soccer-game">Two advertisements, two names, one soccer game</h2>
+<p class="history-prose">The January 1, 1986 World Cup advertisement uses an original green oval TEHKAN mark and 1985 copyright. The public notice in the January 15 issue confirms the adoption of the new Tecmo business name January 8; its contemporaneous English report describes the commercial and home-business ambitions behind the change and recalls the December 27 announcement. Just one issue later, the February 15 sales material for that same game features the red TECMO mark. [<a href="#S14">S14</a>–<a href="#S17">S17</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/worldcup-early.webp" alt="January 1, 1986 advertisement uses TEHKAN branding with 1985 World Cup copyright." width="1700" height="1299" loading="lazy"></button><figcaption>January 1, 1986 advertisement uses TEHKAN branding with 1985 World Cup copyright. <a href="#S14">[Source 14]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/green-logo.png" alt="Authentic green oval TEHKAN wordmark from that same original sales page." width="438" height="132" loading="lazy"></button><figcaption>Authentic green oval TEHKAN wordmark from that same original sales page. <a href="#S14">[Source 14]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/name-change.webp" alt="January 1986 company notice identifies the new Tecmo name effective January 8." width="1700" height="789" loading="lazy"></button><figcaption>January 1986 company notice identifies the new Tecmo name effective January 8. <a href="#S15">[Source 15]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/red-worldcup.webp" alt="February 1986 advertisement with red TECMO marque, dedicated stand specifications and table conversion alternative." width="1700" height="1312" loading="lazy"></button><figcaption>February 1986 advertisement with red TECMO marque, dedicated stand specifications and table conversion alternative. <a href="#S17">[Source 17]</a></figcaption></figure>
+<p class="history-prose">Commercial continuity is visible in the paperwork. Operators were being sold a soccer game with the earlier brand still prominent in its title, while the company changed the name used for orders, replacement equipment and future products. The American subsidiary followed in February according to the official corporate account. This contrasts with the later, separate legal merger completed in April 1987. [<a href="#S01">S01</a>]</p>
+<h2 id="world-cup-the-physical-engineering-of-sport">World Cup: the physical engineering of sport</h2>
+<p class="history-prose">Developer Ishizuka identifies Gridiron Fight and World Cup as games he programmed. He had conceived the underlying hardware for a shooting game, but the company assigned the board to sports instead. Gridiron Fight became the American football original; World Cup reused the hardware and cabinet approach for a simpler soccer game. In the 1989 Gamest roundtable Ishizuka remembered approximately four or five months of development time and cited the planning input of Ueda and another soccer enthusiast. He had left Tecmo before learning that the game was successful. [<a href="#S27">S27</a>, <a href="#S28">S28</a>]</p>
+<p class="history-prose">At the center of the game was an unusual piece of physical equipment, the large control ball. Instead of deflecting a spring-loaded lever, the player rolls the ball to direct the footballer on the screen. A kick button works in conjunction with the directional control, and two individuals facing one another across a shared table can exert very different levels of finesse over the simple controls. The sensation of spinning the ball, and the relationship between speed and on-screen response, is integral to how the game plays. This is also why operators fitting ordinary joystick controls to the equipment later changed a distinctive part of the original experience.</p>
+<p class="history-prose">The February 15, 1986 original Japanese sales sheet lists the dedicated stand dimensions: 950 mm high, 686 mm wide and 996 mm deep (roughly 37.4 × 27.0 × 39.2 inches), with a 95 kg weight, a 20-inch CRT and electrical specification AC100 V, 50/60 Hz, 100 W. The separately preserved export service manual specifies AC220 V, 100 W and 209½ lb. The Japanese advertisement also offers a kit for fitting into an existing table cabinet. Its published dimensions refer to the particular stand-type product, not whatever existing table an operator decided to convert. [<a href="#S17">S17</a>, <a href="#S40">S40</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/worldcup-manual.webp" alt="Factory export World Cup instruction manual, printed p1, with overall cabinet drawing, 220V/100W and 209½-lb weight (International Arcade Museum, Laschek scan)." width="1204" height="1700" loading="lazy"></button><figcaption>Factory export World Cup instruction manual, printed p1, with overall cabinet drawing, 220V/100W and 209½-lb weight (International Arcade Museum, Laschek scan). <a href="#S40">[Source 40]</a></figcaption></figure>
+<p class="history-prose">The small factory notice beneath the Japanese sales advertisement is unusually informative. It instructs operators to install the control panel enough above the tabletop that a player cannot strike the glass with the hand while playing. Holes marked A and B permit two height adjustments. Two screws marked C allow the control housing to open; removing another four marked D permits two fore-and-aft positioning choices to clear the hinged tabletop. Cabinets unable to accommodate the requisite height weren&#x27;t recommended. It also describes static discharge from rapidly spinning the control ball and asks operators experiencing the resulting resets to obtain an antistatic replacement housing from the manufacturer. No price for that replacement is published. [<a href="#S17">S17</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/trackball-note.webp" alt="Original factory notice shows panel height holes and fore/aft adjustments to clear the tabletop; a replacement antistatic housing is mentioned." width="1700" height="1167" loading="lazy"></button><figcaption>Original factory notice shows panel height holes and fore/aft adjustments to clear the tabletop; a replacement antistatic housing is mentioned. <a href="#S17">[Source 17]</a></figcaption></figure>
+<p class="history-prose">The export manual documents further concerns of maintaining the game, illustrating the control ball and its internal wear components and recommending a regular maintenance interval of a month or about 2,000 credits. The mechanical input is subjected to high use; when the bearings or shaft wear, or the ball&#x27;s movement becomes erratic, a game that is otherwise electrically functional can be quite unsatisfactory to play. The frequent physical movement of the control ball is one reason why an operator&#x27;s service instructions mattered as much as the software. [<a href="#S40">S40</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/trackball-manual.webp" alt="Factory World Cup service manual maintenance section with mechanical control-ball components (International Arcade Museum, Laschek scan)." width="1206" height="1700" loading="lazy"></button><figcaption>Factory World Cup service manual maintenance section with mechanical control-ball components (International Arcade Museum, Laschek scan). <a href="#S40">[Source 40]</a></figcaption></figure>
+<p class="history-prose">The modern preserved hardware driver identifies three Z80 processors at 4.608 MHz, two AY8910 devices at 1.536 MHz and a MSM5205 chip at 384 kHz; the 256 × 224 horizontal visible image is modeled at about 60.606 Hz using a 384 × 264 raster. The same architectural record also identifies Gridiron Fight, All American Football (the Japanese variant) and Tee&#x27;d Off, with Japanese and world versions. The current preservation records for World Cup include an earlier form, a doubtful bootleg set, a nonworking bootleg, and a 1986 year hack. The last is specifically classified as a hack, not evidence of an authorized software redesign. The American March 1986 Play Meter directory lists Gridiron Fight &#x27;85 and World Cup Soccer &#x27;86 under Tehkan, Inc., corroborating the regional market terminology. [<a href="#S42">S42</a>, <a href="#S76">S76</a>]</p>
+<p class="history-prose">Spain has a particularly well-documented licensed form of the game manufactured by Sega Sonic. Recreativas preserves an original Spanish flyer, the FER 86 trade presentation, a photograph of a surviving cabinet, an original control-ball photograph and homologation identification A/00/01383. Operators later fitted joysticks to some machines. The Spanish cabinet evidence is distinct from a Japanese machine transported to Spain; the factory label establishes local commercial production. Its exact cabinet dimensions have not been confirmed and should not be assumed identical to those of the Japanese stand. [<a href="#S37">S37</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/spanish-flyer.webp" alt="Spanish Sega Sonic licensed World Cup period flyer, Recreativas / Javier Martín." width="1215" height="1700" loading="lazy"></button><figcaption>Spanish Sega Sonic licensed World Cup period flyer, Recreativas / Javier Martín. <a href="#S37">[Source 37]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/spanish-cabinet.webp" alt="Surviving Spanish licensed World Cup cabinet, photographed by David Paturlas / Arcade Vintage via Recreativas; not an assumed identical Japanese construction." width="1024" height="768" loading="lazy"></button><figcaption>Surviving Spanish licensed World Cup cabinet, photographed by David Paturlas / Arcade Vintage via Recreativas; not an assumed identical Japanese construction. <a href="#S37">[Source 37]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/spanish-label.webp" alt="Spanish Sega Sonic World Cup homologation identification A/00/01383, documented by Recreativas." width="1024" height="768" loading="lazy"></button><figcaption>Spanish Sega Sonic World Cup homologation identification A/00/01383, documented by Recreativas. <a href="#S37">[Source 37]</a></figcaption></figure>
+<h2 id="rygar-and-solomon-s-key-two-different-kinds-of-action">Rygar and Solomon&#x27;s Key: two different kinds of action</h2>
+<p class="history-prose">In 1986 Tecmo introduced two games demonstrating how broad the design vocabulary had become. Rygar, marketed in Japan as Argus no Senshi, is a side-scrolling action game in which the warrior can project a distinctive weapon rather than restrict attacks to the reach of his body. The player must judge distances while moving across landscapes of creatures, platforms and other obstacles. The June 1 Japanese color advertisement advertises 300 screens, while the June 15 product report explicitly dates the Japanese board release to May 20, 1986 and describes 27 rounds, timed stages and attack/jump buttons. The figures describe different measures of the game and should not be conflated. The player can lengthen the chain weapon, defeat enemies by stomping, or acquire an invincibility power-up; the original report identifies these as practical tools within the game. [<a href="#S45">S45</a>, <a href="#S46">S46</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/rygar-ad.webp" alt="June 1986 original Rygar (Argus no Senshi) advertisement, marketing 300 screens." width="1700" height="1308" loading="lazy"></button><figcaption>June 1986 original Rygar (Argus no Senshi) advertisement, marketing 300 screens. <a href="#S45">[Source 45]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/rygar-report.webp" alt="June 15, 1986 product report photographs the table form and screen; explicitly dates Japanese release May 20 and describes the 27 rounds and board price." width="679" height="1047" loading="lazy"></button><figcaption>June 15, 1986 product report photographs the table form and screen; explicitly dates Japanese release May 20 and describes the 27 rounds and board price. <a href="#S46">[Source 46]</a></figcaption></figure>
+<p class="history-prose">The September 1986 Japanese price catalogue lists the circuit board at ¥260,000, approximately $5,120 today. An American Play Meter review from August discusses the new game alongside several other contemporary action titles; a separate distributor&#x27;s advertisement includes Rygar among conversion kits with the price available upon request. That confirms commercial U.S. kit availability without establishing a launch-price figure. [<a href="#S48">S48</a>, <a href="#S73">S73</a>, <a href="#S74">S74</a>]</p>
+<p class="history-prose">Solomon&#x27;s Key, by contrast, is a puzzle-platform action design. The magician Dana creates and removes blocks that can function as stairs, barriers or stepping points. The objective is to obtain a key and reach the exit, not simply defeat every adversary. Tsuruta recalled that the project began as a more direct action game, and Ueda suggested the key-and-door objective; Tsuruta continued the subsequent development after Ueda left. The July 1 period sales advertisement documents the resulting title. [<a href="#S26">S26</a>, <a href="#S47">S47</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/solomon-ad.webp" alt="July 1986 original Solomon&#x27;s Key color advertisement." width="1700" height="1268" loading="lazy"></button><figcaption>July 1986 original Solomon&#x27;s Key color advertisement. <a href="#S47">[Source 47]</a></figcaption></figure>
+<p class="history-prose">These two arcade games ask the player to approach action very differently. The warrior in Rygar is usually pushing through unfamiliar danger; Dana in Solomon&#x27;s Key must use short-term manipulation of the environment to give himself a workable route before time runs out. The latter makes the screen itself a construction puzzle. Both games attracted an audience without requiring one large standardized cabinet design. The January 1987 annual Game Machine chart lists Rygar seventh at accumulated rating 1058 and Pinball Action sixteenth at 772, comparison indicators of operator response rather than production quantities. [<a href="#S49">S49</a>]</p>
+<h2 id="tecmo-bowl-and-a-panoramic-arcade-cabinet">Tecmo Bowl and a panoramic arcade cabinet</h2>
+<p class="history-prose">The football experiment continued in another form. At the 1987 trade show Tecmo Bowl appeared as an attraction whose display was part of the game design. Two monitors, with a half-mirror arrangement, supplied a continuous long football field. The Japanese November 1 show report describes the four-person upright and the panoramic field; an American trade writer in the same period notes that the game might appeal to locations able to give its substantial dual-monitor cabinet enough floor space. [<a href="#S63">S63</a>, <a href="#S64">S64</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/bowl-show.webp" alt="November 1987 AM show report documents Tecmo Bowl&#x27;s dual-screen, half-mirror panoramic attraction alongside Gemini Wing and Back Fire." width="1165" height="1700" loading="lazy"></button><figcaption>November 1987 AM show report documents Tecmo Bowl&#x27;s dual-screen, half-mirror panoramic attraction alongside Gemini Wing and Back Fire. <a href="#S63">[Source 63]</a></figcaption></figure>
+<p class="history-prose">In the January 15, 1988 Japanese trade report the precise Japanese delivery period emerges: Tecmo Bowl went on sale in mid-December 1987, priced to operators at ¥715,000 (about $16,260 today, using January 1988 monthly rates and CPI). A photograph shows the wide machine with multiple player positions and a long in-game football field. The source describes individual coin inputs and the possibility of additional players joining. The two images are presented as one panorama, not independent pictures for each player. [<a href="#S62">S62</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/bowl-report.webp" alt="January 1988 original newspaper report depicts Tecmo Bowl&#x27;s large four-player cabinet, panoramic screen and both Sound Lava models." width="1440" height="1407" loading="lazy"></button><figcaption>January 1988 original newspaper report depicts Tecmo Bowl&#x27;s large four-player cabinet, panoramic screen and both Sound Lava models. <a href="#S62">[Source 62]</a></figcaption></figure>
+<p class="history-prose">A normal narrow screen would make it difficult to see several players spread out across the football pitch and still identify the action around the ball. The wider picture makes it possible to follow the formation and subsequent movement of the opposing team. Physical presence in front of the monitor is part of its arcade attraction as well: four simultaneous players standing beside one another, looking at the same continuous playing field. The large machine had a correspondingly challenging size and price.</p>
+<p class="history-prose">Tecmo attempted to address the floor-space problem in a later American sales advertisement. Play Meter August 1988 distinguishes a limited-quantity four-player Tecmo Bowl &#x27;88 with new artwork and a black cabinet, and Tecmo Bowl II: a two-player, double-monitor design with new software, closer in size to an ordinary upright, specifically promoted for street locations. This is evidence that Tecmo adjusted not only the software but the player count and cabinet to suit different businesses. No exact factory dimensions for these two 1988 forms were established. Later collector reports of a cabinet approximately forty to forty-six inches wide at different points are not equivalent to a detailed factory construction plan. [<a href="#S65">S65</a>, <a href="#S66">S66</a>]</p>
+<p class="history-prose">Modern emulator documentation identifies multiple world and Japanese Tecmo Bowl software variants, including one of uncertain prototype status. This software evidence should not be mapped automatically to the individual advertised cabinet editions, which may have regional and production distinctions invisible in the software itself. The home Tecmo Bowl is yet another game version, not an exact representation of the giant dual-monitor attraction. [<a href="#S85">S85</a>, <a href="#S90">S90</a>, <a href="#S91">S91</a>]</p>
+<h2 id="sound-lava-two-factory-dimensions-one-overall-envelope">Sound Lava: two factory dimensions, one overall envelope</h2>
+<p class="history-prose">A separate original color sales sheet on December 1, 1987 shows Tecmo&#x27;s Sound Lava general-purpose video cabinet in Economy and Excel forms. Both have 26-inch CRTs, two large speakers, interchangeable one- and two-player control panels and a movable instruction-card holder. The Economy&#x27;s lower front has a footrest, while the Excel features a compact central coin-entry housing. The same nominal dimensions applied to both variants: 1390 mm high, 660 mm wide and 860 mm deep (54.7 × 26.0 × 33.9 inches), AC100 V, 50/60 Hz, 170 W. The advertisement notes that electrical and design-related approvals were applied for, not that these had already been granted. [<a href="#S61">S61</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/soundlava.webp" alt="December 1, 1987 factory Sound Lava advertisement with original Economy and Excel photographs, control-card holder, speaker and exact common overall dimensions." width="1440" height="1098" loading="lazy"></button><figcaption>December 1, 1987 factory Sound Lava advertisement with original Economy and Excel photographs, control-card holder, speaker and exact common overall dimensions. <a href="#S61">[Source 61]</a></figcaption></figure>
+<p class="history-prose">The January 15, 1988 product report says Sound Lava debuted in early November 1987 and identifies separate prices for its configurations: one-player Economy ¥198,000 (about $4,500 today) and two-player Excel ¥210,000 (about $4,780 today). These figures establish actual historical machine choices alongside the much more expensive Tecmo Bowl panoramic cabinet. The cabinet&#x27;s width was a significant advantage in a crowded arcade compared with a four-player machine, even with the comparatively large CRT. A changeable instruction holder is a small but useful example of engineering for the actual work of installing a new game. [<a href="#S62">S62</a>, <a href="#S67">S67</a>]</p>
+<p class="history-prose">The two Sound Lava forms and World Cup&#x27;s dedicated stand, adjustable mounting diagram and separate export manual specification are now documented in a seven-page private cabinet dossier. The original dimensions allow comparison with surviving machines and planning their overall envelope, but they do not establish panel thickness, cutting angles, woodworking joints or hole positions absent from the records. Such measurements would require an actual cabinet or additional factory documentation. The purpose of this archival study is to distinguish design-specific evidence from reconstruction guesses.</p>
+<h2 id="a-wider-field-of-action-and-further-markets">A wider field of action and further markets</h2>
+<p class="history-prose">At the 1987 Tecmo Bowl show, Gemini Wing and Back Fire were also presented. Gemini Wing offers a strange landscape of insects and plant life, with changing power-up choices that the player can make as enemies and terrain scroll past. Its action is presented on an ordinary game display rather than the enormous panoramic football cabinet. The Play Meter show report specifically describes Backfire as not quite complete, but finds its graphics promising. A 1988 software preservation date is not proof that the previous year&#x27;s public demonstration didn&#x27;t happen; development stages need distinguishing from completed products. [<a href="#S44">S44</a>, <a href="#S63">S63</a>, <a href="#S64">S64</a>]</p>
+<p class="history-prose">Silkworm used cooperative action with two very different vehicles operating in the same scrolling field. The modern Tecmo hardware documentation records world and Japanese versions, conversion or prototype labels and independently preserved copies. A company could vary the subject and mechanics substantially while continuing to use a board family. The scope of the shared family must be established game by game. [<a href="#S44">S44</a>]</p>
+<p class="history-prose">Ninja Gaiden, also known as Shadow Warriors and in Japan as Ninja Ryukenden, shows why arcade and home title names must not be mixed. The arcade original uses an interactive two-player urban combat format, not the same platforming design as the celebrated home-console game. The November 1988 U.S. Play Meter show preview calls the original arcade title a two-player kit, corroborated by the original Tecmo conversion service manual. Japanese advertising in March 1989 illustrates the urban environments and character action. [<a href="#S70">S70</a>–<a href="#S72">S72</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/ninja-ad.webp" alt="March 1989 Japanese Ninja Ryukenden advertisement illustrating the urban arcade action game." width="1440" height="1065" loading="lazy"></button><figcaption>March 1989 Japanese Ninja Ryukenden advertisement illustrating the urban arcade action game. <a href="#S70">[Source 70]</a></figcaption></figure>
+<p class="history-prose">The existence of the conversion kit does not establish that every Ninja Gaiden cabinet in every territory was a converted cabinet. Nor does attractive original artwork in a survivor establish dedicated factory construction. A careful collector can compare the cabinet woodworking, older artwork underneath, wiring and factory label with the period manual and associated promotional evidence. The materials provide the conversion history and show how the recognizable game could enter a previous machine.</p>
+<p class="history-prose">Wild Fang (Tecmo Knight) used an expressive fantasy action setting; later titles such as Raiga: Strato Fighter and Super Pinball Action show the company continued developing arcade games outside its popular sporting families. The October 1990 Amusement Machine Show account describes a Tecmo stand arranged as though it were an actual amusement location, using general-purpose VS cabinet products. It lists Super Pinball Action, third-party Gun Dealer and the basket shooting product Basket Chance. The display represented a broad operator&#x27;s toolkit, not merely an exclusive catalogue of Tecmo software. [<a href="#S79">S79</a>, <a href="#S86">S86</a>, <a href="#S88">S88</a>]</p>
+<h2 id="world-cup-90-and-the-commercial-business-of-the-1990s">World Cup &#x27;90 and the commercial business of the 1990s</h2>
+<p class="history-prose">The colorful World Cup &#x27;90 ad in October 1989 demonstrates the continued appeal of football as a Tecmo original. The ad makes commercial earning claims that should be understood as promotional language. The independent November 15 Game Machine operator survey, however, places World Cup &#x27;90 second in its Japanese table-video list at 7.89, behind Sega&#x27;s Tetris at 8.37. The later game used an ordinary direction and button interface rather than the special two-control-ball arrangement of the original. It is a distinct original product, not an updated title screen for the 1985 board. [<a href="#S77">S77</a>, <a href="#S78">S78</a>, <a href="#S87">S87</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/worldcup90-ad.webp" alt="October 1989 color World Cup &#x27;90 advertisement; a new game and commercial product, not an unchanged World Cup board." width="1172" height="1700" loading="lazy"></button><figcaption>October 1989 color World Cup &#x27;90 advertisement; a new game and commercial product, not an unchanged World Cup board. <a href="#S77">[Source 77]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/worldcup90-chart.webp" alt="November 1989 Japanese chart shows World Cup &#x27;90 second behind Tetris, rating 7.89." width="1175" height="1700" loading="lazy"></button><figcaption>November 1989 Japanese chart shows World Cup &#x27;90 second behind Tetris, rating 7.89. <a href="#S78">[Source 78]</a></figcaption></figure>
+<p class="history-prose">The Reading Room&#x27;s Akagi directory is an especially useful cross-check for the expansion of third-party publishing. Seibu&#x27;s Dynamite Duke and Raiden, Toaplan&#x27;s Out Zone, Technos Japan&#x27;s Combatribes, TAD&#x27;s Blood Bros. and many games by Video System and NMK appear in the broader catalogue under Tecmo&#x27;s commercial role. These company associations are not interchangeable with in-house development. An arcade publisher provided access to a sales and service network that the independent software developer might not possess. [<a href="#S18">S18</a>, <a href="#S19">S19</a>]</p>
+<p class="history-prose">Thunder Dragon is especially well documented in its separate Arcade Side B history: NMK developed the game and Tecmo planned distribution and a Japanese introduction around September 6, 1991; board price ¥148,000 (about $2,710 today). The later NMK-associated releases GunNail, Hacha Mecha Fighter, Saboten Bombers and Bomb Jack Twin were similarly associated with Tecmo&#x27;s catalogue. The latter demonstrates how a familiar title can return under different creators and a familiar commercial brand. [<a href="#S23">S23</a>]</p>
+<h2 id="later-systems-new-developers-and-the-three-dimensional-arcade">Later systems, new developers and the three-dimensional arcade</h2>
+<p class="history-prose">Final Star Force, revived in the December 1, 1992 advertisement, emphasizes simultaneous and join-in two-player action. It is a continuation of the earlier shooting concept, but its preservation records show that Tecmo had moved to a 16-bit-class family of hardware: this platform uses a 12 MHz 68000, 4 MHz Z80, YM2151 and OKIM6295 electronics. Its preserved catalogue includes multiple regional forms of Final Star Force, Riot with NMK/Woong Bi license-labelled attribution, and Ganbare Ginkun. The modern attribution is not an original signed contract for Riot. [<a href="#S50">S50</a>, <a href="#S51">S51</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/final-starforce.webp" alt="December 1992 Final Star Force color advertisement emphasizes two simultaneous players and join-in play." width="1171" height="1700" loading="lazy"></button><figcaption>December 1992 Final Star Force color advertisement emphasizes two simultaneous players and join-in play. <a href="#S50">[Source 50]</a></figcaption></figure>
+<p class="history-prose">A later separate Tecmo System uses a 16 MHz 68000 and 8 MHz Z80 with a different video architecture. Deroon DeroDero, also known as Tecmo Stackers, is preserved in an earlier 1995 and later 1996 version; the domestic directory records February 1996. Touki Denshou Angel Eyes has two dated versions. Emulator flags indicating incomplete graphical reproduction describe the state of that preservation effort, not original factory cabinet failures. [<a href="#S19">S19</a>, <a href="#S52">S52</a>]</p>
+<p class="history-prose">The company&#x27;s sporting interests extended to horse racing. Gallop Racer let a player select and ride a horse in a simulated racecourse, bringing another form of sport into three-dimensional arcade hardware. The original September 1997 Gallop Racer 2 advertisement announces a versus mode; the 1999 annual Japanese chart places the third game tenth among software products with aggregate rating 993. Again the ratings are comparisons of operator performance, not company production numbers. [<a href="#S80">S80</a>, <a href="#S81">S81</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/gallop-ad.webp" alt="September 1997 Gallop Racer 2 original color advertisement announces the versus mode." width="1147" height="1700" loading="lazy"></button><figcaption>September 1997 Gallop Racer 2 original color advertisement announces the versus mode. <a href="#S80">[Source 80]</a></figcaption></figure>
+<p class="history-prose">Official MAME&#x27;s Sony ZN documentation identifies the first Gallop Racer on Sony-derived equipment, then the Tecmo TPS platform and various regional editions of Gallop Racer 2 and 3. The same TPS system also hosted UEP Systems&#x27; Cool Boarders Arcade Jam and Tamsoft/D3 Publisher&#x27;s The Block Kuzushi. The board platform identifies one part of the commercial relationship; neither independently produced title becomes a game programmed by Tecmo because it runs on TPS. [<a href="#S84">S84</a>]</p>
+<p class="history-prose">The official company history dates Dead or Alive to November 1996 on Sega MODEL 2 equipment. The company had therefore created an original three-dimensional fighting game for an architecture produced by another company, which is quite different from designing the electronics itself. The Japanese January 1997 trade chart places it first among software at rating 7.32. A March 1997 catalogue distinguishes three offers: ¥480,000 (about $8,210 today) for the board; ¥220,000 (about $3,760) for the ROM kit; and ¥860,000 (roughly $14,710) for the Tecmo Versus City cabinet package, pictured in the catalogue. The latter is an original period cabinet reference, not a claim that all Dead or Alive equipment sold worldwide used that enclosure. [<a href="#S01">S01</a>, <a href="#S53">S53</a>, <a href="#S54">S54</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/doa-chart.webp" alt="January 1997 operator software chart places Dead or Alive at number one." width="1154" height="1700" loading="lazy"></button><figcaption>January 1997 operator software chart places Dead or Alive at number one. <a href="#S53">[Source 53]</a></figcaption></figure>
+<p class="history-prose">By February 1999 the price catalogue offered Dead or Alive++ on PlayStation-derived equipment for ¥208,000 complete (about $3,640), or a ¥135,000 conversion sub-board (about $2,360). The same catalogue lists Cotton Boomerang (Success/Tecmo credit) on Sega ST-V at ¥120,000 (about $2,100), with distinct software development. The new board and lower-cost upgrade paths recall the commercial principle driving the 1983 Swimmer-to-Guzzler conversion, even though the technology has changed substantially. [<a href="#S55">S55</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/doa-price.webp" alt="March 1997 Japanese catalogue detail: Dead or Alive ¥480,000 board, ¥220,000 ROM kit and ¥860,000 Tecmo Versus City cabinet offer, with original cabinet photograph." width="324" height="319" loading="lazy"></button><figcaption>March 1997 Japanese catalogue detail: Dead or Alive ¥480,000 board, ¥220,000 ROM kit and ¥860,000 Tecmo Versus City cabinet offer, with original cabinet photograph. <a href="#S54">[Source 54]</a></figcaption></figure>
+<p class="history-prose">Dead or Alive 2 appeared on Sega NAOMI. The March 2000 Game Machine chart places Dead or Alive 2 sixth with rating 5.91, and Gallop Racer 3 twenty-first with 4.31. Two different games of the same commercial company had very different appeal and market timing. Within the earlier and later figures are survey periods, changes in competing products and a game&#x27;s own commercial life cycle; it is misleading to turn them into world sales numbers. [<a href="#S56">S56</a>]</p>
+<h2 id="gallop-racer-s-journey-through-the-courts">Gallop Racer&#x27;s journey through the courts</h2>
+<p class="history-prose">An unusual part of the later arcade story comes from a Japanese legal judgment. The March 1, 2000 Game Machine front-page report records the Nagoya District Court&#x27;s damages order in the dispute over the use of real racehorse names in the Gallop Racer games. It provides a contemporary record of a conflict arising from the growing practice of incorporating recognizable reality into arcade-style games. The report is only one stage of the lawsuit, however. [<a href="#S82">S82</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/gallop-court.webp" alt="March 2000 original industry newspaper reports the Nagoya District Court&#x27;s racehorse-name decision; subsequent 2004 Supreme Court judgment overturned the damages ruling." width="1700" height="1227" loading="lazy"></button><figcaption>March 2000 original industry newspaper reports the Nagoya District Court&#x27;s racehorse-name decision; subsequent 2004 Supreme Court judgment overturned the damages ruling. <a href="#S82">[Source 82]</a></figcaption></figure>
+<p class="history-prose">The official Supreme Court of Japan decision dated February 13, 2004 identifies both home and commercial editions of Gallop Racer and Gallop Racer II. The games let a jockey select from registered horses and race on digital representations of real courses; several names matched those of actual racing horses. Lower courts recognized a right to exploit the economic attraction of some names. The Supreme Court reversed the damages judgment and rejected the owners&#x27; claims addressed in the decision: ownership of the tangible horse did not automatically confer exclusive control of an intangible name absent a supporting legal basis. [<a href="#S83">S83</a>]</p>
+<p class="history-prose">This provides independently authenticated evidence of Tecmo&#x27;s commercial simulator activity and the relationship to its home software. It also marks an evolving challenge quite removed from anonymous starfields and fictional monsters. As game worlds drew on real-world sports participants, locations and recognizable objects, developers encountered a different set of legal questions. The ruling concerns the particular claims and law at the time; it is not broad guidance on whether other real-world names or imagery can be used in modern games.</p>
+<h2 id="arcade-chronology-with-roles">Arcade chronology with roles</h2>
+<p class="history-prose">The following ledger is selective and arcade-centered. It is not a list of every console title licensed under the Tecmo name or every ROM revision known to preservation projects. The role of the company is annotated where the records differentiate commercial publication, software development, licensed manufacture, presentation at a trade show and equipment sale. Periods without precise day-level releases use the supported year or commercial catalogue era. [<a href="#S01">S01</a>, <a href="#S05">S05</a>–<a href="#S19">S19</a>, <a href="#S26">S26</a>–<a href="#S59">S59</a>, <a href="#S61">S61</a>–<a href="#S91">S91</a>]</p>
+<ul>
+<li><strong>1979 — Equipment supplier:</strong> Space Stranger, Space Fever, Space King, Gee Bee in table and upright forms, Super Breakout and Triple Break. Advertised by Tehkan, not automatically its software.</li>
+<li><strong>1981 — Original and marketed games:</strong> Pleiads / Pleiades, first documented original; licensed overseas manufacture. Route 16, The Shinobi and Putting Mate share its commercial promotion without establishing original design.</li>
+<li><strong>1982 — Original and license:</strong> Swimmer; Centuri manufacturing rights cover North and South America.</li>
+<li><strong>1983 — Originals and conversion:</strong> Guzzler, with conversion offered for Swimmer boards; Senjyo.</li>
+<li><strong>1984 — Originals and Spanish licenses:</strong> Bomb Jack and Star Force; Tecfri Spanish manufacture.</li>
+<li><strong>1985 — Original and marketed:</strong> Gridiron Fight, Pinball Action and World Cup&#x27;s initial copyright; a Tehkan medal lineup plus Sega&#x27;s Super Derby. Graphic Techno&#x27;s The X and Ryōkū Shinpan only documented as reference displays.</li>
+<li><strong>1986 — Original:</strong> World Cup commercial Japanese advertising continues; Rygar / Argus no Senshi, Solomon&#x27;s Key, Japanese Tee&#x27;d Off. Sega Sonic World Cup Spanish manufacture. Baluba-Louk no Densetsu is an uncertain relationship: Able commercial publisher and former Vic Tokai employee testimony of original Tecmo development, but individual attribution and contractual role still open.</li>
+<li><strong>1987 — Originals:</strong> All American Football (Japanese Gridiron Fight form), Gemini Wing, Tecmo Bowl, export Tee&#x27;d Off; Back Fire exhibited but incomplete in the U.S. show account. Commercial Sound Lava cabinet.</li>
+<li><strong>1988–89 — Originals and variants:</strong> Silkworm, Tecmo Bowl &#x27;88 / II, Ninja Gaiden / Shadow Warriors / Ninja Ryukenden, Wild Fang / Tecmo Knight, World Cup &#x27;90. Regional titles and cabinet forms differ.</li>
+<li><strong>1988–91 — Independent software associated with Tecmo&#x27;s commercial catalogue:</strong> Seibu Kaihatsu&#x27;s Lead Angle, Dynamite Duke, Raiden; Toaplan&#x27;s Out Zone, Vimana, Teki Paki; Technos Japan&#x27;s Combatribes, Double Dragon 3, WWF WrestleFest; TAD&#x27;s Blood Bros., Legionnaire; Gun Dealer (Dooyong/NMK), Video System&#x27;s Karate Blazers and Sonic Wings, Athena&#x27;s Strike Gunner. Publisher/vendor role, not Tecmo original design.</li>
+<li><strong>1990–91 — Originals and published:</strong> Super Pinball Action, Raiga / Strato Fighter; NMK&#x27;s Thunder Dragon distributed by Tecmo.</li>
+<li><strong>1992–93 — Original and independent:</strong> Final Star Force; Riot, separately attributed NMK/Woong Bi license in preservation, contract unverified. NMK&#x27;s GunNail, Hacha Mecha Fighter, Saboten Bombers and Bomb Jack Twin are associated with the commercial catalogue.</li>
+<li><strong>1994–95 — Marketed and original:</strong> World Cup 94 / V Goal, Ganbare Ginkun, earlier Deroon DeroDero revision.</li>
+<li><strong>1996 — Originals on different systems:</strong> Deroon DeroDero / Tecmo Stackers, Touki Denshou Angel Eyes, Gallop Racer on Sony-derived electronics, Dead or Alive on Sega MODEL 2.</li>
+<li><strong>1997–98 — Originals and independently developed publications:</strong> Gallop Racer 2, Dead or Alive++, World Cup &#x27;98; Success&#x27;s Cotton 2 and Cotton Boomerang and Sunsoft&#x27;s Astra Super Stars.</li>
+<li><strong>1998–2000 — Platform role:</strong> Tecmo TPS hosted independently developed work including UEP Systems&#x27; Cool Boarders Arcade Jam and Tamsoft/D3 Publisher&#x27;s The Block Kuzushi.</li>
+<li><strong>1999–2000 — Arcade originals and later versions:</strong> Gallop Racer 3, Dead or Alive 2, DOA2 Millennium, World Cup Millennium. Different hardware platforms.</li>
+<li><strong>2001 — Independent software:</strong> Doki Doki Idol Star Seeker is attributed to G.rev in the commercial catalogue; not established Tecmo-designed software.</li>
+</ul>
+<p class="history-prose">The distinction is essential beyond the context of one manufacturer. Some extensive historical game lists aggregate all credited titles as if they were internal creative work. Many such titles were released through a particular region&#x27;s distribution network, manufactured under license or developed by a different company for the supplier&#x27;s own hardware platform. The association is historically valuable precisely because it shows how the industry operated.</p>
+<h2 id="the-end-of-the-original-legal-company">The end of the original legal company</h2>
+<p class="history-prose">The securities report records that the company&#x27;s amusement facility operations were transferred in April 2002 to Tecmo Wave. That business had existed since the arcade enterprise&#x27;s early days, while the creation and promotion of new software had become only one part of a much larger corporate group. [<a href="#S01">S01</a>, <a href="#S02">S02</a>]</p>
+<p class="history-prose">A proposed business integration with Koei followed in November 2008 and a holding company began operating in April 2009. The former Tecmo and Koei corporations merged on April 1, 2010, with Koei legally surviving and the company taking the KT Games name. New subsidiary studios bearing the names Koei and Tecmo were established. The official February 7, 2011 merger notice then provided for their absorption into the group on April 1, 2011. The old corporation had already ceased to exist in 2010; the separately created studio bearing the same name was absorbed in 2011. The modern brand continued. [<a href="#S57">S57</a>–<a href="#S59">S59</a>]</p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tecmo-tehkan/merger-record.webp" alt="Official February 2011 merger document diagrams the old and new Koei and Tecmo corporate entities, distinct from the original 2010 legal dissolution." width="1202" height="1700" loading="lazy"></button><figcaption>Official February 2011 merger document diagrams the old and new Koei and Tecmo corporate entities, distinct from the original 2010 legal dissolution. <a href="#S57">[Source 57]</a></figcaption></figure>
+<p class="history-prose">The beginning and end of the legal lineage share an interesting symmetry. A name alone cannot establish precisely which corporation existed at a particular date. The operator and designer Tehkan had substantial business operations before the later formal corporate structure, and the Tecmo brand remained commercially meaningful after dissolution of the legal corporation known by that title. Original game credits, contemporary corporate name-change announcements and formal legal documents belong side by side but answer different questions.</p>
+<h2 id="what-survives-and-what-does-not">What survives, and what does not</h2>
+<p class="history-prose">Some of the most valuable traces of Tecmo&#x27;s arcade history are seemingly insignificant objects: a little tree mark on a 1979 showroom advertisement, the green oval TEHKAN brand on the 1985 copyrighted soccer game, a red TECMO wordmark on a following issue&#x27;s advertisement, a control-ball adjustment illustration, a manufacturing plate on a licensed cabinet. The arcade cabinet may have been converted or dismantled, but a surviving label or photograph can establish the relationship between the people who designed software and the companies that made and sold its equipment.</p>
+<p class="history-prose">The legal filings clarify the business structure; interviews with developers bring us closer to the original creative decisions. Classified arcade board variants identify family relationships that remain useful to anyone restoring or maintaining these games. The operator ratings and historical prices give perspective to the financial choices a shop faced: a compatible new board, a new general-purpose upright, or a much more expensive machine devoted to panoramic football.</p>
+<p class="history-prose">Unresolved matters include the actual contents and release status of the 1985 Graphic Techno reference exhibits, construction measurements for the smaller American Tecmo Bowl II, and the individual designers and contractual arrangements behind some independently made or published games. These are worthwhile leads, not an invitation to insert speculation.</p>
+<p class="history-prose">What the recovered evidence shows is a company that became something much more than its earliest showroom: an operator created original games, licensed manufacture across continents, devised a way of selling new games to owners of existing boards, produced distinctive hardware, developed arcade original software on other companies&#x27; technology and helped independent creators put their work in public venues. The game&#x27;s attraction could be a few minutes of jumping and hovering as Bomb Jack, the manipulation of blocks in Solomon&#x27;s Key, the physical movement of a soccer trackball, or a huge two-screen football field. The diversity of those experiences is a better introduction to Tehkan and Tecmo than a single concise founding date.</p>
+<h2 id="source-and-price-methodology">Source and price methodology</h2>
+<p class="history-prose">Historical Japanese amounts were divided by the Federal Reserve&#x27;s monthly yen-per-U.S.-dollar rate and adjusted using the Bureau of Labor Statistics consumer price index for the corresponding period versus November 2026 (336.040). The January 1988 equipment report uses 127.6853 JPY/USD and CPI 115.7; other catalogue comparisons use the specified publication month. Figures are rounded American purchasing-power comparisons, not modern collector values or foreign retail prices. The private Reading Room translation of Akagi&#x27;s arcade directory was consulted for factual manufacturer and commercial-credit comparisons without reproducing its text or images. Technical references are to open-source hardware documentation, not distributed game programs. [<a href="#S24">S24</a>, <a href="#S25">S25</a>, <a href="#S60">S60</a>]</p>
+<h2 id="related-histories">Related Arcade Side B histories</h2><p class="history-prose">Read the separate researched profiles: <a href="pleiades.html">Pleiades</a>, <a href="senjyo.html">Senjyo</a>, <a href="baluba-louk-no-densetsu.html">Baluba-Louk no Densetsu</a>, <a href="thunder-dragon.html">Thunder Dragon</a> and <a href="tecfri.html">Tecfri</a>.</p><h2 id="references">References</h2><ol class="source-list">
+<li id="S01"><strong>S01.</strong> <a href="https://www.koeitecmo.co.jp/news/docs/news_20090625.pdf#page=6">Tecmo securities report June 25 2009 printed pp3–4</a> — Legal chronology, Sept1964 / Jul31 1967 / Apr19 1985 entities, business transfer, 1987 formal merger, 1996 arcade DOA, 2002 facility transfer</li>
+<li id="S02"><strong>S02.</strong> <a href="https://www.koeitecmo.co.jp/e/ir/docs/ird1_20251126e.pdf#page=7">Koei Tecmo November 2025 IR business-base chronology printed p7</a> — Corporate chart, 1970 Anegasaki arcade, Pleiads 1981, 1996 DOA</li>
+<li id="S03"><strong>S03.</strong> <a href="https://www.koeitecmo.co.jp/recruit/company/history">Koei Tecmo official company/recruitment history</a> — Official timeline, April 1981 Pleiads</li>
+<li id="S04"><strong>S04.</strong> <a href="https://www.ampress.co.jp/backnumber/bn2001.03.15.htm">Game Machine March 15 2001 industry report</a> — 1964 operational origins and stock market context</li>
+<li id="S05"><strong>S05.</strong> <a href="https://onitama.tv/gamemachine/pdf/19790401p.pdf#page=7">Game Machine April 1 1979 #116 p12</a> — Pre-original arcade showroom catalog 6 pictured forms, tree logo</li>
+<li id="S06"><strong>S06.</strong> <a href="https://onitama.tv/gamemachine/pdf/19810415p.pdf#page=11">Game Machine April 15 1981 #163 p21</a> — Pleiads/Route 16/Shinobi/Putting Mate promotion</li>
+<li id="S07"><strong>S07.</strong> <a href="https://onitama.tv/gamemachine/pdf/19810615p.pdf#page=7">Game Machine June 15 1981 #167 p12</a> — Pleiads first original; 20-inch; ¥500000 tabletop</li>
+<li id="S08"><strong>S08.</strong> <a href="https://onitama.tv/gamemachine/pdf/19820801p.pdf#page=10">Game Machine August 1 1982 #193 p18</a> — Swimmer original cabinet and product report</li>
+<li id="S09"><strong>S09.</strong> <a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=16">Game Machine November 1 1982 #199 p31</a> — Swimmer original advertisement</li>
+<li id="S10"><strong>S10.</strong> <a href="https://onitama.tv/gamemachine/pdf/19831201p.pdf#page=14">Game Machine December 1 1983 #225 p27</a> — Senjyo original cabinet and report</li>
+<li id="S11"><strong>S11.</strong> <a href="https://onitama.tv/gamemachine/pdf/19850201p.pdf#page=9">Game Machine February 1 1985 #253 p16</a> — Medal line advertisement; Sega Super Derby marketing</li>
+<li id="S12"><strong>S12.</strong> <a href="https://onitama.tv/gamemachine/pdf/19850301p.pdf#page=2">Game Machine March 1 1985 #255 p3</a> — U.S. existing subsidiary strengthening</li>
+<li id="S13"><strong>S13.</strong> <a href="https://onitama.tv/gamemachine/pdf/19851101p.pdf#page=6">Game Machine November 1 1985 #271 p11</a> — 23rd AM Show, Gridiron Fight and reference exhibits</li>
+<li id="S14"><strong>S14.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860101p.pdf#page=6">Game Machine January 1 1986 #275 p10</a> — Original 1985 World Cup Tehkan branding, 1986 ad</li>
+<li id="S15"><strong>S15.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860115p.pdf#page=3">Game Machine January 15 1986 #276 pp4–5</a> — Official Japanese public notice Jan8 effective name and news paragraph</li>
+<li id="S16"><strong>S16.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860115p.pdf#page=12">Game Machine January 15 1986 #276 p22</a> — English trade story, Dec27 announcement, business rationale</li>
+<li id="S17"><strong>S17.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860215p.pdf#page=8">Game Machine February 15 1986 #278 p14</a> — Red Tecmo logo, World Cup table conversion kit, cabinet spec/trackball notes</li>
+<li id="S18"><strong>S18.</strong> <a href="https://onitama.tv/gamemachine/pdf/19910715p.pdf#page=6">Game Machine July 15 1991 #407 pp10–11</a> — MAMO show portfolio context</li>
+<li id="S19"><strong>S19.</strong> Masumi Akagi arcade directory 2006 private English reference, PDF pp50–51 / printed pp49–50 — Factual manufacturer/distribution catalogue, no private source scans/text retained. Private reference; no direct public download.</li>
+<li id="S20"><strong>S20.</strong> <a href="https://arcadesideb.com/pleiades.html">Arcade Side B Pleiades</a> — European/Centuri and Japanese separate launch/prices</li>
+<li id="S21"><strong>S21.</strong> <a href="https://arcadesideb.com/senjyo.html">Arcade Side B Senjyo</a> — Designer testimony, factory evidence, Star Force relationship</li>
+<li id="S22"><strong>S22.</strong> <a href="https://arcadesideb.com/baluba-louk-no-densetsu.html">Arcade Side B Baluba-Louk</a> — Able hardware mark and Tehkan/Tecmo testimony nuance</li>
+<li id="S23"><strong>S23.</strong> <a href="https://arcadesideb.com/thunder-dragon.html">Arcade Side B Thunder Dragon</a> — NMK developer versus Tecmo distributor, launch/price</li>
+<li id="S24"><strong>S24.</strong> <a href="https://fred.stlouisfed.org/data/EXJPUS">Federal Reserve exchange-rate history</a> — Period exchange methodology</li>
+<li id="S25"><strong>S25.</strong> <a href="https://fred.stlouisfed.org/data/CPIAUCNS">BLS CPI-U</a> — Inflation methodology</li>
+<li id="S26"><strong>S26.</strong> <a href="https://www.gamedeveloper.com/design/michitaka-tsuruta-a-history-of-tecmo-and-classic-platform-puzzlers">Michitaka Tsuruta firsthand 2004 and 2012 translated interviews</a> — Early staff, games and design</li>
+<li id="S27"><strong>S27.</strong> <a href="https://endofdeeplayer.blogspot.com/2010/12/20101225-interview-with-wonder-boy.html">Ishizuka GameSide 2007 interview translation</a> — Firsthand software/trackball story</li>
+<li id="S28"><strong>S28.</strong> <a href="https://shmuplations.com/mtjdesign/">Gamest 1989 developer roundtable translated</a> — Second firsthand interview; web indexed source, no saved page</li>
+<li id="S29"><strong>S29.</strong> <a href="https://onitama.tv/gamemachine/pdf/19820915p.pdf#page=16">Game Machine Sep15 1982</a> — Swimmer Centuri manufacturing rights, English news column</li>
+<li id="S30"><strong>S30.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1982/CB-1982-10-16.pdf#page=73">Cash Box Oct16 1982 p37</a> — US Swimmer launch description; link only</li>
+<li id="S31"><strong>S31.</strong> <a href="https://onitama.tv/gamemachine/pdf/19830601p.pdf#page=15">Game Machine June1 1983</a> — Guzzler original Swimmer PCB conversion ad</li>
+<li id="S32"><strong>S32.</strong> <a href="https://retrocdn.net/images/9/98/CashBox_US_1983-10-22.pdf#page=34">Cash Box Oct22 1983 kit list</a> — US Guzzler kit; link only</li>
+<li id="S33"><strong>S33.</strong> <a href="https://www.centuri.net/guzzler.htm">Centuri history Guzzler</a> — Later kit archive</li>
+<li id="S34"><strong>S34.</strong> <a href="https://onitama.tv/gamemachine/pdf/19840501p.pdf#page=4">Game Machine May1 1984</a> — Bomb Jack exhibition</li>
+<li id="S35"><strong>S35.</strong> <a href="https://onitama.tv/gamemachine/pdf/19841001p.pdf#page=20">Game Machine Oct1 1984</a> — Star Force original color advertisement</li>
+<li id="S36"><strong>S36.</strong> <a href="https://onitama.tv/gamemachine/pdf/19841015p.pdf#page=7">Game Machine Oct15 1984</a> — Star Force show report</li>
+<li id="S37"><strong>S37.</strong> <a href="https://www.recreativas.org/world-cup-1000-sega-sonic">Recreativas Sega Sonic World Cup</a> — Spanish homologation, licensed dedicated cabinet, original flyers</li>
+<li id="S38"><strong>S38.</strong> <a href="https://www.recreativas.org/bomb-jack-92-tecfri">Recreativas Tecfri Bomb Jack</a> — Licensed game evidence, period ad and PCB</li>
+<li id="S39"><strong>S39.</strong> <a href="https://www.recreativas.org/star-force-1074-tecfri">Recreativas Tecfri Star Force</a> — Licensed game, original flyer and manual cover, PCB</li>
+<li id="S40"><strong>S40.</strong> <a href="https://www.arcade-museum.com/manuals-videogames/T/Tehkan-World-Cup.pdf">Original export World Cup manual</a> — Original control system, measurements and maintenance; selected pages</li>
+<li id="S41"><strong>S41.</strong> <a href="https://www.arcade-museum.com/manuals-videogames/G/Gridiron-Fight.pdf">Original export Gridiron Fight manual</a> — Closely related hardware; source</li>
+<li id="S42"><strong>S42.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/tehkanwc.cpp">MAME Tehkan World Cup driver</a> — Modern hardware and preservation</li>
+<li id="S43"><strong>S43.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/senjyo.cpp">MAME Senjyo hardware driver</a> — Hardware board family</li>
+<li id="S44"><strong>S44.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/tecmo.cpp">MAME Tecmo hardware driver</a> — Regional board variants</li>
+<li id="S45"><strong>S45.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860601p.pdf#page=8">Game Machine June1 1986</a> — Rygar ad</li>
+<li id="S46"><strong>S46.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860615p.pdf#page=9">Game Machine June15 1986</a> — Rygar product report 27 rounds</li>
+<li id="S47"><strong>S47.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860701p.pdf#page=9">Game Machine July1 1986</a> — Solomon’s Key period ad</li>
+<li id="S48"><strong>S48.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860901p.pdf#page=10">Game Machine Sep1 1986</a> — Rygar board price</li>
+<li id="S49"><strong>S49.</strong> <a href="https://onitama.tv/gamemachine/pdf/19870115p.pdf#page=9">Game Machine Jan15 1987</a> — Annual arcade earnings chart</li>
+<li id="S50"><strong>S50.</strong> <a href="https://onitama.tv/gamemachine/pdf/19921201p.pdf#page=8">Game Machine Dec1 1992</a> — Final Star Force original color ad</li>
+<li id="S51"><strong>S51.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/tecmo16.cpp">MAME Tecmo16 hardware driver</a> — Later 68000 board family</li>
+<li id="S52"><strong>S52.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/tecmosys.cpp">MAME Tecmo System driver</a> — Later 68000 system</li>
+<li id="S53"><strong>S53.</strong> <a href="https://onitama.tv/gamemachine/pdf/19970101p.pdf#page=17">Game Machine Jan1/15 1997</a> — Dead or Alive chart</li>
+<li id="S54"><strong>S54.</strong> <a href="https://onitama.tv/gamemachine/pdf/19970301p.pdf#page=16">Game Machine Mar1 1997</a> — DOA Japanese board price</li>
+<li id="S55"><strong>S55.</strong> <a href="https://onitama.tv/gamemachine/pdf/19990215p.pdf#page=10">Game Machine Feb15 1999</a> — DOA++ upgrade pricing and Cotton Boomerang</li>
+<li id="S56"><strong>S56.</strong> <a href="https://onitama.tv/gamemachine/pdf/20000301p.pdf#page=11">Game Machine Mar1 2000</a> — DOA2/Gallop Racer operator chart</li>
+<li id="S57"><strong>S57.</strong> <a href="https://www.koeitecmo.co.jp/news/docs/news_20110207_01.pdf">Official Feb7 2011 merger announcement</a> — 2009 through 2011 separate entities</li>
+<li id="S58"><strong>S58.</strong> <a href="https://www.koeitecmo.co.jp/ir/stock/public-notice/group/">Koei Tecmo group public notices</a> — 2010 legal merger dissolution</li>
+<li id="S59"><strong>S59.</strong> <a href="https://www.koeitecmo.co.jp/company/history/">Koei Tecmo official corporate history</a> — Group chronology</li>
+<li id="S60"><strong>S60.</strong> <a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm">BLS Dec10 2026 CPI-U November release</a> — Current CPI 336.040 used with A S24–25 FRED period rates</li>
+<li id="S61"><strong>S61.</strong> <a href="https://onitama.tv/gamemachine/pdf/19871201p.pdf#page=7">GM Dec1 1987 p13 Sound Lava factory ad</a> — Two cabinet types dimensions power, period photography</li>
+<li id="S62"><strong>S62.</strong> <a href="https://onitama.tv/gamemachine/pdf/19880115p.pdf#page=9">GM Jan15 1988 p17</a> — Tecmo Bowl Japanese mid-Dec release; three prices</li>
+<li id="S63"><strong>S63.</strong> <a href="https://onitama.tv/gamemachine/pdf/19871101p.pdf#page=5">GM Nov1 1987 AM Show</a> — Bowl half mirror, Gemini Wing, Back Fire</li>
+<li id="S64"><strong>S64.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1987-November/112">Play Meter Nov1987 p112</a> — US show, cabinet size and incomplete Backfire; indexed link</li>
+<li id="S65"><strong>S65.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1988-August/9">Play Meter Aug1988 p9</a> — Factory advertisement Bowl 88 and II; indexed link</li>
+<li id="S66"><strong>S66.</strong> <a href="https://www.arcade-museum.com/Videogame/tecmo-bowl">International Arcade Museum Tecmo Bowl</a> — Modern owner account, approximate width not factory specs</li>
+<li id="S67"><strong>S67.</strong> <a href="https://onitama.tv/gamemachine/pdf/19880301p.pdf#page=13">GM Mar1 1988 catalogue</a> — Cabinet corroboration and Excel price</li>
+<li id="S68"><strong>S68.</strong> <a href="https://onitama.tv/gamemachine/pdf/19851001p.pdf#page=18">GM Oct1 1985 p35</a> — Pinball Action color advert</li>
+<li id="S69"><strong>S69.</strong> <a href="https://onitama.tv/gamemachine/pdf/19851201p.pdf#page=12">GM Dec1 1985</a> — Pinball Action chart #9</li>
+<li id="S70"><strong>S70.</strong> <a href="https://onitama.tv/gamemachine/pdf/19890315p.pdf#page=10">GM Mar15 1989</a> — Japanese Ninja Ryukenden ad</li>
+<li id="S71"><strong>S71.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1988-11/PlayMeter-1988-11-102.pdf#page=1">Play Meter Nov1988 p102</a> — American kit preview</li>
+<li id="S72"><strong>S72.</strong> <a href="https://manuals.plus/m/775c77711987b0b8dcec60cb4b65b2ad809feab5913b46d238ede4ff896e7eab">Tecmo Ninja Gaiden original kit manual mirrored</a> — Two-player kit and conversion art; indexed link only</li>
+<li id="S73"><strong>S73.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-August-15/33">Play Meter Aug15 1986 p33</a> — Rygar US trade review</li>
+<li id="S74"><strong>S74.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-August-15/52">Play Meter Aug15 1986 p52</a> — Rygar kit, price call</li>
+<li id="S75"><strong>S75.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-April-01/107">Play Meter Apr1 1986 p107</a> — Tecmo sales roster and people</li>
+<li id="S76"><strong>S76.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-March-15/33">Play Meter Mar15 1986 p33</a> — US names World Cup Soccer 86 and Gridiron Fight</li>
+<li id="S77"><strong>S77.</strong> <a href="https://onitama.tv/gamemachine/pdf/19891015p.pdf#page=8">GM Oct15 1989</a> — World Cup 90 color ad</li>
+<li id="S78"><strong>S78.</strong> <a href="https://onitama.tv/gamemachine/pdf/19891115p.pdf#page=13">GM Nov15 1989</a> — World Cup 90 second operator chart</li>
+<li id="S79"><strong>S79.</strong> <a href="https://onitama.tv/gamemachine/pdf/19901015p.pdf#page=11">GM Oct15 1990</a> — Tecmo show and multipurpose VS cabinets</li>
+<li id="S80"><strong>S80.</strong> <a href="https://onitama.tv/gamemachine/pdf/19970915p.pdf#page=8">GM Sep15 1997</a> — Gallop Racer 2 VS color ad</li>
+<li id="S81"><strong>S81.</strong> <a href="https://onitama.tv/gamemachine/pdf/20000101p.pdf#page=7">GM Jan1/15 2000</a> — 1999 annual chart Gallop Racer3 #10; indexed link</li>
+<li id="S82"><strong>S82.</strong> <a href="https://onitama.tv/gamemachine/pdf/20000301p.pdf#page=1">GM Mar1 2000 front page</a> — Lower court damages reported</li>
+<li id="S83"><strong>S83.</strong> <a href="https://www.courts.go.jp/english/Judgments/search/681/index.html">Supreme Court Japan Feb13 2004 2001(Ju)866/867</a> — Official full judgment overturns damages</li>
+<li id="S84"><strong>S84.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/sony/zn.cpp">Official MAME Sony ZN driver</a> — Tecmo TPS / Gallop Racer hardware and licensees</li>
+<li id="S85"><strong>S85.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/tbowl.cpp">Official MAME Tecmo Bowl driver</a> — Dual screens and preserved variants</li>
+<li id="S86"><strong>S86.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/gaiden.cpp">Official MAME Gaiden driver</a> — Gaiden, Wild Fang, Strato Fighter hardware</li>
+<li id="S87"><strong>S87.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/wc90.cpp">Official MAME WC90 driver</a> — World Cup 90 hardware and preservation</li>
+<li id="S88"><strong>S88.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/spbactn.cpp">Official MAME Super Pinball Action driver</a> — Later pinball product</li>
+<li id="S89"><strong>S89.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tecmo/pbaction.cpp">Official MAME Pinball Action driver</a> — Earlier pinball hardware</li>
+<li id="S90"><strong>S90.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3884">TAFA Tecmo Bowl Japan</a> — Period original flyer, link only</li>
+<li id="S91"><strong>S91.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/1119">TAFA Tecmo Bowl USA</a> — Period original flyer, link only</li>
+</ol></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Tecmo / Tehkan · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 28, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
