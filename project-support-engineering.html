@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Project Support Engineering | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Sunnyvale’s Project Support Engineering: Scandia and Frenzy, fiberglass Maneater, Knights in Armor, arcade service equipment, Desert Patrol and Game Tree.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/project-support-engineering.html">
+<meta property="og:title" content="Project Support Engineering | Arcade Side B">
+<meta property="og:description" content="Sunnyvale’s Project Support Engineering: Scandia and Frenzy, fiberglass Maneater, Knights in Armor, arcade service equipment, Desert Patrol and Game Tree.">
+<meta property="og:url" content="https://arcadesideb.com/project-support-engineering.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Project Support Engineering", "description": "Sunnyvale’s Project Support Engineering: Scandia and Frenzy, fiberglass Maneater, Knights in Armor, arcade service equipment, Desert Patrol and Game Tree.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/project-support-engineering.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/project-support-engineering/logo.jpg"], "datePublished": "2026-12-27"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a>  ›  Project Support Engineering</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Project Support Engineering</h1>
+<p class="deck">A Sunnyvale electronics firm turned an operator&#x27;s need for reliable circuit boards into a line of unusual arcade machines, from a modular video table and a fiberglass shark to the forest animals of Game Tree.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">Last updated: December 27, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#an-electronics-business-enters-the-arcade">An electronics business enters the arcade</a><a href="#scandia-and-frenzy-the-first-documented-release">Scandia and Frenzy, the first documented release</a><a href="#maneater-a-shark-on-the-arcade-floor">Maneater: a shark on the arcade floor</a><a href="#knights-in-armor">Knights in Armor</a><a href="#service-equipment-and-the-operator-s-workshop">Service equipment and the operator&#x27;s workshop</a><a href="#bazooka-and-the-move-toward-large-scenic-games">Bazooka and the move toward large scenic games</a><a href="#desert-patrol-and-game-tree">Desert Patrol and Game Tree</a><a href="#the-international-market-and-the-scale-of-the-business">The international market and the scale of the business</a><a href="#space-out-and-the-incomplete-catalogue">Space Out and the incomplete catalogue</a><a href="#september-1978-the-machinery-goes-on-sale">September 1978: the machinery goes on sale</a><a href="#related">Related histories</a><a href="#sources">Sources and preservation notes</a><a href="#contribute">Help keep the record open</a></nav><div class="sidebar-note">Active by 1975–1978 · Sunnyvale, California · arcade games, cabinets and service equipment</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="Project Support Engineering company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">Project Support Engineering, Inc.</div><div class="wordmark">Project Support Engineering<span>Sunnyvale, California, United States</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">Active by August 1975</span><span class="snapshot-note">Established: active as an electronics concern by August 1975. Exact founding and incorporation dates have not been established.</span><span class="snapshot-note">Management: John (J. C.) Chaudhry, president; Renie Chaudhry, executive vice president in 1978; Satish Bhutani, international marketing director and later marketing vice president.</span></div><div class="snapshot-cell"><span class="snapshot-label">End</span><span class="snapshot-value">September 1978 (asset sale)</span><span class="snapshot-note">Last confirmed activity: physical assets sold September 7, 1978 following a loan default. Teletronic subsequently supplied service and parts; legal dissolution date unknown.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">6 documented game families</span><span class="snapshot-note">Arcade output: at least six independently documented commercial game families, plus a preserved cabinet identified as the Space Out prototype. Several additional names remain unconfirmed.</span><span class="snapshot-note">Main products: Scandia/Frenzy, Maneater, Knights in Armor, Bazooka, Desert Patrol and Game Tree; arcade circuit-board service and test equipment.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Manufacturer / service equipment</span><span class="snapshot-note">Manufacturing: 10,000-square-foot plant reported in 1975; a separate 15,000-square-foot facility reported by January 1978. Neither figure establishes production totals.</span><span class="snapshot-note">International activity: Japanese distributor Esco Trading marketed three documented PSE products; a Brazilian Bazooka program is catalogued by MAME.</span></div></div></section><div class="public-note">Location: Sunnyvale, California, United States; documented addresses at 525 Del Rey Avenue and 750 North Mary Avenue.</div><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/logo.jpg" alt="The triangular PSE monogram, cropped from the original Maneater factory flyer." width="133" height="112" loading="lazy"></button><figcaption>The triangular PSE monogram, cropped from the original Maneater factory flyer. <a class="src-tag" href="#source-F01" aria-label="Source F01">[F01]</a></figcaption></figure><section class="company-story-section" id="an-electronics-business-enters-the-arcade"><h2>An electronics business enters the arcade</h2>
+<p class="history-prose">At the end of 1975 a visitor to an amusement trade exhibition could find a shark standing upright on the floor, its jaws open around a small television screen. The manufacturer called it Maneater. It was a large molded fiberglass object with scarcely any resemblance to the rectangular wooden cabinets surrounding it. The game inside was a piece of video electronics; the shark serving as its cabinet was an equally important part of the product. That combination of skills gives a particularly good clue to the origins of Project Support Engineering. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-F01" aria-label="Source F01">[F01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/company-announcement.jpg" alt="Play Meter, August 1975, p. 44. The central column announces PSE’s video-game operation, merger, and Scandia table." width="449" height="785" loading="lazy"></button><figcaption>Play Meter, August 1975, p. 44. The central column announces PSE’s video-game operation, merger, and Scandia table. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></figcaption></figure>
+<p class="history-prose">The August 1975 issue of Play Meter contains a short introduction to the company that is easily missed between reports of the latest paddle games. The reporter described PSE as an established electronics firm that had expanded into video games, moving into a newly opened ten-thousand-square-foot plant. Its merger with another Sunnyvale business, Tam Speciality Co., had brought cabinet and plastics-forming abilities into the operation. John Chaudhry was identified as president. The report establishes something rather more specific than the founding year commonly found in arcade catalogues: PSE had an electronics business before its newly announced arcade venture. The date on which it came into existence as a company remains unknown. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></p>
+<p class="history-prose">The account makes sense of what followed. A manufacturer who had cabinet and plastics expertise available in-house could contemplate a cabinet that was far from an ordinary joiner&#x27;s job. A manufacturer with an existing electronics operation could also offer circuit-board maintenance equipment to operators and dealers. PSE explicitly did both. Its earliest named product in the trade account was a video table with easily changed game boards and considerable emphasis on cooling and access for maintenance. Beside that announcement the magazine described an equipment package intended to allow a technician to repair arcade logic boards in an operator&#x27;s own shop. Chaudhry regarded support as part of the business. It was not simply a promise to send a replacement board whenever one failed. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/dataquest-listing.jpg" alt="DATAQUEST’s February 1976 industry listing identifies Project Support Engineering at 525 Del Rey Avenue, Sunnyvale." width="884" height="192" loading="lazy"></button><figcaption>DATAQUEST’s February 1976 industry listing identifies Project Support Engineering at 525 Del Rey Avenue, Sunnyvale. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></figcaption></figure>
+<p class="history-prose">Two independent contemporary business records help place that shop geographically. DATAQUEST&#x27;s February 18, 1976 study of the semiconductor market included PSE among coin-operated video equipment firms; it gave the address as 525 Del Rey Avenue, Sunnyvale. In August 1976 Cash Box identified the service-equipment business at 750 North Mary Avenue, an address also present on surviving PSE literature. The latter address still appears in the July 1, 1978 Cash Box industry directory. That directory credited J. C. (John) Chaudhry as president and Renie Chaudhry as executive vice president. We cannot date a particular office move from these records alone, nor determine the personal relationship between the two officers. We can establish the company&#x27;s contemporary name, location and named management without relying on an undated collector database. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></p>
+<p class="history-prose">Another person appears repeatedly in the later trade coverage. Satish Bhutani was appointed director of international marketing in June 1976. The appointment notice describes his previous employment at Fun Games and, before that, Atari. By September 1977 the press was identifying him as vice president of marketing. Bhutani&#x27;s appearances in the trade papers are a particularly rich record of the machines that were arriving at distributors, the company&#x27;s manufacturing plans and the markets it intended to enter. His statements about earnings, orders and future sales are reports by the company&#x27;s own representative rather than independently audited industry figures. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/directory.jpg" alt="Cash Box 1978 anniversary directory. The PSE listing names John and Renie Chaudhry and the North Mary Avenue address." width="409" height="276" loading="lazy"></button><figcaption>Cash Box 1978 anniversary directory. The PSE listing names John and Renie Chaudhry and the North Mary Avenue address. <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="scandia-and-frenzy-the-first-documented-release"><h2>Scandia and Frenzy, the first documented release</h2>
+<p class="history-prose">The first PSE machine described as released in the August 1975 trade article was Scandia, a video-game table. The board installed in it played Frenzy, described as an elimination game for two or four players. This distinction between cabinet name and game name is worth retaining. A directory might put Scandia in a list of video games and another might put Frenzy there, yet the contemporary announcement identifies them together as one marketed product. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/scandia.jpg" alt="The lower portion of the 1975 report describes Scandia/Frenzy’s interchangeable logic boards, cooling provision and the service-equipment business." width="448" height="500" loading="lazy"></button><figcaption>The lower portion of the 1975 report describes Scandia/Frenzy’s interchangeable logic boards, cooling provision and the service-equipment business. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></figcaption></figure>
+<p class="history-prose">The elimination description is a useful clue to the type of game. The article does not give a complete rule sheet or a picture of the game screen, however. We have not established a reliable account of the scoring system, exact control configuration or repeat-round sequence from original PSE instructions. Nor is this the Stern maze game Frenzy from 1982, a later and entirely different design. The PSE title belongs to the paddle-game period and must not inherit images or descriptions from a later namesake. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-R01" aria-label="Source R01">[R01]</a></p>
+<p class="history-prose">What Play Meter found notable about Scandia was its construction. PSE had planned the table to accommodate replacement logic boards, allowing an operator to change its game without replacing the whole cabinet. The report also cited a fan rated at 200 cubic feet per minute intended to cool the board directly. A table that sat in a busy room for many hours could earn money only as long as it continued working. A customer might care most about playing a new game, while the proprietor was paying particular attention to the reliability of the equipment and the time necessary to maintain it. Scandia&#x27;s publicity addressed both considerations. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a></p>
+<p class="history-prose">An early entry in Masumi Akagi&#x27;s directory, Two Game, is assigned to PSE in 1974. The same directory lists Scandia in August 1975. That earlier entry cannot simply be erased because it complicates the narrative. The 1975 account explicitly describes Scandia as the first released game, but a catalogue entry might reflect a display, an equipment designation or activity before the newly announced business expansion. No original Two Game flyer, photographed cabinet label or equivalent trade notice has been identified here. It remains a separate research lead rather than a second confirmed game. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a></p>
+<p class="history-prose">There is a later collector listing of an apparent PSE cocktail game called Play Five. Its seller describes five selectable paddle-game variants and a PSE identification plate. Unfortunately, the original photographs could not be retrieved for independent inspection; the description and reported label alone do not establish a date, the cabinet&#x27;s original configuration or its relationship to Scandia. A confirmed Play Five cabinet would be a particularly welcome discovery because it might help explain whether the interchangeable-board concept was developed into a family of tables. For now that connection is open. <a class="src-tag" href="#source-R03" aria-label="Source R03">[R03]</a></p>
+</section>
+<section class="company-story-section" id="maneater-a-shark-on-the-arcade-floor"><h2>Maneater: a shark on the arcade floor</h2>
+<p class="history-prose">Maneater is the first PSE machine whose presence can be followed through a particularly satisfying combination of exhibition reporting, original advertising and physical cabinet photographs. Cash Box&#x27;s November 15, 1975 retrospective of the Music Operators of America exhibition includes a small photograph of the PSE stand. The caption identifies Maneater. That places the game publicly on the show floor by the time of the report; it is not an exact first shipment date. The November 1975 entry in Akagi&#x27;s directory fits this contemporary evidence. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-show.jpg" alt="Cash Box, November 15, 1975: the MOA exhibition photographic column includes the PSE Maneater booth in its lowest image." width="828" height="545" loading="lazy"></button><figcaption>Cash Box, November 15, 1975: the MOA exhibition photographic column includes the PSE Maneater booth in its lowest image. <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></figcaption></figure>
+<p class="history-prose">The tall version was remarkable. The shark was modeled as a white reinforced-fiberglass shell, with its mouth surrounding the nineteen-inch screen. The original flyer gave overall dimensions of six feet high, three feet wide and forty inches deep, with a weight of 120 pounds. There was a removable rear section for access. The original advertisement offered a single-player or two-player game at twenty-five cents per player and promoted a one-year logic-board warranty. The same 200-CFM cooling provision mentioned in the Scandia report appeared among the cabinet&#x27;s specifications. The shape was a sales feature, but the machine inside still had to survive the working day of an ordinary location. <a class="src-tag" href="#source-F01" aria-label="Source F01">[F01]</a> <a class="src-tag" href="#source-F02" aria-label="Source F02">[F02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-shark-flyer.jpg" alt="Original Maneater shark cabinet flyer. The white reinforced fiberglass body and factory measurements distinguish it from a regular wooden upright." width="850" height="1080" loading="lazy"></button><figcaption>Original Maneater shark cabinet flyer. The white reinforced fiberglass body and factory measurements distinguish it from a regular wooden upright. <a class="src-tag" href="#source-F01" aria-label="Source F01">[F01]</a></figcaption></figure>
+<p class="history-prose">The artwork makes excellent use of the shape. An illustrated threat in a printed flyer could readily get a customer&#x27;s attention, yet a full-sized shark&#x27;s head did the same work for the operator&#x27;s machine itself. In a surviving front-view photograph, the red MANEATER lettering is situated high inside the mouth; the screen, controls and coin door fit within the sculpted body. The side-view photograph reveals the sheer depth of the shell. A rear view shows a broad removable panel set into the shaped housing. Photographs of the interior illustrate how much of the cabinet&#x27;s extraordinary exterior sits around quite recognizable early video-game equipment. These are later collector photographs of a surviving machine, not photographs of a new machine escaping the factory in 1975. Surface color and finish should not be used to reconstruct the precise original paint on every cabinet. <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-regular-flyer.jpg" alt="The alternate blue Maneater advertisement pictures the conventional upright and explicitly mentions shark and cocktail alternatives." width="850" height="1209" loading="lazy"></button><figcaption>The alternate blue Maneater advertisement pictures the conventional upright and explicitly mentions shark and cocktail alternatives. <a class="src-tag" href="#source-F03" aria-label="Source F03">[F03]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-factory.jpg" alt="A row of conventional Maneater uprights and fiberglass shark forms; Keith Smith’s Golden Age Arcade Historian archive dates the photograph to around December 1975." width="692" height="418" loading="lazy"></button><figcaption>A row of conventional Maneater uprights and fiberglass shark forms; Keith Smith’s Golden Age Arcade Historian archive dates the photograph to around December 1975. <a class="src-tag" href="#source-R05" aria-label="Source R05">[R05]</a></figcaption></figure></div>
+<p class="history-prose">A different original PSE advertisement shows that the sculpted cabinet was not the only version. The blue alternate flyer pictures a relatively conventional upright, with the game name in a separate illuminated panel and the control area beneath the display. Factory dimensions were sixty-seven inches high, twenty-five and a half inches wide and twenty-three inches deep, with a stated weight of 175 pounds. The shark was thus wider and deeper than the conventional upright but reportedly weighed considerably less. This comparison is based on the two different factory specifications rather than an estimate from modern cabinet photographs. Operators with limited floor space could buy the narrower machine, while a larger location could make the shark itself a conspicuous attraction. <a class="src-tag" href="#source-F03" aria-label="Source F03">[F03]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-survivor-1.jpg" alt="A surviving Maneater as photographed by Pinrepair, seen from the front: the title and screen are framed by the shark’s jaws." width="428" height="800" loading="lazy"></button><figcaption>A surviving Maneater as photographed by Pinrepair, seen from the front: the title and screen are framed by the shark’s jaws. <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></figcaption></figure>
+<p class="history-prose">The upright flyer also says that a shark-shaped fiberglass cabinet and cocktail tables were available. The cocktail reference has often been overshadowed by the vivid photographs of the shark. It is important evidence that PSE offered a third arrangement, but we have not found a verifiable photograph of that cocktail version or a factory drawing giving its dimensions. A photograph of the standard wooden upright cannot stand in for it. The two surviving flyers document the intended commercial alternatives, whether every location actually took delivery of all three is another question. <a class="src-tag" href="#source-F01" aria-label="Source F01">[F01]</a> <a class="src-tag" href="#source-F03" aria-label="Source F03">[F03]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-survivor-2.jpg" alt="The same type of cabinet in side profile, showing the projecting head and broad base. Later collector photograph: Pinrepair." width="532" height="800" loading="lazy"></button><figcaption>The same type of cabinet in side profile, showing the projecting head and broad base. Later collector photograph: Pinrepair. <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-survivor-3.jpg" alt="Rear view of a surviving fiberglass cabinet, including its inset access panel. Pinrepair." width="532" height="800" loading="lazy"></button><figcaption>Rear view of a surviving fiberglass cabinet, including its inset access panel. Pinrepair. <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></figcaption></figure></div>
+<p class="history-prose">There is even a rare manufacturing photograph in Keith Smith&#x27;s Golden Age Arcade Historian archive. The picture shows a row of rectangular Maneater uprights to the left and a succession of the white shark forms farther back. Smith identifies it as dating from around December 1975. It demonstrates that the striking fiberglass machine was not merely an illustrator&#x27;s concept on a flyer. The image includes more than one shell and a line of regular machines. The original publication folio has not been established, so its approximate dating rests on Smith&#x27;s account. Nothing in the frame allows an estimate of the total number built. <a class="src-tag" href="#source-R05" aria-label="Source R05">[R05]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-survivor-4.jpg" alt="Interior of the surviving cabinet with its arcade electronics and fiberglass shell. Pinrepair." width="532" height="800" loading="lazy"></button><figcaption>Interior of the surviving cabinet with its arcade electronics and fiberglass shell. Pinrepair. <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></figcaption></figure>
+<p class="history-prose">Surviving cabinet photographs and dated advertising are better here than the digital record. Maneater is not among the four original PSE machines registered in the current MAME PSE driver. We have not verified a playable original program or a complete manual from which all the scoring rules could be recovered. Cabinet art and contemporary descriptions identify the game&#x27;s aquatic theme, but it would be misleading to write a detailed modern gameplay guide based on the shark cabinet alone. The game remains an especially valuable preservation target: a surviving physical machine may contain the only clues necessary to reconstruct parts of an early arcade design. <a class="src-tag" href="#source-F01" aria-label="Source F01">[F01]</a> <a class="src-tag" href="#source-F03" aria-label="Source F03">[F03]</a> <a class="src-tag" href="#source-R06" aria-label="Source R06">[R06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/maneater-survivor-5.jpg" alt="A second interior view showing the monitor space and access from the rear. Pinrepair." width="532" height="800" loading="lazy"></button><figcaption>A second interior view showing the monitor space and access from the rear. Pinrepair. <a class="src-tag" href="#source-R04" aria-label="Source R04">[R04]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="knights-in-armor"><h2>Knights in Armor</h2>
+<p class="history-prose">By June 1976 PSE had moved from its aquatic theme to a medieval one. Cash Box&#x27;s June 26 California Clippings column reported that distributor Chris Loumakis of Pico Indoor Sports had just received a game named Knights in Armor. Unlike a show announcement, this is a report of a distributor actually receiving a machine. It provides stronger evidence of June availability than a later list that places the title in July. Akagi also lists Jousting Knights in June; the two names suggest a connection, but the surviving evidence has not established whether they are two products or an early and final name for the same jousting game. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/knights-distributor.jpg" alt="Cash Box, June 26, 1976, California Clippings: receipt of Knights in Armor at Pico Indoor Sports establishes availability in June." width="417" height="305" loading="lazy"></button><figcaption>Cash Box, June 26, 1976, California Clippings: receipt of Knights in Armor at Pico Indoor Sports establishes availability in June. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">The original Knights in Armor flyer shows two competing knights framed by illustrated foliage around a photograph of the real machine. Its artwork is playful rather than a conventional advertisement for a sports game. The cabinet pictured comprises a sloping display and control surface above a tall rectangular base. An original flyer in the Arcade Flyer Archive carries a distributor stamp for Robert Jones International Inc. of Syracuse, New York. This is a useful additional clue to the company&#x27;s reach beyond the West Coast. A later Museum of the Game cabinet photograph shows the distinctive white and dark upper section of a surviving machine. <a class="src-tag" href="#source-F04" aria-label="Source F04">[F04]</a> <a class="src-tag" href="#source-R07" aria-label="Source R07">[R07]</a></p>
+<p class="history-prose">The promotional specifications give an operator considerable control over the price and length of a game. The number of jousts could be set to eight, ten or twelve. PSE promoted a choice between twenty-five cents for two players and charging twenty-five cents to each participant. A coin or payment setting is not an established average taking: an actual location would have chosen the setting that suited its operation. As an amusement contest, the premise was readily understood by two friends standing beside one another at the cabinet. Each match had a reason to continue and an outcome to compare, even without a complex maze or unfolding set of levels. <a class="src-tag" href="#source-F04" aria-label="Source F04">[F04]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/knights-flyer.jpg" alt="Knights in Armor factory advertisement, with the jousting-themed artwork surrounding the cabinet photograph and distributor stamp." width="850" height="1100" loading="lazy"></button><figcaption>Knights in Armor factory advertisement, with the jousting-themed artwork surrounding the cabinet photograph and distributor stamp. <a class="src-tag" href="#source-F04" aria-label="Source F04">[F04]</a></figcaption></figure>
+<p class="history-prose">The original flyer lists dimensions in an unconventional order: four feet in length, two feet deep and twenty-five and three-eighths inches wide. It does not explicitly label the first figure as height. The illustration is useful for recognizing the physical cabinet, but the unusual dimension label should be carried forward as printed until a surviving example can be measured. That precaution matters to a collector who wants to reproduce or restore the machine. A neatly formatted set of modern measurements that silently changes a manufacturer&#x27;s wording could create a considerable discrepancy. <a class="src-tag" href="#source-F04" aria-label="Source F04">[F04]</a></p>
+<p class="history-prose">Knights in Armor is the earliest of the four PSE games represented in the present MAME driver, where it is dated 1976. The registration remains marked nonworking and without implemented sound. This is neither a test of an original cabinet nor a judgment about the original game&#x27;s sound. It indicates that there is an incomplete preservation implementation. The original flyer and surviving cabinet remain independent evidence of a machine that was shipped commercially. <a class="src-tag" href="#source-R06" aria-label="Source R06">[R06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/knights-survivor.jpg" alt="Later Museum of the Game photograph of the white and dark sloped cabinet, separate evidence from the factory flyer." width="333" height="579" loading="lazy"></button><figcaption>Later Museum of the Game photograph of the white and dark sloped cabinet, separate evidence from the factory flyer. <a class="src-tag" href="#source-R07" aria-label="Source R07">[R07]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="service-equipment-and-the-operator-s-workshop"><h2>Service equipment and the operator&#x27;s workshop</h2>
+<p class="history-prose">There was another reason for coin operators to know the PSE name in 1976. Cash Box&#x27;s August 7 issue carried a report on its circuit-board maintenance equipment, illustrated by a photograph of the actual bench unit. The accompanying text identifies the PTF-1 and PSI-1 portions of the equipment, a universal program card and associated connectors. The package was intended for the servicing of arcade logic boards from various manufacturers, rather than being restricted to PSE&#x27;s own products. It supported an operator&#x27;s ability to diagnose faults and repair machines rather than always returning a defective board to its manufacturer. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/service-equipment.jpg" alt="Cash Box, August 7, 1976: the illustrated PSE arcade-board maintenance equipment report." width="836" height="1147" loading="lazy"></button><figcaption>Cash Box, August 7, 1976: the illustrated PSE arcade-board maintenance equipment report. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></figcaption></figure>
+<p class="history-prose">That service line seems particularly consistent with the way PSE marketed its games. The Scandia announcement coupled board replacement and cooling provisions with the earliest game table. Maneater&#x27;s flyer included warranty and access details alongside the shark artwork. The service-equipment article independently demonstrates that maintenance was an actual product, photographed and described in the trade press. We should therefore count circuit-board test equipment among the company&#x27;s commercial activities, rather than write it out of the story merely because it did not have a game title. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-F01" aria-label="Source F01">[F01]</a></p>
+<p class="history-prose">The trade story also puts the test unit at the North Mary Avenue address, where the company was advertising its games. The name in the July 1978 industry directory includes electronic board and test equipment as part of the business description, so the maintenance operation continued to be part of the company&#x27;s publicly advertised identity well after its first line of games. This later became significant when the assets were sold: operators still had PSE machines to maintain even after no new products were coming from the original company. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+</section>
+<section class="company-story-section" id="bazooka-and-the-move-toward-large-scenic-games"><h2>Bazooka and the move toward large scenic games</h2>
+<p class="history-prose">One of the December 18, 1976 Cash Box exhibition photographs supplies a direct contemporary appearance of Bazooka at that year&#x27;s AMOA exhibition. Two surviving factory flyers present the same title with very different visual designs. One employs dense illustrated military-themed scenery and a central cabinet photograph, while the alternate has broad colored stripes and a starburst surrounding the upright. Both have the PSE identification. We can therefore date the game to the 1976 trade-show season even though some later catalogue entries or the year assigned to a particular flyer put it in 1977. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-F05" aria-label="Source F05">[F05]</a> <a class="src-tag" href="#source-F06" aria-label="Source F06">[F06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/bazooka-show.jpg" alt="Cash Box, December 18, 1976, photographic exhibition report: Bazooka was displayed in the 1976 AMOA season." width="423" height="1329" loading="lazy"></button><figcaption>Cash Box, December 18, 1976, photographic exhibition report: Bazooka was displayed in the 1976 AMOA season. <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></figcaption></figure>
+<p class="history-prose">Bazooka was sold as an arcade screen-based aiming game. A twenty-three-inch monitor, a themed cabinet and an extendable platform intended to accommodate smaller players made the machine a substantial object on the floor. The factory advertisement gives the enclosure measurements as seventy-two inches high, twenty-six inches wide and twenty-four inches deep. The imagery and presentation surrounding the display were an important part of the product. They made the commercial amusement recognizable at a glance. <a class="src-tag" href="#source-F05" aria-label="Source F05">[F05]</a> <a class="src-tag" href="#source-F06" aria-label="Source F06">[F06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/bazooka-flyer.jpg" alt="The original illustrated Bazooka sales flyer, identifying PSE and showing the arcade enclosure and factory dimensions." width="850" height="1157" loading="lazy"></button><figcaption>The original illustrated Bazooka sales flyer, identifying PSE and showing the arcade enclosure and factory dimensions. <a class="src-tag" href="#source-F05" aria-label="Source F05">[F05]</a></figcaption></figure>
+<p class="history-prose">The contemporary trade record establishes that PSE kept making the game. In June 1977 Bhutani talked to Cash Box about its reportedly favorable operator reception and reliability. In September he said that Bazooka was back in production and continued to earn well as a year-old title. That is a useful contrast to a product that only appeared in a show photograph and vanished. It is still a manufacturer&#x27;s commercial assessment, not an independently measured collection of receipts. The specific numbers of cabinets, the geographical distribution of shipments and the average operator earnings have not been recovered. <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></p>
+<p class="history-prose">The Japanese record is particularly strong for this game. In the June 1, 1977 issue of Game Machine, an illustrated product report identifies Esco Trading&#x27;s Bazooka. Its regular advertised price was 850,000 yen. At the 1977 annual exchange rate of about 268.6 yen to one US dollar, that would have been roughly $3,164 at the time, or around $17,500 in late-2026 US purchasing power. These are approximate conversions of a contemporary Japanese list price, not an American distributor&#x27;s invoice and certainly not the current collector price of a surviving cabinet. A June 15 issue reported on Esco&#x27;s planned June 24 product exhibition, giving useful context for the company&#x27;s distribution business. <a class="src-tag" href="#source-J01" aria-label="Source J01">[J01]</a> <a class="src-tag" href="#source-J02" aria-label="Source J02">[J02]</a> <a class="src-tag" href="#source-R08" aria-label="Source R08">[R08]</a> <a class="src-tag" href="#source-R09" aria-label="Source R09">[R09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/bazooka-stripes.jpg" alt="A contrasting PSE factory advertising design for the same game, using colored stripes and starburst around its cabinet photograph." width="850" height="1123" loading="lazy"></button><figcaption>A contrasting PSE factory advertising design for the same game, using colored stripes and starburst around its cabinet photograph. <a class="src-tag" href="#source-F06" aria-label="Source F06">[F06]</a></figcaption></figure>
+<p class="history-prose">The game is also represented by a set catalogued in the current MAME driver as Bazooka, Taito do Brasil, dated 1977. This supports a distinct Brazilian attribution in the surviving program record. It does not establish the terms of a distribution contract, the country in which the Brazilian cabinets were made or how many were supplied. No original Brazilian trade advertisement or license document has been located in this research. Both the original PSE listing and the Brazilian variant are currently marked nonworking. <a class="src-tag" href="#source-R06" aria-label="Source R06">[R06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/bazooka-esco.jpg" alt="Game Machine, June 1, 1977: the Esco Trading product report names Bazooka and gives its Japanese price." width="1208" height="1800" loading="lazy"></button><figcaption>Game Machine, June 1, 1977: the Esco Trading product report names Bazooka and gives its Japanese price. <a class="src-tag" href="#source-J01" aria-label="Source J01">[J01]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="desert-patrol-and-game-tree"><h2>Desert Patrol and Game Tree</h2>
+<p class="history-prose">In September 1977 PSE was field-testing Desert Patrol. The machine&#x27;s title and illustrated scenery drew on the desert-adventure theme also familiar from the television series The Rat Patrol. Cash Box expressly made that comparison in its September 10 report; a formal agreement to adapt the television series has not been identified. Bhutani anticipated shipments near the end of September. The report also mentioned plans for nine booths and four new games at the upcoming AMOA exhibition in Chicago. That is a valuable account of intentions, but it does not on its own identify all four proposed releases. <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/desert-patrol-flyer.jpg" alt="Original PSE Desert Patrol flyer, with the thematic cabinet photograph and advertised 73-by-32-by-28-inch dimensions." width="850" height="1097" loading="lazy"></button><figcaption>Original PSE Desert Patrol flyer, with the thematic cabinet photograph and advertised 73-by-32-by-28-inch dimensions. <a class="src-tag" href="#source-F07" aria-label="Source F07">[F07]</a></figcaption></figure>
+<p class="history-prose">The original factory flyer describes a twenty-three-inch solid-state display, six kinds of on-screen targets, an adjustable game timer and a scoring penalty. The cabinet possessed a three-dimensional scenic treatment illuminated by blacklight. Factory dimensions for the overall machine were seventy-three inches high, thirty-two inches wide and twenty-eight inches deep. The picture makes the illustrated enclosure an integral part of the amusement. Compared with Scandia&#x27;s unobtrusive table or Maneater&#x27;s distinctive shark, PSE was now emphasizing self-contained thematic presentations for its screen games. <a class="src-tag" href="#source-F07" aria-label="Source F07">[F07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/game-tree-flyer.jpg" alt="Game Tree factory flyer shows the woodland theme and cabinet, with the Mondial International distributor marking." width="850" height="1097" loading="lazy"></button><figcaption>Game Tree factory flyer shows the woodland theme and cabinet, with the Mondial International distributor marking. <a class="src-tag" href="#source-F08" aria-label="Source F08">[F08]</a></figcaption></figure>
+<p class="history-prose">A second game took that approach in a different direction. The forest scene of Game Tree, shown in its factory flyer, is populated by woodland animals rather than military imagery. A photograph and caption in the December 1, 1977 issue of the Japanese trade journal Game Machine identifies it as PSE&#x27;s game at the American AMOA exhibition and describes its trees and small animal characters. It therefore unquestionably appeared in public before the February 1978 date given in Akagi&#x27;s American manufacturer list. The differing dates reflect an exhibition record and a later catalogue rather than necessarily contradictory release years. <a class="src-tag" href="#source-F08" aria-label="Source F08">[F08]</a> <a class="src-tag" href="#source-J03" aria-label="Source J03">[J03]</a> <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/game-tree-manual-cover.jpg" alt="Cover of the original Game Tree service manual preserved by the Museum of the Game." width="1391" height="1800" loading="lazy"></button><figcaption>Cover of the original Game Tree service manual preserved by the Museum of the Game. <a class="src-tag" href="#source-M01" aria-label="Source M01">[M01]</a></figcaption></figure>
+<p class="history-prose">In this case an original operator manual survives. The 48-page PDF contains cabinet drawings, operator instructions and service documentation. Its introductory page states that the machine consists of three arcade circuit boards and a twenty-three-inch monitor and is intended for one player at a time. The rule description on the second printed page establishes that its objects do not all move along identical paths. Squirrels move across the ground and among trees. A rabbit emerges at random from one of six holes, and both a turkey and a hound dog pass among the trees. The dog is a penalty character: the player loses 500 points if it is struck in the game. <a class="src-tag" href="#source-M01" aria-label="Source M01">[M01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/game-tree-rules.jpg" alt="The original manual’s printed p. 2 describes the screen game, random animals, time counter and scoring penalty." width="1391" height="1800" loading="lazy"></button><figcaption>The original manual’s printed p. 2 describes the screen game, random animals, time counter and scoring penalty. <a class="src-tag" href="#source-M01" aria-label="Source M01">[M01]</a></figcaption></figure>
+<p class="history-prose">The display carries the current score, time and the high score. The timer begins at 100 and ends at 000; the manual does not justify equating the counter directly with one hundred seconds of real time. Scores and the record are displayed, with the high score retained for later players when exceeded. A player can thus compare a brief round with the location&#x27;s earlier performance. In a game where the objects appear and move differently, knowing that one particular animal is a penalty object rather than another scoring opportunity is as important as reaction speed. The original documentation gives us a detailed account of play without pretending that we have personally run the surviving incomplete arcade preservation set. <a class="src-tag" href="#source-M01" aria-label="Source M01">[M01]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/game-tree-survivor.jpg" alt="Museum of the Game cabinet photograph shows the pale green sides, tree decoration and the prominent title above the display." width="161" height="320" loading="lazy"></button><figcaption>Museum of the Game cabinet photograph shows the pale green sides, tree decoration and the prominent title above the display. <a class="src-tag" href="#source-R10" aria-label="Source R10">[R10]</a></figcaption></figure>
+<p class="history-prose">The flyer carries the stamp of Mondial International Corp. in Springfield, New Jersey, a further example of a different sales channel. It promotes front access and a pull-out platform. The later Museum of the Game cabinet photograph shows green forestry artwork, including the deep green monitor surround and patterned wooden side. No complete factory outer dimensions are printed on the advertisement. Its overall dimensions should not be extrapolated from the better-documented Desert Patrol cabinet simply because both housed twenty-three-inch displays. <a class="src-tag" href="#source-F08" aria-label="Source F08">[F08]</a> <a class="src-tag" href="#source-R10" aria-label="Source R10">[R10]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/game-tree-show.jpg" alt="Game Machine, December 1, 1977, p. 8: the American exhibition photographic report includes Game Tree." width="1257" height="1800" loading="lazy"></button><figcaption>Game Machine, December 1, 1977, p. 8: the American exhibition photographic report includes Game Tree. <a class="src-tag" href="#source-J03" aria-label="Source J03">[J03]</a></figcaption></figure>
+<p class="history-prose">There is direct contemporary evidence of both products shipping. Cash Box&#x27;s January 14, 1978 article pictured Game Tree and Desert Patrol side by side, explaining that they had been introduced at the recent AMOA exhibition and Parks Show and were then being shipped through PSE&#x27;s distributor network. That is the most useful joint commercial milestone in the available American record. It does not prove that the first Desert Patrol left the factory in September, but it confirms that both machines had progressed beyond planned introduction by January. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/shipping-two-games.jpg" alt="Cash Box, January 14, 1978, p. 38: photographs of the two games accompany the report of actual distributor shipments." width="1018" height="1257" loading="lazy"></button><figcaption>Cash Box, January 14, 1978, p. 38: photographs of the two games accompany the report of actual distributor shipments. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="the-international-market-and-the-scale-of-the-business"><h2>The international market and the scale of the business</h2>
+<p class="history-prose">The original Esco advertisements provide a second trail for the two new products. In Game Machine&#x27;s December 15, 1977 issue, the Japanese dealer advertised Desert Patrol at 800,000 yen as part of a year-end selection. The illustrated cabinet is recognizable from the American flyer. Using the 1977 annual exchange rate and inflation adjustment, this represents approximately $2,978 at the time, or $16,500 in late-2026 US purchasing power. It is a Japanese dealer advertisement, not the manufacturer&#x27;s US list price. <a class="src-tag" href="#source-J04" aria-label="Source J04">[J04]</a> <a class="src-tag" href="#source-R08" aria-label="Source R08">[R08]</a> <a class="src-tag" href="#source-R09" aria-label="Source R09">[R09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/esco-year-end.jpg" alt="Esco’s December 15, 1977 Japanese year-end advertisement includes the Desert Patrol upright and 800,000 yen price." width="1208" height="1800" loading="lazy"></button><figcaption>Esco’s December 15, 1977 Japanese year-end advertisement includes the Desert Patrol upright and 800,000 yen price. <a class="src-tag" href="#source-J04" aria-label="Source J04">[J04]</a></figcaption></figure>
+<p class="history-prose">The April 1, 1978 Game Machine issue includes an Esco advertisement for both Desert Patrol and Game Tree. No separate Game Tree price is visible in the relevant cell, so it would not be sound to assign it the December Desert Patrol price. The ad demonstrates that the new forest game was part of Esco&#x27;s imported product selection by spring 1978. The December 1 exhibition report and the American shipping announcement give us earlier chronology for the same design. <a class="src-tag" href="#source-J03" aria-label="Source J03">[J03]</a> <a class="src-tag" href="#source-J05" aria-label="Source J05">[J05]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+<p class="history-prose">Akagi&#x27;s Japanese manufacturer directory also associates Maneater with Nakamura Seisakusho, the company later widely known as Namco, in September 1976. That association deserves recording, but none of the directly inspected Japanese scans has corroborated an original Maneater announcement. Like the Brazilian Bazooka attribution, it is a useful regional lead that should not be promoted into a detailed licensing story without the missing business paperwork or original trade notice. The three Esco products have stronger contemporary Japanese documentation. <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a> <a class="src-tag" href="#source-J01" aria-label="Source J01">[J01]</a> <a class="src-tag" href="#source-J04" aria-label="Source J04">[J04]</a> <a class="src-tag" href="#source-J05" aria-label="Source J05">[J05]</a></p>
+<p class="history-prose">The scale of the international operation appears most clearly in the January 1978 Cash Box article. Bhutani said overseas sales accounted for 35 percent of the company&#x27;s business. He planned a European tour including the annual ATE exhibition in London, where the company intended to show Desert Patrol and Game Tree. He also explained that the demand for Bazooka had led PSE to add a fifteen-thousand-square-foot production facility about a block away from its existing plant. According to Bhutani, it now had the capacity to ship fifty to sixty machines a day. That number describes stated capacity, not daily production records. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a></p>
+<p class="history-prose">The sales figures in that article make an illuminating comparison with what happened later in the year. Bhutani attributed more than three million dollars of sales to 1977 and expected about ten million in 1978. Three million dollars in 1977 represented around $16.6 million in late-2026 US purchasing power; the 1978 forecast of ten million would represent roughly $51.5 million. The former was a commercial statement by the company&#x27;s marketing executive, not a set of audited financial results, and the latter was a forecast. The figures should not be multiplied by a unit price to conjure up a purported production count. Neither the company&#x27;s financial accounts nor its final 1978 realized turnover has been established here. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-R09" aria-label="Source R09">[R09]</a></p>
+<p class="history-prose">Bhutani&#x27;s plans extended beyond the two newly shipped games. He said a different, non-shooting game was planned for March and referred to future driving games. No definite factory title or surviving commercial machine can be attached to those specific announcements. The plans are worth remembering, particularly in light of the unusual Space Out cabinet, but evidence of an idea from one source cannot supply the missing identity of a planned product in another. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-R11" aria-label="Source R11">[R11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/esco-spring.jpg" alt="Game Machine, April 1, 1978: Esco advertises both Game Tree and Desert Patrol in its imported games selection." width="1200" height="1800" loading="lazy"></button><figcaption>Game Machine, April 1, 1978: Esco advertises both Game Tree and Desert Patrol in its imported games selection. <a class="src-tag" href="#source-J05" aria-label="Source J05">[J05]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="space-out-and-the-incomplete-catalogue"><h2>Space Out and the incomplete catalogue</h2>
+<p class="history-prose">The Museum of the Game records a PSE machine called Space Out as a 1977 prototype. The photographs contributed by Matt Walsh show an illuminated SPACE OUT title, a sloped screen and a control panel bearing two joysticks. It is a substantially different visual presentation from the company&#x27;s scenery-based games. The photographs are of a physical cabinet, and that matters: Space Out is more than an unexplained title in a list. They do not tell us whether the cabinet was built during 1977 exactly, whether a second example existed or whether a finished game was ever offered to distributors. The museum&#x27;s prototype characterization is the basis for keeping it separate from the confirmed commercial catalogue. <a class="src-tag" href="#source-R11" aria-label="Source R11">[R11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/space-out-cabinet.jpg" alt="Space Out cabinet photographed by Matt Walsh, as preserved in the Museum of the Game prototype listing. The luminous title is legible." width="720" height="959" loading="lazy"></button><figcaption>Space Out cabinet photographed by Matt Walsh, as preserved in the Museum of the Game prototype listing. The luminous title is legible. <a class="src-tag" href="#source-R11" aria-label="Source R11">[R11]</a></figcaption></figure>
+<p class="history-prose">It would be tempting to identify this cabinet with Bhutani&#x27;s announced March non-shooting game. It might seem to fit the general description, but the announcement is dated January 1978 and identifies no title, while the museum entry assigns the prototype to 1977. Without another document tying the two together, they must be treated as distinct pieces of evidence. Similarly, the two joystick arrangement is visible but not sufficient to establish the full on-screen rules or player modes. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-R11" aria-label="Source R11">[R11]</a></p>
+<p class="history-prose">A cautious catalogue can be constructed from the contemporary documents rather than from every name that recurs in secondary lists. The evidence confirms six commercially documented families: Scandia with Frenzy (August 1975), Maneater (November 1975 exhibition documentation), Knights in Armor (June 1976 distributor receipt), Bazooka (1976 exhibition and ongoing 1977 production), Desert Patrol (1977 field tests and Japanese marketing; shipped by January 1978), and Game Tree (1977 show, shipping January 1978). One title may have multiple cabinet arrangements and another may have a regional program version, but those do not make the titles independent original designs. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-J03" aria-label="Source J03">[J03]</a> <a class="src-tag" href="#source-J04" aria-label="Source J04">[J04]</a></p>
+<p class="history-prose">Four other names require care. Two Game in Akagi&#x27;s 1974 entry has no independent original release confirmation; Jousting Knights in June 1976 may refer to the same family as Knights in Armor, but its exact relationship remains uncertain. Ric-o-chet in Akagi&#x27;s November 1976 entry must be distinguished from the similarly named Allied Leisure machine until an original PSE reference establishes its nature. U.N. Command appears in a secondary catalogue as an uncertain entry, with no corroborating equipment or advertisement established here. Play Five adds another possible family as discussed above. A catalogue that counted each of these automatically would imply a level of certainty that the physical and printed evidence does not support. <a class="src-tag" href="#source-R02" aria-label="Source R02">[R02]</a> <a class="src-tag" href="#source-R03" aria-label="Source R03">[R03]</a> <a class="src-tag" href="#source-R12" aria-label="Source R12">[R12]</a></p>
+<p class="history-prose">The software preservation record is narrower than the commercial catalogue. MAME&#x27;s current PSE driver identifies Knights in Armor (1976), Bazooka (1976), a 1977 Brazilian Bazooka variant, Desert Patrol (1977) and Game Tree (1978). These are five registrations representing four PSE families; all carry nonworking and unimplemented-sound flags. The driver neither includes every PSE product nor establishes that any of the games currently plays correctly. This distinction is particularly important for early games whose original electronics and hardware arrangements are not completely represented by the preserved data. The gameplay account here is based on the original documented material, not a test of the incomplete emulation. <a class="src-tag" href="#source-R06" aria-label="Source R06">[R06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/space-out-panel.jpg" alt="A closer view of the surviving prototype’s screen surround and two joystick control panel. Matt Walsh / Museum of the Game." width="720" height="959" loading="lazy"></button><figcaption>A closer view of the surviving prototype’s screen surround and two joystick control panel. Matt Walsh / Museum of the Game. <a class="src-tag" href="#source-R11" aria-label="Source R11">[R11]</a></figcaption></figure>
+</section>
+<section class="company-story-section" id="september-1978-the-machinery-goes-on-sale"><h2>September 1978: the machinery goes on sale</h2>
+<p class="history-prose">The distance between the January sales forecast and the November news item was remarkably short. Play Meter&#x27;s November 1, 1978 Update Edition placed an account of PSE ceasing business on its front page. The magazine reported a default on a loan to Commonwealth Financial Corporation of Oakland. The secured lender had sold PSE&#x27;s physical assets at a public sale on September 7. John Chaudhry was unavailable when the magazine sought comment. The article is unambiguous about the termination of the operation, but it is not a court judgement or a certificate of corporate dissolution. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/closure-front.jpg" alt="Play Meter Update Edition, November 1, 1978, front-page report of the loan default and physical asset sale." width="857" height="648" loading="lazy"></button><figcaption>Play Meter Update Edition, November 1, 1978, front-page report of the loan default and physical asset sale. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></figcaption></figure>
+<p class="history-prose">The November 15 issue of Play Meter carried a further account, corroborating the sale and the arrangements for ongoing equipment support. A new video-game manufacturer called Teletronic, at 1063 Morse Avenue in Sunnyvale, would provide supplies and service for PSE machines. That was an important announcement for an operator still collecting quarters from a Maneater or a Game Tree. An opportunity to order replacement parts or have a circuit board serviced could determine whether a game remained on the floor rather than being stored. The report does not say that Teletronic acquired the entire PSE corporation, all its intellectual property or every remaining machine. <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></p>
+<p class="history-prose">The actual causes of the financial distress cannot be established from the lender&#x27;s reported action. It would be easy to blame the second plant, international expansion or the changing tastes of arcade patrons, but the available reports do not establish such an explanation. Even the exact amount of the outstanding debt has not been independently documented here. The reliable endpoint of the factory story is the September 7 public sale rather than a conjectural bankruptcy date. That leaves an intriguing question about a company whose representative had described a second factory, substantial exports and ambitious new products only months earlier. <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></p>
+<p class="history-prose">For collectors the company&#x27;s original shop and repair lineage has a special resonance. PSE explicitly marketed electronics test equipment before its most conspicuous cabinets had become established. When its business ended, the trade notice singled out replacement supplies and servicing for customers already using its equipment. The tools and original operator paperwork remain useful historical objects in their own right. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></p>
+<p class="history-prose">Maneater is perhaps the thing a visitor would remember first from that 1975 trade show, but the cabinet is only part of this particular history. The modular table, documented maintenance products, two different export markets, a survivor identified as a prototype, Japanese price advertisements, and the final lender-sale report are evidence of a small industrial business whose ambitions extended considerably beyond its most famous shark. <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-J01" aria-label="Source J01">[J01]</a> <a class="src-tag" href="#source-J04" aria-label="Source J04">[J04]</a> <a class="src-tag" href="#source-R06" aria-label="Source R06">[R06]</a> <a class="src-tag" href="#source-R11" aria-label="Source R11">[R11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/project-support-engineering/closure-follow-up.jpg" alt="Play Meter, November 15, 1978, p. 103: a further account confirms the sale and the arrangement for PSE service supplies." width="884" height="602" loading="lazy"></button><figcaption>Play Meter, November 15, 1978, p. 103: a further account confirms the sale and the arrangement for PSE service supplies. <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></figcaption></figure>
+</section><h2 id="related">Related histories</h2><ul><li><a href="ramtek.html">Ramtek</a> — California arcade and video electronics history.</li><li><a href="meadows.html">Meadows Games</a> — early American coin-operated video machines.</li><li><a href="crash.html">Crash</a> — Exidy’s early arcade video design and surviving cabinet documentation.</li></ul><h2 id="sources">Sources and preservation notes</h2><p>Historical prices use period annual yen-to-dollar exchange rates where applicable, annual U.S. CPI and the November 2026 comparison; values are rounded and approximate. Original factory and trade materials and later collector photographs are individually attributed.</p><div class="source-list"><p id="source-A01"><strong>A01. Play Meter, August 1975, p. 44: PSE and Frenzy.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1975-08/PlayMeter-1975-08-038.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A02"><strong>A02. Cash Box, November 15, 1975, p. 46: MOA Expo photograph.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1975/CB-1975-11-15.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A03"><strong>A03. Cash Box, August 7, 1976, p. 45: PSE service equipment.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1976/Cash-Box-1976-08-07.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A04"><strong>A04. DATAQUEST, February 18, 1976, section 2.6.8-16 (PDF p. 169), Computer History Museum.</strong> <a href="https://archive.computerhistory.org/resources/access/text/2013/04/102723173-05-01-acc.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A05"><strong>A05. Cash Box, July 1, 1978, 36th anniversary directory, PDF p. 259.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1978/CB-1978-07-01-36th.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A06"><strong>A06. Cash Box, June 26, 1976, p. 48: Knights in Armor and Bhutani appointment.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1976/Cash-Box-1976-06-26.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A07"><strong>A07. Cash Box, June 4, 1977, p. 42: California Clippings.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/Cash-Box/70s/1977/CB-1977-06-04.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A08"><strong>A08. Cash Box, September 10, 1977, p. 46: Desert Patrol plans.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/Cash-Box/70s/1977/CB-1977-09-10.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A09"><strong>A09. Play Meter Update Edition, November 1, 1978, p. 1: PSE asset sale and service.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1978-11-01/PlayMeter-1978-11-01-001.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A10"><strong>A10. Cash Box, December 18, 1976, p. 42: AMOA exhibition.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1976/Cash-Box-1976-12-18.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A11"><strong>A11. Cash Box, January 14, 1978, p. 38: interview continuation and two game photographs.</strong> <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1978/CB-1978-01-14.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-A12"><strong>A12. Play Meter, November 15, 1978, p. 103: PSE supply arrangements.</strong> <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1978-11-15/PlayMeter-1978-11-15-099.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-F01"><strong>F01. PSE Maneater molded shark factory flyer.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/1/maneater-01225-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-F02"><strong>F02. PSE Maneater alternate monochrome original flyer.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/5/maneater-05252-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-F03"><strong>F03. PSE Maneater conventional upright and alternate cabinet factory flyer.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/4/maneater-04141-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-F04"><strong>F04. PSE Knights in Armor factory flyer, Robert Jones International stamp.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/1/knights-in-armor-01687-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-F05"><strong>F05. PSE Bazooka illustrated factory flyer.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/1/bazooka-01689-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-F06"><strong>F06. PSE Bazooka striped alternate factory flyer.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/3/bazooka-03589-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-F07"><strong>F07. PSE Desert Patrol factory flyer.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/1/desert-patrol-01688-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-F08"><strong>F08. PSE Game Tree factory flyer, Mondial International stamp.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/2/game-tree-02437-01.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-J01"><strong>J01. Game Machine, June 1, 1977, no. 73, p. 9: Esco Bazooka.</strong> <a href="https://onitama.tv/gamemachine/pdf/19770601p.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-J02"><strong>J02. Game Machine, June 15, 1977, no. 74, PDF p. 2: Esco product exhibition.</strong> <a href="https://onitama.tv/gamemachine/pdf/19770615p.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-J03"><strong>J03. Game Machine, December 1, 1977, no. 85, p. 8: AMOA exhibition Game Tree photo.</strong> <a href="https://onitama.tv/gamemachine/pdf/19771201p.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-J04"><strong>J04. Game Machine, December 15, 1977, no. 86, p. 11: Esco advertisement.</strong> <a href="https://onitama.tv/gamemachine/pdf/19771215p.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-J05"><strong>J05. Game Machine, April 1, 1978, no. 93, p. 6: Esco advertisement.</strong> <a href="https://onitama.tv/gamemachine/pdf/19780401p.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-M01"><strong>M01. Project Support Engineering, Game Tree original operator manual, printed pp. 1–3 and cabinet drawings.</strong> <a href="https://www.arcade-museum.com/manuals-videogames/G/GameTree.pdf" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R01"><strong>R01. Arcade History, Frenzy (Project Support Engineering).</strong> <a href="https://www.arcade-history.com/?id=69690&amp;n=frenzy&amp;page=detail" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R02"><strong>R02. Masumi Akagi, Arcade TV Game List, domestic and overseas, 1971–2005 (2006), pp. 21, 51, 129; NDL catalogue.</strong> <a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000008328287" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R03"><strong>R03. OfferUp, collector listing describing a Play Five cocktail (seller claim only).</strong> <a href="https://offerup.com/item/detail/88bfc7a0-89e3-3a17-9806-246b758606be" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R04"><strong>R04. Pinrepair, Maneater cabinet and interior photographs.</strong> <a href="https://www.pinrepair.com/arcade/maneater.htm" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R05"><strong>R05. Keith Smith, The Golden Age Arcade Historian, May 2013: Maneater production-line image.</strong> <a href="https://allincolorforaquarter.blogspot.com/2013/05/updates-odds-ends-and-more.html" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R06"><strong>R06. MAME official PSE source, title registrations and preservation flags.</strong> <a href="https://raw.githubusercontent.com/mamedev/mame/master/src/mame/misc/pse.cpp" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R07"><strong>R07. Museum of the Game, Knights in Armor cabinet photograph.</strong> <a href="https://www.arcade-museum.com/images-game/39/knights-in-armor-39771.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R08"><strong>R08. Federal Reserve, annual Japanese yen per US dollar (AEXJPUS).</strong> <a href="https://fred.stlouisfed.org/data/AEXJPUS" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R09"><strong>R09. Bureau of Labor Statistics, CPI-U all items (CUUR0000SA0).</strong> <a href="https://data.bls.gov/timeseries/CUUR0000SA0" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R10"><strong>R10. Museum of the Game, Game Tree cabinet photograph.</strong> <a href="https://www.arcade-museum.com/images-game/27/game-tree-27219.jpg" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R11"><strong>R11. Museum of the Game, Space Out prototype entry; photographs by Matt Walsh.</strong> <a href="https://www.arcade-museum.com/Videogame/space-out" rel="noopener noreferrer" target="_blank">View source.</a></p>
+<p id="source-R12"><strong>R12. DaddaRuleKonge, The Arcade Encyclopedia 1977–1979, p. 69; uncertain U.N. Command entry.</strong> <a href="https://daddarulekonge.itch.io/the-arcade-encyclopedia-1977-1979" rel="noopener noreferrer" target="_blank">View source.</a></p>
+</div><p>Images resized or cropped for historical reference; original material remains the property of the respective rights holders.</p><h2 id="contribute">Help keep the record open</h2><p>Have an authenticated PSE cabinet, original Scandia or Maneater manual, factory records, a measured cocktail cabinet or firsthand company information? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20Project%20Support%20Engineering">Contribute information.</a> Submissions are reviewed before publication; contributors may be credited with permission or remain anonymous.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Project Support Engineering · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 27, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
