@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Gaelco | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Gaelco, Barcelona’s arcade equipment and game developer: World Rally, Big Karnak, licensed international distribution, 3D racing systems and original cabinet engineering.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/gaelco.html">
+<meta property="og:title" content="Gaelco | Arcade Side B">
+<meta property="og:description" content="Gaelco, Barcelona’s arcade equipment and game developer: World Rally, Big Karnak, licensed international distribution, 3D racing systems and original cabinet engineering.">
+<meta property="og:url" content="https://arcadesideb.com/gaelco.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Gaelco", "description": "Gaelco, Barcelona\u2019s arcade equipment and game developer: World Rally, Big Karnak, licensed international distribution, 3D racing systems and original cabinet engineering.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://arcadesideb.com/gaelco.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="fun-games.html" rel="prev" aria-label="Previous company: Fun Games">← Previous Company</a><a href="game-a-tron.html" rel="next" aria-label="Next company: Game-A-Tron">Next Company →</a></nav>
+<div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › Gaelco</div><section class="hero"><div class="eyebrow">Company history</div><h1>Gaelco</h1><p class="deck">From interchangeable arcade boards to an international racing studio. Original Spanish company records, surviving prototypes, engineering drawings and trade evidence.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 28, 2026 · Last updated: December 28, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Technical snapshot</a><a href="#repair-benches-tecfri-and-the-road-to-1985">Repair benches, Tecfri and the road to 1985</a><a href="#modular-system-a-business-built-around-changing-the-game">Modular System: a business built around changing the game</a><a href="#a-pinball-controller-a-quiz-game-and-the-emerging-development-studio">A pinball controller, a quiz game, and the emerging development studio</a><a href="#big-karnak-and-the-2d-generation">Big Karnak and the 2D generation</a><a href="#world-rally-the-little-overhead-car-that-earned-a-worldwide-audience">World Rally: the little overhead car that earned a worldwide audience</a><a href="#more-2d-products-and-a-varied-group-of-partners">More 2D products and a varied group of partners</a><a href="#speed-up-and-the-company-s-first-polygonal-3d-system">Speed Up and the company&#x27;s first polygonal 3D system</a><a href="#snowboarding-in-two-very-different-forms">Snowboarding in two very different forms</a><a href="#radikal-bikers-pizza-delivery-in-three-dimensions">Radikal Bikers: pizza delivery in three dimensions</a><a href="#specialist-hardware-third-party-games-and-the-late-1990s-product-line">Specialist hardware, third-party games and the late-1990s product line</a><a href="#a-taxi-a-quad-bike-football-and-engineering-the-physical-machine">A taxi, a quad bike, football and engineering the physical machine</a><a href="#what-the-original-earnings-tests-reveal">What the original earnings tests reveal</a><a href="#tokyo-cop-and-ring-riders-the-era-of-large-specialized-cabinets">Tokyo Cop and Ring Riders: the era of large specialized cabinets</a><a href="#from-arcade-machines-to-connected-competition">From arcade machines to connected competition</a><a href="#game-and-hardware-catalog">Game and hardware catalog</a><a href="#preservation-and-the-still-open-record">Preservation and the still-open record</a><a href="#references">References</a></nav><div class="sidebar-note">Barcelona, Spain · founded 1985 · arcade hardware, video games and motion simulators</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><div class="overview-box"><h2 id="technical">Technical snapshot</h2>
+<p class="history-prose"><strong>Company:</strong> Gabinete Electrónico Consultivo, S.A. (Gaelco), Barcelona, Spain. <strong>Established:</strong> 1985; the exact incorporation day is not settled by the surviving sources examined. <strong>Founders:</strong> Francisco Javier Valero Moreno, Luis Jonama Fernández de Sevilla, Josep (José) Quinglés Borró. <strong>Business:</strong> arcade electronics, interchangeable game hardware, game design and contracting, dedicated and conversion arcade machines, related amusement equipment, later networked darts technology. <strong>Principal technologies:</strong> early interchangeable arcade board systems; Z80 quiz-game platform; Motorola 68000-era 2D graphics and custom protection; proprietary polygonal 3D hardware from 1996; later PC-based motion systems. <strong>Representative products:</strong> Master Boy, Big Karnak, Thunder Hoop, World Rally, Speed Up, Surf Planet, Radikal Bikers, Smashing Drive, Tokyo Cop, Ring Riders. <strong>Arcade activity:</strong> 1980s–2005; networked darts brand launched in 2007. <strong>Legal status:</strong> the original Gaelco S.A. was registered as extinguished in January 2022; Gaelco Darts S.L. is a separate continuing corporate record. [1–5, 12, 13]</p>
+</div>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/logo.jpg" alt="Authentic Gaelco factory masthead from the July 2000 Smashing Drive engineering report, printed page 2. Gaelco / Pedro Carrascal Ribas, via Recreativas.org." width="550" height="417" loading="lazy"></button><figcaption>Authentic Gaelco factory masthead from the July 2000 Smashing Drive engineering report, printed page 2. Gaelco / Pedro Carrascal Ribas, via Recreativas.org. <a href="#ref-57">[Source 57]</a></figcaption></figure>
+
+<p class="history-prose">Gaelco's story begins before there was a Gaelco logo on a game cabinet. It starts with repair work, with a video game board that stopped working and a technician who wanted to know what was going on underneath. Two decades later, the same company was designing a motorcycle simulator whose sculpted body, moving seat, and monitors made the machine as distinctive as its software. Between those two points lay an unlikely business: a small Barcelona engineering firm that first supplied parts and laboratory expertise to existing operators, learned to turn other people's ideas into interchangeable boards, and ultimately competed on a worldwide arcade market with products of its own.</p>
+
+<p class="history-prose">The names that survive on arcade monitors tell only part of the story. Gaelco made games, but it did not originate every title it put into the market. A Spanish software team might design a game for Gaelco hardware; a North American company might distribute it as a retrofit kit; a Japanese licensee might build a different cabinet for the same game. These arrangements are not obscure footnotes. They explain why World Rally in one country could be controlled by a steering wheel, while a Japanese report described a board to be fitted with a two-direction lever, and why the cabinet photographed in a Japanese magazine is not necessarily a cabinet manufactured in Barcelona. Surviving trade papers, factory manuals, legal filings and technical drawings make it possible to follow those distinctions rather than merely listing titles and dates.</p>
+
+<h2 id="repair-benches-tecfri-and-the-road-to-1985">Repair benches, Tecfri and the road to 1985</h2>
+
+<p class="history-prose">In an October 2017 interview with Eduardo Cruz and Oscar Nájera, Francisco Javier Valero Moreno traced his involvement with video games to a Pong machine he repaired in 1973. He was interested in how it worked, and the effort to understand it continued beyond the immediate repair. Valero had met Josep Quinglés while studying telecommunications. He met Luis Jonama during military service in Barcelona. The three later became the founders of Gaelco. [1]</p>
+
+<p class="history-prose">Valero's recollections take in a succession of connected enterprises. At Promatic and then the Carreras family's Electrogame and Videogame businesses, he and colleagues worked on interchangeable electronics using an Intel 8085 processor and 2708 EPROMs. One of the more intriguing results was El Paracaidista, a parachutist game project dating to 1979. Valero recalled an order for approximately twenty-five units from Pasatiempos Laguna, but said that this project did not enter normal dedicated-cabinet production. Surviving schematics and boards are stronger evidence of its existence than later listings alone; the recollected quantity should not be mistaken for a verified production ledger. [1]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/paracaidista.jpg" alt="Electrogame's El Paracaidista board, surviving evidence for the 1979 project that preceded Gaelco. Javier Valero interview, Retrolaser." width="500" height="450" loading="lazy"></button><figcaption>Electrogame's El Paracaidista board, surviving evidence for the 1979 project that preceded Gaelco. Javier Valero interview, Retrolaser. <a href="#ref-1">[Source 1]</a></figcaption></figure>
+
+<p class="history-prose">Linel was another short-lived undertaking in that period. The dated history recounted by Valero places its opening on September 1, 1981, and its closure on May 5, 1982. Work involving Tecfri and the development group Desystem brought a more visible range of arcade projects. Among them were Ambush, a game that follows a spacecraft out of its launch area, and Hole Land, an action shooter. These were important predecessors to the Gaelco generation, though it would be misleading to place them in the subsequent company's own catalog. The participants crossed the boundaries among the businesses, and the surviving companies and software groups did not always use the same name as the manufacturer or distributor. [1–2]</p>
+
+<p class="history-prose">A late Tecfri episode is especially relevant to the company that followed. Valero recalled a plan to develop MPP, a four-player linked variation inspired by Pole Position. A surviving drawing dated January 5, 1985, is not an illustration commissioned for a modern history but engineering work from the period. The project was not manufactured as a normal commercial product. The choice facing Tecfri was whether to pursue that linked system or finish the interchangeable hardware then in development. The letter of the surviving evidence matters here. It establishes how early the team was considering linked racing hardware, but it does not establish that their proposal ever reached an arcade floor. [1]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/mpp.jpg" alt="Original MPP prototype schematic dated January 5, 1985, an early linked driving project preceding Gaelco. Valero / Retrolaser." width="800" height="450" loading="lazy"></button><figcaption>Original MPP prototype schematic dated January 5, 1985, an early linked driving project preceding Gaelco. Valero / Retrolaser. <a href="#ref-1">[Source 1]</a></figcaption></figure>
+
+<p class="history-prose">During 1985, Valero and Jonama sought a manager to enable their independent business. They approached Quinglés, who joined the enterprise. The company name, Gabinete Electrónico Consultivo, translates roughly to an electronic consulting office. It was a fitting description for an engineering operation that had not set itself the narrow objective of manufacturing action games. The founders could tackle circuit boards for other amusement companies, improve equipment, and solve commercially useful technical problems while preparing products of their own.</p>
+
+<p class="history-prose">The precise date of foundation deserves a small caution. Valero remembered the company forming in October 1985, whereas Recreativas.org's 35th-anniversary account gave September 27, 1985. The Catalan government's later cultural history also dates the company to 1985. These accounts agree about the year, but the original incorporation deed has not been recovered in this research. September 27 may be correct; the difference may have involved the date of formal incorporation and the commencement of work. Giving both accounts is more useful than choosing an exact day because it appears more often in modern summaries. [1–3]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/founders.jpg" alt="The three Gaelco founding engineers in a surviving group photograph. Gaelco / Asociación A.R.C.A.D.E., Recreativas.org." width="750" height="504" loading="lazy"></button><figcaption>The three Gaelco founding engineers in a surviving group photograph. Gaelco / Asociación A.R.C.A.D.E., Recreativas.org. <a href="#ref-2">[Source 2]</a></figcaption></figure>
+
+<p class="history-prose">By October 13, 1986, the company was certainly operating under its formal name. On that date Gaelco S.A. filed a Spanish patent application for an automatic mechanism to divide receipts in rental amusement machines. This was an answer to a practical business problem. The operator and the location owner might agree to divide the money deposited in a machine, but collecting and checking their respective shares involved trust and accounting. The proposed mechanism would route coins into individually secured cash receptacles on a programmed basis and separately count and display the deposits. The inventor is listed in a truncated and inverted form in the register, but later documentation gives his name as Francisco Javier Valero Moreno. The patent establishes what the company was developing and the filing date; no surviving sales record establishes that the device was manufactured on a large scale. [4]</p>
+
+<p class="history-prose">This document is worth noticing because it has little to do with the genres usually associated with Gaelco. A business that could solve the cash-collection problem might also develop the electronics of a pinball machine or a new video board. Its first arcade success did not need to be a spectacular graphics demonstration; it needed to help keep a small engineering operation solvent.</p>
+
+<p class="history-prose">The connection to Tecfri did not end neatly with Gaelco's formation. A decree of the Barcelona Court of First Instance, published in the Boletín Oficial del Estado on July 7, 1989, records Gaelco as a creditor by virtue of an unpaid bill for 2,240,000 pesetas due on June 30, 1987. The recognized claim in Tecfri's suspension proceedings was 2,287,172 pesetas. The court declared Tecfri in necessary bankruptcy on Gaelco's application, with a provisional retrospective date of September 8, 1987. This establishes that the old and new businesses were legally distinct and that a significant financial relationship still existed between them. It does not disclose what goods or services generated the original bill. [5]</p>
+
+<p class="history-prose">For a sense of the scale, the original 2,240,000-peseta obligation would have been approximately $17,730 in June 1987 using that month's historical exchange rate. Adjusted by American consumer-price inflation, it represents roughly $52,500 in November 2026 U.S. dollars. The later recognized claim would represent about $53,600 on the same illustrative basis, although its exact valuation date is not stated. The sums should not be interpreted as the cost of a specific arcade machine or license. They are a court-documented business liability. [5, 6]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/bankruptcy.jpg" alt="Spanish official gazette, July 7, 1989, p21615, recording Gaelco as Tecfri's creditor and petitioning party. BOE." width="1253" height="1671" loading="lazy"></button><figcaption>Spanish official gazette, July 7, 1989, p21615, recording Gaelco as Tecfri's creditor and petitioning party. BOE. <a href="#ref-5">[Source 5]</a></figcaption></figure>
+
+<h2 id="modular-system-a-business-built-around-changing-the-game">Modular System: a business built around changing the game</h2>
+
+<p class="history-prose">An arcade board that could be replaced without rebuilding an entire machine represented an attractive proposition to the operator. Many arcade equipment companies were exploring some form of conversion or standardized cabinet wiring. Gaelco's contribution was the Modular System, a rack of interchangeable boards designed to make game changes a routine business operation.</p>
+
+<p class="history-prose">An original Spanish marketing document describes the Modular System's appearance in March 1986. It gives the electronics module's dimensions as 220 by 270 by 195 millimeters and the weight as 3.5 kilograms. Those are dimensions of the electronics equipment, not of a standard video cabinet. The system was designed so that the game could be changed while the operator retained the rest of the installed equipment. The material advertises service support and warranties on labor and materials. A game substitution cost 27,500 pesetas plus value-added tax, while a complete modular installation with a game and one exchange cost 165,000 pesetas plus tax. Using the typical March 1986 exchange rate and American CPI, these are approximately $590 and $3,560 respectively in November 2026 purchasing power. [6–7]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/modular-price.jpg" alt="Original Modular System marketing sheet specifying the module's size, weight, game-exchange cost and complete equipment price. Asociación A.R.C.A.D.E. / Recreativas.org." width="1280" height="976" loading="lazy"></button><figcaption>Original Modular System marketing sheet specifying the module's size, weight, game-exchange cost and complete equipment price. Asociación A.R.C.A.D.E. / Recreativas.org. <a href="#ref-7">[Source 7]</a></figcaption></figure>
+
+<p class="history-prose">The marketing paperwork credits Ervisa, Explotaciones Recreativas del Video S.A., at Nadal Meroles 24–26 in Lérida (Lleida), with a list of regional outlets extending across Spain. The producer was Gaelco, the marketing network Ervisa. This was a significant distinction: a comparatively young manufacturer in Barcelona could gain access to existing operators through established companies instead of having to build its own sales organization across the country. [7]</p>
+
+<p class="history-prose">The number of games available depends upon which point in the system's history is being counted. Valero recalled a line-up of roughly fifteen to twenty titles. A contemporary listing identified twenty-seven games available at the time it was compiled. The later preservation catalog contains more entries, including adaptations, multiple revisions, and prototypes; it cannot be used directly as an inventory for a single year. Gaelco's original promotional material showed a rack mounting arrangement, and photographed survivors show how the cards could be installed together. [1, 7]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/modular-rack.jpg" alt="Surviving Gaelco Modular System hardware; the modular boards belonged to a system designed for game changes rather than separate dedicated cabinets. Asociación A.R.C.A.D.E. / Recreativas.org." width="762" height="732" loading="lazy"></button><figcaption>Surviving Gaelco Modular System hardware; the modular boards belonged to a system designed for game changes rather than separate dedicated cabinets. Asociación A.R.C.A.D.E. / Recreativas.org. <a href="#ref-7">[Source 7]</a></figcaption></figure>
+
+<p class="history-prose">The surviving boards are particularly revealing when compared with a conventional cabinet of the same period. Arcade Side B's research into Irem's Legend of Hero Tonma found a Modular System version of the game documented by the Spanish preservation community. A surviving rack of boards and an instruction sheet identify the adaptation as part of the Gaelco system. It would not be correct to assign the original Irem game to Gaelco on that basis. What the artifacts document is the engineering of an interchangeable Spanish board implementation, not a separate in-house creation or a proven formal manufacturing license from Irem. The archive dates the board preservation work to February and July 2019; emulator support is not equivalent to complete functionality. [8]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/tonma.jpg" alt="Legend of Hero Tonma Modular System connection and DIP instructions, evidence of a Gaelco board adaptation of Irem's game, not original development. Tomás García-Merás / Recreativas.org." width="1280" height="905" loading="lazy"></button><figcaption>Legend of Hero Tonma Modular System connection and DIP instructions, evidence of a Gaelco board adaptation of Irem's game, not original development. Tomás García-Merás / Recreativas.org. <a href="#ref-8">[Source 8]</a></figcaption></figure>
+
+<p class="history-prose">The old Modular System was not simply a stepping stone to an action game catalog. It also gave the young company a product on which to base ongoing relationships with operators and distributors. Its repair provisions, sale of individual game modules and ability to exploit equipment already installed in a location explain how an electronics studio could compete without building a large and expensive range of dedicated cabinets immediately. That process of starting with the operator's economic problem, and then designing an engineering answer, remained visible even when Gaelco's later cabinets became much larger.</p>
+
+<h2 id="a-pinball-controller-a-quiz-game-and-the-emerging-development-studio">A pinball controller, a quiz game, and the emerging development studio</h2>
+
+<p class="history-prose">The April 1987 issue of Spanish trade magazine AZAR reveals a strand of Gaelco's business seldom represented in lists of its video games. Pages 60–62 describe a pinball electronic board made by Gaelco and marketed through Ervisa. The coverage concerns machines from Joctronic, including Punky Willy and Walkyria, which were presented at Desjusa. The article's photographs distinguish the two products; the purpose of the presentation was the electronics of the machines, not a launch of a Gaelco pinball range. [9]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/azar1.jpg" alt="AZAR April 1987 p60, original Spanish trade report on Joctronic pinball equipment, with Walkyria backglass and industry attendees. Publisher archive." width="1154" height="1610" loading="lazy"></button><figcaption>AZAR April 1987 p60, original Spanish trade report on Joctronic pinball equipment, with Walkyria backglass and industry attendees. Publisher archive. <a href="#ref-9">[Source 9]</a></figcaption></figure>
+
+<p class="history-prose">Gaelco's design aimed to improve reliability and ease of maintenance. The board system controlled several groups of sound and voice signals; the article explains its use of settings for difficulty, free play and coins, its reduced lamp voltage to prolong service life, and monitoring and testing of coil currents. The designers used contacts to convey signals rather than carry the full electrical load. This made sense in equipment where a hard-used component could become a costly service call. Its boards were designed to be exchanged within the Joctronic product line. [9]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/azar2.jpg" alt="The same presentation, p61, includes the original Punky Willy backglass and discussion of the Gaelco/Ervisa electronics. AZAR publisher archive." width="1150" height="1614" loading="lazy"></button><figcaption>The same presentation, p61, includes the original Punky Willy backglass and discussion of the Gaelco/Ervisa electronics. AZAR publisher archive. <a href="#ref-9">[Source 9]</a></figcaption></figure>
+
+<p class="history-prose">Other amusement equipment entered the picture. Valero recalled Gaelco's development work for the Falgás Fantastic Car children's ride and electronic dart products involving Covielsa. Covielsa itself was a business he had founded in 1984 while still working with Tecfri; he said he handed its management to relatives after Gaelco was formed to avoid a conflict of interest. A 1992 electronic foosball project for Rumatic, later documents for a small children's ride controller and even card-based fitness equipment hint at the range of this engineering work. These activities are separate from the conventional video game catalog. They show the practical operation of the little development laboratory. [1, 10]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/fantastic.jpg" alt="Falgás Fantastic Car ride, an example of amusement equipment for which Gaelco's engineering work was recalled. Asociación A.R.C.A.D.E. / Recreativas.org." width="600" height="416" loading="lazy"></button><figcaption>Falgás Fantastic Car ride, an example of amusement equipment for which Gaelco's engineering work was recalled. Asociación A.R.C.A.D.E. / Recreativas.org. <a href="#ref-2">[Source 2]</a></figcaption></figure>
+
+<p class="history-prose">The first of Gaelco's original conventional video game titles was not a racing game. Master Boy presented quiz questions. A surviving green promotional sheet advertises the game's appearance in June 1986, gives the PCB's dimensions as 300 by 160 millimeters, and describes a system starting with around 2,000 questions, with many more available through additional memory banks. A buyer would pay 29,700 pesetas plus tax, equivalent to approximately $640 in November 2026 U.S. dollars. The date on this announcement is not conclusive evidence of shipments in June 1986. A dated January 1987 instruction manual and the original 1987 surviving Z80 program offer firmer evidence of the commercial game in its early form. [6, 11]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/master-price.jpg" alt="Original green Master Boy sales sheet: June 1986 announcement, PCB size, question-memory expansion and peseta price. Oscar Nájera / Asociación A.R.C.A.D.E." width="1024" height="1365" loading="lazy"></button><figcaption>Original green Master Boy sales sheet: June 1986 announcement, PCB size, question-memory expansion and peseta price. Oscar Nájera / Asociación A.R.C.A.D.E. <a href="#ref-11">[Source 11]</a></figcaption></figure>
+
+<p class="history-prose">For a player, Master Boy placed knowledge rather than hand-eye coordination at the center of a credit. Questions could be categorized into sports, general trivia, and other subjects, and the memory expansion option offered a way of refreshing a quiz machine without discarding its entire hardware. This was much the same economic logic as the modular action-game boards, expressed as a quiz product. Different preserved versions carry Covielsa, Ichi-Funtel and Gaelco identities. It is possible to trace the partners directly in the code labels and printed materials; none of these variations changes the identity of the original development company. [11, 12]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/master-manual.jpg" alt="Original Master Boy instruction manual cover, January 1987, firmer evidence of the original Z80 game era. Tomás García-Merás / Team Recreativas.org." width="1280" height="1809" loading="lazy"></button><figcaption>Original Master Boy instruction manual cover, January 1987, firmer evidence of the original Z80 game era. Tomás García-Merás / Team Recreativas.org. <a href="#ref-11">[Source 11]</a></figcaption></figure>
+
+<p class="history-prose">A later Master Boy from 1991 used more elaborate graphics and different electronics. The new version was not just another set of questions for the original Z80 board; its presentation included graphical elements and characters giving it a more recognizable identity among video arcade games. The later product is often grouped under the same name, so identifying both the original and this distinct platform prevents a misleading claim that Big Karnak was Gaelco's very first commercial video game. [11–13]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/master91.jpg" alt="Original Gaelco advertisement for the redesigned 1991 Master Boy quiz game, separate from the 1987 Z80 version. Gaelco / Recreativas.org." width="1280" height="1769" loading="lazy"></button><figcaption>Original Gaelco advertisement for the redesigned 1991 Master Boy quiz game, separate from the 1987 Z80 version. Gaelco / Recreativas.org. <a href="#ref-13">[Source 13]</a></figcaption></figure>
+
+<p class="history-prose">Around the same time that the original Master Boy was finding a market, the company recruited staff who could create new games. In May 1988, Toni López Yeste was finishing comic and illustration studies at Barcelona's Academia Joso. Through its founder, Jose Solana, he learned that Gaelco was looking for an artist. At first he thought the job would involve decorating pinball cabinets. During his interview with Gaelco manager Julián Goicoa, he found out that the company was assembling an original game development team instead. [14]</p>
+
+<p class="history-prose">The story was repeated when designer Xavier Fradera finished his studies at the same school in 1991. In his later interview, he recalled that Gaelco wanted two simultaneous game projects and needed both new programmers and graphics staff. He joined in October 1991. The recruitment from Joso was more than a matter of finding technically proficient employees. The backgrounds of these artists in drawing comics and developing characters explain the strong visual identity of the early action games, and the development teams now had the capacity to tackle more games at once. [15]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/team95.jpg" alt="Gaelco team photograph from 1995, by which time the company had recruited graphics and design staff as well as engineers. Gaelco / Recreativas.org." width="748" height="504" loading="lazy"></button><figcaption>Gaelco team photograph from 1995, by which time the company had recruited graphics and design staff as well as engineers. Gaelco / Recreativas.org. <a href="#ref-2">[Source 2]</a></figcaption></figure>
+
+<h2 id="big-karnak-and-the-2d-generation">Big Karnak and the 2D generation</h2>
+
+<p class="history-prose">Big Karnak was the first large-scale action platform game made by the company. Its initial conception, called El Faraón (the Pharaoh), was written by López Yeste after he joined the company. Active development began around September 1988 and finished in the spring of 1991. The setting offered ample opportunities for an illustrator: enormous Egyptian figures, snakes, stone carvings, architecture, and a rescue story structured as a journey through temples and underground spaces. [14, 16]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/karnak.jpg" alt="Original Big Karnak flyer, conveying the Egyptian theme of the company's 1991 action platformer. Gaelco / Recreativas.org." width="1280" height="1780" loading="lazy"></button><figcaption>Original Big Karnak flyer, conveying the Egyptian theme of the company's 1991 action platformer. Gaelco / Recreativas.org. <a href="#ref-16">[Source 16]</a></figcaption></figure>
+
+<p class="history-prose">Big Karnak uses lateral scrolling and a combination of jumping and fighting, rather than merely reworking an existing maze or shooter. A second player can join the action. The visual world was built in sprite and tile artwork that had to convey the scale of architecture and large end-of-level creatures within the confines of the hardware. The archived concepts reveal the illustrator's attention to effects such as a snake's head appearing to enlarge toward the screen. Those effects were carefully produced by artists and programmers, not merely layers of a modern graphical overlay. [14, 16]</p>
+
+<p class="history-prose">López Yeste's testimony is valuable because it documents the identity of an actual designer who worked on the game, rather than attempting to deduce the team from a copyright screen. There is a long development interval between El Faraón's first concept and Big Karnak's release. The time reflects the learning curve of an expanding original game studio, with equipment and techniques that it was still establishing. A surviving Fabtek-marked artifact suggests an intended American distribution connection; no verified shipment record from Fabtek has been identified here. That clue should not become an unsupported assertion that Fabtek sold a particular dedicated American cabinet. [14, 16]</p>
+
+<p class="history-prose">Gaelco could develop games internally, but it also worked with Spanish teams whose experience lay in a different market: computer software. Splash! is one of the early examples. OMK Software developed it for Gaelco, in the tradition of enclosure puzzle games. Instead of immediately attacking an enemy, players claim regions of a screen while avoiding threats that make drawing incomplete boundaries dangerous. As sections are completed, images appear. Different versions and presentation modes existed, including adult imagery. This article does not reproduce that material. An archive of computer game developments therefore belongs alongside the company's board-level record. The software developer in this case was OMK; the arcade commercial identity was Gaelco. [17]</p>
+
+<p class="history-prose">The company's own Squash (1992) was a rather different game. It offered eight athletes from which to choose and a two-player competitive arrangement or a match against the computer. A sport with two opponents sharing the same confined space lent itself well to a cabinet with side-by-side controls. The surviving game revisions include separate World and American versions, and the original promotional material emphasizes the contrast between the visual setting and the rules of play. [18]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/squash.jpg" alt="Gaelco's period Squash flyer, presenting its 1992 competitive sports game. Gaelco / Recreativas.org." width="850" height="1138" loading="lazy"></button><figcaption>Gaelco's period Squash flyer, presenting its 1992 competitive sports game. Gaelco / Recreativas.org. <a href="#ref-18">[Source 18]</a></figcaption></figure>
+
+<p class="history-prose">Also in 1992 came Thunder Hoop, an action platform game that gave Gaelco another line of successful graphics-led products. The character could run and jump through stages, engage enemies, and collect items. Its anime look and the influence of other arcade games were evident. In particular, Recreativas.org's account identifies Toki as an inspiration for the play style and Dragon Ball as a visual influence. The art on surviving promotional material is credited to Xavier Arrebola (Xavier AG). Program revisions from June through August 1992 include differing North American and non-North American builds. These are useful when examining a particular board or revision, though none of the internal dates alone establishes the exact day of the regional commercial launch. [14, 19]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/thunder.jpg" alt="Thunder Hoop period flyer with Xavier Arrebola's illustrated protagonist and anime-inspired visual style. Gaelco / Xavier AG / Recreativas.org." width="850" height="1196" loading="lazy"></button><figcaption>Thunder Hoop period flyer with Xavier Arrebola's illustrated protagonist and anime-inspired visual style. Gaelco / Xavier AG / Recreativas.org. <a href="#ref-19">[Source 19]</a></figcaption></figure>
+
+<p class="history-prose">The later TH Strikes Back, documented in 1994, was a sequel to Thunder Hoop. It expanded the franchise beyond the first game rather than treating each technical revision as a separate game title. A surviving PCB and archived variants establish the title's status as a real product. A reference to Thunder Hoop III in a later Japanese directory is a lead requiring stronger original documentation; it should not be counted as an additional shipped game simply because it appears in a list. [20]</p>
+
+<p class="history-prose">The experimental 2D catalog includes Xor World and Maniac Square. Xor World was an earlier puzzle project, tested but not commercially issued. A Gaelco connection and DIP-switch sheet dated November 29, 1990, together with prototype boards on different hardware formats, supply the kind of trace that can distinguish an unfinished design from a marketed title. Maniac Square had a prototype in 1992, but there was eventually a released version from 1996. The latter was associated with an external group which had developed its idea for a PC; preserved sets on several Gaelco board types illustrate the development path. The two stories provide a useful contrast. One experiment stopped before marketing, while the other survived to become a product several years later. [21–22]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/xor.jpg" alt="Original Xor World connection and adjustment sheet, revision 1 dated November 29, 1990. Gaelco / Recreativas.org." width="1280" height="921" loading="lazy"></button><figcaption>Original Xor World connection and adjustment sheet, revision 1 dated November 29, 1990. Gaelco / Recreativas.org. <a href="#ref-21">[Source 21]</a></figcaption></figure>
+
+<h2 id="world-rally-the-little-overhead-car-that-earned-a-worldwide-audience">World Rally: the little overhead car that earned a worldwide audience</h2>
+
+<p class="history-prose">By 1993 the Spanish development team Zigurat was producing arcade software for Gaelco. Their World Rally Championship succeeded with a deceptively simple view of a small car navigating road rallies seen from above and at an angle. Far from the large-screen polygon simulations that were appearing on the arcade floor, World Rally made the road itself the challenge. The oblique display showed a piece of the course around the car; the quick movement of terrain and changes of surface forced the player to make steering decisions almost continually. [23]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/world-board.jpg" alt="Physical Gaelco World Rally PCB, illustrating the hardware sold into the international conversion market. Recreativas.org." width="1024" height="768" loading="lazy"></button><figcaption>Physical Gaelco World Rally PCB, illustrating the hardware sold into the international conversion market. Recreativas.org. <a href="#ref-23">[Source 23]</a></figcaption></figure>
+
+<p class="history-prose">The design is documented unusually well outside Spain. In its July 10, 1993 issue, Cash Box gave the American operators' version of the game's commercial arrangements: Atari Games had licensed World Rally from Gaelco of Barcelona and was selling it as a universal kit. Its contents included a 360-degree steering wheel with its mounting pod, a gearshift, an accelerator pedal, a circuit board, and the graphic pieces for the marquee, control panel and cabinet sides. This was not evidence of a factory-made American dedicated World Rally cabinet. The attraction was a complete set of pieces allowing someone to convert a machine they already owned. [24]</p>
+
+<p class="history-prose">The driver selected one of four rallies. Each consisted of three timed stages; a successful player could move on to the next stage without inserting a further coin. In the standard report the time limit was sixty seconds. The asphalt, dirt, snow and night conditions were not simply visual variation, because the car's movements had to be anticipated across hairpin turns, obstacles, bridges, and surface changes. Directions and warning signs appear on the screen to help the player predict what is approaching. A separate driving control can make a game of this sort feel very different from using a joystick in an all-purpose video cabinet. It is in the region-specific records that the distinction becomes particularly interesting.</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/cashbox.jpg" alt="Cash Box July 10, 1993 p30, announcing Atari's licensed World Rally universal conversion kit with steering controls and artwork. World Radio History archive." width="1256" height="1718" loading="lazy"></button><figcaption>Cash Box July 10, 1993 p30, announcing Atari's licensed World Rally universal conversion kit with steering controls and artwork. World Radio History archive. <a href="#ref-24">[Source 24]</a></figcaption></figure>
+
+<p class="history-prose">In Japan, Sigma marketed the game. An original article in Game Machine dated August 15, 1993 reports that World Rally went on sale on July 23. It describes a lever moved left or right and a button used to control speed. The product was being sold as a board, for an operator price of 148,000 yen. That was about $1,375 at July 1993 exchange rates and roughly $3,200 in November 2026 dollars. The difference between the controls in the Japanese report and the American Atari kit makes a good case for identifying the exact version and original documentation before recreating a cabinet. A generic database control description often covers only one of those arrangements. [6, 25]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/gm-world.jpg" alt="Game Machine August 15, 1993 p20, World Rally launch by Sigma on July 23 with a board-only price. Amusement Press / Onitama archive." width="1850" height="1313" loading="lazy"></button><figcaption>Game Machine August 15, 1993 p20, World Rally launch by Sigma on July 23 with a board-only price. Amusement Press / Onitama archive. <a href="#ref-25">[Source 25]</a></figcaption></figure>
+
+<p class="history-prose">World Rally sold internationally. Valero later recalled production of approximately 25,000 boards; in 2026 Goicoa remembered a warehouse holding around a thousand boards at one time. These recollections should remain attributed to their respective speakers. They concern different quantities, and no contemporary account obtained in this research gives an independently audited global total. Contemporary operator popularity surveys, however, provide evidence on how the game was received in an important overseas market. [1, 3]</p>
+
+<p class="history-prose">The American trade publication RePlay's Players' Choice ratings were reprinted in Game Machine in Japan. The December 1, 1993 issue reproduces RePlay's November survey and puts World Rally third on the Best Software chart, with a rating of 8.03. It was behind Super Street Fighter II and Samurai Shodown. Two months later the January 1994 survey reproduced in the February 1 Game Machine put World Rally second with a rating of 7.92. More than a year later, RePlay's May 1995 figures, reproduced on June 15, still placed it at number twenty with a score of 6.16. These rankings do not establish unit sales, or show the domestic Japanese machine rankings. They do confirm that the small Spanish-developed conversion game remained relevant to American operators long after its introduction. [26–28]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/chart93.jpg" alt="Game Machine December 1, 1993 p24, reprinted American RePlay chart; World Rally third in Best Software, rating 8.03. Amusement Press / Onitama." width="1850" height="1315" loading="lazy"></button><figcaption>Game Machine December 1, 1993 p24, reprinted American RePlay chart; World Rally third in Best Software, rating 8.03. Amusement Press / Onitama. <a href="#ref-26">[Source 26]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/chart95.jpg" alt="Game Machine June 15, 1995 p15: May RePlay chart still includes World Rally at number twenty among software titles. Amusement Press / Onitama." width="1850" height="1330" loading="lazy"></button><figcaption>Game Machine June 15, 1995 p15: May RePlay chart still includes World Rally at number twenty among software titles. Amusement Press / Onitama. <a href="#ref-28">[Source 28]</a></figcaption></figure>
+
+<p class="history-prose">That success depended on more than an appealing driving game. Gaelco and Zigurat had made a competitive product and Atari supplied an outlet to distributors and operators in North America. The board could travel through the same sort of conversion market that Gaelco had developed with the earlier Modular System. For a Spanish design to become familiar in arcades across other countries required all of those elements to work together.</p>
+
+<p class="history-prose">Physical preservation of the boards has revealed something else about World Rally's history. In July 2025, Recreativas.org reported an original prototype dated November 23, 1992 recovered through access to Gaelco's archives. The mature 1993 game was evidently preceded by a Modular System incarnation. Subsequent preserved label dates include April and June 1993 and later licensed revisions. This is direct evidence of an internal development track, not proof that each prototype or label was an independent commercial release. [29]</p>
+
+<h2 id="more-2d-products-and-a-varied-group-of-partners">More 2D products and a varied group of partners</h2>
+
+<p class="history-prose">World Rally was not Gaelco's only activity after that early success. Glass was designed by OMK, again involving enclosure-based play, and circulated in several forms including the Break Edition. Its earlier engineering artifacts include a prototype called Super Splash; the 2025 preservation announcement distinguishes that prototype from the final game and the previous Splash! family. As with Splash!, versions with adult-themed imagery existed. The important historical connection is the external studio, the arcade production line, and the existence of distinct rule and presentation revisions. The catalog gives 1993 for Glass while several later variations carry 1994 dates. An internal revision does not necessarily tell us the date of first sales. [29–30]</p>
+
+<p class="history-prose">Gaelco returned to shooting action in Alligator Hunt (1994). The action takes place behind the protagonist from a perspective similar to Cabal and Blood Bros.; the player faces the forward scene, avoids attacking enemies and fires at them. The combination of a shoot-and-dodge game with character animation gave artists opportunities to design unusual adversaries, and the surviving original enemy sketches are credited to Xavier Arrebola. Recreativas.org points to similarities in the launch sequence with the older Ambush, which is suggestive given the team members' earlier work. It is an artistic connection, not a claim that the original Ambush game is part of the Alligator Hunt software. Alternate title Lizard Hunt and protected and unprotected board editions are preserved. [31]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/alligator.jpg" alt="Original Alligator Hunt period flyer advertising the action designed and marketed by Gaelco. Gaelco / Recreativas.org." width="1279" height="1850" loading="lazy"></button><figcaption>Original Alligator Hunt period flyer advertising the action designed and marketed by Gaelco. Gaelco / Recreativas.org. <a href="#ref-31">[Source 31]</a></figcaption></figure>
+
+<p class="history-prose">Target Hits also appeared around 1994. It was a shooting arcade game marketed in a dedicated machine with external aiming controls. A documented version 1.1 has a November 2, 1994 date. The original promotional material and photographs of a complete machine are useful because the control panel and cabinet identify a distinct product rather than just a program entry. [32]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/target.jpg" alt="Original Target Hits flyer showing the dedicated arcade attraction. Gaelco / Recreativas.org." width="1280" height="1781" loading="lazy"></button><figcaption>Original Target Hits flyer showing the dedicated arcade attraction. Gaelco / Recreativas.org. <a href="#ref-32">[Source 32]</a></figcaption></figure>
+
+<p class="history-prose">Not all of the action-platform art was produced by Gaelco. Zeus Software developed Biomechanical Toy for commercial publication by Gaelco in 1995. Its strange mechanical toy world lets a player traverse platforms, collect items and engage enemies. A surviving 1994 build under the related early name Bioplaything Cop provides evidence of the development project. The visual design was not something that appeared overnight on a final production board. The named prototype and commercial title belong in the same family; listing them as two unrelated shipped games would create a false inflation of the catalog. [33]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/biomech.jpg" alt="Physical Biomechanical Toy circuit board, a commercial Zeus Software/Gaelco collaboration. Recreativas.org." width="1280" height="960" loading="lazy"></button><figcaption>Physical Biomechanical Toy circuit board, a commercial Zeus Software/Gaelco collaboration. Recreativas.org. <a href="#ref-33">[Source 33]</a></figcaption></figure>
+
+<p class="history-prose">Zeus also worked on Last KM, a cycling game on Gaelco electronics. Dated 1995 prototype versions survive, but the game was not commercially marketed. Its proposed physical bike-type control has an interesting relationship to Gaelco's later work on Salter fitness equipment. The survival of the boards and their identification establish that the arcade game was being tested, whereas the absence of a known marketed version is an essential qualifier. That distinction preserves the record of an abandoned development without turning it into a supposed arcade release. [34]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/lastkm.jpg" alt="Surviving Last KM cycling game board, prototype of a 1995 Zeus/Gaelco project not commercially released. Recreativas.org." width="1000" height="747" loading="lazy"></button><figcaption>Surviving Last KM cycling game board, prototype of a 1995 Zeus/Gaelco project not commercially released. Recreativas.org. <a href="#ref-34">[Source 34]</a></figcaption></figure>
+
+<p class="history-prose">World Rally 2: Twin Racing (1995) expanded the original's competitive premise. It offered a choice of three cars and a dual-player arrangement in which a single board could generate two separate monitor displays. That was a useful engineering response to the desire for direct competition without requiring two completely independent licensed conversions. Preserved program data and factory label dates from June and July 1995 distinguish several builds. The fact that a 1985 linked racing prototype had been considered by the team makes the 1995 pursuit of twin play interesting, although the products, technologies and commercial circumstances were different. [35]</p>
+
+<p class="history-prose">The service paperwork and advertising for Touch and Go, a 1995/1996 volleyball game, demonstrate another use of dual screens. It allowed the sport to be represented in a way that gave different players their own view of the action. A North American preserved program is dated November 14, 1995, and one of the World versions bears a February 5, 1996 date. A period advertisement dates from 1995, so the existence of the 1996 revision does not establish a first launch in that year. [36]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/touch.jpg" alt="Original Touch and Go flyer: volleyball competition and the company's two-display arcade arrangement. Gaelco / Recreativas.org." width="594" height="836" loading="lazy"></button><figcaption>Original Touch and Go flyer: volleyball competition and the company's two-display arcade arrangement. Gaelco / Recreativas.org. <a href="#ref-36">[Source 36]</a></figcaption></figure>
+
+<p class="history-prose">By the mid-1990s, Gaelco had established a base of conventional board games, development partnerships, dedicated attractions and some noncommercial prototypes. It was not relying wholly on a single programming office. It could draw on a team like Zigurat for software, OMK for puzzle games and Zeus for specialist creations, and develop the engineering platform and the commercial arrangements required for the coin-operated market. The next technological challenge would require an investment far beyond its earlier interchangeable electronics.</p>
+
+<h2 id="speed-up-and-the-company-s-first-polygonal-3d-system">Speed Up and the company's first polygonal 3D system</h2>
+
+<p class="history-prose">In 1996 Gaelco moved from principally two-dimensional graphics into dedicated three-dimensional racing. The flagship was Speed Up, a driving game supported by a platform designed within the company. The engineering mattered as much as the graphics shown on its monitor. Gaelco now had a proprietary real-time polygonal system, a steering and pedal interface, and a cabinet line spanning a standard racer, a twin unit and a deluxe large-screen arrangement. [37–39]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/speed-single.jpg" alt="Surviving Speed Up single-player cabinet, representative of Gaelco's original 1996 3D racer. Recreativas.org." width="308" height="480" loading="lazy"></button><figcaption>Surviving Speed Up single-player cabinet, representative of Gaelco's original 1996 3D racer. Recreativas.org. <a href="#ref-37">[Source 37]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/speed-twin.jpg" alt="Period factory Speed Up Twin flyer, showcasing the two-player unit. Gaelco / Recreativas.org." width="1280" height="1794" loading="lazy"></button><figcaption>Period factory Speed Up Twin flyer, showcasing the two-player unit. Gaelco / Recreativas.org. <a href="#ref-40">[Source 40]</a></figcaption></figure>
+
+<p class="history-prose">The company's own contemporary provisional operator's manual identifies Speed Up as an original Gaelco product with a 1996 Barcelona copyright. Original schematics published much later through the Spanish preservation project include revisions dated May 20, July 17, October 1 and October 22, 1996. In December 2025 the archive published additional schematics supplied by Valero for Speed Up, and on December 3, 2026 it published Gaelco's first-generation 3D hardware drawings with company permission. This provides a useful physical confirmation of the platform's evolution, while the original manual maps the software to a commercial system. [38–39]</p>
+
+<p class="history-prose">The ordinary unit incorporated a 28-inch monitor. The deluxe design went well beyond that size, with a 50-inch display according to the Spanish archive's equipment documentation. The original promotion of a twin unit and the option for up to four racers to be linked show how the company had developed its engineering ambitions. An original photograph of the 1996 JAMMA show in Tokyo, preserved by Recreativas.org, shows Speed Up being presented to customers in the Japanese arcade industry's home territory. The point was not simply to claim a Spanish first; the company had to demonstrate to international purchasers that its game could stand alongside Japanese machines. [37, 40]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/speed-deluxe.jpg" alt="Gaelco's period Speed Up Deluxe advertisement, the large-screen driving attraction in the same product family. Gaelco / Recreativas.org." width="1280" height="1810" loading="lazy"></button><figcaption>Gaelco's period Speed Up Deluxe advertisement, the large-screen driving attraction in the same product family. Gaelco / Recreativas.org. <a href="#ref-40">[Source 40]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/speed-jamma.jpg" alt="Original photograph of Speed Up at JAMMA 1996 in Tokyo, evidence of the Spanish firm's international exhibition presence. Gaelco / Recreativas.org." width="1024" height="642" loading="lazy"></button><figcaption>Original photograph of Speed Up at JAMMA 1996 in Tokyo, evidence of the Spanish firm's international exhibition presence. Gaelco / Recreativas.org. <a href="#ref-40">[Source 40]</a></figcaption></figure>
+
+<p class="history-prose">The overseas sales trail contains an instructive discrepancy. Goicoa's retrospective account referred to a relationship with Atari in connection with Speed Up. Gaelco certainly had a substantial relationship with Atari Games, and a later product would again appear under an Atari commercial identity. But Play Meter's November 1996 AMOA exhibition review, printed when Speed Up was first being offered, explicitly described the game as distributed by Namco in North and South America. The contemporaneous report is the stronger source for the Speed Up arrangement, and it agrees with the subsequent directory record. No evidence of an Atari American Speed Up kit was encountered. [3, 41]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/speed-trade.jpg" alt="Play Meter, November 1996 p142, AMOA report: Speed Up and its Namco distribution in North and South America. Play Meter / Arcade Museum elibrary." width="1190" height="1549" loading="lazy"></button><figcaption>Play Meter, November 1996 p142, AMOA report: Speed Up and its Namco distribution in North and South America. Play Meter / Arcade Museum elibrary. <a href="#ref-41">[Source 41]</a></figcaption></figure>
+
+<p class="history-prose">Gaelco's first 3D cabinet platform was not created as a one-game investment. Its later software could take advantage of the same underlying architecture. As in the earlier modular electronics business, the company had to extract a useful life from the development expenditure. Reusing a platform allowed the firm to advance its game designs, develop different cabinet forms and establish further relationships with overseas distributors rather than reinventing all of the machinery for every product.</p>
+
+<h2 id="snowboarding-in-two-very-different-forms">Snowboarding in two very different forms</h2>
+
+<p class="history-prose">Gaelco's catalog includes two snowboarding games frequently confused with one another. The first, Snow Board Championship, is associated with OMK Software and builds on the sort of isometric sports play exemplified by World Rally. Its 1996 and March 1997 sets survive, including a version identified in the archives as a demo stick build. Its viewpoint and state of development are not the same as the new three-dimensional Surf Planet. [42]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/snow-board.jpg" alt="Surviving Snow Board Championship PCB, OMK's distinct earlier snowboarding design, not Surf Planet. Recreativas.org." width="1024" height="768" loading="lazy"></button><figcaption>Surviving Snow Board Championship PCB, OMK's distinct earlier snowboarding design, not Surf Planet. Recreativas.org. <a href="#ref-42">[Source 42]</a></figcaption></figure>
+
+<p class="history-prose">Surf Planet was developed by Zigurat for Gaelco, on the company's proprietary 3D platform. Its own engineering dossier is dated February 1997 and the game reached the Spanish market that year. In the United States the release took another route: Atari Games announced its license, and its conversion kit was being offered in February 1998. The contemporary Play Meter announcement underlines the appeal of a snowboarding title where the player performs a course rather than simply racing as fast as possible. A high speed has to be combined with precision and creative stunts, and equipment preparation including the selection of wax is part of the play. The initial course selection leads to an additional course. [43–44]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/surf-flyer.jpg" alt="Original Covielsa-distributed Surf Planet promotional flyer. Gaelco / Covielsa / Recreativas.org." width="1024" height="1465" loading="lazy"></button><figcaption>Original Covielsa-distributed Surf Planet promotional flyer. Gaelco / Covielsa / Recreativas.org. <a href="#ref-43">[Source 43]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/surf-trade.jpg" alt="Play Meter February 1998 p30: Atari's licensed Surf Planet JAMMA kit and competition features. Play Meter / Arcade Museum elibrary." width="1181" height="1552" loading="lazy"></button><figcaption>Play Meter February 1998 p30: Atari's licensed Surf Planet JAMMA kit and competition features. Play Meter / Arcade Museum elibrary. <a href="#ref-44">[Source 44]</a></figcaption></figure>
+
+<p class="history-prose">Atari's original announcement also describes the use of website ranking codes and a Big Jump contest. Long before online connectivity became a routine feature of games in the home, an operator could promote a cabinet as the place where a player achieved something measurable. A player did not need a dedicated internet-connected arcade machine to make a ranking code interesting. A physical outing to an arcade and the ability to compare a result with others could reinforce one another. Gaelco later developed networked competitive equipment on a much broader scale. [44]</p>
+
+<p class="history-prose">Most modern summaries provide a screen orientation and controls description for Surf Planet. The original factory approval dossier does more. Pedro Carrascal Ribas, an industrial engineer in Cerdanyola del Vallès, prepared a technical report dated February 27, 1997, with a certificate the next day and signed drawings stamped on March 4. The dossier specifies a Gaelco manufacturer's address at Escipión 9–11 in Barcelona. The game has four selectable riders, three slopes with an additional fourth on completion, a left/right analog control and the ability to link two machines. The 28-inch monitor is described with a nominal 15.625 kHz horizontal and 50 Hz vertical scan, although this should not be read as an emulator timing specification. [43]</p>
+
+<p class="history-prose">The engineering measurements show a small but meaningful discrepancy. The technical report gives a cabinet 757 mm wide, 1,916 mm high and 1,140 mm deep (29.8 x 75.4 x 44.9 inches). The original dimensioned drawings show 756 x 1,913 x 1,136 mm; the panel is about 945mm above the floor and the center of the monitor about 1,262mm. Those figures are accurate reproductions of their respective factory records. They are not complete woodworking plans; no cut templates should be created from the outline without confirmation of the component dimensions. [43]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/surf-plan.jpg" alt="Original signed February/March 1997 Surf Planet engineering plan, including measured cabinet outline; not a woodworking cut template. Gaelco/Pedro Carrascal Ribas, Recreativas.org." width="1208" height="1672" loading="lazy"></button><figcaption>Original signed February/March 1997 Surf Planet engineering plan, including measured cabinet outline; not a woodworking cut template. Gaelco/Pedro Carrascal Ribas, Recreativas.org. <a href="#ref-43">[Source 43]</a></figcaption></figure>
+
+<p class="history-prose">The conversion kit evidently had some longevity. The November 1998 RePlay chart reproduced in the December 1 Game Machine put Surf Planet twentieth in the video software rankings, with a 6.62 rating. The April 1999 survey reproduced on June 1 placed it seventeenth at 6.35. In the later chart both Gaelco and Atari Games receive credit. It is satisfying that the original approval drawings and the reports of the game on American routes fit together so closely, despite referring to separate regional commercial arrangements. [45–46]</p>
+
+<h2 id="radikal-bikers-pizza-delivery-in-three-dimensions">Radikal Bikers: pizza delivery in three dimensions</h2>
+
+<p class="history-prose">Radikal Bikers (1998) followed Speed Up and Surf Planet on Gaelco's now established 3D architecture. In place of a serious car or motorsport simulation it made a contest of an ordinary pizza delivery. The player rode a scooter, competing against a rival pizzeria to reach a customer first. The traffic, streets and shortcuts provided both comedy and a varied racing challenge. At the cabinet, the player used handlebars rather than a car's steering wheel, twisting an accelerator and using the physical control to negotiate the terrain. The machine could link to a second unit so two delivery riders could race directly. [47]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/radikal.jpg" alt="Original Gaelco Radikal Bikers flyer: pizza delivery racing and its dedicated handlebar cabinet. Gaelco / Recreativas.org." width="1249" height="1850" loading="lazy"></button><figcaption>Original Gaelco Radikal Bikers flyer: pizza delivery racing and its dedicated handlebar cabinet. Gaelco / Recreativas.org. <a href="#ref-47">[Source 47]</a></figcaption></figure>
+
+<p class="history-prose">The American sales material shows how different the cabinet was from the earlier massive racers. An Atari Games advertisement in the July 1998 Play Meter lists a height of 73 inches, width of 28 inches and depth of 40 inches; the machine weighed about 400 pounds and used a 25-inch monitor. This compact upright design still provided a dedicated handlebar mechanism and links for two cabinets. The advertisement credits the game to Gaelco and its American license to Atari Games. Some American operators could also buy a conversion kit. [48–49]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/radikal-ad.jpg" alt="Play Meter July 1998 p204, full-page Atari Games advertisement with original American cabinet dimensions and weight. Arcade Museum elibrary." width="1186" height="1559" loading="lazy"></button><figcaption>Play Meter July 1998 p204, full-page Atari Games advertisement with original American cabinet dimensions and weight. Arcade Museum elibrary. <a href="#ref-48">[Source 48]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/radikal-us.jpg" alt="Atari-licensed Radikal Bikers promotional flyer for the North American market. Atari Games / Gaelco / Recreativas.org." width="1280" height="1668" loading="lazy"></button><figcaption>Atari-licensed Radikal Bikers promotional flyer for the North American market. Atari Games / Gaelco / Recreativas.org. <a href="#ref-49">[Source 49]</a></figcaption></figure>
+
+<p class="history-prose">The Japanese release again provides evidence of regional variation. In Game Machine's December 1, 1998 issue, a contemporary report says SNK would release Radikal Bikers on December 10, having obtained the rights through Atari Games. SNK was the Japanese sales agent for the game and supplied its own cabinet. The complete dedicated product was priced at 730,000 yen, approximately $6,235 in December 1998 or $12,785 in November 2026 purchasing power. The Japanese magazine describes three areas of difficulty, totaling twelve courses, and the presence of twenty-one hidden shortcuts. Its cabinet photograph is a particularly useful identifier: European and American cabinet images should not automatically be used to illustrate the Japanese version. [6, 50]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/radikal-jp.jpg" alt="Game Machine December 1, 1998 p16, photographed SNK-manufactured Japanese cabinet and announced December 10 release. Amusement Press / Onitama." width="1850" height="1334" loading="lazy"></button><figcaption>Game Machine December 1, 1998 p16, photographed SNK-manufactured Japanese cabinet and announced December 10 release. Amusement Press / Onitama. <a href="#ref-50">[Source 50]</a></figcaption></figure>
+
+<p class="history-prose">The life of a commercial cabinet is not captured solely by its sales flyer. On July 27, 1998 Atari issued Field Service Bulletin FSB002, addressing intermittent steering loss reported on some Radikal Bikers machines. The bulletin attributed issues to gear alignment or loose fittings and mentioned deterioration of a rubber boot around the steering assembly, with associated concerns about cable abrasion. Atari proposed a retrofit through its service distribution organization. The content is not evidence that every machine failed, nor was it a withdrawal of the product. It is a concrete example of the continuing work required after an arcade attraction had reached the route. A successful game could be installed for long hours of daily operation, with controls subjected to intense wear by countless players. The factory and distributor had to stay interested in the game for much longer than the period when the first sales brochures appeared. [51]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/fsb.jpg" alt="Atari Field Service Bulletin FSB002, July 27, 1998, documenting Radikal Bikers post-launch service support. Atari Games / Gaelco / Recreativas.org." width="1229" height="1559" loading="lazy"></button><figcaption>Atari Field Service Bulletin FSB002, July 27, 1998, documenting Radikal Bikers post-launch service support. Atari Games / Gaelco / Recreativas.org. <a href="#ref-51">[Source 51]</a></figcaption></figure>
+
+<p class="history-prose">As with World Rally and Surf Planet, RePlay's operator survey supplied a snapshot of the market's reaction. Radikal Bikers placed fourteenth among upright video machines, with a 6.94 rating, in the November 1998 chart reprinted in Game Machine. Since that chart separated games sold as software from upright and deluxe machines, mixing categories would distort the result. The rating does not give the number of Radikal Bikers machines sold, but it shows that the game was recognized among American upright video attractions at the end of its release year. [45]</p>
+
+<p class="history-prose">The design later made its way to home consoles, through Bit Managers. Jorge Cabezas, who worked at Bit Managers and later programmed several Gaelco arcade games, is identified in a 2024 museum-event biography as lead programmer of the Radikal Bikers console adaptation. A sequel was also considered. Xavier Fradera and Xavier Arrebola's concept artwork for Radikal Bikers II describes a different art direction with illustrative character rendering and realistic 3D backgrounds. The proposal did not progress to full development and was not commercially released. That is an intriguing "what if" rather than another arcade in the list. [52–53]</p>
+
+<h2 id="specialist-hardware-third-party-games-and-the-late-1990s-product-line">Specialist hardware, third-party games and the late-1990s product line</h2>
+
+<p class="history-prose">By this period the company's own 3D boards did not represent the only line in development. Bang! (1998) was designed for Gaelco by Bit Managers, using the company's arcade platform. It was a shooting game (distinct from the company's earlier Target Hits), built around a Western theme. Preserved versions range from the initial 1998 version to later 1999 builds. Its Japanese release acquired the title Gun Gabacho through distributor GM Shoji, a good example of a regional identity that should be listed as a related product rather than a second independent Gaelco game. [54]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/bang.jpg" alt="Original Bang! board, Bit Managers' shooting game for Gaelco. Recreativas.org." width="1280" height="960" loading="lazy"></button><figcaption>Original Bang! board, Bit Managers' shooting game for Gaelco. Recreativas.org. <a href="#ref-54">[Source 54]</a></figcaption></figure>
+
+<p class="history-prose">Rolling eXtreme (1999) provides another case where the actual electronics are distinctive. Gaelco developed a separate 3D support ASIC, D3PLUS, in connection with this platform. An original technical reference for version 1.0 of the chip is dated March 16, 1998. The detailed board architecture is not identical to the system used by Speed Up, Surf Planet and Radikal Bikers, and it would be misleading to lump every 3D game made by the company into the first-generation board family. Rolling eXtreme appeared in several cabinet forms; upright single and twin options and a sit-down variation are preserved in the Spanish archive. Covielsa marketed the product in Spain. [39, 55]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/rolling.jpg" alt="Covielsa-distributed Rolling eXtreme factory flyer, recording its dedicated cabinet and Spanish distributor. Gaelco / Covielsa / Recreativas.org." width="850" height="1206" loading="lazy"></button><figcaption>Covielsa-distributed Rolling eXtreme factory flyer, recording its dedicated cabinet and Spanish distributor. Gaelco / Covielsa / Recreativas.org. <a href="#ref-55">[Source 55]</a></figcaption></figure>
+
+<p class="history-prose">For operators, a new cabinet had to earn its floor space. A conventional upright might be affordable and take comparatively little space; a large deluxe machine could occupy the space of several conventional machines but attract players through its physical presentation. Gaelco was increasingly able to supply the latter. Its custom electronics, cabinet drawings, monitoring technology and motion-related work were now part of a company that could produce a whole attraction. The increasing complexity appears especially clearly in the surviving documentation of its next generation.</p>
+
+<h2 id="a-taxi-a-quad-bike-football-and-engineering-the-physical-machine">A taxi, a quad bike, football and engineering the physical machine</h2>
+
+<p class="history-prose">Smashing Drive placed a player behind the wheel of a taxi. Running across the city at speed, the player could take improbable routes through a densely packed urban environment instead of following a faithful simulation of the ordinary streets. In that respect it drew on the appeal of hidden shortcuts and quick decisions in World Rally and Radikal Bikers, while rendering an elaborate urban landscape in 3D. Gaelco developed it, and Namco handled overseas distribution. The Spanish approval record for the seated cabinet was drawn up in July 2000, preceding its documented 2001 commercial introduction. [56]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/smash-flyer.jpg" alt="Gaelco's period Smashing Drive flyer illustrating the seated and upright options. Gaelco / Recreativas.org." width="1280" height="1775" loading="lazy"></button><figcaption>Gaelco's period Smashing Drive flyer illustrating the seated and upright options. Gaelco / Recreativas.org. <a href="#ref-56">[Source 56]</a></figcaption></figure>
+
+<p class="history-prose">Carrascal's original signed documents for the Smashing Drive cabinet describe a seated structure in a compact racing machine. The assembled dimensions are 860 mm wide, 1,792 mm high and 1,753 mm deep, or approximately 33.9 x 70.6 x 69.0 inches. The report includes the steering feedback mechanism, a horn on the wheel and a vibration system in the seat. The signed, dimensioned front and side photographs agree with the stated dimensions; the plan was stamped July 10, 2000. Other promotional materials illustrate upright and sit-down variants. The cabinet is a good example of how an engineering archive can prevent confusion between different versions of the same game: the measurements just quoted pertain to the named seated model, not every Smashing Drive machine. [56–57]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/smash-plan.jpg" alt="Original July 2000 signed dimensioned Smashing Drive seated cabinet sheet. Gaelco/Pedro Carrascal Ribas / Recreativas.org." width="1191" height="1684" loading="lazy"></button><figcaption>Original July 2000 signed dimensioned Smashing Drive seated cabinet sheet. Gaelco/Pedro Carrascal Ribas / Recreativas.org. <a href="#ref-57">[Source 57]</a></figcaption></figure>
+
+<p class="history-prose">The red and white ATV Track cabinet was larger and more ambitious. The product's internal design document survives, and its opening pages are dated March 8, 2000. Originally titled QUAD carrera de supervivencia, its concept drew inspiration from the Camel Trophy expeditions. Players would drive a four-wheel quad across Amazonian terrain, look for routes around obstacles, encounter remnants of ancient civilizations and use checkpoints while navigating the largely natural environment. The proposals call for accessible, enjoyable driving rather than exact vehicle simulation. A variable-width track with branching possibilities would repeatedly confront the player with a choice of route. [58]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/atv-design.jpg" alt="Opening sheet of Gaelco's original QUAD carrera de supervivencia design dated March 8, 2000, with the Camel Trophy and Amazonian concept. Gaelco / Recreativas.org." width="1198" height="1685" loading="lazy"></button><figcaption>Opening sheet of Gaelco's original QUAD carrera de supervivencia design dated March 8, 2000, with the Camel Trophy and Amazonian concept. Gaelco / Recreativas.org. <a href="#ref-58">[Source 58]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/atv-flyer.jpg" alt="ATV Track period flyer, with its quad bike motion attraction concept. Gaelco / Recreativas.org." width="1280" height="1778" loading="lazy"></button><figcaption>ATV Track period flyer, with its quad bike motion attraction concept. Gaelco / Recreativas.org. <a href="#ref-59">[Source 59]</a></figcaption></figure>
+
+<p class="history-prose">The fact that 177 pages of the actual concept and development material survive is especially valuable for a game released in a format whose physical machine is now difficult to preserve. The design document is a record of plans and alternatives; it would be incorrect to assume every bonus, selection feature or proposed road was implemented in the commercial code. It does, however, establish that the arcade attraction was developed around an intentional course-design and control problem. Gaelco was not simply mounting a console game into a motion chassis. The machine and software were being devised in relation to each other.</p>
+
+<p class="history-prose">The factory submitted the motion-version ATV Quads Track for approval in September 2001, with an official engineering stamp of September 26. Its technical report gives a width of 954 mm, height of 2,100 mm and length of 2,388 mm (37.6 x 82.7 x 94.0 inches). Its signed drawing agrees on the width and length but indicates a height including the marquee of 2,120 mm. Without the header the monitor assembly height is given as 1,780 mm. The difference is small, but it is the sort of difference that matters when shipping or measuring a machine. The drawing depicts the monitor and its supporting assembly separately from the ride-on quad body. The approval paperwork predates the foreign distribution chronology generally assigned to 2002. [59]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/atv-plan.jpg" alt="September 2001 signed ATV Quads Track Motion plan. The drawing height including the sign is 2120mm, whereas the report states 2100mm. Gaelco/Pedro Carrascal Ribas." width="1191" height="1684" loading="lazy"></button><figcaption>September 2001 signed ATV Quads Track Motion plan. The drawing height including the sign is 2120mm, whereas the report states 2100mm. Gaelco/Pedro Carrascal Ribas. <a href="#ref-59">[Source 59]</a></figcaption></figure>
+
+<p class="history-prose">Football Power and Gaelco Football occupy a distinct corner of the catalog. The former, developed by Zigurat and associated with 1999 builds and 2000 distribution, put the player in physical contact with a ball-based control arrangement. Gaelco Football was a later 2002 commercial product also developed by Zigurat, and its own service manual and promotional flyer survive. An original accelerometer schematic for football equipment is dated January 10, 2000 with revision 3. This documents development of the physical control technology earlier than the later game's commercial year. [60–61]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/football-board.jpg" alt="One of the physical Football Power circuit boards from the Zigurat/Gaelco product, demonstrating its specialist electronic assemblies. Recreativas.org." width="1280" height="1706" loading="lazy"></button><figcaption>One of the physical Football Power circuit boards from the Zigurat/Gaelco product, demonstrating its specialist electronic assemblies. Recreativas.org. <a href="#ref-60">[Source 60]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/football-flyer.jpg" alt="Original Gaelco Football period flyer, documenting the later 2002 physical ball-control attraction. Gaelco / Recreativas.org." width="1280" height="1778" loading="lazy"></button><figcaption>Original Gaelco Football period flyer, documenting the later 2002 physical ball-control attraction. Gaelco / Recreativas.org. <a href="#ref-61">[Source 61]</a></figcaption></figure>
+
+<p class="history-prose">In October 2002 Gaelco filed a patent application with a priority date of October 29, 2001 in the names of Valero and Alberto Gordillo Marín. The invention concerned an apparatus for video games in which a physical object responds to the player's blows. The patent is useful primary evidence of what the company's designers and engineers were working on during the expansion into sports machines. It should not, without further evidence, be used as a universal patent claim covering every specific football configuration that was marketed. [62]</p>
+
+<p class="history-prose">A different football project points beyond the arcade attraction. A seven-page original proposal for a PC football coach game describes sending tactics to a server, watching and directing matches, changing players and accessing historical games. An online competition would continue whether or not a player was personally present at every moment. No evidence of a commercial release of the proposed title has been found; its design should not be confused with the physical-kicking Gaelco Football game. The proposal nevertheless reveals an interest in electronic competition, server-side records, and interaction among distant players that would become more significant later. [63]</p>
+
+<h2 id="what-the-original-earnings-tests-reveal">What the original earnings tests reveal</h2>
+
+<p class="history-prose">An unusually detailed record of the arcade business survives in Gaelco's original files. The document released by Recreativas.org in December 2024 contains fifty pages of revenue-test material from 2001 and 2002, covering ATV Track in Barcelona, Gaelco Football in Spain and Italy, and Smashing Drive in Chicago. The files were supplied by the company and published with its permission. Unlike the famous game's later publicity or recollections, these are working records of how machines were evaluated by operators and by their manufacturer. [64–65]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/earnings.jpg" alt="Original New Park revenue test table faxed to Gaelco, February 4, 2002. Operator-level weekly figures; currency on this page is not explicitly identified. Gaelco / Recreativas.org." width="1199" height="1686" loading="lazy"></button><figcaption>Original New Park revenue test table faxed to Gaelco, February 4, 2002. Operator-level weekly figures; currency on this page is not explicitly identified. Gaelco / Recreativas.org. <a href="#ref-64">[Source 64]</a></figcaption></figure>
+
+<p class="history-prose">A February 4, 2002 fax from New Park's amusement center operation to Luis Jonama at Gaelco reproduces the week-by-week performance of several machines. One ATV line reads 524.08 during the first week and 426.10, 307.00, 307.51 and 287.50 for the following weeks. That is a decline of around 45 percent between the first and fifth weeks. The currency is not explicitly labeled on the particular table, so those figures cannot responsibly be converted into dollars or represented as coin counts. Nor can we assume that the listed machines were all placed in identical circumstances. The figures are compelling precisely because they document measurement at actual locations rather than a retrospective claim that the game was popular.</p>
+
+<p class="history-prose">For an operator negotiating new equipment, what mattered was not just initial curiosity. The first week might generate excitement as regular customers tried something they had never played. The later weeks showed whether the attraction could continue to earn money without being replaced. A manufacturer with a record of these numbers had material for decisions about where to place the machine, whether the final design needed revision and whether a new project was likely to justify its hardware and development cost. Gaelco's proprietary engineering had developed in the context of that practical coin-operated market. The archival files permit that process to be examined directly, provided their figures and units are interpreted conservatively.</p>
+
+<h2 id="tokyo-cop-and-ring-riders-the-era-of-large-specialized-cabinets">Tokyo Cop and Ring Riders: the era of large specialized cabinets</h2>
+
+<p class="history-prose">Tokyo Cop: Special Police Reinforcement uses a police pursuit as the premise for a 3D driving attraction. The company produced a motion configuration as well as a more compact standard version. A player enters a city scene, pursues targets and has to cope with the changing streets and traffic. The motion assembly made the design a physical experience rather than only a video race. United States distribution through Namco included dedicated and kit versions; preservation metadata also documents an Italian configuration. [66]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/tokyo-motion.jpg" alt="Original Tokyo Cop promotional flyer showing Gaelco's dedicated police-driving attraction. Gaelco / Recreativas.org." width="850" height="1205" loading="lazy"></button><figcaption>Original Tokyo Cop promotional flyer showing Gaelco's dedicated police-driving attraction. Gaelco / Recreativas.org. <a href="#ref-66">[Source 66]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/tokyo-standard.jpg" alt="Original Tokyo Cop standard cabinet flyer, documenting the compact seated model separately from the motion unit. Gaelco / Recreativas.org." width="1280" height="1749" loading="lazy"></button><figcaption>Original Tokyo Cop standard cabinet flyer, documenting the compact seated model separately from the motion unit. Gaelco / Recreativas.org. <a href="#ref-68">[Source 68]</a></figcaption></figure>
+
+<p class="history-prose">The original Spanish engineering records make it possible to separate these models. The November 2002 motion-version report measures the complete installation at 1,513 mm wide, 2,130 mm high and 2,193 mm deep: approximately 59.6 x 83.9 x 86.3 inches. The original drawings, stamped November 28, show the front monitor fascia to be only 947 mm wide, but the complete assembled extent includes a separate coin pedestal. The width of the monitor body is therefore not the width an operator needs to allocate on the route. The smaller model's March 2003 report gives 870 x 1,790 x 1,695 mm, or 34.3 x 70.5 x 66.7 inches. Those overall figures agree with the photographs included on the stamped sheet of March 13, 2003. [67–68]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/tokyo-plan.jpg" alt="Original signed November 2002 Tokyo Cop motion cabinet side drawing. Gaelco/Pedro Carrascal Ribas / Recreativas.org." width="1198" height="1651" loading="lazy"></button><figcaption>Original signed November 2002 Tokyo Cop motion cabinet side drawing. Gaelco/Pedro Carrascal Ribas / Recreativas.org. <a href="#ref-67">[Source 67]</a></figcaption></figure>
+
+<p class="history-prose">There was a similar ambition behind Ring Riders. The working title Ring Storm appears in Xavier Fradera's original 98-page design document. Fradera considered the immediate satisfaction of passing through rings and performing jumps, the medium-term goal of extending play time, and the longer-term goal of improving the player's ranking. He proposed a gradually more demanding threshold of points and time, so early mistakes could be regretted later in a run when every second mattered. A field of up to nineteen simulated competitors was intended to create the experience of a crowded race. Different characteristics were proposed for computer-controlled riders, including aggression, maneuverability, speed and mistakes. These are details of the design proposal, not proof that every artificial-intelligence behavior was implemented exactly as outlined. [69]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/ring-design.jpg" alt="Original Ring Storm / Ring Riders game-feel design discussion in the project by Xavier Fradera. Gaelco / Recreativas.org." width="1198" height="1682" loading="lazy"></button><figcaption>Original Ring Storm / Ring Riders game-feel design discussion in the project by Xavier Fradera. Gaelco / Recreativas.org. <a href="#ref-69">[Source 69]</a></figcaption></figure>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/ring-flyer.jpg" alt="Ring Riders period factory flyer, showing the original motorcycle attraction and graphics. Gaelco / Recreativas.org." width="1024" height="1447" loading="lazy"></button><figcaption>Ring Riders period factory flyer, showing the original motorcycle attraction and graphics. Gaelco / Recreativas.org. <a href="#ref-70">[Source 70]</a></figcaption></figure>
+
+<p class="history-prose">The signed cabinet paperwork dated September 2003 gives the machine a physical scale matching those ambitions. It was 1,100 mm wide, 2,220 mm high and 2,410 mm deep (43.3 x 87.4 x 94.9 inches). The front and side engineering sheets, stamped September 9, agree with the report; the drawings also give the narrower dimensions of the monitor body and motion base. The sculpted motorcycle chassis moves through two degrees of freedom, with a handlebar, brake and accelerator control. A player earns points for rings, acrobatic maneuvers, jumps and finishing position. Unlike the company's original quiz board, it is a combined hardware and game experience of considerable weight and floor-space requirements. [70]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/ring-plan.jpg" alt="Original signed September 2003 Ring Riders side engineering plan; exact measurements preserved. Gaelco/Pedro Carrascal Ribas / Recreativas.org." width="1684" height="1191" loading="lazy"></button><figcaption>Original signed September 2003 Ring Riders side engineering plan; exact measurements preserved. Gaelco/Pedro Carrascal Ribas / Recreativas.org. <a href="#ref-70">[Source 70]</a></figcaption></figure>
+
+<p class="history-prose">The design chronology runs from Fradera's 2002 concept to the 2003 technical approval and the commercial title documented in 2004. The time gap between those stages is normal in a project that involved the development of not only software but also an actual piece of moving equipment. The later PC-based games have proved difficult emulator subjects; preserving their exact software and retaining the controls, cabinet drawings and game designs matters particularly when the motion system is missing or not faithfully emulated.</p>
+
+<p class="history-prose">One further factory dossier concerned Dream Hunting, a game involving simulated hunting which Gaelco submitted for Spanish amusement-equipment approval in October 2002. The original product is credited by Recreativas.org to Game Box Inc., not to Gaelco's software designers. The dossier gives dimensions of 1,200 mm wide, 2,218 mm high and 1,615 mm deep, or 47.2 x 87.3 x 63.6 inches, for the assembled two-unit arcade attraction. It establishes Gaelco's role in Spanish homologation of an imported product. That is a further reminder not to assume that every game named on a manufacturer's engineering application was its original design. [71]</p>
+
+<p class="history-prose">In 2005, the final original video arcade game associated with Gaelco was Gaelco Championship Tuning Race, a racing attraction with arcade and other play modes, PC-based hardware and large dedicated cabinets including a motion option. It was launched into a comparatively difficult market for original dedicated video arcade products. Retrospective accounts say that the company could no longer sustain development of additional arcade games under the prevailing market conditions. [2, 72]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/tuning.jpg" alt="Original Gaelco Championship Tuning Race flyer, the studio's last documented commercial arcade video project. Gaelco / Recreativas.org." width="1024" height="1453" loading="lazy"></button><figcaption>Original Gaelco Championship Tuning Race flyer, the studio's last documented commercial arcade video project. Gaelco / Recreativas.org. <a href="#ref-72">[Source 72]</a></figcaption></figure>
+
+<p class="history-prose">Gaelco could design sophisticated motion machines, but its investment always depended on operators being willing and able to install them. The scale of the later cabinets, the engineering required to make them safe and durable, and the need to sell internationally all raised the stakes of developing each new attraction. As the traditional market contracted, the knowledge accumulated in Gaelco's game business was still potentially useful in another market. The company did not simply cease to exist in 2005.</p>
+
+<h2 id="from-arcade-machines-to-connected-competition">From arcade machines to connected competition</h2>
+
+<p class="history-prose">One of Gaelco's later patent filings makes its engineering transition especially interesting. US20050075153A1, with a priority date of July 1, 2003 and published April 7, 2005, describes a networked multimedia system for observing and scoring competitive performance with remote referee monitoring. It was filed by Gaelco under Valero's name. Its European counterpart, EP1639560B1, was registered in 2008. A 2017 record identifies a patent transfer to Gaelco Darts S.L. [73–74]</p>
+
+<p class="history-prose">That intellectual-property trail helps link the arcade company's work to the Radikal Darts competitive equipment brand that appeared in 2007. There is a clear connection to the earlier projects in which a player's performance could be measured, stored and used to compare with other players. Unlike a traditional isolated cabinet, a networked darts system makes the location of another competitor or a referee less important. The darts equipment also involves physical play and arcade-style competition; Gaelco was able to put its accumulated hardware and software knowledge toward that activity. The continuing Radikal Darts operation describes its experience in the earlier company in its own historical account. [75]</p>
+
+<p class="history-prose">It is important to distinguish the end of original conventional arcade development from the legal history of the business. A shareholders' notice in the May 28, 2007 BORME proposed transforming Gaelco S.A. into a limited liability company. It is not proof that the original corporation was legally extinguished at that time. The business under registration H B11241 continued to appear in legal notices. A 2012 change to the governing structure and the 2014 appointment of Josep Quinglés Borró as sole administrator, recorded in official publications, show the corporation continuing beyond 2007. [76–78]</p>
+
+<p class="history-prose">In October 2019 a notice recorded shareholders' agreement to reduce company capital through retirement of shares. That decision was registered in July 2020. In the same month Quinglés was replaced as administrator by Sonia Amor Nicolau Marcé. Finally, an entry published in the BORME on January 21, 2022 records the legal extinction of Gaelco S.A. on January 13, 2022, with Amor Nicolau Marcé acting as liquidator. A company that had stopped developing commercial arcade games in 2005 did not undergo its final corporate liquidation until seventeen years later. [79–82]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/extinction.jpg" alt="BORME January 21, 2022 #14, entry 27841 records the original Gaelco S.A.'s registered extinction on January 13. BOE." width="1199" height="1696" loading="lazy"></button><figcaption>BORME January 21, 2022 #14, entry 27841 records the original Gaelco S.A.'s registered extinction on January 13. BOE. <a href="#ref-82">[Source 82]</a></figcaption></figure>
+
+<p class="history-prose">Gaelco Darts S.L. has a separate register (H B350903). Its own legal notices, including a change of business object in 2017 and a Barcelona domicile change reported in August 2024, demonstrate that its identity should not be conflated with the extinct Gaelco S.A. The engineering and brand connection is substantial, but a careful business history should distinguish the two entities. [83–84]</p>
+
+<h2 id="game-and-hardware-catalog">Game and hardware catalog</h2>
+
+<p class="history-prose">The following chronology classifies the game family rather than counting every variant or cabinet as a separate development. Original game names, program label dates, proposed projects, first commercial releases and later foreign sales may differ. Collaborating development groups are identified when available. Conventional game products are separated from prototypes, externally imported attractions and associated amusement hardware.</p>
+
+<ul>
+<li><strong>Master Boy (1986 announced; 1987 documented)</strong> — Gaelco. Original quiz game using Z80 electronics, with additional question sets and Covielsa/Ichi-Funtel commercial versions. The graphic 1991 Master Boy is a distinct later platform under the same name.</li>
+<li><strong>Xor World (1990)</strong> — Gaelco. Prototype puzzle project, original instructions dated November 1990; tested but not known to have been marketed.</li>
+<li><strong>Big Karnak (1991)</strong> — Gaelco. Egyptian action platform game, with El Faraón design roots in 1988 and design credit Toni López Yeste.</li>
+<li><strong>Splash! (1992)</strong> — OMK Software for Gaelco. Enclosure puzzle with revealed images, including adult versions.</li>
+<li><strong>Squash (1992)</strong> — Gaelco. Two-player or single-player squash action, eight athlete choices; distinct regional revisions.</li>
+<li><strong>Thunder Hoop (1992)</strong> — Gaelco. Anime-influenced platform action, art attributed to Xavier Arrebola; documented code dates throughout 1992.</li>
+<li><strong>Maniac Square (1992 prototype; 1996 commercial)</strong> — externally developed PC-origin puzzle concept commercialized on Gaelco hardware, falling-block matching play, several board variants.</li>
+<li><strong>World Rally Championship (1993)</strong> — Zigurat for Gaelco. 1992 prototype, Atari Games U.S. kit, Sigma Japan board; four rallies and three stages each.</li>
+<li><strong>Glass (1993 catalog year; 1994 revisions)</strong> — OMK for Gaelco. Related to Splash!, with distinct Break Edition and prototype Super Splash.</li>
+<li><strong>TH Strikes Back (1994)</strong> — Gaelco. Thunder Hoop sequel; genuine board variants, no proven separate shipped Thunder Hoop III.</li>
+<li><strong>Alligator Hunt (1994)</strong> — Gaelco. Perspective shooting action, in-house original artwork; alternate title Lizard Hunt.</li>
+<li><strong>Target Hits (1994)</strong> — Gaelco. Dedicated arcade shooting attraction, 1994 version label and physical machine documented.</li>
+<li><strong>Biomechanical Toy (1995)</strong> — Zeus Software for Gaelco. Commercial action platform game, 1994 Bioplaything Cop prototype.</li>
+<li><strong>Last KM (1995)</strong> — Zeus for Gaelco. Cycling game prototype; not known to have been marketed.</li>
+<li><strong>World Rally 2: Twin Racing (1995)</strong> — Gaelco. Three vehicle choices, dual-monitor competitive play from one board; June and July revisions.</li>
+<li><strong>Touch and Go (1995–96)</strong> — Gaelco. Volleyball action, dual displays; 1995 advert and board labels, world revision 1996.</li>
+<li><strong>Speed Up (1996)</strong> — Gaelco. Original proprietary 3D racing architecture and cabinet line, single/twin/deluxe, Namco North and South American distribution.</li>
+<li><strong>Snow Board Championship (1996–97)</strong> — OMK for Gaelco. Isometric snowboarding; not the same game as Surf Planet.</li>
+<li><strong>Surf Planet (1997; Atari U.S. kit 1998)</strong> — Zigurat for Gaelco, 3D slopes, stunts and time challenge, two linked dedicated cabinets possible.</li>
+<li><strong>Radikal Bikers (1998)</strong> — Gaelco. Dedicated scooter racing, Atari U.S. license and SNK Japan cabinet, twelve courses. An unproduced sequel remained a design study.</li>
+<li><strong>Bang! (1998)</strong> — Bit Managers for Gaelco. Shooting arcade game; later Japanese Gun Gabacho (1999) through GM Shoji.</li>
+<li><strong>Rolling eXtreme (1999)</strong> — Gaelco. Separate 3D hardware and simulator cabinet variants; marketed by Covielsa in Spain.</li>
+<li><strong>Football Power (1999–2000)</strong> — Zigurat for Gaelco. Interactive physical football product, distinct from the later Gaelco Football.</li>
+<li><strong>Smashing Drive (2000 engineering; 2001 release)</strong> — Gaelco. Urban taxi driving with seated and upright machines; Namco overseas distribution.</li>
+<li><strong>ATV Track: Quads on Amazon (2000 concept; 2001 engineering; 2002 sales)</strong> — Gaelco. Physical quad bike motion simulator, original 177-page design archive.</li>
+<li><strong>Gaelco Football (2002)</strong> — Zigurat for Gaelco. Physical ball control, original operator manuals and test earnings records.</li>
+<li><strong>Dream Hunting (2002 Spanish homologation)</strong> — Game Box product; Gaelco Spanish import/approval activity, not an in-house creation.</li>
+<li><strong>Tokyo Cop: Special Police Reinforcement (2003)</strong> — Gaelco. Police chase; motion/standard, American Namco dedicated/kit, Italian versions.</li>
+<li><strong>Ring Riders (2002 proposal; 2003 engineering; 2004 sales)</strong> — Gaelco. Motorcycle racing and stunt attraction, original Ring Storm design documentation.</li>
+<li><strong>Gaelco Championship Tuning Race (2005)</strong> — Gaelco. Last documented original arcade development, 3D racing PC platform.</li>
+<li><strong>Radikal Bikers II (unproduced)</strong> — Gaelco project and concept art, no known commercial game.</li>
+<li><strong>Iron Balls (date unknown; surfaced 2026)</strong> — beta prototype on Gaelco Modular System board; developer and release unconfirmed. Do not count as shipped.</li>
+<li><strong>Associated products, not video-game families:</strong> interchangeable Modular System boards including adaptations of outside games, third-party Joctronic pinball electronics, coin-division patent and credit adapters, Falgás children's ride electronics, Rumatic electronic foosball, Covielsa Loto-Play and Salter computerized fitness products. Nova Desitec products running on related boards are not Gaelco original designs. Radikal Darts belongs to the subsequent competitive sports-equipment business.</li>
+</ul>
+
+<h2 id="preservation-and-the-still-open-record">Preservation and the still-open record</h2>
+
+<p class="history-prose">Gaelco's cooperation with the preservation community has been especially important. In May 2008 the MAME project announced that World Rally was working thanks to cooperation from Gaelco. More recently, the 2025 access to company files brought to light prototypes and revisions that had previously been known only through recollection, or had not been identified at all. The December 2026 release of original technical schematics is valuable for understanding the circuit boards independently of the finished games. [29, 38–39, 85]</p>
+
+<p class="history-prose">The December 14, 2026 announcement of Iron Balls is a reminder of how much can still be discovered. Luis Arrufat located an original Modular System board containing the beta of a game identified as version 1.1. The program does not show a copyright credit or an identifying date. Its preservation is evidence of the prototype; it does not identify the developer as an in-house Gaelco team or establish a commercial release. Even a familiar board format can contain something entirely unexpected. [86]</p>
+
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/gaelco/iron.jpg" alt="Original Modular System board on which Luis Arrufat recovered the previously unknown Iron Balls beta; developer and release remain unconfirmed. Luis Arrufat / Recreativas.org." width="1280" height="1065" loading="lazy"></button><figcaption>Original Modular System board on which Luis Arrufat recovered the previously unknown Iron Balls beta; developer and release remain unconfirmed. Luis Arrufat / Recreativas.org. <a href="#ref-86">[Source 86]</a></figcaption></figure>
+
+<p class="history-prose">The preservation of the cabinet engineering material is no less important. If a surviving copy of a game lacks its controls, or a cabinet is found in pieces, the original records of monitor position, platform dimensions, electronics, and control arrangements are a way of connecting the program back to the machine. Engineers' signed drawings tell us what the original structure was intended to be; production photographs show its outer form; commercial manuals explain how operators could configure it. None is a complete substitute for a surviving physical example. Taken together, they provide enough to distinguish a physical version from a later recreation, a simulation of the game from the hardware that made it special.</p>
+
+<p class="history-prose">The company founded in 1985 left more than a list of games. Its arcade history preserves decisions about how to make a compact replaceable quiz board, how to distribute a fast overhead racing conversion, how a Spanish firm could enter a market for linked 3D racers, and how to turn a game into a considerable piece of mechanical engineering. It also includes the software groups who supplied some of its earliest games, the distributors who took them overseas and the technicians whose repairs kept them working. The surviving documents allow the company to be understood on its own terms: as an electronics business which learned to build arcade attractions, found a wider audience than the size of its original team might have suggested, and eventually applied that engineering experience to another kind of competition.</p>
+
+<h2 id="references">References</h2>
+<ol class="references">
+<li id="ref-1">Javier Valero interview (Oct 2017, published Nov 19), Retrolaser. <a href="https://retrolaser.es/entrevista-javier-valero-de-tecfri-a-gaelco/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-2">Recreativas.org: 35th-anniversary history of Gaelco, Oct 22, 2020. <a href="https://www.recreativas.org/noticias/2020/10/22/35-aniversario-gaelco-sa-la-empresa-mas-importante-del-desarrollo-de-videojuegos-para-recreativas-en-espana-317" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-3">Generalitat de Catalunya, Cultura Digital: Gaelco and the 3D revolution, 2026; interview with Julián Goicoa. <a href="https://culturadigital.blog.gencat.cat/1991-2005-gaelco-revolucio-3d/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-4">Spanish patent ES2003451A6; filed October 13, 1986, published November 1, 1988. <a href="https://patents.google.com/patent/ES2003451A6/es" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-5">Boletín Oficial del Estado July 7, 1989 p21615, Barcelona court decree June 5, 1989. <a href="https://www.boe.es/boe/dias/1989/07/07/pdfs/A21609-21625.pdf#page=7" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-6">FRED data: monthly historical Spanish peseta and Japanese yen exchange rates, and CPI-U unadjusted. Conversion: local price / period exchange rate × Nov 2026 CPI 336.04 / period CPI.. <a href="https://fred.stlouisfed.org/data/EXSPUS%20;%20https://fred.stlouisfed.org/data/EXJPUS%20;%20https://fred.stlouisfed.org/data/CPIAUCNS" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-7">Modular System original sales literature and hardware, Ervisa/Gaelco, Recreativas.org. <a href="https://www.recreativas.org/modular-system-2426-ervisa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-8">Modular System Legend of Hero Tonma: original adapter boards and DIP sheet. <a href="https://www.recreativas.org/modular-system-legend-of-hero-tonma-4220-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-9">Revista AZAR #29 April 1987 pp60–62, Joctronic and Gaelco pinball controller, original publisher scan. <a href="https://www.azarplus.com/wp-content/uploads/2018/12/Revista-AZAR-n%C2%BA029-Abril-1987.pdf#page=60" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-10">Recreativas.org, donation of Gaelco original documents, December 31, 2024 (Rumatic, coins, kiddie ride, etc.). <a href="https://www.recreativas.org/noticias/2024/12/31/publicada-documentacion-de-proyectos-de-juegos-flyers-y-manuales-facilitados-por-gaelco-734" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-11">Master Boy original period catalog, instruction manual and board evidence. <a href="https://www.recreativas.org/master-boy-2819-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-12">MAME original Master Boy metadata (Z80, 1987; licenses) and original official preservation account. <a href="https://github.com/mamedev/mame/blob/master/src/mame/gaelco/mastboyo.cpp%20;%20https://retrolaser.es/preservado-master-boy-de-1987-el-primer-juego-de-gaelco/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-13">Master Boy 1991, original flyer and product record. <a href="https://www.recreativas.org/master-boy-3723-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-14">Toni López Yeste interview, June 4, 2020, original designer account. <a href="https://www.recreativas.org/noticias/2020/06/04/entrevista-toni-lopez-disenador-y-artista-en-gaelco-297" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-15">Xavier Fradera designer interview (2010 original; republished June 5, 2016). <a href="https://retrolaser.es/entrevista-xavier-fradera-disenador-en-gaelco/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-16">Big Karnak original flyer, development materials, and preservation record. <a href="https://www.recreativas.org/big-karnak-509-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-17">Splash! product and preservation record. <a href="https://www.recreativas.org/splash-512-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-18">Squash original flyer / product record. <a href="https://www.recreativas.org/squash-513-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-19">Thunder Hoop original flyer and artwork; board-label revisions. <a href="https://www.recreativas.org/thunder-hoop-514-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-20">TH Strikes Back original board and title record. <a href="https://www.recreativas.org/th-strikes-back-518-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-21">Xor World prototype and 1990 DIP-sheet record. <a href="https://www.recreativas.org/xor-world-508-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-22">Maniac Square prototype and released game. <a href="https://www.recreativas.org/maniac-square-511-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-23">World Rally Championship development credit and preserved board. <a href="https://www.recreativas.org/world-rally-498-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-24">Cash Box, July 10 1993, p30, Atari World Rally original conversion-kit news. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/90s/1993/CB-1993-07-10.pdf#page=30" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-25">Game Machine #455 August 15, 1993, p20 (digital leaf11), Japanese World Rally Sigma launch. <a href="https://onitama.tv/gamemachine/pdf/19930815p.pdf#page=11" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-26">Game Machine #462 December 1, 1993, p24 (leaf13), RePlay November 1993 chart. <a href="https://onitama.tv/gamemachine/pdf/19931201p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-27">Game Machine #465 February 1, 1994, p12 (leaf7), RePlay January 1994 chart. <a href="https://onitama.tv/gamemachine/pdf/19940201p.pdf#page=7" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-28">Game Machine #497 June 15, 1995, p15 (leaf8), RePlay May 1995 chart. <a href="https://onitama.tv/gamemachine/pdf/19950615p.pdf#page=8" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-29">Recreativas.org, July 30, 2025, Gaelco archives and MAME 0.278 prototype preservation. <a href="https://www.recreativas.org/noticias/2025/07/30/nuevas-placas-emuladas-en-mame-0278-los-archivos-de-gaelco-760" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-30">Glass product, manuals, Break Edition board. <a href="https://www.recreativas.org/glass-515-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-31">Alligator Hunt original flyer and Xavier AG artwork. <a href="https://www.recreativas.org/alligator-hunt-517-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-32">Target Hits dedicated cabinet, original flyer and board label. <a href="https://www.recreativas.org/target-hits-519-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-33">Biomechanical Toy Zeus/Gaelco product record, MAME Gaelco driver. <a href="https://www.recreativas.org/biomechanical-toy-546-gaelco-sa%20;%20https://github.com/mamedev/mame/blob/master/src/mame/gaelco/gaelco.cpp" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-34">Last KM Zeus cycling prototype record. <a href="https://www.recreativas.org/last-km-3411-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-35">World Rally 2: Twin Racing original PCB and characteristics. <a href="https://www.recreativas.org/world-rally-2-twin-racing-version-26-06-checksum-3edb-mask-rom-version-521-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-36">Touch and Go advertising/board record and MAME Gaelco 2 metadata. <a href="https://www.recreativas.org/touch-and-go-world-checksum-059d0235-3684-gaelco-sa%20;%20https://github.com/mamedev/mame/blob/master/src/mame/gaelco/gaelco2.cpp" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-37">Speed Up standard manufacturer product / original hardware. <a href="https://www.recreativas.org/speed-up-523-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-38">Speed Up original factory manual (1996); schematic publication December 30, 2025. <a href="https://www.recreativas.org/archivo/speed-up-gaelco-manual-en.pdf%20;%20https://www.recreativas.org/noticias/2025/12/30/publicados-los-esquematicos-de-la-placa-speed-up-de-gaelco-789" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-39">Recreativas.org December 3, 2026, company-authorized GAE1, 3D and Rolling eXtreme schematics. <a href="https://www.recreativas.org/noticias/2026/12/03/publicados-los-esquemas-del-chip-gaelco-gae1-rolling-extreme-y-del-primer-hardware-de-gaelco-para-juegos-3d-836" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-40">Speed Up Deluxe and Twin, original flyer and JAMMA '96 photograph. <a href="https://www.recreativas.org/speed-up-deluxe-1106-gaelco-sa%20;%20https://www.recreativas.org/speed-up-twin-1080-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-41">Play Meter November 1996 p142, AMOA Speed Up distribution original report. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1996-11/PlayMeter-1996-11-142.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-42">Snow Board Championship OMK product, original PCB (1996/97). <a href="https://www.recreativas.org/snow-board-championship-522-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-43">Surf Planet product record and original Feb/March 1997 engineering dossier, Gaelco/Pedro Carrascal Ribas. <a href="https://www.recreativas.org/surf-planet-524-gaelco-sa%20;%20https://media.recreativas.org/archivo-documentos/2024/09/gaelco-legalizacion-surfplanet-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-44">Play Meter February 1998 p30, Atari Surf Planet kit and competition announcement. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1998-02/PlayMeter-1998-02-030.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-45">Game Machine #577 December 1, 1998 p14 (leaf8), US RePlay November chart. <a href="https://onitama.tv/gamemachine/pdf/19981201p.pdf#page=8" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-46">Game Machine #588 June 1, 1999 p12 (leaf7), US RePlay April chart. <a href="https://onitama.tv/gamemachine/pdf/19990601p.pdf#page=7" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-47">Radikal Bikers original Gaelco cabinet/product record. <a href="https://www.recreativas.org/radikal-bikers-526-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-48">Play Meter July 1998 p204, original Atari Games Radikal Bikers advertisement. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1998-07/PlayMeter-1998-07-204.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-49">Radikal Bikers Atari license, original flyer and commercial record. <a href="https://www.recreativas.org/radikal-bikers-atari-license-3710-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-50">Game Machine #577 December 1, 1998 p16 (leaf9), SNK Japan release and dedicated cabinet. <a href="https://onitama.tv/gamemachine/pdf/19981201p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-51">Atari Games Field Service Bulletin FSB002, July 27, 1998, original two leaves. <a href="https://www.recreativas.org/archivo/radikal-bikers-field-service-bulletin-fsb002-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-52">Recreativas.org Nov 16 2024, Figueres digital heritage event, Jorge Cabezas biography. <a href="https://www.recreativas.org/noticias/2024/11/16/ii-jornadas-de-entretenimiento-digital-de-figueres-2024-historia-del-videojuego-catalan-en-el-museu-del-joguet-de-catalunya-723" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-53">Radikal Bikers II proposed game and original concept art. <a href="https://www.recreativas.org/radikal-bikers-ii-3396-gaelco-sa%20;%20https://www.recreativas.org/noticias/2017/11/14/disenos-de-xavier-arrebola-del-juego-radikal-bikers-ii-de-gaelco-161" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-54">Bang! original Bit Managers/Gaelco product and Japanese title relationship. <a href="https://www.recreativas.org/bang-525-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-55">Rolling eXtreme Covielsa original flyer and cabinet variations. <a href="https://www.recreativas.org/rolling-extreme-528-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-56">Smashing Drive Gaelco product and cabinet documentation. <a href="https://www.recreativas.org/smashing-drive-529-gaelco-sa%20;%20https://www.recreativas.org/smashing-drive-upright-14733-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-57">Smashing Drive original July 2000 technical approval, pp2 and 8–9 digital leaves. <a href="https://www.recreativas.org/archivo/gaelco-legalizacion-smashing-drive-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-58">ATV Track / QUAD carrera de supervivencia original March 8 2000 development concept. <a href="https://www.recreativas.org/archivo/atv-track-desarrollo-concepto-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-59">ATV Track original product and Sept 2001 homologation / official plan. <a href="https://www.recreativas.org/atv-track-530-gaelco-sa%20;%20https://www.recreativas.org/archivo/gaelco-legalizacion-atv-quads-track-motion-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-60">Football Power, Zigurat/Gaelco product and PCB evidence. <a href="https://www.recreativas.org/football-power-527-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-61">Gaelco Football original 2002 documentation and Jan 2000 accelerometer schematic. <a href="https://www.recreativas.org/gaelco-football-531-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-62">Physical-object video game patent WO2003037450A1, Gaelco, priority October 29, 2001. <a href="https://patents.google.com/patent/WO2003037450A1" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-63">Original PC online football coach proposal. <a href="https://www.recreativas.org/archivo/gaelgo-propuesta-juego-entrenador-futbol-online-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-64">Original 2001–2002 Gaelco revenue tests; Feb 4 2002 New Park fax, leaves1–2. <a href="https://www.recreativas.org/archivo/gaelco-recaudaciones-2001-2002-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-65">Recreativas.org Dec 31 2024 Gaelco document archive donation announcement. <a href="https://www.recreativas.org/noticias/2024/12/31/publicada-documentacion-de-proyectos-de-juegos-flyers-y-manuales-facilitados-por-gaelco-734" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-66">Tokyo Cop product, original Gaelco and Namco documents; PC hardware preservation metadata. <a href="https://www.recreativas.org/tokyo-cop-special-police-reinforcement-533-gaelco-sa%20;%20https://www.recreativas.org/tokyo-cop-us-dedicated-version-3712-gaelco-sa%20;%20https://github.com/mamedev/mame/blob/master/src/mame/gaelco/gaelcopc.cpp" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-67">Tokyo Cop motion original Nov 2002 homologation, signed sheets leaves8–9. <a href="https://www.recreativas.org/archivo/gaelco-legalizacion-tokyocop-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-68">Tokyo Cop Standard original Mar 2003 homologation, signed cabinet sheet leaf9. <a href="https://www.recreativas.org/archivo/gaelco-legalizacion-tokyocop-standard-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-69">Ring Riders / Ring Storm, Xavi Fradera original development design. <a href="https://www.recreativas.org/archivo/ring-riders-desarrollo-concepto-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-70">Ring Riders original Sep 2003 homologation and signed plans, leaves8–9. <a href="https://www.recreativas.org/archivo/gaelco-legalizacion-ring-riders-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-71">Dream Hunting import record and original Oct 2002 technical filing. <a href="https://www.recreativas.org/dream-hunting-14734-gaelco-sa%20;%20https://www.recreativas.org/archivo/gaelco-legalizacion-dream-hunting-documento.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-72">Gaelco Championship Tuning Race, original product and flyer. <a href="https://www.recreativas.org/gaelco-championship-tuning-race-534-gaelco-sa" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-73">US20050075153A1, networked competition scoring and referee monitoring patent. <a href="https://patents.google.com/patent/US20050075153A1/en" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-74">EP1639560B1, European patent and 2017 transfer record. <a href="https://patents.google.com/patent/EP1639560B1/es" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-75">Official Radikal Darts company history. <a href="https://www.radikaldarts.com/en/historia-empresa/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-76">BORME May 28 2007, corporate transformation proposal. <a href="https://www.boe.es/borme/dias/2007/05/28/pdfs/R18057-18057.pdf#page=1" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-77">BORME August 3 2012, board change. <a href="https://www.boe.es/borme/dias/2012/08/03/pdfs/BORME-A-2012-148-08.pdf#page=14" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-78">BORME September 4 2014, sole administrator appointment. <a href="https://www.boe.es/borme/dias/2014/09/04/pdfs/BORME-A-2014-168-08.pdf#page=21" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-79">BORME October 9 2019, capital reduction notice. <a href="https://www.boe.es/borme/dias/2019/10/09/pdfs/BORME-C-2019-7365.pdf#page=1" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-80">BORME July 31 2020, registered capital reduction. <a href="https://www.boe.es/diario_borme/txt.php?id=BORME-A-2020-147-08" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-81">BORME July 23 2020, change of administrator. <a href="https://www.boe.es/diario_borme/txt.php?id=BORME-A-2020-141-08" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-82">BORME January 21 2022 #14, entry 27841, H B11241, extinction registered January 13, 2022. <a href="https://www.boe.es/borme/dias/2022/01/21/pdfs/BORME-A-2022-14-08.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-83">BORME May 30 2017, distinct Gaelco Darts entity H B350903, object change. <a href="https://www.boe.es/diario_borme/txt.php?id=BORME-A-2017-100-08" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-84">BORME August 9 2024, Gaelco Darts domicile change. <a href="https://www.boe.es/diario_borme/txt.php?id=BORME-A-2024-153-08" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-85">MAME official preservation announcement, May 15, 2008 (no ROM link reproduced in article). <a href="https://www.mamedev.org/?p=222" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="ref-86">Recreativas.org Dec 14 2026, Iron Balls prototype found by Luis Arrufat. <a href="https://www.recreativas.org/noticias/2026/12/14/volcado-un-prototipo-del-juego-iron-balls-en-placa-gaelco-por-luis-arrufat-838" target="_blank" rel="noopener noreferrer">Source</a></li>
+</ol>
+</article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Gaelco · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 28, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
