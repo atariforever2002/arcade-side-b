@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>TOSE | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="TOSE Co., Ltd. (1979), Kyoto arcade and contract developer: Sasuke vs. Commander, Vanguard, SNK and Centuri licensing, verified development credits and modern arcade work.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/tose.html">
+<meta property="og:title" content="TOSE | Arcade Side B">
+<meta property="og:description" content="TOSE Co., Ltd. (1979), Kyoto arcade and contract developer: Sasuke vs. Commander, Vanguard, SNK and Centuri licensing, verified development credits and modern arcade work.">
+<meta property="og:url" content="https://arcadesideb.com/tose.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "TOSE", "description": "TOSE Co., Ltd. (1979), Kyoto arcade and contract developer: Sasuke vs. Commander, Vanguard, SNK and Centuri licensing, verified development credits and modern arcade work.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://arcadesideb.com/tose.html"}, "isPartOf": {"@id": "https://arcadesideb.com/#website"}, "image": ["https://arcadesideb.com/assets/tose/header.png"], "datePublished": "2026-12-28"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="terminal.html" rel="prev" aria-label="Previous company: Terminal Production Association">← Previous Company</a><a href="unico.html" rel="next" aria-label="Next company: UNiCO / UNIANA">Next Company →</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a> › <a href="companies.html">Companies</a> › TOSE</div><section class="hero"><div class="eyebrow">Company history</div><h1>TOSE</h1><p class="deck">A Kyoto contract developer’s beginnings with cocktail games, two early SNK arcade titles, and the unusual business of making games under other companies’ names.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 28, 2026 · Last updated: December 28, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Company snapshot</a><a href="#from-the-electronics-workshop-to-an-arcade-company">From the electronics workshop to an arcade company</a><a href="#the-ninja-game-made-on-graph-paper">The ninja game made on graph paper</a><a href="#sasuke-in-the-showroom">Sasuke in the showroom</a><a href="#vanguard-a-second-design-with-a-far-wider-commercial-trail">Vanguard: a second design with a far wider commercial trail</a><a href="#three-japanese-cabinet-price-points-and-a-deal-in-america">Three Japanese cabinet price points and a deal in America</a><a href="#the-opportunity-that-came-from-the-6502">The opportunity that came from the 6502</a><a href="#the-developer-s-name-is-not-on-every-box">The developer&#x27;s name is not on every box</a><a href="#which-other-arcade-titles-can-be-attached-to-tose">Which other arcade titles can be attached to TOSE?</a><a href="#forty-years-after-sasuke-a-bandai-arcade-game">Forty years after Sasuke: a Bandai arcade game</a><a href="#what-remains-worth-looking-for">What remains worth looking for</a><a href="#related">Related histories</a><a href="#sources">Sources and preservation notes</a><a href="#contribute">Help keep the record open</a></nav><div class="sidebar-note">Founded November 1979 · Kyoto, Japan · commissioned arcade development and continuing commercial-use game services</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical" aria-label="TOSE company profile" class="company-identity company-profile-standard"><div class="company-mark"><div class="legal">TOSE Co., Ltd. (株式会社トーセ)</div><div class="wordmark">TOSE<span>Kyoto, Japan</span></div></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Founded</span><span class="snapshot-value">November 1, 1979</span><span class="snapshot-note">Higashiyama-ku, Kyoto.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade activity</span><span class="snapshot-value">1980–2021 named titles</span><span class="snapshot-note">Current services confirmed in 2026.</span></div><div class="snapshot-cell"><span class="snapshot-label">Hardware</span><span class="snapshot-value">MOS 6502</span><span class="snapshot-note">Early SNK arcade project hardware.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company role</span><span class="snapshot-value">Contract development</span><span class="snapshot-note">Initially commercial game machines; partner publishers.</span></div></div></section><div class="overview-box"><h2>Technical snapshot</h2><dl class="tose-facts"><div><dt>Company</dt><dd>TOSE Co., Ltd. (株式会社トーセ), separated from Toa Seiko Co., Ltd. (東亜セイコー) <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></dd></div><div><dt>Established</dt><dd>November 1, 1979, Higashiyama-ku, Kyoto, Japan <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></dd></div><div><dt>Origins and named staff</dt><dd>Parent business founded by Yutaka Saito in 1952; Shigeru Saito (development head, later president) and early programmer Yasuhito Watanabe <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></dd></div><div><dt>Role</dt><dd>Commercial game machine development and sales; commissioned game planning, development and operation; partner publishers’ regional distribution <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a></dd></div><div><dt>Named arcade projects</dt><dd>Sasuke vs. Commander (development September 1980), Vanguard (development March 1981), Data Carddass Aikatsu Planet! (fifth series operation September 16, 2021) <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a> <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></dd></div><div><dt>Early commercial partners</dt><dd>Shin Nihon Kikaku (SNK); Centuri manufactured Vanguard under SNK license. Bandai is directly documented in the 2021 arcade project. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></dd></div><div><dt>Platforms</dt><dd>Early MOS 6502-based arcade work; later home and mobile software; contemporary commercial-use game platforms <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a> <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a></dd></div><div><dt>Status</dt><dd>Active listed TOSE Co., Ltd.; fiscal 2026 filing includes ongoing arcade software services. TSE Standard Market code 4728; original 1979–81 logo not verified. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a></dd></div></dl></div><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/header.png" alt="TOSE’s green tree and red-line corporate brand mark, as supplied on its present official management-policy page. The design was explained in a 2011 interview; its use during the arcade beginnings in 1979–81 is unverified." width="234" height="193" loading="eager"></button><figcaption>TOSE’s green tree and red-line corporate brand mark, as supplied on its present official management-policy page. The design was explained in a 2011 interview; its use during the arcade beginnings in 1979–81 is unverified. <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a></figcaption></figure><section class="company-story-section" id="from-the-electronics-workshop-to-an-arcade-company"><h2>From the electronics workshop to an arcade company</h2>
+<p class="history-prose">Look at the original sales flyer for Sasuke vs. Commander and there is no obvious reason to associate the game with TOSE. It carries the name of the Osaka-based Shin Nihon Kikaku, commonly abbreviated SNK, and illustrates the game with brightly colored ninjas, weapons and the tabletop machine. It is precisely the sort of advertising that a collector would use to identify an early cabinet. Forty years later, an apparently quite unrelated game, Data Carddass Aikatsu Planet!, was supplied to Japanese amusement centers by Bandai. The reason these two games can appear in a single company history is that TOSE developed both. The proof is not a matching makers&#x27; badge on the two cabinets. In each case it comes from TOSE itself, supported by separate evidence of the company&#x27;s customer and commercial distribution.  <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+<p class="history-prose">The story starts well before the arcade video game. In 1952 Yutaka Saito established a small Japanese electronics business specializing in automatic constant-voltage equipment. It became the corporation Toa Seiko (東亜セイコー). TOSE&#x27;s own history describes the parent company&#x27;s continuing work in industrial electronics, measuring instruments, jigs, software and the control of robots. This gives the later game company a background in engineering, but does not establish the models of amusement game that the parent sold or the volume of its production. The early business is not a synonym for all the arcade products that subsequently came out of TOSE.  <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a></p>
+<p class="history-prose">There is an unusually good personal account of the change in direction. In April 2011 the alumni magazine of Ritsumeikan University interviewed Shigeru Saito, then TOSE&#x27;s president and chief executive. A short biography accompanying the interview places his birth in Kyoto in 1957, his entrance to the university&#x27;s electrical engineering department in 1975 and his graduation in 1979. He joined his father&#x27;s electronic equipment company and was placed in charge of the leisure-system division. He recalled that the business was already making tabletop games while working as a subcontractor to Matsushita Electric Industrial, now Panasonic.  <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/saito.jpg" alt="Shigeru Saito pictured during his April 2011 interview in the Ritsumeikan alumni magazine. He recalled the family electronics business, the arcade spin-off and an early ninja-game design. © Ritsumeikan alumni magazine; cropped editorial photograph." width="750" height="478" loading="lazy"></button><figcaption>Shigeru Saito pictured during his April 2011 interview in the Ritsumeikan alumni magazine. He recalled the family electronics business, the arcade spin-off and an early ninja-game design. © Ritsumeikan alumni magazine; cropped editorial photograph. <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></figcaption></figure>
+<p class="history-prose">The connection to Matsushita made running an amusement equipment business awkward. According to Saito&#x27;s recollection, its customer felt that the reputation of arcade games at the time did not fit the sober image of an industrial electronics company. The solution was to put the arcade operation into its own company. It is a more specific explanation than the usual statement that TOSE was founded in response to the arcade boom, and it comes from the person who took responsibility for the division. A separate 2017 Famitsu interview, available in English through an independently published translation, describes the young Saito repairing boards in the family operation around the time of the Space Invaders craze. His background was quite practical.  <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<p class="history-prose">TOSE&#x27;s corporate records place the separation from Toa Seiko in November 1979, in Higashiyama, Kyoto. Its official legal profile gives November 1. The securities filings describe the initial business as the development and sale of commercial game machines. A company representative interviewed in 2007 identified Shigeru as the founder and placed him at just 22 years old at the time. His university alumni profile records him as TOSE&#x27;s development headquarters chief on joining the company, and as its representative president from 1987. The parent company and the new developer should thus remain separate entries in a historical directory even where the personnel and work overlapped.  <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/early-chronology.jpg" alt="The first lines of TOSE’s FY2023 securities report corporate chronology. The entries distinguish November 1979 incorporation, September 1980 Sasuke development, March 1981 Vanguard development and the April 1983 strategic change." width="1050" height="303" loading="lazy"></button><figcaption>The first lines of TOSE’s FY2023 securities report corporate chronology. The entries distinguish November 1979 incorporation, September 1980 Sasuke development, March 1981 Vanguard development and the April 1983 strategic change. <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a></figcaption></figure>
+<p class="history-prose">It is tempting to imagine a TOSE branded version of everything from those first years. We have not recovered a 1979 Toa Seiko table with an independently verified factory identification, a TOSE arcade trade catalog from the company&#x27;s first year, or a complete list of the development work brought over to the new business. The name of the parent is established; the physical machines that came before the spin-off remain a promising subject for collectors. An original invoice, board label, repair manual or operator&#x27;s inventory could provide the missing bridge.</p>
+</section>
+<section class="company-story-section" id="the-ninja-game-made-on-graph-paper"><h2>The ninja game made on graph paper</h2>
+<p class="history-prose">By Saito&#x27;s account, the original wave of Space Invaders popularity began to subside and he needed an idea for a new game. He visited bookstores, found inspiration in a ninja manga, wrote a proposal and brought it to a company whose name he did not give in the 2011 interview. He remembers drawing character movement on squared paper, working through an animation frame at a time. It is one of the rare glimpses of what an individual working behind these arcade credits actually did. The creation was successful, and Saito recalled it as the point at which the business started to receive development compensation on completion of a game and royalties related to the number of units sold.  <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></p>
+<p class="history-prose">There is a limit to the identification that can be made from that recollection alone. Saito never names the ninja game in that passage. TOSE&#x27;s official history, however, names its September 1980 development of Sasuke vs. Commander as its first game milestone, and the later 2007 interview names Sasuke as the first title, with SNK as publisher. The two sources fit Saito&#x27;s story extraordinarily well. Taken together they make a strong case that he conceived or helped plan the early ninja game that became Sasuke, and worked on its character movements. They do not identify who wrote each part of the program, who designed the circuitry, or who composed the game&#x27;s sound. Nor do the documents show precisely how work was allocated among SNK, TOSE and other participants in the project.  <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a></p>
+<p class="history-prose">The details of the game make the anecdote especially interesting. An arcade designer in 1980 could put a great deal of personality into a small number of shapes. In Sasuke, enemy ninjas descend toward the player&#x27;s position and hurl attacks from above. When they are struck they can fall downward and become another threat to avoid. A large chief follows a succession of ordinary enemy attacks. Progress consequently involves more than holding down a firing button. The player must learn the directions of approaching threats, move sideways to keep a useful gap and react differently when a stronger opponent enters the screen. The Shogun&#x27;s introduction and the character designs establish a small historical-fiction setting without requiring a great deal of display memory.  <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a> <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a> <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a> <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/sasuke-shogun.jpg" alt="HAMSTER’s Japanese-version screen capture from its 2020 rerelease: the Shogun commissions Sasuke. The image preserves the game’s opening theatrical scene." width="700" height="929" loading="lazy"></button><figcaption>HAMSTER’s Japanese-version screen capture from its 2020 rerelease: the Shogun commissions Sasuke. The image preserves the game’s opening theatrical scene. <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/sasuke-set1-ingame.jpg" alt="Arcade Database still from preserved Sasuke set 1: the purple enemies fall toward the player after being struck." width="672" height="768" loading="lazy"></button><figcaption>Arcade Database still from preserved Sasuke set 1: the purple enemies fall toward the player after being struck. <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></figcaption></figure></div>
+<p class="history-prose">The graph paper is a useful detail because the limits of the equipment were actual design constraints. A drawing made out of small discrete squares can be translated into a graphical pattern; changing that pattern creates the appearance of movement. Saito&#x27;s recollection of drawing successive positions is credible in the context of this machine. It does not establish the exact process used to encode those drawings or the division of technical responsibilities. The surviving program and modern preservation driver help here: Sasuke uses a MOS 6502-based arrangement with character patterns, a relatively small color display system and a separate audio implementation. The driver records two preserved sets. They provide a way to examine the results of the development work, but the program&#x27;s displayed commercial name remains SNK.  <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a> <a class="src-tag" href="#source-B18" aria-label="Source B18">[B18]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/sasuke-flyerfront.jpg" alt="Shin Nihon Kikaku’s original Japanese Sasuke sales flyer, with enlarged characters, scoring chart, a tabletop cabinet and three game screens. It identifies the firm that marketed the game; it is not a TOSE corporate advertisement." width="784" height="1100" loading="lazy"></button><figcaption>Shin Nihon Kikaku’s original Japanese Sasuke sales flyer, with enlarged characters, scoring chart, a tabletop cabinet and three game screens. It identifies the firm that marketed the game; it is not a TOSE corporate advertisement. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></figcaption></figure>
+<p class="history-prose">A catalog can therefore be entirely accurate when it describes Sasuke as an SNK game, while an equally accurate account of its production associates it with TOSE. Readers need to know which aspect of the machine is being described. SNK&#x27;s sales flyer is the period artifact. TOSE&#x27;s filing is the direct development acknowledgment. Neither document should be forced to provide a credit it was not intended to address.</p>
+</section>
+<section class="company-story-section" id="sasuke-in-the-showroom"><h2>Sasuke in the showroom</h2>
+<p class="history-prose">The dates of the game&#x27;s subsequent commercial life can be pinned down fairly well. The TOSE corporate chronology records the development milestone in September 1980. The eighteenth Japanese Amusement Machine Show was held in October, and the October 15 issue of Game Machine lists Shin Nihon Kikaku at booths 14 and 16 in the exhibition layout. The entry identifies Sasuke in the tabletop and upright configurations. The November 1 issue then gives a more substantial product report, with illustrations of both machines and a game screen. Akagi&#x27;s later Japanese directory assigns it to October 1980 under SNK. These records are consistent without being identical: a successful development in September, documented public promotion in October, and a product report in November. The precise day of the first commercial installation is not established.  <a class="src-tag" href="#source-A04" aria-label="Source A04">[A04]</a> <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/sasuke-product.jpg" alt="November 1, 1980 Game Machine product report showing the two cabinet forms and a game screen. The contemporary article supplies the list prices and describes the alternating encounters." width="902" height="1100" loading="lazy"></button><figcaption>November 1, 1980 Game Machine product report showing the two cabinet forms and a game screen. The contemporary article supplies the list prices and describes the alternating encounters. <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a></figcaption></figure>
+<p class="history-prose">The tabletop format deserves attention because of the connection to TOSE&#x27;s family workshop. It is a low, furniture-like piece of coin-operated equipment with the display under glass and the controls on the edges. The original Japanese flyer shows the woodgrain-style cabinet and metal pedestal legs, beneath the horizontal display glass. The arcade company was offering a complete product for operators, not merely selling a computer listing. The advertisement describes the way to play and prints a scoring chart, something that could be useful to a person deciding how readily a new customer would understand the game.  <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/sasuke-cabinettable.jpg" alt="Factory tabletop cabinet photograph from the 1980 SNK flyer. Note the woodgrain surface, metal pedestal legs and small player control area." width="463" height="405" loading="lazy"></button><figcaption>Factory tabletop cabinet photograph from the 1980 SNK flyer. Note the woodgrain surface, metal pedestal legs and small player control area. <a class="src-tag" href="#source-B04" aria-label="Source B04">[B04]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/sasuke-panel.jpg" alt="Crop of the period Sasuke tabletop control-panel artwork, preserved by Arcade Database. The joystick and prominent fire button make the control scheme visible; this is not a photo of an independently verified surviving board." width="400" height="230" loading="lazy"></button><figcaption>Crop of the period Sasuke tabletop control-panel artwork, preserved by Arcade Database. The joystick and prominent fire button make the control scheme visible; this is not a photo of an independently verified surviving board. <a class="src-tag" href="#source-B05" aria-label="Source B05">[B05]</a></figcaption></figure></div>
+<p class="history-prose">SNK&#x27;s upright version stood taller, with title graphics and a conventional arcade playing position. The November 1980 trade report priced the table at ¥580,000 and the upright at ¥680,000; both amounts are repeated in the December 15 catalog. At the time these were approximately US $2,722 and $3,191. Adjusted for inflation in the United States, they are about $10,700 and $12,540 in November 2026 dollars. These were published Japanese list prices, not the revenue guaranteed to TOSE or the present value of a surviving cabinet. The prices also make Saito&#x27;s account of royalties commercially intelligible. If the developer could help a customer sell machines at these sums, compensation from successful production could matter considerably to a small company even when the machine bore somebody else&#x27;s mark. The contract itself has not been recovered, and no royalty rate can be stated.  <a class="src-tag" href="#source-B02" aria-label="Source B02">[B02]</a> <a class="src-tag" href="#source-B03" aria-label="Source B03">[B03]</a> <a class="src-tag" href="#source-D01" aria-label="Source D01">[D01]</a> <a class="src-tag" href="#source-D02" aria-label="Source D02">[D02]</a> <a class="src-tag" href="#source-D03" aria-label="Source D03">[D03]</a></p>
+<p class="history-prose">The separate Sasuke history on this site covers the rules, the cabinet catalog and preservation in considerably greater detail, including a comparison of surviving program sets. Its later official Arcade Archives rerelease, announced in February 2020 by HAMSTER, is an opportunity to play the Japanese version without sourcing a period machine. What matters in the company history is that SNK&#x27;s authentic period commercial evidence and TOSE&#x27;s own development date identify the same object. The later account from Saito gives that otherwise rather bare development date a plausible human story.  <a class="src-tag" href="#source-B06" aria-label="Source B06">[B06]</a> <a class="src-tag" href="#source-B18" aria-label="Source B18">[B18]</a></p>
+</section>
+<section class="company-story-section" id="vanguard-a-second-design-with-a-far-wider-commercial-trail"><h2>Vanguard: a second design with a far wider commercial trail</h2>
+<p class="history-prose">The second named arcade milestone in TOSE&#x27;s annual filings is March 1981, for the development of Vanguard for overseas use. It is striking how quickly the nature of the company&#x27;s work changed. Within the same first couple of years, a small developer that had helped create a fixed-screen ninja game had tackled a spacecraft moving through a scrolling tunnel with attacks coming from several directions. The corporate account specifies an overseas game machine; the actual Japanese trade papers and American licensing announcement let us follow how that project traveled.  <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<p class="history-prose">The July 1, 1981 issue of Game Machine is particularly useful. Its original product report on page 19 states that Vanguard went on sale from SNK in late June. It identifies the Osaka company and its president Eikichi Kawasaki, describes the eight-way control and four directions of firing and illustrates the upright and table machines. Akagi&#x27;s directory gives July 1981, the month commonly repeated in reference works. The contemporaneous notice narrows the beginning of the commercial release to late June, without allowing an exact day. This is a good case of why the month attached to a program in a list should not be confused with either the day development finished or the date every local distributor received stock.  <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/gm-july01-vanguard-report.jpg" alt="Game Machine, July 1, 1981, printed p. 19. The headline and Japanese cabinet photos accompany the original report saying Vanguard was put on sale in late June." width="984" height="847" loading="lazy"></button><figcaption>Game Machine, July 1, 1981, printed p. 19. The headline and Japanese cabinet photos accompany the original report saying Vanguard was put on sale in late June. <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a></figcaption></figure>
+<p class="history-prose">On July 15 SNK bought a full-page advertisement in the same journal. The name Vanguard is large above an imagined space scene and the cabinets and small screenshots are arranged across the bottom. The shots are labeled as six patterns, depicting changes in the contours and obstacles of the tunnel. Of particular interest is the way the advertisement combines a view of the course with actual photographs of the equipment. Although TOSE is the company whose development work this history investigates, there is no reason to call the photographs TOSE cabinets: the period advertiser and commercial supplier was SNK.  <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/gm-july15-vanguard-ad.jpg" alt="SNK’s Vanguard advertisement in Game Machine, July 15, 1981, printed p. 2. The Japanese table and upright appear alongside six pattern illustrations." width="947" height="1350" loading="lazy"></button><figcaption>SNK’s Vanguard advertisement in Game Machine, July 15, 1981, printed p. 2. The Japanese table and upright appear alongside six pattern illustrations. <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a></figcaption></figure>
+<p class="history-prose">The most compact account of the rules is that the player directs the spacecraft around a difficult tunnel while firing independently in four directions. The ship has to survive enemies and avoid drifting into the edges of the playable area. The Energy Zone lets it run into certain otherwise dangerous obstacles and enemies for a brief period, an opportunity to collect points rather than simply evade threats. Its direction of travel can change as the scenery changes. A little progress indicator shows the position of the ship in the course. The large final opponent Gond has to be overcome to complete a tunnel, and the next tunnel offers more difficult play.  <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></p>
+<p class="history-prose">The period Japanese advertisement shows six pattern names. The later Centuri service manual describes eight stages within the first of twelve tunnels or rounds. That sounds contradictory until the manual is read past its introduction. The Rainbow section appears more than once on successive legs of the course. Named kinds of scene and numbered legs in the first tunnel are different ways of counting the geography of the game. A machine advertised with six patterns need not have been an earlier, shorter game, and a statement that the first tunnel has eight stages does not establish that there were eight wholly distinct zone types.  <a class="src-tag" href="#source-B09" aria-label="Source B09">[B09]</a> <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></p>
+<p class="history-prose">Another difference from Sasuke is the player&#x27;s ability to move the ship vertically or diagonally as the geography changes. The controls allow a shot to be directed away from the direction of movement, so a route through the environment must be planned at the same time as offensive play. On Centuri&#x27;s hardware there are separate directional fire buttons. The operation instructions describe ordinary play, points available from contacts in the Energy Zone, the final bonus for defeating Gond, and extra ships at 10,000 and 50,000 points. The factory score chart names the different enemies and their rewards.  <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/vanguard-manual-score.jpg" alt="Centuri’s factory instructions and score chart, PDF leaf 12. It illustrates different enemies, obstacles and power-ups and supplies the player-control instructions." width="837" height="1150" loading="lazy"></button><figcaption>Centuri’s factory instructions and score chart, PDF leaf 12. It illustrates different enemies, obstacles and power-ups and supplies the player-control instructions. <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></figcaption></figure>
+<p class="history-prose">The actual electronics are related to the earlier 6502 family used for Sasuke, but not an identical set of boards and programming. The current MAME implementation derives the Vanguard main processor clock from an 11.289 MHz crystal divided by eight, giving about 1.41 MHz, whereas its Sasuke configuration runs the CPU more slowly. The display and control arrangements are tailored to the later game&#x27;s movement through scrolling scenery. Saito&#x27;s later discussion of the 6502 is worth keeping in mind here: working with that processor family gave the development group experience that turned out to be useful in an entirely different market only a few years afterward.  <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a></p>
+</section>
+<section class="company-story-section" id="three-japanese-cabinet-price-points-and-a-deal-in-america"><h2>Three Japanese cabinet price points and a deal in America</h2>
+<p class="history-prose">In September 1981 the Japanese trade journal printed its catalog of recent commercial games. The photographs for Vanguard show the table and upright again, with the table offered in two display sizes: the 14-inch model had a list price of ¥500,000 and the 20-inch model ¥580,000. The upright was ¥680,000. At September 1981&#x27;s exchange rate those amounts equate to approximately $2,179, $2,527 and $2,963 in US dollars then. In November 2026 purchasing power they come to roughly $7,860, $9,110 and $10,680. These were advertised Japanese prices for complete machines; no individual retailer discount or transport cost was documented.  <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a> <a class="src-tag" href="#source-D01" aria-label="Source D01">[D01]</a> <a class="src-tag" href="#source-D02" aria-label="Source D02">[D02]</a> <a class="src-tag" href="#source-D03" aria-label="Source D03">[D03]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/gm-sept15-cabinet-prices.jpg" alt="Game Machine catalogue, September 15, 1981, p. 20. The 14- and 20-inch tabletop versions and the upright are listed with separate list prices. These are SNK commercial offerings, not a claim of TOSE cabinet manufacture." width="670" height="652" loading="lazy"></button><figcaption>Game Machine catalogue, September 15, 1981, p. 20. The 14- and 20-inch tabletop versions and the upright are listed with separate list prices. These are SNK commercial offerings, not a claim of TOSE cabinet manufacture. <a class="src-tag" href="#source-B10" aria-label="Source B10">[B10]</a></figcaption></figure>
+<p class="history-prose">The options make the Japanese offering more interesting than an undifferentiated listing of an upright and a cocktail. A distributor could choose a smaller, less expensive display or a large screen in the table itself. The September catalog also refers back to the earlier July 1 product coverage. It helps corroborate the original advertising and brings a distinction in the available hardware into a later dated source. No reliable factory woodworking dimensions were recovered for these Japanese cabinets, and the monitor size is not a substitute for them.</p>
+<p class="history-prose">The October date that frequently accompanies the North American version of Vanguard also needs some care. The game was commercially further along in the United States than that date alone suggests. Cash Box on September 12 announced the agreement between the American manufacturer Centuri and SNK. Under the arrangement Centuri had exclusive rights to manufacture and sell Vanguard in North, South and Central America and the Caribbean. The report stated that manufacturing was to start immediately. Earlier still, Centuri had previewed the product to its factory distributors at the Sands Hotel in Atlantic City on August 18 and 19. The paper gives a named executive, Centuri president Ed Miller, who described favorable results in the Japanese and European markets. His claims are commercial promotion and should be treated as such, not as externally audited earnings figures.  <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/cashbox-sept12-centuri-license.jpg" alt="The September 12, 1981 Cash Box article announcing Centuri’s exclusive manufacturing and sales agreement with SNK throughout the Americas and Caribbean. It identifies the August dealer preview, an earlier milestone than the date normally found in game databases." width="535" height="597" loading="lazy"></button><figcaption>The September 12, 1981 Cash Box article announcing Centuri’s exclusive manufacturing and sales agreement with SNK throughout the Americas and Caribbean. It identifies the August dealer preview, an earlier milestone than the date normally found in game databases. <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></figcaption></figure>
+<p class="history-prose">This is a useful licensing sequence to set beside the corporate chronology. TOSE was the developer identified in its own documentation. SNK released the game in Japan and contracted with Centuri. Centuri acquired the documented rights to build and sell machines in its territory. This does not mean Centuri bought TOSE, had an exclusive agreement covering everything TOSE would ever develop, or designed the original arcade software. A game licensed for sale could be a substantial product in the United States with an entirely different commercial identity from its Japanese origin.</p>
+<p class="history-prose">Centuri&#x27;s own sales brochure had a distinctive pitch. It set the machine alongside references to famous earlier inventions and used the game&#x27;s speech as a selling feature. The American cabinets and merchandising program are part of Centuri&#x27;s much longer history, including a period in which the company built licensed video games from several Japanese sources. The company’s choice of graphics, cabinet parts and its sales copy was an important part of introducing the game to regional operators, even though it had not originated TOSE&#x27;s arcade program.  <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a> <a class="src-tag" href="#source-B19" aria-label="Source B19">[B19]</a></p>
+<div class="figure-grid"><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/centuri-vanguard.jpg" alt="Original Centuri brochure spread preserved in the Arcade Side B Centuri archive, using inventions of the past to introduce the talking game. The US marketing belongs to Centuri." width="846" height="1100" loading="lazy"></button><figcaption>Original Centuri brochure spread preserved in the Arcade Side B Centuri archive, using inventions of the past to introduce the talking game. The US marketing belongs to Centuri. <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></figcaption></figure><figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/centuri-vanguard-reverse.jpg" alt="The reverse of Centuri’s Vanguard brochure, illustrating the cabinet and explaining four-direction firing plus speech. Original Centuri sales art, credited to the Arcade Flyer Archive." width="845" height="1100" loading="lazy"></button><figcaption>The reverse of Centuri’s Vanguard brochure, illustrating the cabinet and explaining four-direction firing plus speech. Original Centuri sales art, credited to the Arcade Flyer Archive. <a class="src-tag" href="#source-B13" aria-label="Source B13">[B13]</a></figcaption></figure></div>
+<p class="history-prose">An original 45-page Centuri service manual gives the American cabinet a more practical identity. The front section includes a labeled line drawing of the upright and names its individual parts by the maker&#x27;s numbers. It describes the control panel, marquee, monitor mounting and servicing arrangements. The general section has more drawings, while the back part contains board and harness documentation, including the SK-4 and SK-5 schematics. The game was shipped configured for the specified electrical supply and the manual provided the operator with adjustable game settings. Its factory information identifies three settings for number of ships (three, four or five) and options for a quarter or half-dollar per game. A US quarter and half-dollar in September 1981 are approximately $0.90 and $1.80 in November 2026 purchasing power.  <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a> <a class="src-tag" href="#source-D02" aria-label="Source D02">[D02]</a> <a class="src-tag" href="#source-D03" aria-label="Source D03">[D03]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/vanguard-manual-cabinet.jpg" alt="Centuri’s factory service manual, PDF leaf 6, figure 1. The labeled cabinet drawing identifies replaceable panels and cabinet assemblies rather than exact woodworking measurements." width="837" height="1150" loading="lazy"></button><figcaption>Centuri’s factory service manual, PDF leaf 6, figure 1. The labeled cabinet drawing identifies replaceable panels and cabinet assemblies rather than exact woodworking measurements. <a class="src-tag" href="#source-B14" aria-label="Source B14">[B14]</a></figcaption></figure>
+<p class="history-prose">A contemporary December 1 Play Meter report, whose relevant passage is available in the archive&#x27;s search index, describes the planned display of a Vanguard cocktail at the Chicago show by Cinematronics under license from Centuri. The original page could not be downloaded directly for this research, so that narrow wording is what can be established from the accessible record. It suggests yet another layer in the American manufacturing arrangement. A Centuri marketing document and a Cinematronics cocktail need not describe rival versions of the original software.  <a class="src-tag" href="#source-B15" aria-label="Source B15">[B15]</a></p>
+<p class="history-prose">In Europe there is documentation of another SNK effort. The November 1, 1981 Game Machine English-language industry column states that SNK announced successful registration of Vanguard&#x27;s trademark and designs in Europe in August. An Italian collector&#x27;s detailed restoration of a Zaccaria Vanguard cabinet has also preserved evidence of an SNK board in that regional machine. The latter is a documented survivor/restoration, not an untouched cabinet from which every detail of factory manufacture can be safely inferred. TOSE&#x27;s development work had reached many varieties of machine without TOSE having to sell each one directly to an operator across the world.  <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a> <a class="src-tag" href="#source-B17" aria-label="Source B17">[B17]</a></p>
+</section>
+<section class="company-story-section" id="the-opportunity-that-came-from-the-6502"><h2>The opportunity that came from the 6502</h2>
+<p class="history-prose">There is a natural stopping point for the earliest arcade business in TOSE&#x27;s formal history. It records the start of console game software development in August 1982, a deliberate change toward home-game contract development in April 1983 and the beginning of Famicom software work in April 1984. The chronology does not say that April 1983 is the date on which every arcade project stopped. It describes a decision about direction and increasingly important sources of business. The 2011 interview explains part of the attraction: home games were perceived as a cleaner business, and the rapid popularity of the Famicom brought substantially more work.  <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></p>
+<p class="history-prose">The experience of designing games for 6502-based arcade boards played a direct part in the transition, according to the 2017 Famitsu interview. Saito explained that his team had already worked with a 6502-based arcade machine and was familiar with the processor when Nintendo used a related CPU in the Famicom. This was a significant practical advantage when another customer asked a relatively small team to develop a piece of software. Knowing the processor did not make two different machines interchangeable. Their memory layouts, display systems and controls were different. A studio that knew how to use the instruction set, how to organize code in memory and how to work around hardware limitations had useful knowledge to bring to a new project.  <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-B16" aria-label="Source B16">[B16]</a></p>
+<p class="history-prose">The same translated interview supplies another name that is easy to miss if attention is limited to corporate histories. Yasuhito Watanabe had joined TOSE as a part-time programmer. Saito described the early team as small enough that people did a bit of everything, including planning, sales and production, and he recalled pitching designs to possible publishers. Watanabe eventually became the company&#x27;s president and chief operating officer. His role in those first arcade projects should not be embellished beyond the evidence: the interview establishes that he was an early programmer, but does not attribute the complete code of Sasuke or Vanguard to him.  <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a></p>
+<p class="history-prose">In the more familiar arcade history, a company might build a cabinet, choose a new game to put in it, sell that machine and service it afterward. For TOSE the arrangement developed in another direction. The customer could commission a whole program, a division of the work, or help with some aspect of development, then manufacture and market the product bearing its own name. TOSE&#x27;s later investor FAQ identifies revenue from three principal activities: developing software, operating products and services, and royalties related to units sold or downloads. The early ninja game described by Saito was already helping to establish the development and royalty part of that model.  <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></p>
+</section>
+<section class="company-story-section" id="the-developer-s-name-is-not-on-every-box"><h2>The developer&#x27;s name is not on every box</h2>
+<p class="history-prose">The story of TOSE&#x27;s expansion goes far beyond the arcade. It started making educational software in 1985, relocated its headquarters in May 1986 to Oyamazaki in Kyoto Prefecture, began producing event software in 1987 and completed the new headquarters building in 1988. Its formal corporate timeline then describes broader console support through the 1990s. A Los Angeles subsidiary established in 1991 closed in 1993, and in November that same year the company established a development business in Shanghai. A second Chinese development location, Hangzhou, followed in 2001. The US business established in California in 2003 was separate from the earlier Los Angeles effort and was dissolved in 2013.  <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A02" aria-label="Source A02">[A02]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></p>
+<p class="history-prose">Saito also described a less obvious turning point. Following the 1995 Hanshin-Awaji earthquake, he had participated in volunteering and the experience prompted him to think about the company&#x27;s long-term goals. The aim of stock exchange listing encouraged the company to make the preparations needed to become a public enterprise. It gained listings on the second section of the Osaka Securities Exchange and the Kyoto exchange in August 1999, and on Tokyo&#x27;s second section in September 2000. It also began a substantial mobile digital-content business in 1999, around the expansion of mobile services such as i-mode. By April 2022 it had moved to the Tokyo Stock Exchange&#x27;s Standard Market. The factual chronology is recorded in corporate filings and Saito&#x27;s account clarifies why the mobile business mattered.  <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a></p>
+<p class="history-prose">But there was a difficulty for people interested in the games themselves. As the 2006, 2007 and 2008 Game Developer interviews make particularly clear, the work TOSE held publicly acknowledged credit for was only a small part of its portfolio. It undertook projects under contract, and uncertainty over the scope of those contracts makes a compiled historical list less straightforward than it is for a publisher. A development partner might be able to disclose the name of one game and not another. It could produce the bulk of one game and simply contribute a particular kind of work to the next.  <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-A10" aria-label="Source A10">[A10]</a></p>
+<p class="history-prose">The 2007 interview reports that the company was associated with individual licensed projects for several publishers, and the 2006 interview notes a more unusual case, the jointly held Starfy property with Nintendo. The basis of the normal business was not to become a rival publisher. By 2012 a further Game Developer interview discussed the exception of TOSE publishing a game of its own after decades of concentrating on commissioned work. This departure has to be understood against the actual policy: the company normally depended on relationships with many competing customers and was able to operate largely because it did not need to take the market away from those customers.  <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a> <a class="src-tag" href="#source-A11" aria-label="Source A11">[A11]</a> <a class="src-tag" href="#source-A12" aria-label="Source A12">[A12]</a></p>
+<p class="history-prose">There is even a visual counterpart to that commercial approach. The green tree in the official TOSE brand mark has roots below ground and a red line crossing its canopy. Saito explained the concept in 2011, including the intended association of roots with support for partner businesses. The management policy describes the red line as a reminder of restraint and moderation. The logo is an original official mark, but it would be a mistake to place it on a reconstructed 1980 SNK marquee as if its use at that date had been documented. The 2011 interview and its present official website establish the design in the later company history.  <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A13" aria-label="Source A13">[A13]</a> <a class="src-tag" href="#source-A14" aria-label="Source A14">[A14]</a></p>
+<p class="history-prose">The scale of TOSE&#x27;s work makes attribution an especially persistent problem. In 2006 the interview estimated about 1,100 product SKUs and over a thousand developers; the 2011 interview put the number of software works at roughly 1,900 by then. A 2017 translated Famitsu feature gives a particularly useful breakdown dated November 30, 2016. The combined figure was 2,257, of which 1,032 were home system titles, 940 were mobile titles, and 285 were arcade <em>and other</em> content. These are snapshots across platforms and categories, not clean counts of unique original arcade creations. The 285 figure cannot be quoted as if 285 different arcade video games had been verified. Development of a port, multiple editions of a product or participation in part of a larger work may also complicate how a title is counted.  <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a> <a class="src-tag" href="#source-A09" aria-label="Source A09">[A09]</a></p>
+</section>
+<section class="company-story-section" id="which-other-arcade-titles-can-be-attached-to-tose"><h2>Which other arcade titles can be attached to TOSE?</h2>
+<p class="history-prose">Several arcade games appear in modern compilations under the TOSE name. Some are plausible leads, but what has repeatedly been missing is a dated record explaining precisely what TOSE did on that arcade version. The surviving game and its publisher&#x27;s name are not necessarily in dispute; the development contribution is.</p>
+<p class="history-prose">Chameleon, marketed by Jaleco in 1983, is a particularly good example. MobyGames and the Game Developer Research Institute list TOSE. Other descriptions repeat an attribution to Donga-Seiko, suggesting the staff went on to establish TOSE after creating the game. The latter statement does not fit TOSE&#x27;s own 1979 establishment date, or the 1980 and 1981 development records. TOSE&#x27;s documented parent company is Toa Seiko. Similar-sounding commercial names do not settle whether there is a connection, still less the identity of the programmers. There could have been a TOSE involvement in the title, but none of the recovered first-party material names it outright. The period Jaleco commercial credit is secure and the detailed Chameleon history on this site keeps the development question open.  <a class="src-tag" href="#source-A01" aria-label="Source A01">[A01]</a> <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C02" aria-label="Source C02">[C02]</a> <a class="src-tag" href="#source-C03" aria-label="Source C03">[C03]</a> <a class="src-tag" href="#source-C04" aria-label="Source C04">[C04]</a> <a class="src-tag" href="#source-C08" aria-label="Source C08">[C08]</a></p>
+<p class="history-prose">Fantasy is particularly tempting because it follows Vanguard in the SNK production catalog and uses related 6502-based hardware. The game was unusually varied for 1981, taking the player through several different kinds of play in a rescue adventure. Akagi lists it under SNK in October 1981. The November 1 Game Machine Overseas Readers Column supplies evidence of the initial exhibition in October, plans to sell the game in Japan in November and SNK&#x27;s October 12 licensing agreements with Rock-Ola in the Americas and Nova Apparate in German, Swiss and Austrian markets. Rock-Ola subsequently sold its own commercial model G-202. Neither the contemporary report nor the contemporary American manufacturing material establishes TOSE&#x27;s development role. Some histories attribute it to SNK; the GDRI listing suggests TOSE. This is precisely where the search should continue without treating the similarity of hardware as an author&#x27;s signature.  <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a> <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a> <a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C05" aria-label="Source C05">[C05]</a> <a class="src-tag" href="#source-C06" aria-label="Source C06">[C06]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/gm-nov01-license-report.jpg" alt="November 1, 1981 Game Machine Overseas Readers Column: the report describes SNK’s Fantasy licensing agreements and its European Vanguard registration. It gives no outside developer credit for Fantasy." width="929" height="1148" loading="lazy"></button><figcaption>November 1, 1981 Game Machine Overseas Readers Column: the report describes SNK’s Fantasy licensing agreements and its European Vanguard registration. It gives no outside developer credit for Fantasy. <a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a></figcaption></figure>
+<p class="history-prose">Ikki illustrates another risk: moving an established credit from one platform to another. Sun Electronics released the original arcade game in 1985. The published firsthand account from its staff, reviewed for the separate Ikki article, attributes the arcade work to the original in-house Sun team and distinguishes the Famicom version that was outsourced. Whatever contribution TOSE made to the home adaptation must be kept distinct from the coin-operated machine. Similar problems arise with Field Combat and Exerion, for which work on console conversions does not establish TOSE as the original arcade programmer.  <a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C07" aria-label="Source C07">[C07]</a> <a class="src-tag" href="#source-C10" aria-label="Source C10">[C10]</a></p>
+<p class="history-prose">Jitsuryoku!! Pro Yakyuu, a Jaleco arcade baseball title from 1989, appears in several modern TOSE catalogues. The MAME Mega System 1 records identify Jaleco and document the machine configuration, not the contractor. The available original material has not resolved that identity. And in a rather later generation of arcade equipment, GDRI includes Namco&#x27;s Ace Driver 3: Final Turn citing a 2015 conference participant profile. The underlying page could not be recovered; the separate trade and arcade museum material establishes the Namco/Bandai commercial game, but does not substantiate the TOSE attribution by itself.  <a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C09" aria-label="Source C09">[C09]</a> <a class="src-tag" href="#source-C10" aria-label="Source C10">[C10]</a> <a class="src-tag" href="#source-C12" aria-label="Source C12">[C12]</a></p>
+<p class="history-prose">One further caution concerns the order of the known games. A 2020 Wireframe profile calls Vanguard TOSE’s first game. That conflicts with the company’s own chronology, the 2007 interview that names Sasuke, and the 1980 trade coverage. It is safer to retain Sasuke as the first named development and Vanguard as the subsequent named project.  <a class="src-tag" href="#source-C13" aria-label="Source C13">[C13]</a></p>
+<p class="history-prose">It is worth being equally cautious about games like Vanguard II or Raimais that appear in scattered modern lists. No contemporary or first-party TOSE source in this research names those arcade versions, and related platform names should not be used to fill the gap. GDRI itself explicitly cautions that an appearance on its list isn&#x27;t always evidence of sole development or even co-development. Its annotated reproduction of TOSE&#x27;s 2001 company guide shows a large collection of consumer game packaging under names of familiar customers. These are useful clues to look into, not a comprehensive indexed arcade credits file.  <a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C11" aria-label="Source C11">[C11]</a></p>
+<p class="history-prose">Three examples have direct support from the developer&#x27;s own records: Sasuke vs. Commander, Vanguard and, decades afterward, Data Carddass Aikatsu Planet! That should never be confused with a claim that this corporation made only three arcade games. The record of individual titles that can be identified with confidence is far smaller than the company&#x27;s own broad description of its activity. The most useful catalog for the time being is one that states the evidence and leaves the incomplete entries visible.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Arcade development evidence table"><table><caption>Arcade development evidence at a glance</caption><thead><tr><th scope="col">Title / platform</th><th scope="col">Year</th><th scope="col">Commercial identity</th><th scope="col">TOSE evidence assessment</th><th scope="col">References</th></tr></thead><tbody><tr><td data-label="Title / platform">Sasuke vs. Commander (arcade)</td><td data-label="Year">1980</td><td data-label="Commercial identity">SNK</td><td data-label="TOSE evidence assessment">Confirmed: TOSE development completed September 1980, public promotion October. Saito&#x27;s unnamed ninja-game memory is strong corroborating inference, not sole-programmer proof.</td><td data-label="References"><a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A08" aria-label="Source A08">[A08]</a> <a class="src-tag" href="#source-B01" aria-label="Source B01">[B01]</a> <a class="src-tag" href="#source-B07" aria-label="Source B07">[B07]</a></td></tr><tr><td data-label="Title / platform">Vanguard (arcade)</td><td data-label="Year">1981</td><td data-label="Commercial identity">SNK; Centuri license</td><td data-label="TOSE evidence assessment">Confirmed: TOSE March development; trade report late June commercial introduction; US license from SNK.</td><td data-label="References"><a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-B08" aria-label="Source B08">[B08]</a> <a class="src-tag" href="#source-B11" aria-label="Source B11">[B11]</a></td></tr><tr><td data-label="Title / platform">Data Carddass Aikatsu Planet! (arcade)</td><td data-label="Year">2021 fifth series</td><td data-label="Commercial identity">Bandai</td><td data-label="TOSE evidence assessment">Confirmed: explicit TOSE development news, fifth series September 16; original debut date not stated.</td><td data-label="References"><a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></td></tr><tr><td data-label="Title / platform">Chameleon (arcade)</td><td data-label="Year">1983</td><td data-label="Commercial identity">Jaleco</td><td data-label="TOSE evidence assessment">Unresolved; modern TOSE and Donga-Seiko attributions conflict; post-1983 TOSE founding claim is impossible.</td><td data-label="References"><a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C02" aria-label="Source C02">[C02]</a> <a class="src-tag" href="#source-C03" aria-label="Source C03">[C03]</a> <a class="src-tag" href="#source-C04" aria-label="Source C04">[C04]</a></td></tr><tr><td data-label="Title / platform">Fantasy (arcade)</td><td data-label="Year">1981</td><td data-label="Commercial identity">SNK; Rock-Ola/Nova licenses</td><td data-label="TOSE evidence assessment">Unresolved; named license and shared hardware are not a development credit.</td><td data-label="References"><a class="src-tag" href="#source-B12" aria-label="Source B12">[B12]</a> <a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C05" aria-label="Source C05">[C05]</a> <a class="src-tag" href="#source-C06" aria-label="Source C06">[C06]</a></td></tr><tr><td data-label="Title / platform">Ikki (arcade versus Famicom)</td><td data-label="Year">1985</td><td data-label="Commercial identity">Sun Electronics (Sunsoft)</td><td data-label="TOSE evidence assessment">Arcade developed in-house per firsthand recollection; distinguish outsourced home version.</td><td data-label="References"><a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C07" aria-label="Source C07">[C07]</a></td></tr><tr><td data-label="Title / platform">Jitsuryoku!! Pro Yakyuu (arcade)</td><td data-label="Year">1989</td><td data-label="Commercial identity">Jaleco</td><td data-label="TOSE evidence assessment">Unresolved; candidate catalogues give TOSE, original commercial role Jaleco.</td><td data-label="References"><a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C09" aria-label="Source C09">[C09]</a> <a class="src-tag" href="#source-C10" aria-label="Source C10">[C10]</a></td></tr><tr><td data-label="Title / platform">Ace Driver 3: Final Turn (arcade)</td><td data-label="Year">2008</td><td data-label="Commercial identity">Namco/Bandai</td><td data-label="TOSE evidence assessment">Unresolved; linked conference biography not recovered, no direct attribution verified.</td><td data-label="References"><a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C12" aria-label="Source C12">[C12]</a></td></tr><tr><td data-label="Title / platform">Vanguard II; Raimais; Field Combat; Exerion (arcade)</td><td data-label="Year">Various</td><td data-label="Commercial identity">SNK / Taito / Jaleco</td><td data-label="TOSE evidence assessment">Unconfirmed or home conversion confusion; no direct evidence establishing TOSE arcade role in recovered sources.</td><td data-label="References"><a class="src-tag" href="#source-C01" aria-label="Source C01">[C01]</a> <a class="src-tag" href="#source-C10" aria-label="Source C10">[C10]</a></td></tr></tbody></table></div>
+</section>
+<section class="company-story-section" id="forty-years-after-sasuke-a-bandai-arcade-game"><h2>Forty years after Sasuke: a Bandai arcade game</h2>
+<p class="history-prose">There is a remarkable way to test the often-repeated notion that TOSE left the arcade altogether after its change toward home consoles. The company&#x27;s own website carries a Japanese news announcement dated September 2021. It expressly identifies an arcade game, Data Carddass Aikatsu Planet!, as software that TOSE developed. The announcement states that Bandai began operating the fifth series on September 16, 2021. The Japanese and English Works lists also name the arcade game and Bandai. This is a first-party contemporary disclosure, not an attribution derived from a similar circuit board or a guessed credit. The date is that of the fifth series entering operation, not the first release of the underlying game.  <a class="src-tag" href="#source-A16" aria-label="Source A16">[A16]</a> <a class="src-tag" href="#source-A17" aria-label="Source A17">[A17]</a> <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/aikatsu-fifth-series.jpg" alt="Reduced editorial preview of the fifth series promotional artwork published with TOSE’s September 2021 announcement for Data Carddass Aikatsu Planet! The launch date was September 16 for the fifth series, not the original game. © BNP/BANDAI, DENTSU, TV TOKYO, BNArts." width="600" height="424" loading="lazy"></button><figcaption>Reduced editorial preview of the fifth series promotional artwork published with TOSE’s September 2021 announcement for Data Carddass Aikatsu Planet! The launch date was September 16 for the fifth series, not the original game. © BNP/BANDAI, DENTSU, TV TOKYO, BNArts. <a class="src-tag" href="#source-A18" aria-label="Source A18">[A18]</a></figcaption></figure>
+<p class="history-prose">The game&#x27;s appearance and intended audience bear little resemblance to those of TOSE&#x27;s earliest arcade projects. Its colorful character and collectible-card presentation is aimed at a different sort of amusement customer. Yet there is a continuity in the business arrangement. The development company acknowledged its work on a product supplied to commercial venues by another organization. The 1980 example was a small Japanese machine marketed by SNK; the 2021 example was made for Bandai. Both survive in writing as documented TOSE projects, something that cannot yet be said with the same certainty for some of the games in between.</p>
+<p class="history-prose">The corporate services and the most recent annual report provide independent confirmation. TOSE advertises commercial-use software development for a variety of arcade cabinets, both standardized and specialized, and for PC-style and other manufacturers&#x27; boards. Its fiscal 2026 official filing describes the Japanese parent company&#x27;s game activity as commissioned planning, development and operation on home consoles, PCs, smartphones and arcade systems. Those statements do not tell us what unannounced games it is currently developing; they show that this kind of work continues to be part of the business.  <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A15" aria-label="Source A15">[A15]</a></p>
+<figure class="inline-archive-figure"><button class="image-enlarge" type="button" aria-label="Enlarge illustration"><img src="assets/tose/2026-arcade-business.jpg" alt="Excerpt of TOSE’s FY2026 EDINET filing, PDF p. 5, in which the company describes its Japanese game operations as commissioned planning, development and operation across home, PC, smartphone and arcade platforms." width="1000" height="680" loading="lazy"></button><figcaption>Excerpt of TOSE’s FY2026 EDINET filing, PDF p. 5, in which the company describes its Japanese game operations as commissioned planning, development and operation across home, PC, smartphone and arcade platforms. <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a></figcaption></figure>
+<p class="history-prose">By August 31, 2026, TOSE&#x27;s official profile reported 592 employees across the consolidated group and 550 in the company itself. Japan&#x27;s listed developer was still registered in Oyamazaki and had its main office in central Kyoto. It had reorganized some overseas businesses; the August 2024 decision to dissolve its Philippine subsidiary, which the 2026 filing describes as still being in liquidation, and the closure of the Sapporo development center were examples. The company remains a listed going concern, not a defunct maker of just the two early arcade titles usually mentioned in historical references.  <a class="src-tag" href="#source-A03" aria-label="Source A03">[A03]</a> <a class="src-tag" href="#source-A05" aria-label="Source A05">[A05]</a></p>
+</section>
+<section class="company-story-section" id="what-remains-worth-looking-for"><h2>What remains worth looking for</h2>
+<p class="history-prose">For someone restoring or investigating an early arcade machine, TOSE is an unusual company to try to identify through the hardware. The period SNK sales material is strong enough to attribute Sasuke and Vanguard to their commercial source. The territorial distribution contracts explain why different names show up on the same game in different countries. The original Centuri manual describes what could be repaired or replaced on the American product. The development credit comes from a different group of sources. It is not something one should try to solve merely by matching the names on the cabinet, PCB and title screen.</p>
+<p class="history-prose">The interview with Saito provides a small but particularly rewarding beginning for further searches. If a genuine early program listing, prototype drawing or staff account emerges, it could help distinguish the contribution of the person who proposed a new arcade game and planned its animations from that of the people who wrote its code and built the board. There may also be photographs of the Toa Seiko workshop or tabletop machines made during the parent company&#x27;s leisure-system business. A verifiable dated label would be much more useful than a guessed logo.  <a class="src-tag" href="#source-A06" aria-label="Source A06">[A06]</a> <a class="src-tag" href="#source-A07" aria-label="Source A07">[A07]</a></p>
+<p class="history-prose">For now the best credit in the cabinet history is the one the sources warrant. In the case of Sasuke, it is possible to name TOSE&#x27;s September 1980 development and SNK&#x27;s October commercial promotion. In the case of Vanguard, the new records bring its Japanese commercial sale into late June 1981 and its American licensing announcement into September, with a documented preview in August. The evidence does not yet identify all the programmers or show the contracts between TOSE and its customer. Those gaps need not obscure what has already been established. TOSE belongs in the history of arcade game design, and the company&#x27;s unusual arrangement with its customers is one reason that history is still being assembled.</p>
+</section><section class="company-story-section" id="related"><h2>Related histories</h2><ul><li><a href="sasuke-vs-commander.html">Sasuke vs. Commander</a> — TOSE’s first named arcade development; full game and machine history.</li><li><a href="centuri.html">Centuri</a> — American Vanguard manufacturing and licensing evidence.</li><li><a href="chameleon.html">Chameleon</a> — A possible but not established TOSE arcade development.</li><li><a href="ikki.html">Ikki</a> — The arcade game and its later home adaptation have different development histories.</li><li><a href="jaleco.html">Jaleco</a> — The commercial publisher and the puzzle of outside development credits.</li><li><a href="rock-ola.html">Rock-Ola</a> — SNK’s Fantasy licensed to another American manufacturer.</li></ul></section><section class="company-story-section" id="sources"><h2>Sources and preservation notes</h2><p>Original trade pages, official corporate filings, public manufacturer artwork and firsthand accounts are distinguished from secondary candidate lists. Akagi’s original Japanese directory page was consulted in the private Reading Room; no private book pages are reproduced. Historical price comparisons use the period exchange rate and November 2026 US CPI-U. The respective rights holders retain their artwork. No ROM files or music are redistributed, and no hands-on gameplay testing is claimed.</p><div class="source-list"><p class="source-entry" id="source-A01"><strong>A01 · TOSE Co., Ltd., corporate history (Japanese)</strong> (Official chronology, Toa Seiko origin, dates of arcade development and subsequent milestones.). <a href="https://www.tose.co.jp/company/history.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A02"><strong>A02 · TOSE Co., Ltd., corporate history (English)</strong> (Official English history; includes August 1982 console development and US subsidiary history.). <a href="https://www.tose.co.jp/en/company/history.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A03"><strong>A03 · TOSE Co., Ltd., FY2026 securities report (EDINET), pp. 4–5</strong> (Submitted November 2026 corporate chronology and description of arcade software business, liquidations.). <a href="https://contents.xj-storage.jp/xcontents/AS05083/0e16ff5f/ae1a/4340/9c4a/5329e0b4f555/S100ZIUS.pdf" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A04"><strong>A04 · TOSE Co., Ltd., FY2023 securities report, p. 4</strong> (Corporate milestones and original Japanese development dates.). <a href="https://fs2.magicalir.net/edinet/2023/4728/S100SDSE.pdf#page=4" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A05"><strong>A05 · TOSE Co., Ltd., corporate profile, as of August 31, 2026</strong> (Exact legal establishment date, head office, capital, employee figures and exchange listing.). <a href="https://www.tose.co.jp/en/company/profile.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A06"><strong>A06 · Ritsumeikan alumni magazine no. 244, April 2011, pp. 8–11</strong> (Shigeru Saito firsthand interview and career profile. Original Japanese; relevant detail translated in original paraphrase. Photo credit Ritsumeikan alumni magazine.). <a href="https://alumni.ritsumei.jp/wp/wp-content/themes/alumni/img/ritsumei/ritsu_244/244.pdf#page=6" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A07"><strong>A07 · Famitsu special report, April 13, 2017 issue, English translation by BClarkOMP</strong> (Firsthand interview with Saito and Watanabe, contract development, 2016 output categories; translated secondary presentation of primary interview.). <a href="https://www.onemillionpower.com/famitsu-special-report-the-mystery-of-tose/" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A08"><strong>A08 · Brandon Sheffield, Tose: Game Development Ninjas II – Battle for the West, Game Developer, April 20, 2007</strong> (Interview with company representatives, Sasuke as first arcade title and SNK publisher.). <a href="https://www.gamedeveloper.com/design/tose-game-development-ninjas-ii---battle-for-the-west" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A09"><strong>A09 · Game Developer, Interview: Tose, Game Development Ninjas (2006)</strong> (Firsthand business and staff perspectives; approximate all-platform output.). <a href="https://www.gamedeveloper.com/business/interview-tose-game-development-ninjas" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A10"><strong>A10 · Game Developer, Return of the Ninja: Tose’s Stealthy Outsourcing Progress (2008)</strong> (Company representatives on international and contract business.). <a href="https://www.gamedeveloper.com/game-platforms/return-of-the-ninja-tose-s-stealthy-outsourcing-progress" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A11"><strong>A11 · Game Developer, Why Ninja Developer Tose Published Its First Game In 32 Years (2012)</strong> (Interview on exception to longstanding commissioned development practice.). <a href="https://www.gamedeveloper.com/programming/why-ninja-developer-tose-published-its-first-game-in-32-years" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A12"><strong>A12 · TOSE, FAQ</strong> (Development, operations and royalties; corporate policy on own-brand software.). <a href="https://www.tose.co.jp/en/ir/faq.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A13"><strong>A13 · TOSE, management policy and brand mark</strong> (Direct native tree logo and explanation of roots/red line.). <a href="https://www.tose.co.jp/company/philosophy.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A14"><strong>A14 · TOSE, financial presentation, April 17, 2025, p. 20</strong> (First-party presentation with logo and February 2025 corporate snapshot.). <a href="https://s3.ap-northeast-1.amazonaws.com/disclose.ifis.co.jp/017/140120250418518076.pdf" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A15"><strong>A15 · TOSE, commercial-use game software development</strong> (Current stated capabilities, dedicated and generic arcade cabinets, other commercial platforms.). <a href="https://www.tose.co.jp/en/business/game/arcade.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A16"><strong>A16 · TOSE, Works (Japanese)</strong> (Selected acknowledged projects, not exhaustive.). <a href="https://www.tose.co.jp/workslist.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A17"><strong>A17 · TOSE, Works (English)</strong> (English-language selected project list including Data Carddass Aikatsu Planet!). <a href="https://www.tose.co.jp/en/workslist.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-A18"><strong>A18 · TOSE, Data Carddass Aikatsu Planet! fifth series news, September 2021</strong> (Explicit TOSE arcade development acknowledgment and September 16 fifth-series operation date; official small editorial art credit © BNP/BANDAI, DENTSU, TV TOKYO, BNArts.). <a href="https://www.tose.co.jp/news/2021917000465.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B01"><strong>B01 · Game Machine no. 152, October 15, 1980, pp. 6–7, 13</strong> (Original 18th AM Show dates, layout and exhibitor information; SNK booths 14 and 16.). <a href="https://onitama.tv/gamemachine/pdf/19801015p.pdf#page=4" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B02"><strong>B02 · Game Machine no. 153, November 1, 1980, p. 23</strong> (Sasuke product report with original shots, cabinet types and prices.). <a href="https://onitama.tv/gamemachine/pdf/19801101p.pdf#page=12" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B03"><strong>B03 · Game Machine no. 156, December 15, 1980, p. 14</strong> (Repeated Sasuke cabinet photos and list prices.). <a href="https://onitama.tv/gamemachine/pdf/19801215p.pdf#page=8" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B04"><strong>B04 · SNK, Sasuke vs. Commander, original Japanese sales flyer, 1980</strong> (Original instructions, scoring, title art and cabinet photo.). <a href="https://flyers.arcade-museum.com/videogames/show/3707" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B05"><strong>B05 · Arcade Database / ArcadeItalia, Sasuke set 1</strong> (Credited community gameplay still and factory flyer panel crop.). <a href="https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=sasuke&amp;lang=en" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B06"><strong>B06 · HAMSTER, Arcade Archives Sasuke vs. Commander</strong> (First-party Japanese-version screenshot and February 2020 rerelease.). <a href="https://www.arcadearchives.com/en/title/aca-106/" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B07"><strong>B07 · Masumi Akagi, Arcade TV Game List, Domestic and Overseas Edition 1971–2005 (2006), p. 18</strong> (Private Reading Room original Japanese page checked: Sasuke October 1980, Vanguard July 1981, Fantasy October 1981. No private scan reproduced.). <a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000008328287" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B08"><strong>B08 · Game Machine no. 168, July 1, 1981, p. 19</strong> (Original Vanguard report: late-June sale, SNK, cabinet forms, controls and game description.). <a href="https://onitama.tv/gamemachine/pdf/19810701p.pdf#page=10" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B09"><strong>B09 · Game Machine no. 169, July 15, 1981, p. 2</strong> (Original SNK Vanguard advertising with six game pattern labels and cabinet photos.). <a href="https://onitama.tv/gamemachine/pdf/19810715p.pdf#page=2" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B10"><strong>B10 · Game Machine no. 173, September 15, 1981, p. 20</strong> (Three Japanese cabinet configurations and list prices, reproduces prior product information.). <a href="https://onitama.tv/gamemachine/pdf/19810915p.pdf#page=11" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B11"><strong>B11 · Cash Box, September 12, 1981, p. 42</strong> (Original US licensing announcement, exclusive territorial agreement, August distributor preview.). <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1981/CB-1981-09-12.pdf#page=60" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B12"><strong>B12 · Game Machine no. 176, November 1, 1981, p. 34</strong> (Contemporary English report on SNK European registrations for Vanguard and Fantasy licenses.). <a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf#page=18" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B13"><strong>B13 · Centuri, original Vanguard sales brochure, 1981</strong> (Original Centuri promotional artwork and arcade-game marketing; prior ASB archival image credits preserved.). <a href="https://flyers.arcade-museum.com/videogames/show/2302" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B14"><strong>B14 · Centuri, Vanguard service manual, 45 PDF pages</strong> (Cabinet parts illustration, instructions and settings, first tunnel stages; leaf 6 and 12 illustrations.). <a href="https://www.centuri.net/assets/img/portfolio/vanguard/vanguard_manual.pdf" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B15"><strong>B15 · Play Meter, December 1, 1981, vol. 7 no. 22, archive page 187</strong> (Contemporary search-indexed report of Cinematronics cocktail show under license from Centuri; direct page access unavailable during research.). <a href="https://elibrary.arcade-museum.com/Play-Meter/1981-December-01/187" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B16"><strong>B16 · MAME development team, snk6502.cpp</strong> (Sasuke and Vanguard preservation set records, machine configuration and flags; source code only, no ROMs.). <a href="https://github.com/mamedev/mame/blob/master/src/mame/snk/snk6502.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B17"><strong>B17 · Vernimark, Vanguard, Zaccaria restoration</strong> (Collector record of Italian cabinet and original SNK game board; restoration distinguished from untouched factory artifact.). <a href="https://www.vernimark.com/arcades/videogioco/vanguard/" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B18"><strong>B18 · Arcade Side B, Sasuke vs. Commander</strong> (Full companion article and provenance; original game evidence and price calculation.). <a href="https://arcadesideb.com/sasuke-vs-commander.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-B19"><strong>B19 · Arcade Side B, Centuri</strong> (Companion archive of US manufacturer and Vanguard brochure.). <a href="https://arcadesideb.com/centuri.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C01"><strong>C01 · GDRI, Tose</strong> (Secondary candidate list with explicit caveat on development roles; no inferred confirmed credit.). <a href="https://gdri.smspower.org/wiki/index.php/Tose" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C02"><strong>C02 · MobyGames, Chameleon</strong> (Secondary TOSE development attribution.). <a href="https://www.mobygames.com/game/67528/chameleon/" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C03"><strong>C03 · Arcade History, Chameleon</strong> (Conflicting Donga-Seiko attribution and post-1983 founding claim, incompatible with TOSE records.). <a href="https://www.arcade-history.com/?id=431&amp;n=chameleon&amp;page=detail" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C04"><strong>C04 · Arcade Side B, Chameleon</strong> (Prior investigation of publisher, development attribution and chronological problem.). <a href="https://arcadesideb.com/chameleon.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C05"><strong>C05 · MobyGames, Fantasy</strong> (Secondary SNK development attribution, conflicts with other lists.). <a href="https://www.mobygames.com/game/64459/fantasy/" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C06"><strong>C06 · Arcade Side B, Rock-Ola</strong> (US Fantasy license and factory model G-202, hardware lineage.). <a href="https://arcadesideb.com/rock-ola.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C07"><strong>C07 · Arcade Side B, Ikki</strong> (Original Sunsoft staff recollections identifying in-house arcade design versus outsourced home adaptation.). <a href="https://arcadesideb.com/ikki.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C08"><strong>C08 · MAME development team, lasso.cpp</strong> (Chameleon commercial manufacturer field and board family.). <a href="https://github.com/mamedev/mame/blob/master/src/mame/snk/lasso.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C09"><strong>C09 · MAME development team, megasys1.cpp</strong> (Jitsuryoku!! Pro Yakyuu commercial attribution and machine family.). <a href="https://github.com/mamedev/mame/blob/master/src/mame/jaleco/megasys1.cpp" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C10"><strong>C10 · Arcade Side B, Jaleco</strong> (Prior title-by-title attribution audit including Chameleon, Field Combat and Jitsuryoku!! Pro Yakyuu.). <a href="https://arcadesideb.com/jaleco.html" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C11"><strong>C11 · GDRI, TOSE 2001 corporate brochure identification</strong> (Annotated secondary identification of original corporate guide collage, not original arcade credit register.). <a href="https://gdri.smspower.org/wiki/index.php/File:Tose2001_new.png" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C12"><strong>C12 · Museum of the Game, Ace Driver 3 Final Turn</strong> (Commercial Namco/Bandai identity; not direct TOSE development confirmation.). <a href="https://www.arcade-museum.com/Videogame/ace-driver-3-final-turn" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-C13"><strong>C13 · Wireframe no. 40, pp. 84–89</strong> (Secondary profile; Vanguard-first statement conflicts with TOSE own history and 2007 interview.). <a href="https://magazines-static.raspberrypi.org/issues/full_pdfs/000/000/410/original/Wireframe40.pdf#page=88" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-D01"><strong>D01 · Federal Reserve Board, FRED EXJPUS monthly yen spot-rate series</strong> (November 1980 213.1059 and September 1981 229.4810 yen per US dollar.). <a href="https://fred.stlouisfed.org/data/EXJPUS" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-D02"><strong>D02 · BLS/FRED, CPIAUCNS</strong> (All-items US CPI-U not seasonally adjusted, November 1980 85.5 and September 1981 93.2.). <a href="https://fred.stlouisfed.org/data/CPIAUCNS" target="_blank" rel="noopener noreferrer">View source.</a></p><p class="source-entry" id="source-D03"><strong>D03 · Bureau of Labor Statistics, November 2026 CPI release</strong> (November 2026 US all-items CPI-U unadjusted 336.040; historical USD purchasing-power comparisons.). <a href="https://www.bls.gov/news.release/cpi.htm" target="_blank" rel="noopener noreferrer">View source.</a></p></div></section><h2 id="contribute">Help keep the record open</h2><p>Do you have an original Toa Seiko or TOSE cabinet label, dated contract, development drawing, early programmer credit, factory record or other evidence relating to these games? <a href="mailto:dde.biz@gmail.com?subject=Arcade%20Side%20B%20-%20TOSE">Contribute information.</a> Submissions are reviewed before publication; contributors may be credited with permission or remain anonymous.</p></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · TOSE · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 28, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
