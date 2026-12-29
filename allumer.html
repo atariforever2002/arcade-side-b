@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Allumer, Ltd. | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Tokyo’s arcade engineers: Rezon, Zing Zing Zip, Blandia, Magical Speed, the Taito and Banpresto relationships, original boards, cabinets and the company’s surprising medical research.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/allumer.html">
+<meta property="og:title" content="Allumer, Ltd. | Arcade Side B">
+<meta property="og:description" content="Tokyo’s arcade engineers: Rezon, Zing Zing Zip, Blandia, Magical Speed, the Taito and Banpresto relationships, original boards, cabinets and the company’s surprising medical research.">
+<meta property="og:url" content="https://arcadesideb.com/allumer.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Allumer, Ltd.", "description": "Tokyo’s arcade engineers: Rezon, Zing Zing Zip, Blandia, Magical Speed, the Taito and Banpresto relationships, original boards, cabinets and the company’s surprising medical research.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://arcadesideb.com/allumer.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style><style>article .source-list li{font:14px/1.45 Arial,Helvetica,sans-serif;margin:8px 0} article .overview-box li{font:16px/1.5 Arial,Helvetica,sans-serif} article .source-list a{overflow-wrap:anywhere}</style><style>.catalogue-entry{border-bottom:1px solid #c8beab;padding:4px 0}.catalogue-entry h3{font-size:21px}.catalogue-entry p{font-size:16px;overflow-wrap:anywhere}.image-enlarge{border:0;background:none;display:block;width:100%;padding:0;cursor:zoom-in}.inline-archive-figure img{height:auto;max-width:100%}article{overflow-wrap:anywhere}</style>
+<style>.source-note{font:14px/1.5 Arial,Helvetica,sans-serif;color:#62625b}.source-list li{overflow-wrap:anywhere}article .source-list li{margin:8px 0}.inline-archive-figure{max-width:min(100%,620px)}.inline-archive-figure figcaption{overflow-wrap:anywhere}article section{scroll-margin-top:12px}</style><style>.research-sources li{font:14px/1.55 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}.catalogue-entry{border-bottom:1px solid #c8beab;padding:5px 0}.inline-archive-figure figcaption{overflow-wrap:anywhere}article .catalogue-entry{font-size:16px;line-height:1.55}</style><style>.asb-table-scroll{max-width:100%;overflow-x:auto} .asb-table-scroll table{min-width:620px} .asb-table-scroll:focus{outline:2px solid #b57f31} .company-story-section a{overflow-wrap:anywhere}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="alpha-denshi-adk.html" rel="next" aria-label="Next company: Alpha Denshi / ADK">Next Company →</a></nav><div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › Allumer, Ltd.</div><section class="hero"><div class="eyebrow">Company history</div><h1>Allumer, Ltd.</h1><p class="deck">Tokyo’s arcade engineers: Rezon, Zing Zing Zip, Blandia, Magical Speed, the Taito and Banpresto relationships, original boards, cabinets and the company’s surprising medical research.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 29, 2026 · Last updated: December 29, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-snapshot">Technical snapshot</a><a href="#allumer-the-arcade-engineer-behind-the-familiar-publisher-names">Allumer: The arcade engineer behind the familiar publisher names</a><a href="#the-engineering-business-in-tokyo">The engineering business in Tokyo</a><a href="#the-subcontracting-years-and-the-problem-of-credits">The subcontracting years and the problem of credits</a><a href="#1983-volleyball-on-a-low-japanese-table">1983: Volleyball on a low Japanese table</a><a href="#1984-great-swordsman-and-the-three-button-contest">1984: Great Swordsman and the three-button contest</a><a href="#1986-golden-castle-and-gladiator">1986: Golden Castle and Gladiator</a><a href="#1989-u-s-classic-and-what-seta-s-credit-actually-tells-us">1989: U.S. Classic and what SETA's credit actually tells us</a><a href="#1991-rezon-and-the-appearance-of-allumer-s-own-name">1991: Rezon and the appearance of Allumer's own name</a><a href="#1992-zing-zing-zip-tecmo-and-the-conversion-ready-shooter">1992: Zing Zing Zip, Tecmo and the conversion-ready shooter</a><a href="#1992-blandia-returns-to-the-world-of-the-golden-castle">1992: Blandia returns to the world of the Golden Castle</a><a href="#the-banpresto-relationship-and-licensed-television-characters">The Banpresto relationship and licensed television characters</a><a href="#1993-mad-shark-a-new-aerial-battle-through-able">1993: Mad Shark, a new aerial battle through Able</a><a href="#war-of-aero-and-the-problem-of-an-international-production-credit">War of Aero and the problem of an international production credit</a><a href="#1994-magical-speed-and-the-cabinet-with-a-game-of-cards">1994: Magical Speed and the cabinet with a game of cards</a><a href="#the-other-work-of-allumer-s-president">The other work of Allumer's president</a><a href="#1999-and-2015-three-separate-dates-at-the-end-of-the-company">1999 and 2015: three separate dates at the end of the company</a><a href="#preservation-after-the-business">Preservation after the business</a><a href="#research-boundaries-and-source-method">Research boundaries and source method</a><a href="#role-coded-arcade-chronology">Role-coded arcade chronology</a><a href="#period-price-comparison">Period price comparison</a><a href="#related-histories">Related Arcade Side B histories</a><a href="#references">References</a></nav><div class="sidebar-note">Japan · active by 1982 · developer and manufacturer · arcade hardware, original cabinets and corporate history.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical-snapshot" class="overview-box"><h2>Technical snapshot</h2><p>Japan · Allumer (アルュメ), electronics designer and manufacturer; established by the early 1980s, exact incorporation date unverified (1978 appears in later lists). Representative: Yoshiaki Tsuyuki (津行良明). Early registered offices in Ota Ward; operating address in Meguro by September 1982; final registered office 2-8-8 Chūō-chō, Meguro, Tokyo. Capital reached ¥24 million in 1984. Operations suspended October 5, 1999; bankruptcy commencement February 10, 2015; registration closed October 13, 2015.</p><p>Confirmed original arcade development/manufacture: Rezon, Zing Zing Zip, Blandia, Magical Speed; Mad Shark confirmed manufacture. Related early Taito games and licensed Banpresto titles are separately identified by documented development, commercial and hardware roles. Technical family: 68000 CPU and X1-series sprite, sound and video components on documented early 1990s boards. Distribution relationships: Taito, Tecmo, Able, Banpresto, Namco. Hamster acquired rights to Allumer games in February 2023.</p><p>Original price examples: Rezon board-only ¥148,000; Blandia board-only ¥210,000; Magical Speed complete table ¥680,000. Original cabinet dimensions and 1980s conversion manuals are described below. All dates and credit boundaries follow the surviving documents.</p></section><figure class="inline-archive-figure narrow" data-image-id="logo-script"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/logo-script.jpg" width="191" height="23" loading="eager" decoding="async" alt="Allumer’s original colored symbol and script wordmark, taken from the 1991 Rezon factory flyer; period logo crop."></button><figcaption>Allumer’s original colored symbol and script wordmark, taken from the 1991 Rezon factory flyer; period logo crop. <a href="#ref-rezonflyer">[29]</a></figcaption></figure><section id="allumer-the-arcade-engineer-behind-the-familiar-publisher-names" class="company-story-section"><h2>Allumer: The arcade engineer behind the familiar publisher names</h2><p data-master-paragraph="0">The arcade games Allumer helped make appeared under several familiar Japanese names. A player encountering Great Swordsman, Rezon, a Gundam fighting game and Magical Speed might assume they had come from four unrelated businesses. Their cabinets, title screens, instruction cards and distributors certainly encourage that interpretation. Taito, Tecmo, Banpresto, Able and Namco put their names on products associated with the small Tokyo engineering house. In some cases the original documentation names Allumer as the developer; in others its role is much harder to establish. The distinction matters because the same company could sell a design, manufacture a circuit board or work as an external contractor without being the customer-facing publisher.</p><p data-master-paragraph="1">The original paperwork tells a different story. A Japanese court record describes a sizable electronics business operating in Tokyo before its familiar video games appeared. A Taito flyer gives the precise dimensions of a volleyball table. A Romstar conversion manual explains why a two-way joystick game shipped with six action buttons. A 1991 magazine identifies the components of a peculiar armored spaceship, while a contemporary advertisement plainly names the maker of Zing Zing Zip. And in the middle of Allumer's arcade years, the company president was collaborating with engineers and university researchers on a small medical ultrasound instrument. These are different glimpses of the same business. Taken together, they put considerably more substance behind a name that otherwise appears in lists of arcade manufacturers.</p></section><section id="the-engineering-business-in-tokyo" class="company-story-section"><h2>The engineering business in Tokyo</h2><p data-master-paragraph="2">The precise founding date remains elusive. The date 1978 appears in retrospective company listings, but a contemporary registration of the company's incorporation establishing that date has not been found. The earliest firm dates in the corporate evidence recovered for this research come from the opening years of the following decade. They demonstrate that Allumer was already an operating enterprise before the arcade titles usually identified with it were being advertised. The Japanese corporate name is generally written アルュメ, although the spelling アルユメ also appears in legal records. Both spellings are useful for searching original Japanese records.</p><p data-master-paragraph="3">A published judgment of the Tokyo District Court, case 昭和61年（特わ）1878号, identifies the representative director as Yoshiaki Tsuyuki (津行良明). The record describes the company's work as designing, constructing, manufacturing and selling electronic equipment. It therefore supplies independent evidence of the nature of the business. The court document has a 1986 docket number; the online transcription does not display a precise judgment date, so the date of the case number should not be mistaken for the day on which judgment was delivered. <a href="#ref-court">[1]</a></p><p data-master-paragraph="4">The addresses in the judgment add an unusually detailed early geography. Until October 25, 1982, the corporation's headquarters was listed as the second floor of Ito Ironworks at 2-21-13 Shimomaruko, Ota Ward. Its later registered address was in Musashi Heim at 1-23-29 Yaguchi, also in Ota Ward. The actual business premises had moved to 1-9-9 Nakane in Meguro Ward by September 1982. A corporate registered address need not be where boards were assembled, and the source makes this distinction explicitly. We cannot use the name of the ironworks to infer that it owned Allumer or built its equipment. It was the recorded address, nothing more.</p><p data-master-paragraph="5">The judgment also records changes in capital. Allumer held ¥8 million before April 15, 1983; the amount then rose to ¥16 million before March 31, 1984, and ultimately to ¥24 million. The increases coincide with the emergence of the early Allumer-associated arcade hardware; no source ties either increase to a specific game or contract.</p><p data-master-paragraph="6">There is a difficult aspect to that record. The judgment concerns the corporate tax liability for the year from November 1981 through October 1982. The court established actual corporate income of ¥166,108,706 and a tax understatement of ¥57,863,000. It imposed a ¥16 million fine on the corporation and a ten-month prison sentence on Tsuyuki, suspended for two years. They do not establish a relationship between the tax offense and the later insolvency, which occurred many years afterward.</p><p data-master-paragraph="7">The evidence also names Jun Fujimoto (富士本淳) in the witness material. His appearance there should not be taken as evidence of personal culpability. What makes the name interesting to arcade researchers is a much later, independent first-person recollection. The two sources establish that a person of that name was associated with Allumer in the early period and subsequently appears as a point of contact in the company's relations with outside developers.</p></section><section id="the-subcontracting-years-and-the-problem-of-credits" class="company-story-section"><h2>The subcontracting years and the problem of credits</h2><p data-master-paragraph="8">In a 2022 interview with 4Gamer, developer Hiroshi Fukutsu recalled the working relationships of the early Japanese video-game business. Fukutsu had worked at Nova. His account describes Nova receiving work through Allumer, including work intended for Taito, and identifies Fujimoto as the person who brought projects to them. He knew Allumer as an organization involved in hardware and software. In the same conversation, Fukutsu described his impression of SETA's role as more sales-oriented, but made clear that he did not know all the details. <a href="#ref-fukutsu">[2]</a></p><p data-master-paragraph="9">Fukutsu qualified his description of SETA. A developer's memory of the part of the industry he encountered is excellent evidence that these contractual relationships existed. It is not a legal statement of the arrangement between Allumer and SETA, and it would be a mistake to apply it to every product in either company's catalog. SETA independently developed games. The period press actually identifies SETA, not Allumer, as the developer of U.S. Classic. The two companies also appear in a common landscape of circuit-board designs and custom components, something that makes the boundaries less visible in an arcade board than they were in the contractual arrangements.</p><p data-master-paragraph="10">Fukutsu's account does offer an explanation for the lack of prominent early Allumer-branded advertising. A game ordered by Taito and delivered under Taito's name could draw on work by more than one engineering team. The public promoter would naturally give operators the name, service network and product information that mattered to the sale. By the early 1990s, Allumer was named in print as a developer and manufacturer and was beginning to be recognized as an arcade software house in its own right. That change is visible in the original advertising, and it should not be retroactively applied to the early period when direct game-specific documentation is thin.</p></section><section id="1983-volleyball-on-a-low-japanese-table" class="company-story-section"><h2>1983: Volleyball on a low Japanese table</h2><p data-master-paragraph="11">The 21st Amusement Machine Show took place in Tokyo on September 28–29, 1983. The report in the November 1 issue of Game Machine includes Taito's Joshi Volleyball, a women's volleyball game. The accompanying issue contains a separate advertisement from Kawax for a tabletop version identified in English as Big Spikers. The advertisement is valuable because its photograph shows that a low table machine was marketed, independently of the program's modern emulation record. It does not explicitly identify Allumer as the game designer. Modern hardware research associates the title with the early Taito/Allumer family, but the contemporary evidence establishes Taito as the public product name. <a href="#ref-gm19831101a">[3]</a> <a href="#ref-gm19831101b">[4]</a> <a href="#ref-gsword">[5]</a></p><figure class="inline-archive-figure narrow" data-image-id="taito-am-show"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/taito-am-show.jpg" width="312" height="395" loading="lazy" decoding="async" alt="Taito’s booth at the 21st AM Show in September 1983; the caption mentions Joshi Volleyball among the exhibited products. Game Machine #223, November 1, 1983, p.11. This is a show photograph, not a confirmed view of the volleyball cabinet."></button><figcaption>Taito’s booth at the 21st AM Show in September 1983; the caption mentions Joshi Volleyball among the exhibited products. Game Machine #223, November 1, 1983, p.11. This is a show photograph, not a confirmed view of the volleyball cabinet. <a href="#ref-gm19831101a">[3]</a></figcaption></figure><p data-master-paragraph="12">The original Japanese Taito sales flyer is unusually useful to cabinet collectors. On the reverse it gives the dimensions as 860 mm wide, 560 mm deep and adjustable from 600 to 700 mm high. That is about 33.9 by 22 inches, with a height from roughly 23.6 to 27.6 inches. Its weight is 58 kg, or approximately 128 pounds. Power is specified as AC 100 V at 50 or 60 Hz, with consumption of 100 W. The factory specification describes an actual Japanese market table, unlike the dimensions sometimes assigned to a surviving conversion on the strength of its appearance alone. Neither the Taito flyer nor the Kawax advertisement establishes that every version used the same cabinet. <a href="#ref-joshi">[6]</a></p><p data-master-paragraph="13">A tabletop format suits a game built around a net and two opposing teams. The game offered one- or two-player operation and six on-screen team members among whom control can change. The controlled player changes color, rather than the player having uninterrupted direct control over the entire team. In a back-row position the basic task is to move to where the ball is going to land; reception then occurs automatically. Serving involves positioning the player and determining the course of the serve with horizontal direction at the moment of the hit. At the front, the joystick moves the selected player from side to side and the action button is used for attacking and blocking.</p><figure class="inline-archive-figure narrow" data-image-id="big-spikers-table"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/big-spikers-table.jpg" width="230" height="321" loading="lazy" decoding="async" alt="The Kawax Big Spikers tabletop photograph, second model in a four-machine advertisement. Game Machine #223, November 1, 1983, p.13. The depicted cabinet is real period advertising, but its exact dimensions are not stated."></button><figcaption>The Kawax Big Spikers tabletop photograph, second model in a four-machine advertisement. Game Machine #223, November 1, 1983, p.13. The depicted cabinet is real period advertising, but its exact dimensions are not stated. <a href="#ref-gm19831101b">[4]</a></figcaption></figure><p data-master-paragraph="14">The flyer describes further timing and combination techniques. Players can move to the set to launch an attack; striking through a two-step button operation gives the normal attack, while altering the timing produces the quicker version. Moving a defender into contact with a teammate allows additional blockers to participate. The instructions divide the action neatly into positioning for the next contact and executing it at the right point in the rally. It was not designed as a tennis game with the graphics changed. Different positions, the net and the additional members of the team are part of its control system.</p><figure class="inline-archive-figure narrow" data-image-id="joshi-front"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/joshi-front.jpg" width="569" height="800" loading="lazy" decoding="async" alt="Original Taito Joshi Volleyball sales leaflet; the sports photograph and screen examples introduce the arcade game. Source: Taito/TAFA."></button><figcaption>Original Taito Joshi Volleyball sales leaflet; the sports photograph and screen examples introduce the arcade game. Source: Taito/TAFA. <a href="#ref-joshi">[6]</a></figcaption></figure><p data-master-paragraph="15">The score has its own arcade logic. The flyer describes play to fifteen points in three five-point segments; it also describes scoring for individual successful techniques, rather than relying entirely on the official volleyball score. A quick attack adds 800 technical points, whereas an ordinary attack, block or serve is worth 200 and the two-step attack 100. Bonus points are available for winning five points first and for reaching fifteen first, with printed amounts of 1,000 and 5,000 respectively. There is an extra match available after defeat when the combined technical and bonus score has reached at least 20,000. This gives a player who has learned the harder maneuvers something additional to pursue beyond straightforward victory. The exact handling of a lost five-point segment is not sufficiently clear in the surviving instructions to reconstruct a full match state machine, so the flyer is best treated as a period description of the intended scoring.</p><p data-master-paragraph="16">The company itself appears in another trade document from the same era. A list of approved electrical amusement equipment published in the October 15, 1987 issue of Game Machine identifies two Allumer entries with dates of December 6, 1983. The approval numbers are 95-2704 and 95-2705. No individual game names are printed against those entries in the examined list. They establish the presence of Allumer's electronic equipment in the approval records in 1983, but assigning either number to Joshi Volleyball or to another specific title would go beyond the source. <a href="#ref-gm19871015">[7]</a></p><figure class="inline-archive-figure" data-image-id="joshi-spec"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/joshi-spec.jpg" width="711" height="1000" loading="lazy" decoding="async" alt="The reverse of Taito’s leaflet contains the original scoring instructions and electrical and physical specifications for the Japanese table, including its adjustable height. Source: Taito/TAFA."></button><figcaption>The reverse of Taito’s leaflet contains the original scoring instructions and electrical and physical specifications for the Japanese table, including its adjustable height. Source: Taito/TAFA. <a href="#ref-joshi">[6]</a></figcaption></figure><p data-master-paragraph="17">For the preservation community, the early volleyball hardware still presents its own problem. The current MAME driver describes unresolved protection and indicates that Joshi Volleyball is not working correctly. It is a useful caution for anyone trying to infer the original rules exclusively from an emulator. The factory flyer, actual trade advertising and cabinet photographs are especially valuable in such a case, because a defective emulation can obscure details that were perfectly well understood by the operators in 1983.</p></section><section id="1984-great-swordsman-and-the-three-button-contest" class="company-story-section"><h2>1984: Great Swordsman and the three-button contest</h2><p data-master-paragraph="18">Great Swordsman appears in the August 15, 1984 issue of Game Machine under Taito's name. There is both a Taito advertisement and a notice asserting Taito's original commercial product rights. The advertisement presents three different sword-fighting disciplines: fencing, Japanese kendo and a Roman-style sword contest. The October 15 product coverage describes fifteen opponents distributed across the three contests. Together they establish that the historical changes of venue and costume were not incidental graphics; they were the basic progression of the arcade game. <a href="#ref-gm19840815a">[8]</a> <a href="#ref-gm19840815b">[9]</a> <a href="#ref-gm19841015">[10]</a></p><p data-master-paragraph="19">The original Taito game reduces the control panel to the choices needed for a bout. The player moves toward or away from the opponent with a two-direction lever, and three buttons determine the attack level. It is the judgment of distance and the choice of attack height, rather than the capacity to move diagonally around a ring, that determines the character of the competition. A move that reaches the opponent in one kind of contest need not have quite the same timing in the next. The change from fencing to kendo and then to a Roman-styled match allows the game to retain its basic three-button language while altering the shape and pacing of the encounters.</p><figure class="inline-archive-figure narrow" data-image-id="great-swordsman-ad"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/great-swordsman-ad.jpg" width="406" height="457" loading="lazy" decoding="async" alt="Taito’s Great Swordsman advertisement illustrates its three sword contests and shows corresponding game screens. Game Machine #242, August 15, 1984, p.27; cropped from the original page."></button><figcaption>Taito’s Great Swordsman advertisement illustrates its three sword contests and shows corresponding game screens. Game Machine #242, August 15, 1984, p.27; cropped from the original page. <a href="#ref-gm19840815b">[9]</a></figcaption></figure><p data-master-paragraph="20">The earliest operator ranking recovered for the game gives some indication of the commercial impact. On September 1, 1984, Game Machine placed Great Swordsman first in its tabletop chart, with a rating of 9.40; the previous-ranking column showed no earlier place. That is the magazine's operator-derived rating, not a count of cabinets sold. Its timing makes it particularly useful evidence of interest in the game close to its initial Japanese availability. Masumi Akagi's retrospective catalog places the Japanese entry in September 1984. The August publicity and September chart fit that general sequence, but neither gives us an authenticated exact release day. <a href="#ref-gm19840901">[11]</a> <a href="#ref-akagi">[12]</a></p><figure class="inline-archive-figure narrow" data-image-id="great-swordsman-chart"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/great-swordsman-chart.jpg" width="434" height="220" loading="lazy" decoding="async" alt="First place and a 9.40 rating for Great Swordsman on Game Machine’s September 1, 1984 tabletop operator chart (p.29); the entry is an earnings rating, not unit sales."></button><figcaption>First place and a 9.40 rating for Great Swordsman on Game Machine’s September 1, 1984 tabletop operator chart (p.29); the entry is an earnings rating, not unit sales. <a href="#ref-gm19840901">[11]</a></figcaption></figure><p data-master-paragraph="21">The North American distribution can be followed further than a credit on a title screen. A genuine fourteen-page Romstar Great Swordsman installation manual survives, carrying a Torrance, California address. It describes a conversion rather than demanding that the arcade purchase an entirely new dedicated machine. The operator received the board, wiring, player controls and the artwork needed to identify the game, including the marquee and the plexiglass control-panel protection. The kit included an FCC cage and associated mounting components, practical parts of the job that are often missing from a collection of loose game graphics. The monitor had to be a compatible horizontal color display with negative synchronization. The board power specification was +5 V at 5 A and +12 V at 1 A. <a href="#ref-greatmanual">[13]</a></p><figure class="inline-archive-figure" data-image-id="great-swordsman-manual-cover"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/great-swordsman-manual-cover.jpg" width="614" height="800" loading="lazy" decoding="async" alt="The original Romstar Great Swordsman conversion manual cover identifies the American company and its Torrance address. Source: Romstar / Arcade Museum."></button><figcaption>The original Romstar Great Swordsman conversion manual cover identifies the American company and its Torrance address. Source: Romstar / Arcade Museum. <a href="#ref-greatmanual">[13]</a></figcaption></figure><p data-master-paragraph="22">One charming detail in the kit's design is its apparent abundance of fire buttons. It supplies six player buttons even though the game itself calls for three. The manual's drawing shows the sets mirrored around the single two-way joystick, permitting operation with either hand. It does not explicitly state why six were supplied. The player still has just three attack levels. A cabinet builder examining the kit should distinguish six physical switches from the three in-game attack levels. The mirrored panel does not create six distinct attacks.</p><p data-master-paragraph="23">The board connection is a period-specific arrangement of eighteen contacts per side, with separate control connections through CON3 and CON5. It predates the standardized wiring approach used by games like Zing Zing Zip. A cabinet containing both boards at different times would need the correct interface rather than an assumption of compatibility. The manual's switch tables offer three independent difficulty selections, one for each contest group, as well as settings for upright or tabletop installation, stage selection, free play, attract behavior and display inversion. This gives a location some control over the relative challenge of the different competitions instead of merely increasing the whole game's difficulty with a single switch.</p><figure class="inline-archive-figure" data-image-id="great-swordsman-panel"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/great-swordsman-panel.jpg" width="767" height="1000" loading="lazy" decoding="async" alt="An original Romstar installation-manual page shows the supplied controls and cabinet-installation layout. The manual distinguishes the physical kit from the game’s two-direction and three-action control scheme."></button><figcaption>An original Romstar installation-manual page shows the supplied controls and cabinet-installation layout. The manual distinguishes the physical kit from the game’s two-direction and three-action control scheme. <a href="#ref-greatmanual">[13]</a></figcaption></figure><p data-master-paragraph="24">Romstar's contemporary Convert to Profit advertisement places Great Swordsman on the same page as Son Son and Kickstart as new conversion opportunities. The ad does not turn Romstar into their software designer any more than the Taito sales notice says who wrote each line of the program. It does establish that the company was selling an identifiable physical kit in the United States. <a href="#ref-romstarflyer">[14]</a></p><p data-master-paragraph="25">In the July 1, 1985 issue of Play Meter, the game appears at number 27 with an index of 80; the manufacturer/distributor field reads SNK/Romstar. The listing should be read as a statement about the American commercial channel, not a new developer attribution. Later that year, a Faco West advertisement in Play Meter dated November 1 offered Great Swordsman for $495 and estimated an eleven-week payback. The figure is a dealer's asking price and its return-on-investment claim is a sales estimate. It is not verified revenue from a specific arcade. In November 2026 purchasing-power terms, that $495 is approximately $1,526, using the US consumer price index. It remains an interesting indication of the sort of money a North American operator might have been asked for a game after its initial introduction. <a href="#ref-pm19850701">[15]</a> <a href="#ref-pm19851101">[16]</a> <a href="#ref-fredcpi">[17]</a></p><figure class="inline-archive-figure" data-image-id="romstar-convert"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/romstar-convert.jpg" width="613" height="800" loading="lazy" decoding="async" alt="Romstar’s period Convert to Profit advertisement specifically identifies Great Swordsman among three conversion kits. Source: Romstar / TAFA."></button><figcaption>Romstar’s period Convert to Profit advertisement specifically identifies Great Swordsman among three conversion kits. Source: Romstar / TAFA. <a href="#ref-romstarflyer">[14]</a></figcaption></figure><p data-master-paragraph="26">The association with Allumer is documented in technical records and consistent with the early contracting environment, although a factory contract or a developer credit for Great Swordsman itself remains elusive.</p></section><section id="1986-golden-castle-and-gladiator" class="company-story-section"><h2>1986: Golden Castle and Gladiator</h2><p data-master-paragraph="27">Allumer's early sword-fighting association continued with the game called Ōgon no Shiro (黄金の城, Golden Castle) in Japan and Gladiator in the international market. The title screen and the period accounts place the warrior Gurianos at its center. Where Great Swordsman is structured around a sequence of separate sporting encounters, Gladiator builds a moving fantasy adventure around the management of a shield, the sword and a suit of armor. It is an unusual approach to an action game because damage and defense alter the equipment on the character itself.</p><p data-master-paragraph="28">The April 1, 1986 issue of Game Machine reports the Taito release of Golden Castle in late March, with the printed operator price of ¥145,000 for the board alone. The article describes four stages, horizontal scrolling, a four-direction joystick for movement and the shield, and three sword buttons. At the period monthly exchange rate that was about $811, or approximately $2,506 in November 2026 US dollars. It is a board price rather than the cost of a complete cabinet or a modern collector's valuation. <a href="#ref-gm19860401">[18]</a> <a href="#ref-fredfx">[19]</a> <a href="#ref-fredcpi">[17]</a></p><figure class="inline-archive-figure" data-image-id="gladiator-usa"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/gladiator-usa.jpg" width="603" height="800" loading="lazy" decoding="async" alt="Taito America’s black-and-red Gladiator conversion flyer, showing the stylized helmet and sword. It promotes a US-made conversion kit; it does not establish American game development."></button><figcaption>Taito America’s black-and-red Gladiator conversion flyer, showing the stylized helmet and sword. It promotes a US-made conversion kit; it does not establish American game development. <a href="#ref-gladus">[22]</a></figcaption></figure><p data-master-paragraph="29">The contemporary international flyer names the four environments: an underground chamber, a brick corridor, a roof top and a mysterious fourth-dimensional world. The American kit manual frames the action as the attempt by Gurianos to rescue Maitreya from Gaius. The game is built around projectile defense as well as close encounters. The character has pieces of armor that can be lost separately. The player must place the shield to intercept incoming attacks and use the sword to counter, with the height of the attack corresponding to the three available sword buttons. This makes the three-button layout part of the damage system, not just a way to animate a sword in three positions.</p><p data-master-paragraph="30">Objects in the adventure can restore or transform the equipment. The printed rules describe a crystal ball which restores armor, and the armor becoming golden through successfully taking four flying spears. Four flying swords give a red sword, and fourteen successful blows against the opponent's shield while using it can grant temporary golden invincibility. The flyer describes a barrier obtainable through rapidly moving the lever up and down when fully armored. It also mentions an unbreakable golden shield. These are period instructions aimed at attracting repeat play; they describe the specific conditions involved rather than establishing how every emulated regional program calculates its internal counters. <a href="#ref-gladflyer">[20]</a></p><figure class="inline-archive-figure" data-image-id="gladiator-intl"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/gladiator-intl.jpg" width="600" height="850" loading="lazy" decoding="async" alt="The international Gladiator leaflet identifies the stages with original game-screen examples and the armored warrior’s distinctive damage system. Source: Taito / TAFA."></button><figcaption>The international Gladiator leaflet identifies the stages with original game-screen examples and the armored warrior’s distinctive damage system. Source: Taito / TAFA. <a href="#ref-gladflyer">[20]</a></figcaption></figure><p data-master-paragraph="31">The American installation document has survived as a ten-page Taito America manual. It is a different conversion package from Romstar's Great Swordsman, and it identifies a four-way joystick rather than the earlier two-way one. The supplied parts included three sword buttons, an overlay for the controls, a protective clear panel, marquee, instruction labels, wiring harness, FCC cage and mounting blocks. The kit was intended to convert a compatible horizontal color upright cabinet. Power was specified as +5 V at 6 A and +12 V at 1 A, with another period connector having eighteen contacts per side. A factory flyer identifying the package as made in the USA refers to the advertised American kit, not to the location where the original Japanese video-game design was created. <a href="#ref-gladmanual">[21]</a> <a href="#ref-gladus">[22]</a></p><figure class="inline-archive-figure" data-image-id="gladiator-rules"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/gladiator-rules.jpg" width="705" height="1000" loading="lazy" decoding="async" alt="Reverse of the international flyer, with illustrated sword and shield controls and original operator instructions. Source: Taito / TAFA."></button><figcaption>Reverse of the international flyer, with illustrated sword and shield controls and original operator instructions. Source: Taito / TAFA. <a href="#ref-gladflyer">[20]</a></figcaption></figure><p data-master-paragraph="32">The options in the Gladiator manual are as informative as the art. It lists an easy factory difficulty setting and continuing after four stages, with the bonus setting at 100,000 points and the standard player allocation listed as three. Continuing and attract sound are enabled in the default specification, the cabinet is set upright and the display is not inverted. Additional settings allow the starting stage and a no-hit/test option. These settings mattered for a location reinstalling a machine from another arcade; a cabinet displaying the expected graphic artwork might still play quite differently if it had been set up for testing or for an unconventional starting point.</p><p data-master-paragraph="33">North American trade evidence places the product on the market by the summer of 1986. The June 15 issue of Play Meter actually features Taito America's Gladiator conversion in its product coverage. In the July 15 earnings chart it appears ninth with a rating of 147 against an average of 76 for that survey. That is strong evidence of practical operator interest, although it cannot be translated into a specific number of cabinets or an average dollar take without the underlying survey data. Akagi's later catalog places the North American title in June 1986. The original June trade report is consistent with that market dating. <a href="#ref-pm19860615">[23]</a> <a href="#ref-pm19860715">[24]</a> <a href="#ref-akagi">[12]</a></p><figure class="inline-archive-figure" data-image-id="gladiator-setup"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/gladiator-setup.jpg" width="853" height="1100" loading="lazy" decoding="async" alt="An original Taito America Gladiator conversion installation page, preserved in the 1986 manual. Source: Taito America / CrazyKong."></button><figcaption>An original Taito America Gladiator conversion installation page, preserved in the 1986 manual. Source: Taito America / CrazyKong. <a href="#ref-gladmanual">[21]</a></figcaption></figure><p data-master-paragraph="34">The game also has a wider historical connection to Blandia. In the early 1990s Allumer's own printed advertising described Gurianos returning to encounter a new opponent after five years. That published sequel relationship ties the two game worlds together without requiring the false inference that the two programs used the same electronics. The 1986 board and the 1992 fighting game represent distinct generations of equipment as well as distinct approaches to sword combat.</p><p data-master-paragraph="35">Modern driver research places Great Swordsman and Gladiator in separate but historically related Taito code families. MAME has identified different regional Gladiator sets, and the early hardware has involved complicated protection and input behavior. The driver is an excellent source for what has been measured from surviving hardware and recognized in the available software. A program variant marked as a prototype, bootleg or uncertain version in an emulator database is not necessarily evidence of an official commercial release with that name. The original Taito notices and the American manual are stronger support for the market and operator requirements. <a href="#ref-gladiatr">[25]</a></p></section><section id="1989-u-s-classic-and-what-seta-s-credit-actually-tells-us" class="company-story-section"><h2>1989: U.S. Classic and what SETA's credit actually tells us</h2><p data-master-paragraph="36">The 1989 golf game U.S. Classic is an instructive example of why Allumer's catalog needs to be handled with care. It is regularly associated with both Allumer and SETA in retrospective lists. The original Japanese commercial announcement, however, is explicit: the August 15 issue of Game Machine names SETA as the developer of U.S. Classic and Taito as the company introducing it to the Japanese market. The price was ¥188,000 for the circuit board, roughly $1,329 at the August 1989 exchange rate or $3,584 in November 2026 dollars. Akagi dates its North American Taito entry to March 1989, several months before the Japanese listing, so the market differences must be preserved. <a href="#ref-gm19890815">[26]</a> <a href="#ref-akagi">[12]</a> <a href="#ref-fredfx">[19]</a> <a href="#ref-fredcpi">[17]</a></p><p data-master-paragraph="37">U.S. Classic used a trackball and one button, rather than treating the joystick as a crude substitute for a golf swing. The player's name could be registered, and the button was used in choosing a club. The strength of the trackball movement determined the distance of the shot. The underlying course had eighteen available holes, with nine played in one game and an additional hole awarded for a birdie. It is an example of the way a sport that takes hours in reality can be shaped into a coin-operated session without changing its fundamental objective.</p><figure class="inline-archive-figure narrow" data-image-id="us-classic-article"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/us-classic-article.jpg" width="570" height="1100" loading="lazy" decoding="async" alt="The contemporary trade notice for U.S. Classic identifies SETA development and Taito distribution. Game Machine #362, August 15, 1989, p.16; excerpt from the original issue."></button><figcaption>The contemporary trade notice for U.S. Classic identifies SETA development and Taito distribution. Game Machine #362, August 15, 1989, p.16; excerpt from the original issue. <a href="#ref-gm19890815">[26]</a></figcaption></figure><p data-master-paragraph="38">A modern research listing suggests that an American copyright registration credits both Allumer and SETA. The original registration itself has not been located or independently verified in this research. It would be premature to substitute that claim for the wording of the 1989 report. The game belongs in a discussion of the network surrounding Allumer because of the known engineering relationships and board family, but it is not being added here as a proven Allumer-designed game. If a registration certificate is found in future, it should be compared with the period announcement, and its precise description of the contributed work should be recorded.</p></section><section id="1991-rezon-and-the-appearance-of-allumer-s-own-name" class="company-story-section"><h2>1991: Rezon and the appearance of Allumer's own name</h2><p data-master-paragraph="39">Rezon is where the certainty of the attribution changes sharply. The October 15, 1991 issue of Game Machine states that the Allumer-made video-game board was introduced through Taito in late September. The operator price was ¥148,000 for the PCB. At the September exchange rate this was roughly $1,102, or $2,699 in November 2026 US purchasing power. The paper includes an original screenshot, describes the action as a horizontal space shooter and explains the special weapon arms. This is not just a board that resembles one made by SETA; here the manufacturer was named when the product was new. <a href="#ref-gm19911015">[27]</a> <a href="#ref-fredfx">[19]</a> <a href="#ref-fredcpi">[17]</a></p><p data-master-paragraph="40">The color advertisement and editorial coverage of Gamest issue 66, dated December 1991 but published on November 1, frame Rezon as Allumer's early effort under its own identity. The report recognizes the resemblance of its unusual ship and arm system to the contemporary horizontal-shooter style. That observation belongs in the game's reception history; it does not establish a license, a common designer or a finding of infringement. The arm units do more than add firepower: the player can direct them. <a href="#ref-gamest66">[28]</a></p><figure class="inline-archive-figure" data-image-id="rezon-report"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/rezon-report.jpg" width="1010" height="1100" loading="lazy" decoding="async" alt="Rezon’s original Game Machine release notice, October 15, 1991, p.21. The text identifies Allumer manufacture and describes the unusual arms and projectiles."></button><figcaption>Rezon’s original Game Machine release notice, October 15, 1991, p.21. The text identifies Allumer manufacture and describes the unusual arms and projectiles. <a href="#ref-gm19911015">[27]</a></figcaption></figure><p data-master-paragraph="41">The official flyer names the year 2190 and the craft SR-91, and describes its weapon assembly as the Variable Armor and Weapon System. At the beginning of play, the ship is vulnerable and lacks the extra units. An item allows it to attach the arm assemblies above and below; subsequent items select among the available weapons. The presence of the components fundamentally changes the ship's ability to deal with threats outside its forward firing path. They serve as both weapons and protection and can catch incoming attention from directions that a conventional horizontal shooter makes dangerous.</p><p data-master-paragraph="42">The controls are remarkably economical for a system with so many consequences: an eight-direction joystick and a single shot button. Moving the ship forward turns the arms toward the rear, retreating turns them toward the front and stopping allows them to face upward and downward. Holding the shot button fixes the orientation while temporarily preventing normal firing, so timing between movement and shooting becomes important. The player can choose when to sacrifice a little offensive output to keep the arms in a useful position. In the opening section, the enemy approaching from the rear can make turning them particularly valuable.</p><p data-master-paragraph="43">The contemporary flyer describes three firing modes. The penetrating laser concentrates the attack into a line, useful when there are several targets ahead. The wide ring or circular laser gives a broader spread, and the ricocheting projectile can exploit halls or obstructions. The contemporary Gamest guide points out that the spread is less helpful when an area gives the ship little room and the reflection can help during a recovery. The arm positions continue to matter with any of the three selections. Speed increases can be collected up to six levels, with an item available to decrease the speed by one. Excess speed can make tight shield positioning harder.</p><figure class="inline-archive-figure" data-image-id="rezon-front"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/rezon-front.jpg" width="1000" height="712" loading="lazy" decoding="async" alt="The color side of the original Rezon factory leaflet, presenting the ship and its distinctive arm system. Source: Allumer / Taito / TAFA."></button><figcaption>The color side of the original Rezon factory leaflet, presenting the ship and its distinctive arm system. Source: Allumer / Taito / TAFA. <a href="#ref-rezonflyer">[29]</a></figcaption></figure><p data-master-paragraph="44">The flyer illustrates the intended adventure through six areas: the space encounter, an ancient ruin, an industrial area, an asteroid region, the last defensive line and a mysterious final territory. The first area's hatches on the upper and lower boundaries illustrate the way enemies can emerge from around the player rather than simply from the far edge of the screen. The period magazine includes the carrier/item system and offers advice for handling such threats. These are historical descriptions of the original control and stage design, not an allegation that every newly released regional variant matches the same exact stage timing. <a href="#ref-rezonflyer">[29]</a> <a href="#ref-gamest66">[28]</a></p><p data-master-paragraph="45">The original magazine contains evidence of people actually playing the game well. Its local high-score columns list a clear of 374,700 at Challenge Ban Ban in Matsuyama and a clear of 500,300 at Monkey House's main hall in Fukuoka. These are scores from particular establishments, captured in the printed columns, rather than a claim about the world record. A magazine local listing has a very different evidential meaning from a present-day online score table set with emulated software and configurable autofire. It places the game in real locations in the opening period of its commercial life. The printed launch list in the same issue identifies the September introduction and the eight-way joystick/single-button controls.</p><p data-master-paragraph="46">The original Rezon sales sheet is also a corporate document. It explicitly identifies development by Allumer and overall sales by Taito. It lists the company at 2-8-8 Chūō-chō, Meguro Ward, an address that subsequently appears in the official closed corporate registration. The mark on the sheet combines a colored symbol with a script-style English Allumer wordmark, different from the later heavier block-letter treatment. It preserves the distinctive Allumer mark alongside Taito's. No dedicated Rezon wooden cabinet or factory dimensions have been established by the surviving flyer, and its board-only price suggests that many operators had the opportunity to use a compatible existing cabinet.</p><figure class="inline-archive-figure" data-image-id="rezon-reverse"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/rezon-reverse.jpg" width="1100" height="783" loading="lazy" decoding="async" alt="Rezon’s factory instructions on the reverse of the flyer describe the arm angles, weapons and movement, along with Allumer’s contemporary address. Source: Allumer / Taito / TAFA."></button><figcaption>Rezon’s factory instructions on the reverse of the flyer describe the arm angles, weapons and movement, along with Allumer’s contemporary address. Source: Allumer / Taito / TAFA. <a href="#ref-rezonflyer">[29]</a></figcaption></figure><h3>A young graphic artist at Allumer</h3><p data-master-paragraph="47">One of the best sources about the actual staff is Manabu Namiki, later well known for his video-game sound work. In a 2009 interview translated by Shmuplations and a separate 2011 interview with the video-game music press, Namiki recalled that he had joined Allumer part-time while still at school, in 1990. The company needed help with graphics. Under the supervision of an artist who had attended art school, Namiki learned to draw pixels with the editor and mouse. He particularly remembered the shapes of the Rezon item carriers and individual frames of explosions. <a href="#ref-namiki2009">[30]</a> <a href="#ref-namiki2011">[31]</a></p><p data-master-paragraph="48">That account gives us something that a board sticker cannot: an example of what a particular member of the staff contributed to a game. It does not make him Rezon's entire artist or its primary designer. Namiki explicitly said he did not do the sound for the game and that the sound was outsourced. He later attempted sound programming at Allumer, did not complete an assignment and recalled being dismissed. He joined NMK in April 1992. The interviews describe the start of a professional career and his own memory of an unsuccessful assignment, not a comprehensive history of Allumer's staffing policy.</p><figure class="inline-archive-figure" data-image-id="rezon-gamest-guide"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/rezon-gamest-guide.jpg" width="807" height="1000" loading="lazy" decoding="async" alt="Gamest #66, printed p.16, December 1991 cover date: contemporary illustrated explanation of the upper and lower arm system. Selected original page, not a modern screenshot collection."></button><figcaption>Gamest #66, printed p.16, December 1991 cover date: contemporary illustrated explanation of the upper and lower arm system. Selected original page, not a modern screenshot collection. <a href="#ref-gamest66">[28]</a></figcaption></figure><p data-master-paragraph="49">The small pieces of game art he names are revealing. An arcade player's attention tends to settle on a boss or a ship's outline. The person moving between carrier shapes and the successive frames of an explosion works on images that might be visible for only a fraction of a second, but which recur throughout a shooter's play. Here a staff member who actually remembers doing that work can be connected to a piece of the surviving game.</p><h3>The physical Rezon hardware</h3><p data-master-paragraph="50">MAME's SETA hardware driver documents the surviving Rezon board marked P0-063A, including a Taito label M6100627A. Its notes identify the main 68000 processor operating at 16 MHz and a measured display rate around 57.5 Hz; the driver currently configures a rate of approximately 57.42 Hz. That distinction between a measurement and an emulator's timing model is worth keeping. The original machines were not necessarily paced at the generic sixty frames per second assumed by modern displays. <a href="#ref-setahw">[32]</a></p><figure class="inline-archive-figure narrow" data-image-id="rezon-score"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/rezon-score.jpg" width="392" height="318" loading="lazy" decoding="async" alt="The original Gamest #66 local-score listings include the 500,300 Rezon clear at Monkey House in Fukuoka. Printed p.106; local arcade scores, not a global record claim. Editorial blue highlight identifies the Rezon row."></button><figcaption>The original Gamest #66 local-score listings include the 500,300 Rezon clear at Monkey House in Fukuoka. Printed p.106; local arcade scores, not a global record claim. Editorial blue highlight identifies the Rezon row. <a href="#ref-gamest66">[28]</a></figcaption></figure><p data-master-paragraph="51">The board uses a cluster of recognizable custom components: X1-001A/X1-002A associated with sprites, X1-004 for input/output, X1-007 in the video circuit, X1-010 for sampled sound, and X1-011/X1-012 for the display layers. The chip family can be traced across boards associated with SETA and Allumer and is useful for repair and historical identification. Its presence does not prove that SETA designed the program inside a Rezon board. For this particular product the original Taito announcement, advertising and Namiki's recollection already supply separate evidence of the development.</p><p data-master-paragraph="52">Some modern listings assign the game to 1992 because the primary emulated set carries that year, while an earlier 1991 version is also identified. The licensed Hamster English product prose has even carried an erroneous 1987 date, contradicted by its own product table and Japanese release description. In this instance the two original 1991 magazines and the flyer are more reliable than the modern metadata. They establish the game in operation before the end of 1991 without making any unsupported claim about the date of a later board revision. <a href="#ref-hamrezon">[33]</a></p><p data-master-paragraph="53">The private Akagi catalog also lists a 1991 project called Pairs Love under Allumer and Athena. No contemporary full factory announcement, hardware photograph or convincing firsthand developer credit for this obscure title was located in the targeted source sweep. It is retained as a catalog lead rather than filled out with speculative rules about a game that may not even have used the same board design as Rezon. <a href="#ref-akagi">[12]</a></p></section><section id="1992-zing-zing-zip-tecmo-and-the-conversion-ready-shooter" class="company-story-section"><h2>1992: Zing Zing Zip, Tecmo and the conversion-ready shooter</h2><p data-master-paragraph="54">The original full-color advertisement on page 31 of Game Machine's October 1, 1992 issue is especially clear about the business relationship for Zing Zing Zip. The credit distinguishes Allumer as the developer and manufacturer and Tecmo as the overall distributor. It carries the orange Allumer symbol and English wordmark as well as Tecmo's name. Akagi places the Japanese release in September 1992 and the overseas Tecmo listing in November. The advertisement confirms the contemporary promotion, not the exact shipping day. <a href="#ref-gm19921001z">[34]</a> <a href="#ref-akagi">[12]</a></p><figure class="inline-archive-figure" data-image-id="zing-ad"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/zing-ad.jpg" width="632" height="900" loading="lazy" decoding="async" alt="Zing Zing Zip’s colorful period introduction names Allumer as developer and manufacturer and Tecmo as overall distributor. Game Machine #435, October 1, 1992, p.31."></button><figcaption>Zing Zing Zip’s colorful period introduction names Allumer as developer and manufacturer and Tecmo as overall distributor. Game Machine #435, October 1, 1992, p.31. <a href="#ref-gm19921001z">[34]</a></figcaption></figure><p data-master-paragraph="55">The game is a vertical shooter for up to two players, with an independent joystick and two buttons for each station. Players can join while the game is running. The weapon system offers several visibly different versions of the main shot: the yellow wide Vulcan spray, the blue laser and the red Fire Ball. The original bilingual sales sheet describes supplementary selections designated H, X and M, for homing, explosive and straight missile attacks, and shows the additional bomb, MAX firepower, bonus star and extra-life items. There is enough immediate visual feedback for a new player to identify the general function of an item without the need for a complex weapon menu.</p><figure class="inline-archive-figure narrow" data-image-id="zing-front"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/zing-front.jpg" width="595" height="850" loading="lazy" decoding="async" alt="The original Tecmo/Allumer bilingual sales sheet shows the aircraft and weapon presentation, with publisher and developer marks. Source: TAFA."></button><figcaption>The original Tecmo/Allumer bilingual sales sheet shows the aircraft and weapon presentation, with publisher and developer marks. Source: TAFA. <a href="#ref-zingflyer">[35]</a></figcaption></figure><p data-master-paragraph="56">The clever control feature is the roll. Rapidly reversing the horizontal movement direction produces a rolling maneuver that offers temporary protection and increases offensive power, according to the original instructions. The game deliberately gives a player an incentive to perform a movement that would normally expose the aircraft to incoming fire. Learning how to execute the reversal before a dangerous part of the screen becomes just as important as the familiar shot and bomb choices. Hamster's licensed reissue describes a difference between the player aircraft: one has an advantage in vertical movement and the other in horizontal movement. The two-player option therefore has a small but consequential asymmetry beyond the ability to share a screen. <a href="#ref-zingflyer">[35]</a> <a href="#ref-hamzing">[36]</a></p><p data-master-paragraph="57">The manual makes Zing Zing Zip much easier to place in a cabinet than Allumer's associated titles of the early 1980s. Three original service-paper scans survive, one with an additional fourth page. The main diagram uses the standard JAMMA connector with twenty-eight contacts per side and the usual services, power, sound and video wiring. The board takes +5 V at 5 A and +12 V at 1 A; the original text specifically calls for checking the correct +5 V at the board. The manual identifies its BTL audio amplifier. It has two eight-way levers, two shot/bomb buttons for each player and switch provisions for service and test. <a href="#ref-zingmanual1">[37]</a> <a href="#ref-zingmanual2">[38]</a> <a href="#ref-zingmanual3">[39]</a></p><figure class="inline-archive-figure" data-image-id="zing-reverse"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/zing-reverse.jpg" width="700" height="1000" loading="lazy" decoding="async" alt="Original bilingual control and item descriptions, including the rapid reversal roll, indicators and power-up types; the North American Tecmo contact is printed on the sales sheet."></button><figcaption>Original bilingual control and item descriptions, including the rapid reversal roll, indicators and power-up types; the North American Tecmo contact is printed on the sales sheet. <a href="#ref-zingflyer">[35]</a></figcaption></figure><p data-master-paragraph="58">The switch settings offer screen reversal, attract sound, selectable difficulty, free play and flexible coinage. Both DIP banks are shown all off for the factory-normal settings. The available lives are two through five, three by default. The English sheet's literal label for that field is liable to be read as the number of humans playing; the matching settings in the current driver establish that this is the stock of lives rather than a five-player mode.</p><figure class="inline-archive-figure" data-image-id="zing-jamma"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/zing-jamma.jpg" width="778" height="1100" loading="lazy" decoding="async" alt="The original Zing Zing Zip service paper documents the installation and electrical connections for the JAMMA board. Internet Archive, original Allumer/Tecmo manual."></button><figcaption>The original Zing Zing Zip service paper documents the installation and electrical connections for the JAMMA board. Internet Archive, original Allumer/Tecmo manual. <a href="#ref-zingmanual1">[37]</a></figcaption></figure><p data-master-paragraph="59">The fourth page of the complete service paper gives Allumer planning and manufacturing credit and Tecmo credit for overall sales. It lists addresses for the Tokyo operation and its service center, and the American Tecmo Inc. address in Torrance, California. The bilingual sales flyer likewise gives the California contact. These documents prove the advertised presence of a North American distribution and service route, something more concrete than assuming a game was exported because an English title screen exists. They do not give a measured American shipment total, price or date of a first installation.</p><figure class="inline-archive-figure" data-image-id="zing-manual-credit"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/zing-manual-credit.jpg" width="778" height="1100" loading="lazy" decoding="async" alt="The extra fourth page of the complete technician’s manual prints the Allumer planning/manufacturing and Tecmo distribution credits, including the American sales/service contact."></button><figcaption>The extra fourth page of the complete technician’s manual prints the Allumer planning/manufacturing and Tecmo distribution credits, including the American sales/service contact. <a href="#ref-zingmanual1">[37]</a></figcaption></figure><p data-master-paragraph="60">The surviving board marked P0-079A continues to use the 68000-based hardware family. The driver documents switches for different title-language behavior and recognizes a bootleg version, but those observations alone cannot establish the commercial countries in which an original version was actually sold. No authenticated dedicated Zing Zing Zip cabinet plan has been recovered. The standard wiring and the printed service instructions are the sounder starting point for a physical restoration. <a href="#ref-setahw">[32]</a></p></section><section id="1992-blandia-returns-to-the-world-of-the-golden-castle" class="company-story-section"><h2>1992: Blandia returns to the world of the Golden Castle</h2><p data-master-paragraph="61">Taito exhibited Blandia at the 30th Amusement Machine Show, and the October 1, 1992 Game Machine report prints its screen image with Allumer and Taito identified. This is an actual image from the contemporary exhibition report. It should not be captioned as a photograph of a production cabinet, as is sometimes done when old show pages circulate without their captions. The December 1 issue then gives the clearer commercial evidence: Taito released the Allumer-developed game in late October at ¥210,000 for the board. That was about $1,733 at the October exchange rate, equivalent to around $4,107 in November 2026 dollars. The February 15, 1993 catalog repeats the same price and attribution. <a href="#ref-gm19921001b">[40]</a> <a href="#ref-gm19921201">[41]</a> <a href="#ref-gm19930215">[42]</a> <a href="#ref-fredfx">[19]</a> <a href="#ref-fredcpi">[17]</a></p><figure class="inline-archive-figure narrow" data-image-id="logo-block"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/logo-block.jpg" width="261" height="34" loading="lazy" decoding="async" alt="The bold block-letter logo printed on the 1992 international Blandia sales sheet; original period art."></button><figcaption>The bold block-letter logo printed on the 1992 international Blandia sales sheet; original period art. <a href="#ref-blandiaflyer">[43]</a></figcaption></figure><p data-master-paragraph="62">The international flyer returns Gurianos, the warrior of the earlier castle adventure, to face Gildas five years later. This time the main attraction is a competitive fighting game based on six distinctive swordspeople. The flyer includes the North American Taito address at Wheeling, Illinois, and the European address in London, alongside Taito in Japan and the Allumer mark. Again, this is specific evidence of an international commercial offering, but not a total of imported boards. <a href="#ref-blandiaflyer">[43]</a></p><p data-master-paragraph="63">The cast forms an interesting contrast to the usual arrays of bare-handed fighting characters. Gurianos combines sword and shield with the power of light. Diokles uses an axe and shield along with fire. Ireana carries a shorter sword and round shield, with an explosive special skill. McGill uses a longer sword and has no magical ability. Jurene uses a lance that gives her a different reach and has magic of her own. Retsu-Zen wields two swords and attacks quickly. Spelling is rendered as in the surviving international material, rather than assuming modern alternative romanizations are errors.</p><figure class="inline-archive-figure narrow" data-image-id="blandia-show"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/blandia-show.jpg" width="322" height="276" loading="lazy" decoding="async" alt="Original Blandia game screen in the 30th AM Show report with Allumer and Taito named in the caption. Game Machine #435, October 1, 1992, p.15. This is not a cabinet photograph."></button><figcaption>Original Blandia game screen in the 30th AM Show report with Allumer and Taito named in the caption. Game Machine #435, October 1, 1992, p.15. This is not a cabinet photograph. <a href="#ref-gm19921001b">[40]</a></figcaption></figure><p data-master-paragraph="64">The selection emphasizes different weapon lengths and defensive abilities. The trade announcement specifically remarks on the differences in swords and jumps. A player selecting the longer weapon can reach an opponent at a distance that would require another fighter to take a step toward danger; shorter weapons and rapid movement encourage a different kind of pressure. Armor can be destroyed during a battle, bringing the older Golden Castle idea of visible equipment damage into the newer versus-game structure. The selected fighter, the armor remaining and the timing of the next strike are readable pieces of information between the players rather than decoration.</p><figure class="inline-archive-figure" data-image-id="blandia-front"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/blandia-front.jpg" width="1000" height="708" loading="lazy" decoding="async" alt="The original international Blandia sales sheet introduces the cast and combat presentation. Source: Allumer / Taito / TAFA."></button><figcaption>The original international Blandia sales sheet introduces the cast and combat presentation. Source: Allumer / Taito / TAFA. <a href="#ref-blandiaflyer">[43]</a></figcaption></figure><p data-master-paragraph="65">The advertised match rules are straightforward: a fighter wins by exhausting the opponent's life or by having more life when time runs out. A tied bout is followed by a rematch, but a second tie ends the opportunity. The flyer describes two reserves and defeat when they are both used, and lists a five-minute time allowance. The figure is the printed time specification, not the result of a modern stopwatch measurement of every program variant. Two-player simultaneous play is stated in the period article.</p><p data-master-paragraph="66">Taito was asking substantially more for this board than for Rezon. A single example is not a reliable measure of relative production costs, especially with differing release dates and changing exchange rates. It is nonetheless a concrete indication of where the game sat in the distributor's asking-price range. For a collector restoring either game today, the important distinction is between the original board-only offer and a complete surviving cabinet with artwork and monitor.</p><figure class="inline-archive-figure" data-image-id="blandia-reverse"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/blandia-reverse.jpg" width="1000" height="708" loading="lazy" decoding="async" alt="The original international Blandia flyer explains the fighter selection and rules and identifies Taito’s North American, European and Japanese offices."></button><figcaption>The original international Blandia flyer explains the fighter selection and rules and identifies Taito’s North American, European and Japanese offices. <a href="#ref-blandiaflyer">[43]</a></figcaption></figure><p data-master-paragraph="67">The physical history has at least two identified hardware revisions. The MAME notes distinguish a prototype board marked P0-072-2 from the production P0-078A, and document palette and graphics issues encountered in preserving the game. A prototype PCB identifier does not tell us how many prototypes were made, nor does the existence of a ROM from it imply a commercial prototype sale. The screen image in the 1992 show coverage and the account of an actual late-October introduction can be kept separate from the modern technical reconstruction. Hamster's licensed product describes the six warriors and destructible armor in the modern release. <a href="#ref-setahw">[32]</a> <a href="#ref-hamblandia">[44]</a></p></section><section id="the-banpresto-relationship-and-licensed-television-characters" class="company-story-section"><h2>The Banpresto relationship and licensed television characters</h2><p data-master-paragraph="68">Beginning in 1992 and continuing through 1994, a family of games based on familiar Japanese television characters appears on Allumer-associated hardware, with Banpresto given the public release credit. The association is especially interesting because the period trade reports often concentrate on the licensed characters and the represented play mechanics. The surviving circuit-board evidence helps connect apparently unrelated programs, but the process of creating a licensed game could also involve an outside programmer, the commissioner and the game manufacturer. The public credit should not be silently converted into sole Allumer authorship.</p><p data-master-paragraph="69">Ultraman Club is one of the early examples. The August 1, 1992 issue of Game Machine reports that Banpresto introduced it on July 25, with an operator price of ¥135,000 for the board (approximately $2,565 in November 2026 purchasing power). It describes eight available characters in a fixed-screen action game, simultaneous play by two players with entry while play is underway, and an eight-way lever. The two control buttons are used for the ordinary and special attacks; operating both together produces a protective barrier. The lives and energy system thus gives the players a reason to use the defensive action instead of holding the primary attack continuously. <a href="#ref-gm19920801">[45]</a> <a href="#ref-fredfx">[19]</a> <a href="#ref-fredcpi">[17]</a></p><figure class="inline-archive-figure" data-image-id="ultraman-report"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/ultraman-report.jpg" width="696" height="370" loading="lazy" decoding="async" alt="Banpresto’s Ultraman Club introduction, with its original screenshot and date in Game Machine #431, August 1, 1992, p.21. Selected portion of the article."></button><figcaption>Banpresto’s Ultraman Club introduction, with its original screenshot and date in Game Machine #431, August 1, 1992, p.21. Selected portion of the article. <a href="#ref-gm19920801">[45]</a></figcaption></figure><p data-master-paragraph="70">The documented commercial release here belongs to Banpresto. Akagi's Ultraman Club entry does not add a bracketed Allumer credit, and the technical association is insufficient to establish which studio handled each part of its design. It is included in this history in that qualified sense, not counted as a confirmed Allumer-developed game.</p><figure class="inline-archive-figure" data-image-id="neobattling-report"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/neobattling-report.jpg" width="783" height="864" loading="lazy" decoding="async" alt="SD Gundam Neo Battling’s contemporary notice describes the one-button game and its board price. Game Machine #440, December 15, 1992, p.22."></button><figcaption>SD Gundam Neo Battling’s contemporary notice describes the one-button game and its board price. Game Machine #440, December 15, 1992, p.22. <a href="#ref-gm19921215n">[46]</a></figcaption></figure><p data-master-paragraph="71">Later that year came SD Gundam Neo Battling. The December 15 issue of Game Machine announced the Banpresto title for mid-December with a board price of ¥155,000. The same issue contains an Able distribution advertisement for the game, identifying its twelve selectable characters and single-button arrangement. The product announcement describes a vertical shooting game in which holding the attack button produces a character-dependent special attack; a reserve-ship and life system accommodates the different characters. It is a useful example of a licensed title designed for a minimal control panel, in which the initial choice is part of the tactical decision. <a href="#ref-gm19921215n">[46]</a> <a href="#ref-gm19921215a">[47]</a></p><p data-master-paragraph="72">The equivalent price is approximately $1,250 converted at the rate of the time, or $2,959 in November 2026 dollars. Akagi places the game under Allumer in the list of associated products but identifies the Banpresto distribution. The modern driver credits the public game to Banpresto. An advertisement from Able and an announcement from Banpresto need not contradict each other: one describes a sales channel and the other the brand behind the product.</p><figure class="inline-archive-figure narrow" data-image-id="gundam-report"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/gundam-report.jpg" width="344" height="571" loading="lazy" decoding="async" alt="The original Mobile Suit Gundam screenshot and announcement headline, Game Machine #454, August 1, 1993, p.20, which identifies Banpresto’s late-July product."></button><figcaption>The original Mobile Suit Gundam screenshot and announcement headline, Game Machine #454, August 1, 1993, p.20, which identifies Banpresto’s late-July product. <a href="#ref-gm19930801">[48]</a></figcaption></figure><p data-master-paragraph="73">The 1993 Mobile Suit Gundam game has perhaps the strongest explicit combined modern credit of the family. The hardware driver identifies Banpresto and Allumer together for the game. The contemporary August 1 issue, meanwhile, reports Banpresto's late-July introduction. Six mobile suits can be selected, the two buttons produce weak and strong attacks, and the eight-way lever handles movement including jumping. The contemporary trade report describes simultaneous play and entry during play. The board price is not printed in the examined product announcement, so it is not assigned one here. <a href="#ref-gm19930801">[48]</a> <a href="#ref-setahw">[32]</a></p><p data-master-paragraph="74">Kamen Rider Club Battle Racer, introduced on September 1, 1993, is a different use of a popular character license. Game Machine's September 15 product report identifies the price as ¥168,000 for the board, the choice of ten Kamen Riders and simultaneous split-screen play. The joystick is eight-way and the two buttons relate to speed and attack. Time and remaining fuel form additional limits on the racing, so the player has the racing line and the rival's position to consider as well as the attack. The split display gives each of two competitors a view of the road even if they no longer occupy the same place in the race. The original colored advertising in that issue also distinguishes Battle Racer from the separate SD Gundam Rainbow product. That distinction prevents two licensed games from being conflated merely because their advertisements shared a page. <a href="#ref-gm19930915a">[49]</a> <a href="#ref-gm19930915b">[50]</a></p><figure class="inline-archive-figure narrow" data-image-id="racer-report"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/racer-report.jpg" width="585" height="397" loading="lazy" decoding="async" alt="The contemporary Battle Racer report, including a split-screen game image and the original September 1 release information. Game Machine #457, September 15, 1993, p.23."></button><figcaption>The contemporary Battle Racer report, including a split-screen game image and the original September 1 release information. Game Machine #457, September 15, 1993, p.23. <a href="#ref-gm19930915a">[49]</a></figcaption></figure><p data-master-paragraph="75">The price of Battle Racer was the equivalent of approximately $1,591 at the time, or $3,685 when compared with US November 2026 purchasing power. Its exact September 1 introduction date is unusually good documentation in a catalog in which month-only dates are much more common. The game appears under Banpresto in its modern driver credit, and the primary announcement does not specify the complete development team.</p><figure class="inline-archive-figure" data-image-id="exrevue-report"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/exrevue-report.jpg" width="620" height="386" loading="lazy" decoding="async" alt="The EX Revue announcement and original fight screen, Game Machine #479, September 1, 1994, p.21. The report gives the late-August release and fourteen-character selection."></button><figcaption>The EX Revue announcement and original fight screen, Game Machine #479, September 1, 1994, p.21. The report gives the late-August release and fourteen-character selection. <a href="#ref-gm19940901r">[51]</a></figcaption></figure><p data-master-paragraph="76">The family returned to versus fighting with Mobile Suit Gundam EX Revue in 1994. The September 1 issue of Game Machine reports its late-August introduction and a price of ¥178,000 for the board. Fourteen characters are available, including original characters, and the eight-direction lever is paired with weak, medium, strong and throw buttons. The product report describes at least four special moves for each character, an indicator displaying lever commands and voices drawn from the animated presentation. The inclusion of the command indicator is a meaningful arcade feature for a cabinet attracting players who might know Gundam well but be unfamiliar with the controls of this particular fighter. <a href="#ref-gm19940901r">[51]</a></p><p data-master-paragraph="77">The color advertisement in that issue refers to 160 megabits and says the game is coming soon. An October 1 issue also carries the promotion. A repeated advertisement does not necessarily describe the actual shipping status on the day the magazine was printed. The editorial September 1 release report therefore provides the better basis for dating the commercial introduction to late August, without inventing an exact day. The four-button scheme also distinguishes EX Revue from the two-button system described for the previous year's fighting game. The asking price, equivalent to around $4,017 in November 2026 dollars, was slightly above Battle Racer's in yen and in US purchasing-power terms. <a href="#ref-gm19940901a">[52]</a> <a href="#ref-gm19941001">[53]</a> <a href="#ref-fredfx">[19]</a> <a href="#ref-fredcpi">[17]</a></p></section><section id="1993-mad-shark-a-new-aerial-battle-through-able" class="company-story-section"><h2>1993: Mad Shark, a new aerial battle through Able</h2><p data-master-paragraph="78">Mad Shark returns to the overhead shooter, but the distributor is Able Corporation rather than Taito or Tecmo. The December 1, 1993 issue of Game Machine lists three separate products offered by Able from different makers and specifically identifies Mad Shark as an Allumer-manufactured game introduced in late November. Its contemporary description is unusually full: a near-future vertical aerial battle, seven stages, two players simultaneously, one eight-way lever and two action buttons. Neither the date nor the attribution needs to rest solely on the modern database. The printed board price was ¥148,000. <a href="#ref-gm19931201">[54]</a></p><p data-master-paragraph="79">The player's weapons form three families, each with seven levels of power. The missiles offer a different distribution of fire from the concentrated forward laser, while the Vulcan provides wider coverage. The ordinary attack and bomb mechanisms are on their own buttons, with the joystick reserved for positioning. As in many shooters, the temptation to select the broadest weapon early in a general attack must be balanced against the focused fire useful for a single tough target. The documented seven power steps make progress in the life of one player ship particularly important. A late-joining second player can change how two aircraft cover the vertical screen.</p><figure class="inline-archive-figure" data-image-id="mad-shark-report"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/mad-shark-report.jpg" width="934" height="968" loading="lazy" decoding="async" alt="Able Corporation’s period product report includes Allumer-made Mad Shark, the vertical shooter at lower right. Game Machine #462, December 1, 1993, p.21."></button><figcaption>Able Corporation’s period product report includes Allumer-made Mad Shark, the vertical shooter at lower right. Game Machine #462, December 1, 1993, p.21. <a href="#ref-gm19931201">[54]</a></figcaption></figure><p data-master-paragraph="80">Allumer's board-only price was exactly the same nominal yen figure as Rezon's two years earlier. By November 1993, however, the exchange rate was quite different. At that month's average of around ¥108 to the dollar, ¥148,000 was roughly $1,372, compared with $1,102 for Rezon using its own release month. Converted to November 2026 purchasing power, Mad Shark comes to about $3,162. This is why raw contemporary American-dollar comparisons based on a single modern yen exchange rate can give misleading impressions. <a href="#ref-fredfx">[19]</a> <a href="#ref-fredcpi">[17]</a></p><p data-master-paragraph="81">The board documented in the hardware notes is P0-102A, another 16 MHz 68000 design with the familiar custom components and provisions for regional selection through solder pads. It provides a tangible continuation of the circuit-board family. It is not in itself an employee credit list. Some later accounts attribute part of the game to the studio now known as MOSS. A promising interview lead could not be verified in accessible text; the extent of any collaboration remains unknown. The original trade source proves Allumer manufacture and Able distribution, and Hamster's current licensed product identifies Allumer as the original releasing company. Neither source proves that no other studio worked on it. <a href="#ref-setahw">[32]</a> <a href="#ref-hammad">[55]</a></p></section><section id="war-of-aero-and-the-problem-of-an-international-production-credit" class="company-story-section"><h2>War of Aero and the problem of an international production credit</h2><p data-master-paragraph="82">War of Aero: Project Meiō is commonly dated 1993. It is listed in Akagi's overseas catalog in association with Allumer and Yang, while the modern driver uses Yang Cheng as the public manufacturer credit. Official Japanese Arcade Archives material supplies the 1993 date. The current English product paragraph has elsewhere displayed 1992 despite the same page's 1993 product table. Until a period original release advertisement is recovered, the 1993 year has the better support, but there is insufficient evidence for a month or an exact original sale date. <a href="#ref-akagi">[12]</a> <a href="#ref-setahw">[32]</a> <a href="#ref-hamwar">[56]</a></p><p data-master-paragraph="83">The game is useful alongside Rezon as a comparison of attached weapons with a different geometry. Rezon's arms turn depending on horizontal movement. War of Aero uses side attachments that can be rotated to direct shots upward or downward; two players can also overlap their aircraft to combine them. The added directional control is suited to an overhead battlefield, where an enemy entering below or to the side of the plane falls outside a simple stream of shots moving toward the top. The official modern description confirms those distinctive features without providing a complete original factory instruction sheet.</p><p data-master-paragraph="84">It is entirely possible for a Japanese specialist to participate in a program marketed by a foreign company. For War of Aero, the combination of the retrospective Japanese catalog and recognized board family makes the Allumer connection worth recording. The name on the commercial program should still be preserved. There is no confirmed original price, shipping date, cabinet specification or contemporary division of development responsibilities to report. Hamster brought the game to its Arcade Archives collection on February 29, 2024, securing another means of playing it independent of a surviving original board. <a href="#ref-hamwar">[56]</a></p></section><section id="1994-magical-speed-and-the-cabinet-with-a-game-of-cards" class="company-story-section"><h2>1994: Magical Speed and the cabinet with a game of cards</h2><p data-master-paragraph="85">Magical Speed represents a marked departure from the armored spacecraft and fighting characters. The June 15, 1994 issue of Game Machine identifies the developer directly as Allumer and the distributor as Namco. The report says the game had been released in late May, and describes it as a competitive game based on the card game Speed. A separate advertisement by Sosho in the June 1 issue displays the actual machine with its distinctive sign and an enlarged separate image of the screen. Here we have both a period machine image and a direct statement of the developer's identity. <a href="#ref-gm19940601">[57]</a> <a href="#ref-gm19940615">[58]</a></p><p data-master-paragraph="86">In Speed, a player has to get rid of cards by recognizing a suitable consecutive rank rather than merely drawing the highest card. An arcade rendition makes the pace of that recognition part of the contest. Magical Speed provides four card-selection controls and two additional buttons for each player, as the preserved board's input definitions establish. The historical commercial description offers seventeen stages, three selectable difficulty levels, competition between the players and entry while another player is already playing. One of the distinguishing design choices is that the game can interfere with the opponent's play after a series of consecutive card placements, described in the modern licensed version. It allows better recognition and rhythm to translate into a visible advantage rather than requiring the operator to rely on a conventional clock alone. <a href="#ref-hammagical">[59]</a> <a href="#ref-setahw">[32]</a></p><figure class="inline-archive-figure narrow" data-image-id="magical-speed-ad"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/magical-speed-ad.jpg" width="451" height="589" loading="lazy" decoding="async" alt="Sosho’s June 1, 1994 original ad shows the Magical Speed table and a separate close-up of its display, rather than a modern cabinet rendering. Game Machine #473, p.7."></button><figcaption>Sosho’s June 1, 1994 original ad shows the Magical Speed table and a separate close-up of its display, rather than a modern cabinet rendering. Game Machine #473, p.7. <a href="#ref-gm19940601">[57]</a></figcaption></figure><p data-master-paragraph="87">The cabinet is perhaps the most striking part of the original documentation. The Japanese trade report lists the complete machine at 660 mm wide by 1,080 mm deep and 1,080 mm high, the last dimension specifically excluding the sign. These are about 26 inches wide, 42.5 inches deep and 42.5 inches high before the sign is added. The price of ¥680,000 is explicitly for the machine, not for a bare PCB. The drawing or photograph should not be used to estimate the height with the sign, as the report does not give the sign's dimensions. It is also not clear from the surviving source how many of the cabinets were actually built or whether Namco offered alternative cabinet forms.</p><figure class="inline-archive-figure narrow" data-image-id="magical-speed-table"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/magical-speed-table.jpg" width="446" height="357" loading="lazy" decoding="async" alt="The Magical Speed complete table with its high sign and separate game-screen image. Game Machine #474, June 15, 1994, p.20. The original report gives 660 × 1,080 × 1,080 mm excluding the sign."></button><figcaption>The Magical Speed complete table with its high sign and separate game-screen image. Game Machine #474, June 15, 1994, p.20. The original report gives 660 × 1,080 × 1,080 mm excluding the sign. <a href="#ref-gm19940615">[58]</a></figcaption></figure><p data-master-paragraph="88">Magical Speed is an especially worthwhile detail to record for the history of unusual arcade cabinets. The low, deep format puts the players at a machine that resembles a competitive gaming table rather than a narrow, conventional upright. Unlike many modern commercial card-game adaptations, its game board also has electrical provisions for the controls to communicate with the players physically. The P0-111A board is described with a 16 MHz 68000 and connectors CN1 and CN2 for the lamps that indicate which card buttons are available; CN3 provides an additional cabinet-light connection. These connections matter in a preservation project: the card-control indicators are part of the interface, not merely ornamental cabinet lights.</p><figure class="inline-archive-figure narrow" data-image-id="magical-speed-dims"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/magical-speed-dims.jpg" width="511" height="627" loading="lazy" decoding="async" alt="Detail of Game Machine’s June 15, 1994 trade report containing Magical Speed’s factory dimensions and complete-machine price. Original page is preserved; the source explicitly excludes the sign."></button><figcaption>Detail of Game Machine’s June 15, 1994 trade report containing Magical Speed’s factory dimensions and complete-machine price. Original page is preserved; the source explicitly excludes the sign. <a href="#ref-gm19940615">[58]</a></figcaption></figure><p data-master-paragraph="89">A general-purpose emulated setup can reproduce the card game without its factory button lights, original sign or viewing positions. The trade photograph helps preserve those details.</p><p data-master-paragraph="90">At the May 1994 exchange rate, the full machine's ¥680,000 was approximately $6,554, or $14,932 in November 2026 US dollars. Comparing its price directly to the ¥178,000 operator listing for the EX Revue board would ignore the very different things being supplied. The complete Magical Speed table included the display, controls, housing and associated equipment, while the published Gundam price was for the board. The difference is an unusually good illustration of the way an arcade operator's buying decision depended on whether an existing cabinet could be reused. <a href="#ref-fredfx">[19]</a> <a href="#ref-fredcpi">[17]</a></p></section><section id="the-other-work-of-allumer-s-president" class="company-story-section"><h2>The other work of Allumer's president</h2><p data-master-paragraph="91">Perhaps the least expected piece of Allumer's story has nothing to do with a video game. The seventeenth meeting of the Japan Society of Maternal and Fetal Medicine took place on July 30–31, 1994. Its surviving program lists a presentation on a prototype small personal Doppler and fetal heart-rate recorder, with Yoshiaki Tsuyuki explicitly identified with Allumer. The other authors named in the program are 竹内康人, affiliated at that time with GE Yokogawa Medical Systems, and 中野仁雄, affiliated with obstetrics and gynecology at Kyushu University. <a href="#ref-jsmfindex">[60]</a> <a href="#ref-jsmf1994">[61]</a></p><figure class="inline-archive-figure" data-image-id="doppler1994"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/doppler1994.jpg" width="823" height="198" loading="lazy" decoding="async" alt="Item 18 in the original July 1994 meeting program names Yoshiaki Tsuyuki with Allumer alongside the ultrasound and university collaborators. Japan Society of Maternal and Fetal Medicine, 17th meeting, p.13."></button><figcaption>Item 18 in the original July 1994 meeting program names Yoshiaki Tsuyuki with Allumer alongside the ultrasound and university collaborators. Japan Society of Maternal and Fetal Medicine, 17th meeting, p.13. <a href="#ref-jsmf1994">[61]</a></figcaption></figure><p data-master-paragraph="92">The program actually prints the company's name beside the name of the president identified in the corporate court record. The collaboration brought an electronics business together with a medical equipment organization and academic researchers. The document establishes research activity on a prototype. It does not establish that a product entered clinical use, received regulatory clearance, or achieved any particular safety or medical-performance result.</p><p data-master-paragraph="93">Five years later the same society's twenty-second meeting, July 31 through August 1, 1999, lists a follow-up report on progress and remaining issues in the development of the small personal Doppler. The authors are the same three people. Takeuchi is now affiliated with the engineering faculty at Kagoshima University, Tsuyuki is still identified with Allumer, and Nakano with Kyushu University. This is direct paper evidence of a related engineering project still being reported in the summer of 1999. <a href="#ref-jsmf1999">[62]</a></p><figure class="inline-archive-figure" data-image-id="doppler1999"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/allumer/doppler1999.jpg" width="899" height="142" loading="lazy" decoding="async" alt="The July 1999 program identifies the same three authors including Allumer’s president in a follow-up progress report on the small personal Doppler. Japan Society of Maternal and Fetal Medicine, 22nd meeting, p.11."></button><figcaption>The July 1999 program identifies the same three authors including Allumer’s president in a follow-up progress report on the small personal Doppler. Japan Society of Maternal and Fetal Medicine, 22nd meeting, p.11. <a href="#ref-jsmf1999">[62]</a></figcaption></figure><p data-master-paragraph="94">This other work fits the corporate description of Allumer as a designer and manufacturer of electronics. The firm that built video-game boards and participated in commercial projects for several other manufacturers was also involved in a rather different technical collaboration. No surviving public financial breakdown establishes whether the medical project contributed significant revenue, and there is no justification for calling it a commercial success or suggesting that it caused the subsequent failure. The two conference programs are nevertheless a rare record of what an arcade engineering company's president was doing outside the public arcade market.</p></section><section id="1999-and-2015-three-separate-dates-at-the-end-of-the-company" class="company-story-section"><h2>1999 and 2015: three separate dates at the end of the company</h2><p data-master-paragraph="95">A contemporary insolvency table maintained by Seikei Data in October 1999 lists Allumer as a game-equipment manufacturer in Meguro, with Tsuyuki as representative and the suspension of business dated October 5. The recorded liabilities amounted to ¥1.22 billion. The original table is preserved in an early web archive capture, which is helpful because much later descriptions of the company's closure can make it appear to have survived as an active video-game developer into the next century. <a href="#ref-seikei">[63]</a></p><p data-master-paragraph="96">A February 19, 2015 4Gamer article, relying on Tokyo Shoko Research's business information, reports that the Tokyo District Court began bankruptcy proceedings on February 10, 2015. It also records sales of ¥955.44 million in the fiscal year ended October 1997. Sales and liabilities are not equivalent figures: the former is turnover during a year, the latter an amount of debt at the later cessation. The source does not disclose enough of the company's balance sheet, product development funding or cash flow to reconstruct how the failure developed. <a href="#ref-bankruptcy">[64]</a></p><p data-master-paragraph="97">Japan's government business-information profile identifies the legal corporation by number 6013201000456 under the name アルュメ. It lists the final headquarters as 2-8-8 Chūō-chō in Meguro. This was the same address printed on the Rezon factory flyer more than two decades earlier. The official profile records the closure of the registration on October 13, 2015, with the closure category relating to completion of liquidation or equivalent circumstances. It leaves the date of establishment and capital fields blank. <a href="#ref-gbiz">[65]</a></p><p data-master-paragraph="98">We can therefore separate the end of the business into three events. It suspended operations on October 5, 1999. Bankruptcy proceedings began on February 10, 2015. The government record of closure is dated October 13, 2015. There is no evidence from this sequence that the company was continuing to develop arcade games for sixteen years between the first and the second. The distinction also allows the 1999 conference program to be understood in its proper chronological place without treating an ongoing engineering presentation as proof of subsequent commercial activity.</p><p data-master-paragraph="99">The exact incorporation date, the identities of any cofounders besides the known representative director, and a definitive explanation of the sixteen-year interval between cessation and the start of formal bankruptcy proceedings remain unavailable. The early court record, the two different insolvency reports and the final government information put firm boundaries around the known business. They do not supply an uninterrupted account of everything that happened inside it.</p></section><section id="preservation-after-the-business" class="company-story-section"><h2>Preservation after the business</h2><p data-master-paragraph="100">Modern technical documentation is indispensable to the study of Allumer. The custom component family, the board markings and the electrical provisions on each particular PCB connect surviving artifacts. It also shows how much changed between the Taito sword contests, whose original conversion instructions have game-specific connectors, and the standardized Japanese shooter boards in the 1990s. The difference can be as tangible as the six mirrored buttons supplied for Great Swordsman versus the two independent JAMMA player stations supplied for Zing Zing Zip.</p><p data-master-paragraph="101">An especially instructive set of surviving board identifiers gives Rezon P0-063A, Blandia's prototype P0-072-2 and production P0-078A, Zing Zing Zip P0-079A, Mad Shark P0-102A and Magical Speed P0-111A. Each is evidence of a real hardware configuration documented through the preservation effort. These identifiers are useful in tracing related implementations; they should not be interpreted as model-production quantities or as a sequential chronology of every game that Allumer ever designed. The separate early drivers and the SETA-family driver also carry unresolved protection, graphics or sound issues in particular titles, further illustrating the limits of treating a surviving ROM record as a perfect substitute for the machine.</p><p data-master-paragraph="102">In February 2023 Hamster acquired the rights to Allumer's video games, according to Hamster's corporate history. A contemporary Famitsu report announced the acquisition at the time. This was a transfer of game rights, not a reopening of the former company or an indication that its original development staff had reassembled. The licensed Arcade Archives program subsequently brought a number of Allumer-associated titles, including Rezon, Magical Speed, Mad Shark, Zing Zing Zip, Blandia and War of Aero, to modern platforms. <a href="#ref-hamhist">[66]</a> <a href="#ref-famitsu">[67]</a> <a href="#ref-hamrezon">[33]</a> <a href="#ref-hammagical">[59]</a> <a href="#ref-hammad">[55]</a> <a href="#ref-hamzing">[36]</a> <a href="#ref-hamblandia">[44]</a> <a href="#ref-hamwar">[56]</a></p></section><section id="research-boundaries-and-source-method" class="company-story-section"><h2>Research boundaries and source method</h2><p data-master-paragraph="103">This history distinguishes dated product announcements, operator catalogs, firsthand interviews, official commercial and corporate records and later technical documentation. The original Japanese trade pages are linked at their PDF leaves; printed page numbers can be offset because the archived magazine often contains two printed pages on each scan. The English translation and paraphrase of Japanese trade material are used for facts rather than retransmitting whole texts. Masumi Akagi's 2006 arcade release catalog was checked in its authorized private reference edition; that edition is cited rather than redistributed.</p><p data-master-paragraph="104">Targeted searches included the Japanese company-name variants アルュメ and アルユメ, the president's name and the individual game titles, their American operators and distributors, the related company names, original Japanese trade issues, cabinets and board markings. The Internet Archive searches returned relevant original paper manuals and a factory flyer, and the original Gamest issue was examined by its individual archived page images. Some candidate search results were downloadable game software or recorded gameplay and were not used or downloaded. Google's Books API returned HTTP 429 for the targeted queries, so inability to find another print account through that service is an access limitation, rather than a verified absence of material. The American copyright registration claimed for U.S. Classic and the precise role of MOSS in Mad Shark remain unverified, and the reported founder date should not be elevated into an established fact. There is no verified overall production quantity for the recovered products.</p><p data-master-paragraph="105">The historical price comparisons use the Federal Reserve's monthly Japanese yen-per-US-dollar exchange series, with each yen figure divided by the month-of-release exchange rate. The resulting nominal American dollar figure is adjusted using the unadjusted US consumer price index, base-period 1982–84=100, to its November 2026 reading of 336.040. The same CPI adjustment was applied to the 1985 US dealer's asking price where the price was already stated in dollars. These comparisons illustrate the consumer purchasing power of the original advertised amounts, not the historical import cost, a modern replacement quote, or the value of a cabinet on today's collectors' market.</p></section><section id="role-coded-arcade-chronology" class="company-story-section"><h2>Role-coded arcade chronology</h2><p>Dates refer to the specific market evidence above, rather than exact worldwide release dates. Catalog associations are not synonymous with sole creative authorship.</p><div class="asb-table-scroll" tabindex="0" aria-label="Role-coded arcade chronology"><table><thead><tr><th scope="col">Date</th><th scope="col">Game</th><th scope="col">Commercial credit</th><th scope="col">Documented role / limit</th><th scope="col">Source</th></tr></thead><tbody><tr><td>1983</td><td>Joshi Volleyball / Big Spikers</td><td>Taito; Kawax table advertised</td><td>Early Taito/Allumer hardware association; no contemporary developer attribution</td><td><a href="#ref-gm19831101a">[3]</a></td></tr><tr><td>1984</td><td>Great Swordsman</td><td>Taito; Romstar U.S. kit</td><td>Early hardware/contracting association; no game-specific developer contract</td><td><a href="#ref-gm19840815b">[9]</a></td></tr><tr><td>March 1986</td><td>Golden Castle / Gladiator</td><td>Taito; Taito America kit</td><td>Related early hardware; Allumer design role not directly named</td><td><a href="#ref-gm19860401">[18]</a></td></tr><tr><td>1989</td><td>U.S. Classic</td><td>Taito, SETA developed</td><td>Allumer coauthor registration unverified</td><td><a href="#ref-gm19890815">[26]</a></td></tr><tr><td>Late September 1991</td><td>Rezon</td><td>Taito</td><td>Original Allumer development/manufacture credit</td><td><a href="#ref-gm19911015">[27]</a></td></tr><tr><td>1991</td><td>Pairs Love</td><td>Athena in Akagi</td><td>Allumer catalog lead only; original product documentation not recovered</td><td><a href="#ref-akagi">[12]</a></td></tr><tr><td>July 25, 1992</td><td>Ultraman Club</td><td>Banpresto</td><td>Technical association, attribution not established</td><td><a href="#ref-gm19920801">[45]</a></td></tr><tr><td>September 1992</td><td>Zing Zing Zip</td><td>Tecmo</td><td>Allumer development and manufacture</td><td><a href="#ref-gm19921001z">[34]</a></td></tr><tr><td>Late October 1992</td><td>Blandia</td><td>Taito</td><td>Allumer development explicitly documented</td><td><a href="#ref-gm19921201">[41]</a></td></tr><tr><td>Mid-December 1992</td><td>SD Gundam Neo Battling</td><td>Banpresto / Able</td><td>Akagi association; trade credits sales channel</td><td><a href="#ref-gm19921215n">[46]</a></td></tr><tr><td>Late July 1993</td><td>Mobile Suit Gundam</td><td>Banpresto</td><td>Modern hardware credits Allumer and Banpresto; original announcement names Banpresto</td><td><a href="#ref-gm19930801">[48]</a></td></tr><tr><td>September 1, 1993</td><td>Kamen Rider Club Battle Racer</td><td>Banpresto</td><td>Allumer catalog and hardware association; team not named</td><td><a href="#ref-gm19930915a">[49]</a></td></tr><tr><td>Late November 1993</td><td>Mad Shark</td><td>Able</td><td>Allumer manufacture; exact external design contribution unresolved</td><td><a href="#ref-gm19931201">[54]</a></td></tr><tr><td>1993</td><td>War of Aero: Project Meiō</td><td>Yang Cheng</td><td>Akagi Allumer/Yang association; location and division of work unverified</td><td><a href="#ref-hamwar">[56]</a></td></tr><tr><td>Late May 1994</td><td>Magical Speed</td><td>Namco; Sosho ad</td><td>Allumer development confirmed</td><td><a href="#ref-gm19940615">[58]</a></td></tr><tr><td>Late August 1994</td><td>Mobile Suit Gundam EX Revue</td><td>Banpresto</td><td>Allumer catalog association; no exact developer team in announcement</td><td><a href="#ref-gm19940901r">[51]</a></td></tr></tbody></table></div></section><section id="period-price-comparison" class="company-story-section"><h2>Period price comparison</h2><p>Approximate November 2026 US purchasing power, using the month-of-introduction exchange rate and monthly CPI; original prices are not modern collector values.</p><div class="asb-table-scroll" tabindex="0" aria-label="Period price comparison"><table><thead><tr><th scope="col">Title</th><th scope="col">Date</th><th scope="col">Type</th><th scope="col">Period price</th><th scope="col">Approx. US$ (Nov. 2026)</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Great Swordsman</td><td>Nov. 1985</td><td>US dealer asking price</td><td>$495</td><td>$1,526</td><td><a href="#ref-pm19851101">[16]</a></td></tr><tr><td>Golden Castle</td><td>March 1986</td><td>PCB only</td><td>¥145,000</td><td>$2,506</td><td><a href="#ref-gm19860401">[18]</a></td></tr><tr><td>U.S. Classic</td><td>Aug. 1989</td><td>PCB only</td><td>¥188,000</td><td>$3,584</td><td><a href="#ref-gm19890815">[26]</a></td></tr><tr><td>Rezon</td><td>Sept. 1991</td><td>PCB only</td><td>¥148,000</td><td>$2,699</td><td><a href="#ref-gm19911015">[27]</a></td></tr><tr><td>Ultraman Club</td><td>July 1992</td><td>PCB only</td><td>¥135,000</td><td>$2,565</td><td><a href="#ref-gm19920801">[45]</a></td></tr><tr><td>Blandia</td><td>Oct. 1992</td><td>PCB only</td><td>¥210,000</td><td>$4,107</td><td><a href="#ref-gm19921201">[41]</a></td></tr><tr><td>SD Gundam Neo Battling</td><td>Dec. 1992</td><td>PCB only</td><td>¥155,000</td><td>$2,959</td><td><a href="#ref-gm19921215n">[46]</a></td></tr><tr><td>Battle Racer</td><td>Sept. 1993</td><td>PCB only</td><td>¥168,000</td><td>$3,685</td><td><a href="#ref-gm19930915a">[49]</a></td></tr><tr><td>Mad Shark</td><td>Nov. 1993</td><td>PCB only</td><td>¥148,000</td><td>$3,162</td><td><a href="#ref-gm19931201">[54]</a></td></tr><tr><td>Magical Speed</td><td>May 1994</td><td>Complete tabletop machine</td><td>¥680,000</td><td>$14,932</td><td><a href="#ref-gm19940615">[58]</a></td></tr><tr><td>EX Revue</td><td>Aug. 1994</td><td>PCB only</td><td>¥178,000</td><td>$4,017</td><td><a href="#ref-gm19940901r">[51]</a></td></tr></tbody></table></div></section><section id="related-histories" class="company-story-section"><h2>Related Arcade Side B histories</h2><p><a href="seta.html">SETA Corporation</a> · the related Japanese hardware and distribution business. <a href="tecmo-tehkan.html">Tecmo / Tehkan</a> · overall distributor of Zing Zing Zip.</p></section><section id="references" class="company-story-section sources"><h2>References</h2><ol><li id="ref-court"><strong>1</strong> — <a href="https://minorusan.net/l/%E6%9D%B1%E4%BA%AC%E5%9C%B0%E6%96%B9%E8%A3%81%E5%88%A4%E6%89%80%20%E6%98%AD%E5%92%8C%EF%BC%96%EF%BC%91%E5%B9%B4%EF%BC%88%E7%89%B9%E3%82%8F%EF%BC%89%EF%BC%91%EF%BC%98%EF%BC%97%EF%BC%98%E5%8F%B7%20%E5%88%A4%E6%B1%BA">Tokyo District Court, case 昭和61年（特わ）1878号, judgment transcript (docket year 1986; date not displayed)</a></li><li id="ref-fukutsu"><strong>2</strong> — <a href="https://www.4gamer.net/games/999/G999905/20220618008/">4Gamer, Hiroshi Fukutsu interview, July 7, 2022</a></li><li id="ref-gm19831101a"><strong>3</strong> — <a href="https://onitama.tv/gamemachine/pdf/19831101p.pdf#page=6">Game Machine #223, November 1, 1983, printed pp.10–11, Taito exhibition</a></li><li id="ref-gm19831101b"><strong>4</strong> — <a href="https://onitama.tv/gamemachine/pdf/19831101p.pdf#page=7">Game Machine #223, November 1, 1983, printed pp.12–13, Kawax Big Spikers</a></li><li id="ref-gsword"><strong>5</strong> — <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/gsword.cpp">MAME, Great Swordsman / Joshi Volleyball driver</a></li><li id="ref-joshi"><strong>6</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/1488">Taito Joshi Volleyball, original Japanese factory leaflet, both faces, TAFA</a></li><li id="ref-gm19871015"><strong>7</strong> — <a href="https://onitama.tv/gamemachine/pdf/19871015p.pdf#page=13">Game Machine #318, October 15, 1987, printed p.25, electronic equipment certifications</a></li><li id="ref-gm19840815a"><strong>8</strong> — <a href="https://onitama.tv/gamemachine/pdf/19840815p.pdf#page=3">Game Machine #242, August 15, 1984, printed p.5, Taito rights notice</a></li><li id="ref-gm19840815b"><strong>9</strong> — <a href="https://onitama.tv/gamemachine/pdf/19840815p.pdf#page=14">Game Machine #242, August 15, 1984, printed p.27, Great Swordsman advertisement</a></li><li id="ref-gm19841015"><strong>10</strong> — <a href="https://onitama.tv/gamemachine/pdf/19841015p.pdf#page=14">Game Machine #246, October 15, 1984, printed p.27, Great Swordsman product report</a></li><li id="ref-gm19840901"><strong>11</strong> — <a href="https://onitama.tv/gamemachine/pdf/19840901p.pdf#page=15">Game Machine #243, September 1, 1984, printed p.29, operator chart</a></li><li id="ref-akagi"><strong>12</strong> — Masumi Akagi, Arcade TV Game List: Domestic and Overseas Edition, 1971–2005 (2006), original pp.16, 40, 42–43, 58, 130, 136–140, 153–154, 169, 171–172; authorized reference copy (not republished)</li><li id="ref-greatmanual"><strong>13</strong> — <a href="https://www.arcade-museum.com/manuals-videogames/G/GreatSwordsman.pdf">Romstar, Great Swordsman installation and service manual, 14 pages, Arcade Museum</a></li><li id="ref-romstarflyer"><strong>14</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/5261">Romstar, Convert to Profit original North American conversion advertisement, TAFA</a></li><li id="ref-pm19850701"><strong>15</strong> — <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1985-07-01/PlayMeter-1985-07-01-022.pdf">Play Meter, July 1, 1985, original scan 022, operator ratings</a></li><li id="ref-pm19851101"><strong>16</strong> — <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1985-11-01/PlayMeter-1985-11-01-056.pdf">Play Meter, November 1, 1985, original scan 056, Faco West asking price</a></li><li id="ref-fredcpi"><strong>17</strong> — <a href="https://fred.stlouisfed.org/series/CPIAUCNS">US Bureau of Labor Statistics, CPI-U unadjusted monthly (FRED), November 2026: 336.040</a></li><li id="ref-gm19860401"><strong>18</strong> — <a href="https://onitama.tv/gamemachine/pdf/19860401p.pdf#page=9">Game Machine #281, April 1, 1986, printed p.16, Golden Castle</a></li><li id="ref-fredfx"><strong>19</strong> — <a href="https://fred.stlouisfed.org/series/EXJPUS">Federal Reserve, Japanese yen per US dollar monthly series (FRED)</a></li><li id="ref-gladflyer"><strong>20</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/2613">Taito, original international Gladiator / Golden Castle two-sided flyer, TAFA</a></li><li id="ref-gladmanual"><strong>21</strong> — <a href="https://www.crazykong.com/manuals/Gladiator.man.pdf">Taito America, Gladiator original 1986 installation manual, 10 pages, CrazyKong archive</a></li><li id="ref-gladus"><strong>22</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/1986">Taito America, Gladiator original U.S. conversion kit flyer, TAFA</a></li><li id="ref-pm19860615"><strong>23</strong> — <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-06-15/PlayMeter-1986-06-15-065.pdf">Play Meter, June 15, 1986, original scan 065, Gladiator product report</a></li><li id="ref-pm19860715"><strong>24</strong> — <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-07-15/PlayMeter-1986-07-15-074.pdf">Play Meter, July 15, 1986, original scan 074, operator chart</a></li><li id="ref-gladiatr"><strong>25</strong> — <a href="https://github.com/mamedev/mame/blob/master/src/mame/taito/gladiatr.cpp">MAME, Gladiator / Golden Castle hardware driver</a></li><li id="ref-gm19890815"><strong>26</strong> — <a href="https://onitama.tv/gamemachine/pdf/19890815p.pdf#page=9">Game Machine #362, August 15, 1989, printed p.16, U.S. Classic</a></li><li id="ref-gm19911015"><strong>27</strong> — <a href="https://onitama.tv/gamemachine/pdf/19911015p.pdf#page=11">Game Machine #413, October 15, 1991, printed p.21, Rezon</a></li><li id="ref-gamest66"><strong>28</strong> — <a href="https://archive.org/details/gamest0066">Gamest #66, December 1991 (issued November 1, 1991), printed pp.16,39,105–106, original archived issue</a></li><li id="ref-rezonflyer"><strong>29</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/6016">Taito / Allumer original Japanese Rezon factory flyer, both sides, TAFA</a></li><li id="ref-namiki2009"><strong>30</strong> — <a href="https://shmuplations.com/manabunamiki/">GA-Core, Manabu Namiki interview (2009, translated by Shmuplations)</a></li><li id="ref-namiki2011"><strong>31</strong> — <a href="https://vgmonline.net/manabunamikiinterview/">VGMO, Manabu Namiki interview (2011)</a></li><li id="ref-setahw"><strong>32</strong> — <a href="https://github.com/mamedev/mame/blob/master/src/mame/seta/seta.cpp">MAME, SETA-family hardware driver and technical notes</a></li><li id="ref-hamrezon"><strong>33</strong> — <a href="https://www.arcadearchives.com/title/aca-251/">Hamster, Arcade Archives Rezon, official Japanese product description</a></li><li id="ref-gm19921001z"><strong>34</strong> — <a href="https://onitama.tv/gamemachine/pdf/19921001p.pdf#page=16">Game Machine #435, October 1, 1992, printed p.31, Tecmo / Allumer Zing Zing Zip color ad</a></li><li id="ref-zingflyer"><strong>35</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/1803">Tecmo / Allumer, original bilingual Zing Zing Zip factory flyer, TAFA</a></li><li id="ref-hamzing"><strong>36</strong> — <a href="https://www.arcadearchives.com/en/title/aca-272/">Hamster, Arcade Archives Zing Zing Zip, official product description</a></li><li id="ref-zingmanual1"><strong>37</strong> — <a href="https://archive.org/details/arcademanual_Zing_Zing_Zip_Service_Manual">Zing Zing Zip, original complete four-page technician's service manual, Internet Archive</a></li><li id="ref-zingmanual2"><strong>38</strong> — <a href="https://archive.org/details/zingzingzipservicejapanese">Zing Zing Zip, original Japanese service manual, Internet Archive</a></li><li id="ref-zingmanual3"><strong>39</strong> — <a href="https://archive.org/details/zingzingzip">Zing Zing Zip, original English service paper, Internet Archive</a></li><li id="ref-gm19921001b"><strong>40</strong> — <a href="https://onitama.tv/gamemachine/pdf/19921001p.pdf#page=8">Game Machine #435, October 1, 1992, printed p.15, Blandia AM show screen</a></li><li id="ref-gm19921201"><strong>41</strong> — <a href="https://onitama.tv/gamemachine/pdf/19921201p.pdf#page=13">Game Machine #439, December 1, 1992, printed p.24, Blandia release</a></li><li id="ref-gm19930215"><strong>42</strong> — <a href="https://onitama.tv/gamemachine/pdf/19930215p.pdf#page=13">Game Machine #443, February 15, 1993, printed p.24, catalog</a></li><li id="ref-blandiaflyer"><strong>43</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/4993">Allumer / Taito international Blandia original factory flyer, TAFA</a></li><li id="ref-hamblandia"><strong>44</strong> — <a href="https://www.arcadearchives.com/en/title/aca-278/">Hamster, Arcade Archives Blandia, official product description</a></li><li id="ref-gm19920801"><strong>45</strong> — <a href="https://onitama.tv/gamemachine/pdf/19920801p.pdf#page=11">Game Machine #431, August 1, 1992, printed p.21, Ultraman Club</a></li><li id="ref-gm19921215n"><strong>46</strong> — <a href="https://onitama.tv/gamemachine/pdf/19921215p.pdf#page=12">Game Machine #440, December 15, 1992, printed p.22, SD Gundam Neo Battling</a></li><li id="ref-gm19921215a"><strong>47</strong> — <a href="https://onitama.tv/gamemachine/pdf/19921215p.pdf#page=7">Game Machine #440, December 15, 1992, printed p.12, Able distribution ad</a></li><li id="ref-gm19930801"><strong>48</strong> — <a href="https://onitama.tv/gamemachine/pdf/19930801p.pdf#page=11">Game Machine #454, August 1, 1993, printed p.20, Mobile Suit Gundam</a></li><li id="ref-gm19930915a"><strong>49</strong> — <a href="https://onitama.tv/gamemachine/pdf/19930915p.pdf#page=12">Game Machine #457, September 15, 1993, printed p.23, Battle Racer</a></li><li id="ref-gm19930915b"><strong>50</strong> — <a href="https://onitama.tv/gamemachine/pdf/19930915p.pdf#page=10">Game Machine #457, September 15, 1993, original color Banpresto advertisement</a></li><li id="ref-gm19940901r"><strong>51</strong> — <a href="https://onitama.tv/gamemachine/pdf/19940901p.pdf#page=11">Game Machine #479, September 1, 1994, printed p.21, EX Revue release</a></li><li id="ref-gm19940901a"><strong>52</strong> — <a href="https://onitama.tv/gamemachine/pdf/19940901p.pdf#page=7">Game Machine #479, September 1, 1994, original EX Revue advertisement</a></li><li id="ref-gm19941001"><strong>53</strong> — <a href="https://onitama.tv/gamemachine/pdf/19941001p.pdf#page=8">Game Machine #481, October 1, 1994, repeated EX Revue promotional advertisement</a></li><li id="ref-gm19931201"><strong>54</strong> — <a href="https://onitama.tv/gamemachine/pdf/19931201p.pdf#page=11">Game Machine #462, December 1, 1993, printed p.21, Mad Shark</a></li><li id="ref-hammad"><strong>55</strong> — <a href="https://www.arcadearchives.com/en/title/aca-268/">Hamster, Arcade Archives Mad Shark, official product description</a></li><li id="ref-hamwar"><strong>56</strong> — <a href="https://www.arcadearchives.com/title/aca-297/">Hamster, Arcade Archives War of Aero, official Japanese product description</a></li><li id="ref-gm19940601"><strong>57</strong> — <a href="https://onitama.tv/gamemachine/pdf/19940601p.pdf#page=4">Game Machine #473, June 1, 1994, printed p.7, Sosho Magical Speed cabinet ad</a></li><li id="ref-gm19940615"><strong>58</strong> — <a href="https://onitama.tv/gamemachine/pdf/19940615p.pdf#page=11">Game Machine #474, June 15, 1994, printed p.20, Magical Speed cabinet dimensions and price</a></li><li id="ref-hammagical"><strong>59</strong> — <a href="https://www.arcadearchives.com/en/title/aca-243/">Hamster, Arcade Archives Magical Speed, official product description</a></li><li id="ref-jsmfindex"><strong>60</strong> — <a href="https://jsmfm.org/seminar/meetings/">Japan Society of Maternal and Fetal Medicine, official meeting index</a></li><li id="ref-jsmf1994"><strong>61</strong> — <a href="https://jsmfm.org/wp-content/themes/cms/images/pdf/017.pdf#page=6">Japan Society of Maternal and Fetal Medicine, 17th meeting program, July 30–31, 1994, printed p.13, item 18</a></li><li id="ref-jsmf1999"><strong>62</strong> — <a href="https://jsmfm.org/wp-content/themes/cms/images/pdf/022.pdf#page=1">Japan Society of Maternal and Fetal Medicine, 22nd meeting program, July 31–August 1, 1999, printed p.11, ME-6</a></li><li id="ref-seikei"><strong>63</strong> — <a href="https://web.archive.org/web/20000301050919/http://www.seikei.co.jp/fuwa9910.htm">Seikei Data, October 1999 insolvency table, archived original entry</a></li><li id="ref-bankruptcy"><strong>64</strong> — <a href="https://www.4gamer.net/games/999/G999905/20150219092/">4Gamer, Allumer bankruptcy proceedings, February 19, 2015, reporting Tokyo Shoko Research</a></li><li id="ref-gbiz"><strong>65</strong> — <a href="https://info.gbiz.go.jp/hojin/ichiran?hojinBango=6013201000456">Japan official gBizINFO corporate registration, #6013201000456</a></li><li id="ref-hamhist"><strong>66</strong> — <a href="https://www.hamster.co.jp/corporate/history/">Hamster, official company history, February 2023 Allumer rights acquisition</a></li><li id="ref-famitsu"><strong>67</strong> — <a href="https://www.famitsu.com/news/202302/08291994.html">Famitsu, February 8, 2023, Allumer game rights acquisition report</a></li></ol></section></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Allumer, Ltd. · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 29, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
