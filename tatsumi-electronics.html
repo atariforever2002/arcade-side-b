@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Tatsumi Electronics | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Tatsumi Electronics arcade history: TX-1 panoramic racing, Buggy Boy, Lock-On, Gray Out, Apache 3, Round Up 5, Cycle Warriors, Big Fight, original cabinets, licensing and company records.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/tatsumi-electronics.html">
+<meta property="og:title" content="Tatsumi Electronics | Arcade Side B">
+<meta property="og:description" content="Tatsumi Electronics arcade history: TX-1 panoramic racing, Buggy Boy, Lock-On, Gray Out, Apache 3, Round Up 5, Cycle Warriors, Big Fight, original cabinets, licensing and company records.">
+<meta property="og:url" content="https://arcadesideb.com/tatsumi-electronics.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tatsumi Electronics", "description": "Tatsumi Electronics arcade history: TX-1 panoramic racing, Buggy Boy, Lock-On, Gray Out, Apache 3, Round Up 5, Cycle Warriors, Big Fight, original cabinets, licensing and company records.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://arcadesideb.com/tatsumi-electronics.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style><style>article .source-list li{font:14px/1.45 Arial,Helvetica,sans-serif;margin:8px 0} article .overview-box li{font:16px/1.5 Arial,Helvetica,sans-serif} article .source-list a{overflow-wrap:anywhere}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="semicom.html" rel="prev" aria-label="Previous company: SEMiCOM">← Previous Company</a><a href="tecfri.html" rel="next" aria-label="Next company: Tecfri">Next Company →</a></nav>
+<div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › Tatsumi Electronics</div><section class="hero"><div class="eyebrow">Company history</div><h1>Tatsumi Electronics</h1><p class="deck">Tatsumi Electronics arcade history: TX-1 panoramic racing, Buggy Boy, Lock-On, Gray Out, Apache 3, Round Up 5, Cycle Warriors, Big Fight, original cabinets, licensing and company records.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 28, 2026 · Last updated: December 28, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical">Technical snapshot</a><a href="#the-company-behind-the-view">The company behind the view</a><a href="#before-the-racing-cockpit-king-derby">Before the racing cockpit: King Derby</a><a href="#an-engineering-idea-appears-before-the-finished-game">An engineering idea appears before the finished game</a><a href="#tx-1-an-expensive-navigable-landscape">TX-1: an expensive, navigable landscape</a><a href="#why-atari-s-tx-1-was-not-the-japanese-cabinet">Why Atari&#x27;s TX-1 was not the Japanese cabinet</a><a href="#a-larger-tx-1-and-a-different-racing-game">A larger TX-1 and a different racing game</a><a href="#lock-on-the-compact-simulator-enters-the-line">Lock-On: the compact simulator enters the line</a><a href="#gray-out-a-machine-that-was-advertised-but-never-established-as-shipped">Gray Out: a machine that was advertised but never established as shipped</a><a href="#apache-3-the-next-motion-attraction-reaches-market">Apache 3: the next motion attraction reaches market</a><a href="#round-up-5-back-to-the-three-screen-chase">Round Up 5: back to the three-screen chase</a><a href="#cycle-warriors-the-cv-system-takes-the-road">Cycle Warriors: the CV System takes the road</a><a href="#big-fight-an-unusual-two-in-one-game-closes-the-conventional-line">Big Fight: an unusual two-in-one game closes the conventional line</a><a href="#a-role-controlled-chronological-catalogue">A role-controlled chronological catalogue</a><a href="#a-manufacturer-that-did-not-vanish">A manufacturer that did not vanish</a><a href="#the-preservation-problem-is-bigger-than-the-program">The preservation problem is bigger than the program</a><a href="#related-histories">Related Arcade Side B histories</a><a href="#references">References</a></nav><div class="sidebar-note">Kashihara, Nara, Japan · incorporated 1970 · Original games, panoramic displays and motion cabinet engineering.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><div class="overview-box"><h2 id="technical">Technical snapshot</h2><ul>
+<li><strong>Company:</strong> 辰巳電子工業株式会社 (Tatsumi Electronics Co., Ltd.), first incorporated August 21, 1970. Historical headquarters in Toichi-chō, Kashihara, Nara Prefecture; present headquarters at 7 Toichi-chō. Corporate number 9150001010685. [<a href="#A19">A19</a>, <a href="#A20">A20</a>]</li>
+<li><strong>Identity:</strong> Tatsumi, Tazmi, and the Japanese name refer to the same firm in the surviving period material. Red TAZMI wordmark appears on the 1984 TX-1 advertisement; red TATSUMI on the January 1987 Lock-On advertisement. [<a href="#A09">A09</a>, <a href="#A15">A15</a>]</li>
+<li><strong>Principal arcade line:</strong> King Derby (documented 1981 medal video game); TX-1 (1983), TX-1 V.8 (1984), Buggy Boy (1985), compact Buggy Boy Junior/Speed Buggy and Lock-On (1986), Gray Out (1987 prototype), Apache 3 (1988), Round Up 5 (1989), Cycle Warriors (1991), Big Fight (1992). Gray Out is not established as a production release. [A01–A18,B01–B07,C01–C09]</li>
+<li><strong>Engineering:</strong> synchronized adjacent CRT displays, specialized graphics, multi-part or moving cockpit cabinetry. U.S. patent 4,760,388 records named inventors Masaaki Nagafune, Takao Shimizu and Yoshihiro Tatsumi. [<a href="#B08">B08</a>]</li>
+<li><strong>Regional responsibilities:</strong> Tatsumi original TX-1 creator; Atari Western manufacture under Namco license; Taito rights outside Japan and Western Hemisphere. Data East offered Speed Buggy in North America; Electrocoin promoted Apache 3 in Britain; preserved Apache 3 Kana Corporation variant is a separate licensed version. [<a href="#A07">A07</a>, <a href="#B09">B09</a>, <a href="#B10">B10</a>, <a href="#C09">C09</a>, <a href="#C16">C16</a>]</li>
+<li><strong>Continuity:</strong> current legal identity and company profile affirm a continuing business in amusement and prize equipment, print-sticker machines, software and systems solutions. It did not simply disappear in 1992. [A19,A20,C10–C12]</li>
+<li><strong>Publication scope:</strong> arcade-centered history; historical equipment prices converted into approximate November 2026 U.S. dollars using annual exchange rates and U.S. CPI, not collector valuations. No production totals or complete founding family history established.</li>
+</ul></div><figure class="inline-archive-figure"><button aria-label="Enlarge original period logo" class="image-enlarge" type="button"><img alt="Original red TATSUMI emblem from January 1, 1987 Game Machine #299 p22 Lock-On advertisement; period crop, not a contemporary redesign. © Amusement Press / Tatsumi." height="110" loading="eager" src="assets/tatsumi-electronics/logo.webp" width="270"/></button><figcaption>Original red TATSUMI emblem from January 1, 1987 Game Machine #299 p22 Lock-On advertisement; period crop, not a contemporary redesign. © Amusement Press / Tatsumi. <a href="#A15">[A15]</a></figcaption></figure>
+
+<h2 id="the-company-behind-the-view">The company behind the view</h2>
+<p>The easiest thing to get wrong about TX-1 is to identify it with the name on the cabinet that happened to survive in one's own country. In the United States, its huge black cabinet had Atari markings and the prospect of another racing attraction from the company whose name was associated with Pole Position. In Japan, advertisements showed a very different seat, a white angular shell with broad stripes and bold red artwork. Across the middle of those pages, three color screens displayed the same road as it moved from front to side. The small red name near the edge was TAZMI.</p>
+<p>The firm that made that panorama was not a newly founded subsidiary of Atari or Namco. Tatsumi had already been in business for more than a decade. Its own corporate profile gives a precise incorporation date of August 21, 1970, with capital of three million yen. The timeline gives subsequent capital increases: twelve million yen in April 1974, twenty-four million yen in July 1982, and thirty million yen in July 1984. Those are changes in corporate capital, not figures for arcade sales or research expenditure. The coincidence of the last increase and the large-machine business is interesting, but the available documents do not establish how much of the additional capital was used for TX-1. [<a href="#A19">A19</a>]</p>
+<p>The registered company is based in Nara Prefecture, not in the central Tokyo arcade-manufacturing cluster. A 1989 trade directory gives its historical plant address as 14 Toichi-chō in Kashihara and the telex name TAZMI. The present corporate registry and website place it at a different street number in the same district and identify Satoshi Tatsumi as president. There is independent evidence that Yoshihiro Tatsumi was president in 1983. The surname is shared, but the surviving evidence does not identify a family relationship, founder, or line of inheritance. It would be too easy to convert two names and an address into a plausible, but unproven, family business narrative. [A18–A20,B01,B08]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="1989 manufacturer's directory lists Tatsumi in Kashihara, with historic Toichi-chō address and TAZMI telex. © Amusement Press, Game Machine July 1, 1989, PDF p12." height="1650" loading="lazy" src="assets/tatsumi-electronics/directory.webp" width="1134"/></button><figcaption>1989 manufacturer's directory lists Tatsumi in Kashihara, with historic Toichi-chō address and TAZMI telex. © Amusement Press, Game Machine July 1, 1989, PDF p12. <a href="#A18">[A18]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Red TAZMI period wordmark with horizontal screen emblem, distinct spelling from the later TATSUMI mark. © Amusement Press, Game Machine March 1, 1984 #231 p28." height="115" loading="lazy" src="assets/tatsumi-electronics/old-logo.webp" width="270"/></button><figcaption>Red TAZMI period wordmark with horizontal screen emblem, distinct spelling from the later TATSUMI mark. © Amusement Press, Game Machine March 1, 1984 #231 p28. <a href="#A09">[A09]</a></figcaption></figure>
+<p>What the surviving records do show is more useful. Tatsumi remained a recognizable manufacturer through successive changes in the arcade business. It developed an engineering specialization, licensed a spectacular product internationally, made cheaper or smaller alternatives when appropriate, and eventually redirected its electronic image-processing business into different forms of amusement. Its modern products are still designed in-house. Before drawing that line to the present, however, there is an earlier machine to account for.</p>
+<h2 id="before-the-racing-cockpit-king-derby">Before the racing cockpit: King Derby</h2>
+<p>A trade report dated November 15, 1981 identifies a Tatsumi horse-racing medal video game at an exhibition booth associated with Tsumura. A photograph and product advertising in the following year make it clear that this was a tabletop video machine, not simply a later retrospective name for an anonymous electronics board. The original Japanese name, キングダービー, is readily recognizable as King Derby. The screen image in the February advertisement shows a stylized horse race and information panels. The table is a large console with angled legs and a shared playing surface rather than a later one-person upright. [<a href="#A01">A01</a>, <a href="#A02">A02</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="19th Amusement Machine Show coverage, containing the contemporary Tatsumi King Derby medal-game exhibition report. © Amusement Press, Game Machine November 15, 1981, PDF p7." height="659" loading="lazy" src="assets/tatsumi-electronics/king-show.webp" width="512"/></button><figcaption>19th Amusement Machine Show coverage, containing the contemporary Tatsumi King Derby medal-game exhibition report. © Amusement Press, Game Machine November 15, 1981, PDF p7. <a href="#A01">[A01]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original King Derby table with horse-race screen and equipment approval 95-2085; a documentary title match, not a confirmed surviving PCB identification. © Amusement Press, Game Machine February 1, 1982 p27." height="443" loading="lazy" src="assets/tatsumi-electronics/king-feb.webp" width="525"/></button><figcaption>Original King Derby table with horse-race screen and equipment approval 95-2085; a documentary title match, not a confirmed surviving PCB identification. © Amusement Press, Game Machine February 1, 1982 p27. <a href="#A02">[A02]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Alternative King Derby table and different approval number 95-1882. © Amusement Press, Game Machine April 15, 1982 p24." height="490" loading="lazy" src="assets/tatsumi-electronics/king-april.webp" width="630"/></button><figcaption>Alternative King Derby table and different approval number 95-1882. © Amusement Press, Game Machine April 15, 1982 p24. <a href="#A03">[A03]</a></figcaption></figure>
+<p>The equipment certification is an especially valuable detail. The February 1, 1982 advertisement assigns number 95-2085 to King Derby and names Tatsumi. An October 1985 retrospective trade list dates the approval of this number to October 9, 1980. Certification is evidence of equipment submitted for the approval system at that date; it is not itself a date of retail introduction. The November 1981 exhibition and the 1982 vendor advertisement are the commercial-context evidence. A second advertisement dated April 15, 1982 names King Derby again, but shows a different table with a different approval number, 95-1882. We have not established when that other number was granted or whether the underlying game electronics were identical. The photographs and identifiers should remain separate, rather than merge into a single guessed cabinet specification. [<a href="#A02">A02</a>, <a href="#A03">A03</a>, <a href="#A12">A12</a>]</p>
+<p>There is an apparent paradox here. A Japanese article in December 1983 calls TX-1 Tatsumi's first arcade game, even though the medal machine is documented earlier. The most restrained reading is that TX-1 was regarded as the company's first conventional arcade video attraction, distinct commercially from a medal product. It is also possible that the journalist simply chose to begin with the new machine. Neither interpretation requires erasing the earlier trade documentation. [<a href="#A06">A06</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Retrospective approval listing; 95-2085 points to the 1980 equipment certification, not a retail date. © Amusement Press, Game Machine October 1, 1985, PDF p14." height="1650" loading="lazy" src="assets/tatsumi-electronics/approval.webp" width="1134"/></button><figcaption>Retrospective approval listing; 95-2085 points to the 1980 equipment certification, not a retail date. © Amusement Press, Game Machine October 1, 1985, PDF p14. <a href="#A12">[A12]</a></figcaption></figure>
+<p>King Derby is also a useful demonstration of how a preserved-board identification can become more certain in modern summaries than it initially was in the preservation record. The MAME developers' source identifies a board marked 1981, originally documented by Stefan Lindberg in 2009 as an untested Tazmi board of uncertain identity. The driver refers to King Derby as a provisional identification, in part because no clear title screen is present. Later work preserved a Taiwanese derivative and another bootleg, as well as a much later modification called Cow Race. These are separate items and do not make Tatsumi the manufacturer of the later derivatives. The name King Derby is an authentic historical Tatsumi title. That fact alone does not establish that the specific preserved PCB is the exact machine photographed in the vendor advertisements. [<a href="#C13">C13</a>]</p>
+<p>This distinction is not academic fussiness. Pictures of the original table could eventually allow a surviving label, board serial, or cabinet instruction plate to identify the game more closely. At present, there is a documented Japanese medal attraction, and there is a preserved 1981 board whose name remains conjectural in the original technical notes. Both are important evidence, with different levels of certainty.</p>
+<h2 id="an-engineering-idea-appears-before-the-finished-game">An engineering idea appears before the finished game</h2>
+<p>The television monitor in an ordinary early-eighties arcade game was a confined window. In a driving game it could convey speed by expanding road markings, enlarging nearby cars and scrolling scenery. Yet everything outside that window effectively disappeared, and a turn was judged in an image that occupied only a small portion of the driver's view. Tatsumi's answer was not only to make a bigger cabinet. Its engineering team set out to make several independent television displays behave as parts of one moving picture.</p>
+<p>The strongest evidence for the early research is not a retrospective recollection. It is United States Patent 4,760,388. The document lists a Japanese priority claim dated June 9, 1982, a United States filing dated May 18, 1983, and a grant dated July 26, 1988. Masaaki Nagafune, Takao Shimizu and Yoshihiro Tatsumi are the named inventors, and Tatsumi Denshi Kogyo Kabushiki Kaisha is identified as assignee. The registration records a coordinated display system suitable for amusement games, not a patent on the generic concept of a racing game. [<a href="#B08">B08</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="U.S. patent 4,760,388, first page, documenting named inventors and assignee; grant July 26, 1988." height="1650" loading="lazy" src="assets/tatsumi-electronics/patent-front.webp" width="1123"/></button><figcaption>U.S. patent 4,760,388, first page, documenting named inventors and assignee; grant July 26, 1988. <a href="#B08">[B08]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original patent figure one showing the three-screen arrangement and image arrangement method." height="1650" loading="lazy" src="assets/tatsumi-electronics/patent-display.webp" width="1123"/></button><figcaption>Original patent figure one showing the three-screen arrangement and image arrangement method. <a href="#B08">[B08]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Patent figure 10 illustrates the relationship of neighboring views; original government patent illustration." height="1340" loading="lazy" src="assets/tatsumi-electronics/patent-diagram.webp" width="1280"/></button><figcaption>Patent figure 10 illustrates the relationship of neighboring views; original government patent illustration. <a href="#B08">[B08]</a></figcaption></figure>
+<p>The engineering issue is easy to understand even without tracing electronic components. Three separate CRTs each draw their image one line at a time. The positions must agree, or a painted roadside object crossing a border would visibly jump or appear at different moments. The patent describes a way to maintain coordinated timing among the adjacent displays while reading the corresponding parts of a unified image. It discusses static and changing pictures, and illustrates an arrangement of three screens. This arrangement allowed a player to perceive movement continuing across the boundary between monitors. The diagrams also show that the problem is broader than simply attaching more screens to the cabinet.</p>
+<p>The patents and the trade show supply complementary evidence. The patent filing predates the public machine's launch, and the first detailed press description places the project in active testing in the summer of 1983. The corporate timeline records seven overseas patent rights in October 1986, but that statement cannot be read as the grant date of this particular United States patent, which was issued in 1988. Nor should the names on this engineering patent be promoted to three verified programmers for the commercial title. We know who is named on the display invention, and one of those names also appears as the company's president in contemporary trade reporting. The complete design and programming roster has not been recovered. [<a href="#A19">A19</a>, <a href="#B01">B01</a>, <a href="#B08">B08</a>]</p>
+<p>The October 1, 1983 issue of Game Machine describes a prototype and shows the three-monitor arrangement. Its report places preliminary completion in August. The English-language November 1 trade report says the machine had attracted attention during location testing in Osaka and Kyoto at the end of August, and that further improvements were made before the exhibition. The latter article explicitly names the company's president as Yoshihiro Tatsumi and calls the game an outcome of the Nara-based firm's research and development. These localized prototype reports provide an unusually clear link between an idea in an application document and an amusement machine seen by actual operators. [<a href="#A04">A04</a>, <a href="#B01">B01</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Prototype report with three-monitor cabinet photograph, September/October 1983 public development context. © Amusement Press, Game Machine October 1, 1983 p4." height="1335" loading="lazy" src="assets/tatsumi-electronics/tx-prototype.webp" width="1085"/></button><figcaption>Prototype report with three-monitor cabinet photograph, September/October 1983 public development context. © Amusement Press, Game Machine October 1, 1983 p4. <a href="#A04">[A04]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Kansai Seiki Seisakusho booth at the 21st AM Show; caption identifies Tatsumi’s three-monitor TX-1 among the exhibition machines. © Amusement Press, Game Machine November 1, 1983 #223 p9." height="677" loading="lazy" src="assets/tatsumi-electronics/tx-show.webp" width="518"/></button><figcaption>Kansai Seiki Seisakusho booth at the 21st AM Show; caption identifies Tatsumi’s three-monitor TX-1 among the exhibition machines. © Amusement Press, Game Machine November 1, 1983 #223 p9. <a href="#A05">[A05]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="English exhibition report describes Nara firm Tazmi, identifies president Yoshihiro Tatsumi and recounts August location testing. © Amusement Press, Game Machine November 1, 1983, PDF p18." height="1650" loading="lazy" src="assets/tatsumi-electronics/tx-english.webp" width="1153"/></button><figcaption>English exhibition report describes Nara firm Tazmi, identifies president Yoshihiro Tatsumi and recounts August location testing. © Amusement Press, Game Machine November 1, 1983, PDF p18. <a href="#B01">[B01]</a></figcaption></figure>
+<p>The initial game drew attention in the autumn alongside attempts to incorporate laserdisc technology. Those games offered a particularly striking way of presenting detailed animated or filmed backgrounds. Tatsumi's spectacle was different: the image changed continuously under the player's control and extended to the sides. An onlooker could see the monitors and the unusually wide chair without needing to understand the special electronics. At a crowded exhibition, the machine itself was part of the sales demonstration.</p>
+<h2 id="tx-1-an-expensive-navigable-landscape">TX-1: an expensive, navigable landscape</h2>
+<p>The December 1, 1983 product report gives the useful specifics of release. Tatsumi's new machine had been introduced in late October through four distributors including Kansai Seiki Seisakusho. The report identifies the cockpit and three twenty-inch color televisions, together with a driving game that uses a steering wheel, accelerator, brake, and two-position gear shift. It describes the separate panels as a connected view, and the impressive dimensions are obvious in the accompanying cabinet photograph. The list price was ¥1,980,000. At the 1983 average exchange rate that is about US$8,335 at the time, or approximately $28,100 in late-2026 U.S. purchasing power. [<a href="#A06">A06</a>, <a href="#B15">B15</a>, <a href="#B16">B16</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Japanese original TX-1 detailed release article with three-monitor screenshot, cabinet and ¥1,980,000 price. © Amusement Press, Game Machine December 1, 1983 p26." height="1650" loading="lazy" src="assets/tatsumi-electronics/tx-launch.webp" width="944"/></button><figcaption>Japanese original TX-1 detailed release article with three-monitor screenshot, cabinet and ¥1,980,000 price. © Amusement Press, Game Machine December 1, 1983 p26. <a href="#A06">[A06]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original full-color TX-1 Japanese advertisement with TAZMI branding, cabinet and technical detail. © Amusement Press, Game Machine March 1, 1984 #231 p28." height="1149" loading="lazy" src="assets/tatsumi-electronics/tx-japan-ad.webp" width="1650"/></button><figcaption>Original full-color TX-1 Japanese advertisement with TAZMI branding, cabinet and technical detail. © Amusement Press, Game Machine March 1, 1984 #231 p28. <a href="#A09">[A09]</a></figcaption></figure>
+<p>The objective is a timed race rather than simply earning points by continuing indefinitely. The driver's view shows the car ahead and the roadway from just behind it. Slowing for curves and recovering from mistakes matter because the available time limits progress. The Japanese press report describes three branching checkpoints, eight possible courses, and five timed stages. The manual for the Atari-manufactured machine calls the game three main stages. These descriptions need not be competing claims about the precise original program: counting the named phases and counting the timed portions can produce different numbers, and regional programs may also differ. The Japanese and Western descriptions are therefore reported as written, with the common goal of completing the selected race within its time constraints. [<a href="#A06">A06</a>, <a href="#B09">B09</a>]</p>
+<p>A branching course is one of the things that distinguishes TX-1 from a familiar repeated circuit. The roadway divides, and the player chooses which direction to take. That choice changes the scenery and subsequent portion of the race. Original advertisements show the course map with letters at the ends of the branches. The center screen carries the stage, speed and remaining time. To its left are the map and score; to its right, stars record overtaken vehicles. These are not three televisions simply repeating the same image. The peripheral screens show the continuation of the road and separately organized game information.</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="February 1984 TAZMI advertisement detail, showing the Japanese white-and-striped cockpit, unlike the Atari cabinet. © Amusement Press, Game Machine February 1, 1984 #229 p26." height="596" loading="lazy" src="assets/tatsumi-electronics/tx-taito-ad.webp" width="653"/></button><figcaption>February 1984 TAZMI advertisement detail, showing the Japanese white-and-striped cockpit, unlike the Atari cabinet. © Amusement Press, Game Machine February 1, 1984 #229 p26. <a href="#A08">[A08]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Three connected game images in the original factory ad, with map and score, central racing information and passed-car stars. © Amusement Press, Game Machine March 1, 1984 #231 p28." height="435" loading="lazy" src="assets/tatsumi-electronics/tx-dashboard.webp" width="1650"/></button><figcaption>Three connected game images in the original factory ad, with map and score, central racing information and passed-car stars. © Amusement Press, Game Machine March 1, 1984 #231 p28. <a href="#A09">[A09]</a></figcaption></figure>
+<p>There is a practical difference between appreciating the title in a small emulator window and experiencing the intended original. A reduced widescreen view can preserve the geometry of the connected display, but matters such as peripheral vision, the width of the panels and the player's position relative to them no longer make the same physical impression. The Atari manual specifies four channels of sound and a seat assembly containing three speakers, with a fourth speaker in the main cabinet. The sound came from distinct parts of the cockpit. That is a documented feature of the physical equipment, not a claim that every surviving modern configuration faithfully recreates it. [<a href="#B09">B09</a>]</p>
+<p>A period American review made a particularly sensible observation. Play Meter in January 1984 acknowledged that the machine looked and sounded impressive but declined to assign a return-on-investment rating until it knew the price. In an arcade in which one large machine could occupy the floor space of more than one upright, such caution made commercial sense. The beautiful view was not the only thing the operator was buying. Shipping, installation, electricity, three monitors, maintenance and a large footprint were part of the investment. The American original list price of $5,499 is widely repeated in later compilations but has not been verified in a primary operator price list here. A June 1986 classified advertisement gives a documented used TX-1 asking price of $1,500, equivalent to roughly $4,600 in late-2026 dollars. That is evidence of an advertised secondhand price, not a confirmed sale or the 1984 new-machine price. [<a href="#B11">B11</a>, <a href="#B13">B13</a>]</p>
+<h2 id="why-atari-s-tx-1-was-not-the-japanese-cabinet">Why Atari's TX-1 was not the Japanese cabinet</h2>
+<p>The December 15, 1983 edition of Game Machine carried a report about Tatsumi's first overseas manufacturing and sales permissions. The territories are the key: the North and South American arrangement went through Namco to Atari; outside Japan and the Americas, Taito was the licensee. The article names the overseas companies and their responsibilities, rather than merely recording the name of a cabinet encountered at a show. [<a href="#A07">A07</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original story explaining Atari through Namco in the Americas and Taito outside Japan and the Americas. © Amusement Press, Game Machine December 15, 1983 #226 p3." height="1021" loading="lazy" src="assets/tatsumi-electronics/license-report.webp" width="588"/></button><figcaption>Original story explaining Atari through Namco in the Americas and Taito outside Japan and the Americas. © Amusement Press, Game Machine December 15, 1983 #226 p3. <a href="#A07">[A07]</a></figcaption></figure>
+<p>Atari itself confirmed the Namco licensing relationship in its December 1983 Coin Connection publication. Its western regional sales manager Bob Harvey discussed the strong attention from large arcade operators at the American show and forecast February or March 1984 availability. The report and contemporary Star Tech Journal coverage establish the preview and proposed launch window. A later catalogue lists March. The precise day the first commercial unit left an Atari factory is not established. [<a href="#B10">B10</a>, <a href="#B12">B12</a>, <a href="#A22">A22</a>]</p>
+<p>The actual operator manual removes any remaining ambiguity about the original design credit. Atari's first-printing TM-262 explicitly attributes creation to Tatsumi and manufacture to Atari, while identifying Namco's Western Hemisphere rights and Taito's other overseas rights. It is an unusually clean example of several names that belong in the same history but should not all be assigned the same role. Atari's manufacturing work was substantial: it had to make, assemble, support and distribute a very large piece of arcade equipment for the markets it served. None of that changes Tatsumi's documented development role.</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Atari TX-1 operator manual, first-printing original cover." height="1650" loading="lazy" src="assets/tatsumi-electronics/atari-cover.webp" width="1262"/></button><figcaption>Atari TX-1 operator manual, first-printing original cover. <a href="#B09">[B09]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="TM-262 installation table and territorial credit, printed p1-2. Atari manufactured machine is 650 lb and 71.4 inches tall." height="668" loading="lazy" src="assets/tatsumi-electronics/atari-spec.webp" width="672"/></button><figcaption>TM-262 installation table and territorial credit, printed p1-2. Atari manufactured machine is 650 lb and 71.4 inches tall. <a href="#B09">[B09]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Atari original cabinet assembly illustration, showing main, seat and upper header sections (PDF p13)." height="1650" loading="lazy" src="assets/tatsumi-electronics/atari-assembly.webp" width="1265"/></button><figcaption>Atari original cabinet assembly illustration, showing main, seat and upper header sections (PDF p13). <a href="#B09">[B09]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original manual cabinet view used for stabilization and assembly, PDF p11. This is not a wood-cutting blueprint." height="919" loading="lazy" src="assets/tatsumi-electronics/atari-parts.webp" width="1312"/></button><figcaption>Original manual cabinet view used for stabilization and assembly, PDF p11. This is not a wood-cutting blueprint. <a href="#B09">[B09]</a></figcaption></figure>
+<p>There is more than a difference in the words printed on the side. In the March 1, 1984 Japanese advertisement, Tatsumi specified a height of 1,440 mm, depth of 1,775 mm, width of 1,380 mm, weight of 235 kg, and a power rating of 330 W at AC 100 V. That is approximately 56.7 inches tall, 69.9 inches deep, and 54.3 inches wide, with a mass of about 518 pounds. The advertisement shows the white decorated front and rear units of the commercial Japanese machine. It also identifies a total front and rear mass, not the weight of just the monitor compartment. [<a href="#A09">A09</a>]</p>
+<p>Atari's installation table gives a width of 55 inches, length of 73 inches, height of 71.4 inches, weight of 650 pounds and nominal consumption of 500 W. It was delivered in three sections: the main section containing the displays, control equipment and one speaker; the seat section with the other speakers; and the header section with advertising panels and lighting. The manual's assembly drawings and its illustrated parts section make it clear what that description means. The difference in overall height is substantial, even though their widths are close. [<a href="#B09">B09</a>]</p>
+<p>This is exactly the kind of detail a restoration or reproduction project needs before assuming an arcade cabinet plan is universal. The same title, and essentially the same visual premise, were sold in materially different physical objects. Overall factory measurements are useful but not enough for a full woodworking pattern. We have not found a complete set of factory cut drawings for either model. A restoration of a Japanese cabinet should not be based uncritically on the American outline just because the latter manual is more accessible.</p>
+<p>The international arrangement also shows how Tatsumi could remain in Nara while its technology reached other regions. Its long-term corporate timeline specifically records the export of computer-graphics technology to the United States and Europe in October 1983. The agreement and manufacture records explain that wording in a much less abstract way. Tatsumi was not merely shipping a few finished branded machines to overseas collectors; it was providing technology for licensed manufacture and distribution. [<a href="#A07">A07</a>, <a href="#A19">A19</a>, <a href="#B09">B09</a>, <a href="#B10">B10</a>]</p>
+<h2 id="a-larger-tx-1-and-a-different-racing-game">A larger TX-1 and a different racing game</h2>
+<p>The autumn 1984 Japanese show issue introduced TX-1 V.8 as a development of the earlier attraction. The original Japanese article is particularly valuable because an automated reading of the small printed characters had rendered the display specification incorrectly. Inspection of the printed page shows that the new version expanded the size to twenty-six-inch displays and used enhanced sound. It also called attention to more demanding driving skills. There is no assertion in that article that the product consisted of two interconnected racing cabinets. The show photograph and reproduced screenshot establish the title as it appeared at that time. [<a href="#A10">A10</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Tatsumi exhibition booth and text describing the 26-inch monitors of TX-1 V.8. © Amusement Press, Game Machine October 15, 1984 #246 p13." height="680" loading="lazy" src="assets/tatsumi-electronics/tx-v8-show.webp" width="542"/></button><figcaption>Tatsumi exhibition booth and text describing the 26-inch monitors of TX-1 V.8. © Amusement Press, Game Machine October 15, 1984 #246 p13. <a href="#A10">[A10]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original TX-1 V.8 panoramic screenshot from the show report. © Amusement Press, Game Machine October 15, 1984 #246 p13." height="198" loading="lazy" src="assets/tatsumi-electronics/tx-v8-screen.webp" width="571"/></button><figcaption>Original TX-1 V.8 panoramic screenshot from the show report. © Amusement Press, Game Machine October 15, 1984 #246 p13. <a href="#A10">[A10]</a></figcaption></figure>
+<p>The modern authorized Arcade Archives release provides a fresh point of reference. Its November 19, 2026 release describes TX-1 V.8 as an original 1984 Tatsumi racing game. It introduces different Grand Prix scenery and makes possible recovery from spinouts or overturning, along with a leap over competitors. These are specific changes to play, not just the larger televisions. The game was made available on current console platforms in 2026; its absence from the inspected current MAME TX-1 driver is therefore not evidence that the program is inaccessible. The original TX-1 was itself issued in the authorized series on July 30 of the same year. [<a href="#C18">C18</a>, <a href="#C19">C19</a>]</p>
+<p>The third entry in the multi-screen driving line was Buggy Boy, and it changed the character of Tatsumi's racing game considerably. The original Japanese release report, printed September 1, 1985, places it in late July. A detailed news photograph shows the sit-down cabinet and the three connected displays; the report identifies twenty-inch monitors. The operator price is explicitly ¥1,287,000, approximately $16,900 in today's U.S. dollars using the 1985 annual rate and inflation basis. A later brief catalogue rounded that figure to ¥1,280,000. The earlier detailed report is used for the precise price. [<a href="#A11">A11</a>, <a href="#A13">A13</a>, <a href="#C01">C01</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Buggy Boy release report, cabinet and screen photograph; late July 1985, ¥1,287,000 operator price. © Amusement Press, Game Machine September 1, 1985 #267 p20." height="1650" loading="lazy" src="assets/tatsumi-electronics/buggy-launch.webp" width="1076"/></button><figcaption>Buggy Boy release report, cabinet and screen photograph; late July 1985, ¥1,287,000 operator price. © Amusement Press, Game Machine September 1, 1985 #267 p20. <a href="#A11">[A11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="23rd AM Show picture coverage of the new arcade attractions, including Tatsumi Buggy Boy. © Amusement Press, Game Machine November 1, 1985, PDF p6." height="675" loading="lazy" src="assets/tatsumi-electronics/buggy-show.webp" width="514"/></button><figcaption>23rd AM Show picture coverage of the new arcade attractions, including Tatsumi Buggy Boy. © Amusement Press, Game Machine November 1, 1985, PDF p6. <a href="#A13">[A13]</a></figcaption></figure>
+<p>Rather than earn points primarily by passing competitors on a Formula racing course, Buggy Boy sends its small open vehicle across obstacle courses. Five course selections each contain successive legs. Flags and numbered gates offer points, and the correct flag sequence yields a bonus; time gates extend the next leg. The driver has to contend with fences, rocks, fallen timber, water and terrain that can upset the vehicle. Smaller bumps allow a brief jump or two-wheel performance. The player is not always best served by steering simply away from every object. The route with the highest score and the route that is easiest to survive are not necessarily the same.</p>
+<p>The September 1985 report specifies the familiar wheel, accelerator, brake and gear-shift controls, and describes the use of the timer between legs. The original factory exhibit offers a different example of what a large screen arrangement could do: the landscape and obstacles are visible across the joined panels, and their variety gives an incentive to explore multiple courses. Where TX-1 had tried to build a dramatic formal motor-racing setting, Buggy Boy used the view to turn a rough track into a playful obstacle course.</p>
+<p>The compact version changes the practical situation for operators even more. A March 1986 trade-show photograph documents a smaller upright. Play Meter's April 1 report on Data East's exhibits in America specifically describes Speed Buggy as available in both a three-monitor sit-down version and a conventional upright. Its report mentions the five courses, flags and obstacles. The same article listed a $995 price for several Data East conversion kits, but those kits were Ring King, Express Raider and Breakthru; the price does not belong to Speed Buggy. [<a href="#A14">A14</a>, <a href="#B14">B14</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="IMA 1986 photograph of Tatsumi’s compact 14-inch upright Buggy Boy, identified in its contemporary caption. © Amusement Press, Game Machine March 1, 1986 #279 p9." height="531" loading="lazy" src="assets/tatsumi-electronics/buggy-upright.webp" width="395"/></button><figcaption>IMA 1986 photograph of Tatsumi’s compact 14-inch upright Buggy Boy, identified in its contemporary caption. © Amusement Press, Game Machine March 1, 1986 #279 p9. <a href="#A14">[A14]</a></figcaption></figure>
+<p>This was not an inexplicable alternate name or a different developer's game merely because the United States title is Speed Buggy. Contemporary sources support the link to Tatsumi and to Data East's regional offer. The current preservation driver also distinguishes original cockpit versions and the 1986 upright Buggy Boy Junior/Speed Buggy. The smaller machine should not inherit the dimensions or original monitor count of the large Japanese unit. It is a different physical format for the same family of play. A customer who remembers Speed Buggy in a modest single-screen arcade may be remembering exactly the machine Data East advertised, not a faulty recollection of the more elaborate cockpit.</p>
+<p>The economics are worth noting. The original detailed Buggy Boy Japanese operator price is markedly lower in both nominal yen and exchange-adjusted present dollars than TX-1's earlier list price. A list price and an operator price are not necessarily identical commercial measures, so the comparison should not be treated as a margin calculation. It does indicate that the large cockpit format did not have to remain at the earlier extreme of expense. The later upright offered another route to a location that could not accommodate three CRTs. Such adaptations are an important part of the company's business history, not secondary versions that can be discarded because they are less spectacular.</p>
+<h2 id="lock-on-the-compact-simulator-enters-the-line">Lock-On: the compact simulator enters the line</h2>
+<p>Lock-On was introduced in mid-November 1986, according to the December 1 product report. The report depicts both an upright and a cockpit and names the two formats in its text. The narrower upright has an enclosed black front with a conspicuously angled control area, while the cockpit adds a seat and surround, attracting attention with its large colored side art. Both are original forms, not one original machine and one unidentified conversion. The January 1987 factory advertisement shows them together in color. [<a href="#C02">C02</a>, <a href="#C03">C03</a>, <a href="#A15">A15</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Lock-On's original Japanese launch article, side-by-side upright and cockpit photographs and pricing. © Amusement Press, Game Machine December 1, 1986 #297 p18." height="1570" loading="lazy" src="assets/tatsumi-electronics/lockon-report.webp" width="1120"/></button><figcaption>Lock-On's original Japanese launch article, side-by-side upright and cockpit photographs and pricing. © Amusement Press, Game Machine December 1, 1986 #297 p18. <a href="#C02">[C02]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="1987 color advertisement depicts upright and cockpit, with period TATSUMI logo. © Amusement Press, Game Machine January 1, 1987 #299 p22." height="1151" loading="lazy" src="assets/tatsumi-electronics/lockon-ad.webp" width="1650"/></button><figcaption>1987 color advertisement depicts upright and cockpit, with period TATSUMI logo. © Amusement Press, Game Machine January 1, 1987 #299 p22. <a href="#A15">[A15]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Catalogue's bottom row includes Lock-On upright and competing simulator equipment. © Amusement Press, Game Machine January 1, 1987 #299 p32." height="712" loading="lazy" src="assets/tatsumi-electronics/lockon-catalogue.webp" width="1650"/></button><figcaption>Catalogue's bottom row includes Lock-On upright and competing simulator equipment. © Amusement Press, Game Machine January 1, 1987 #299 p32. <a href="#C03">[C03]</a></figcaption></figure>
+<p>The game retained the company's interest in the spatial impression of the equipment but placed the player in a simulated aircraft rather than a car. The single screen displayed the virtual landscape in a forward view. The controls and graphical instrumentation resemble those of a simulated flight attraction; the product report notes that the displayed environment appears to grow rapidly from the middle of the image. It describes the experience as a three-dimensional effect, not as modern polygon hardware. A great deal of the machine's attraction comes from how the graphics respond to the input. This is not the same challenge as creating a three-monitor connected panorama, but it is a related problem in giving the player a coherent sense of position.</p>
+<p>The cabinet image in the large January advertisement is staged around the experience of sitting behind a simulated instrument panel. Its wording claims a world first for the head-up-display feature. That is a claim from Tatsumi's own marketing, and independent evidence establishing an industry-wide priority has not been found. The advertisement is nevertheless valuable because it shows how the company chose to communicate its technical identity after three driving attractions. The red TATSUMI wordmark, also printed on the seating unit, is a distinct spelling from the earlier TAZMI logotype.</p>
+<p>The operator costs were plainly stated: ¥775,000 for the cockpit and ¥695,000 for the upright, as detailed in the December product report and summarized in the January 1 catalogue. At 1986 exchange and U.S. inflation rates these are roughly $14,100 and $12,700 in late-2026 dollars. Providing the same underlying video game in a tall upright and a sit-down attraction, with an eighty-thousand-yen difference between them, made the premium form an option rather than a requirement. The two photographs and separate prices are better evidence of commercial formats than a later list of game names. [<a href="#C02">C02</a>, <a href="#C03">C03</a>, <a href="#B15">B15</a>, <a href="#B16">B16</a>]</p>
+<p>Neither price includes an independently verified service package or commercial location agreement. The costs belong to the historical Japanese operator offerings. That is an important distinction from the price of a surviving cabinet in a private sale today, when condition and rarity may matter more than the machine's original inflation-adjusted cost.</p>
+<p>The current MAME preservation records list Lock-On revisions C and E. Unlike several of Tatsumi's later entries, those driver registrations do not carry an imperfect-graphics warning. That does not certify every feature of the associated cabinet hardware or tell us which software revision shipped on which day. It identifies the programs represented in the current emulator and provides a useful starting point for comparing later preservation evidence. [<a href="#C14">C14</a>]</p>
+<h2 id="gray-out-a-machine-that-was-advertised-but-never-established-as-shipped">Gray Out: a machine that was advertised but never established as shipped</h2>
+<p>The most unusual discovery in the Tatsumi archive is not a familiar game with many surviving examples. It is a brochure for Gray Out, an attraction that can be placed in a dated Japanese trade-show report yet cannot currently be established as a commercially delivered title.</p>
+<p>At the twenty-fifth Amusement Machine Show in 1987, Tatsumi's booth presented Gray Out. The November 1 report includes a booth photograph and a reproduced image of the game. It describes a motion cockpit linked to the action on a twenty-six-inch display. The date establishes that the prototype was seen by the public and the trade. Appearances in a release catalogue are not enough to establish actual shipment. In an English export report in November 1988, the period journalist explicitly referred back to Gray Out and explained that it had not shipped. [<a href="#B02">B02</a>, <a href="#A17">A17</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="25th AM Show documentation of Gray Out, the 1987 prototype motion cockpit. © Amusement Press, Game Machine November 1, 1987 #319, PDF p5." height="675" loading="lazy" src="assets/tatsumi-electronics/gray-exhibit.webp" width="525"/></button><figcaption>25th AM Show documentation of Gray Out, the 1987 prototype motion cockpit. © Amusement Press, Game Machine November 1, 1987 #319, PDF p5. <a href="#B02">[B02]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Rare original Gray Out factory brochure cover, showing intended motion unit. Tatsumi 1987; TAFA/Dphower." height="1194" loading="lazy" src="assets/tatsumi-electronics/gray-front.webp" width="850"/></button><figcaption>Rare original Gray Out factory brochure cover, showing intended motion unit. Tatsumi 1987; TAFA/Dphower. <a href="#C07">[C07]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Factory reverse, showing five-route mission structure and documented intended cabinet measurements; evidence of promotion, not commercial shipment. Tatsumi 1987; TAFA/Dphower." height="1194" loading="lazy" src="assets/tatsumi-electronics/gray-back.webp" width="850"/></button><figcaption>Factory reverse, showing five-route mission structure and documented intended cabinet measurements; evidence of promotion, not commercial shipment. Tatsumi 1987; TAFA/Dphower. <a href="#C08">[C08]</a></figcaption></figure>
+<p>The surviving original sales brochure makes this case especially fascinating. Its cover presents large dramatic artwork, a picture of the intended cabinet and the Gray Out logo. The reverse has a connected route map and a compact illustrated instruction section. The five advertised missions are composed of a start and sections that branch across nine areas. It is a development of the company's established idea that the virtual environment can offer a choice of routes, now transferred to a simulated flying attraction. The brochure indicates that a player could choose between areas in the middle portions of the route, and that available fuel acts as a limiting resource. These are features of the advertised game design, not observations from a surviving executable.</p>
+<p>The lower part of the reverse is a real factory dimension drawing. It gives a depth of 2,100 mm, height of 1,770 mm, and a maximum width of 1,260 mm with the detachable coin box included. The main base is shown as 1,040 mm wide, and the upper cabinet as 840 mm wide at its broadest indicated point. At 410 kilograms, approximately 904 pounds, the proposed machine was exceptionally heavy. The sheet divides that mass between its upper and lower sections, identifies a twenty-six-inch color monitor, and gives 700 W consumption at AC 100 V. That is detailed commercial design documentation, not a measurement inferred from the perspective of artwork. [<a href="#C07">C07</a>, <a href="#C08">C08</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original dimensioned elevations and technical block establish the intended cabinet's dimensions and mass. Tatsumi 1987; TAFA/Dphower." height="239" loading="lazy" src="assets/tatsumi-electronics/gray-elevations.webp" width="765"/></button><figcaption>Original dimensioned elevations and technical block establish the intended cabinet's dimensions and mass. Tatsumi 1987; TAFA/Dphower. <a href="#C08">[C08]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="English export trade report explicitly distinguishes unshipped Gray Out from Tatsumi's new Apache3. © Amusement Press, Game Machine November 1, 1988 #343, PDF p14." height="1650" loading="lazy" src="assets/tatsumi-electronics/gray-unshipped.webp" width="1147"/></button><figcaption>English export trade report explicitly distinguishes unshipped Gray Out from Tatsumi's new Apache3. © Amusement Press, Game Machine November 1, 1988 #343, PDF p14. <a href="#A17">[A17]</a></figcaption></figure>
+<p>To put that in context, the American TX-1 weighs 650 pounds in its operator manual, while the Japanese triple-screen TX-1 is about 518 pounds. Gray Out's design was substantially heavier despite using one screen, consistent with the complexity of a moving seat assembly. Its reported footprint, design and materials would have had serious implications for transporting the apparatus and placing it on a location floor. We do not know whether those considerations caused the decision not to ship; the documents do not give the reasons. A company can advertise an ambitious attraction and later decide it is not ready or practical, but we cannot infer the internal commercial decision from the size alone.</p>
+<p>A full brochure is often a powerful clue that a machine was marketed. In this case it illuminates the difference between marketing and production especially well. Tatsumi evidently reached the point of commissioning printed literature and displaying a machine. The contemporary 1988 report still said that it had not shipped. We have no later factory announcement reversing that finding, no established production quantity, no authenticated commercial cabinet sale, and no confirmed preserved program. The most accurate status is a documented, promoted prototype not established as shipped. Later evidence could change that description.</p>
+<p>The cabinet material is also an unusual historical survival in its own right. The dimension diagram supplies a meaningful starting point for studying a machine that might not otherwise be available to measure. It is not a complete drawing set specifying every panel thickness, structural joint or moving component. The present cabinet dossier preserves the original front and side elevations and the context explaining their limitations. A reconstruction based on them would still be an interpretation.</p>
+<h2 id="apache-3-the-next-motion-attraction-reaches-market">Apache 3: the next motion attraction reaches market</h2>
+<p>The next project was Apache 3, revealed in the November 1988 trade show report and mentioned in the same discussion that established Gray Out's non-shipment. The report describes a motion experience, with the image and the cabinet responding to the player's simulated helicopter movement. A fixed form was exhibited alongside it. They share the title but differ fundamentally as physical objects. [<a href="#A16">A16</a>, <a href="#A17">A17</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Japanese AM Show report including original Tatsumi booth and Apache 3. © Amusement Press, Game Machine November 1, 1988 #343 p9." height="651" loading="lazy" src="assets/tatsumi-electronics/apache-show.webp" width="515"/></button><figcaption>Japanese AM Show report including original Tatsumi booth and Apache 3. © Amusement Press, Game Machine November 1, 1988 #343 p9. <a href="#A16">[A16]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Apache 3 original launch article with moving and fixed cockpit photos, pricing and release distinctions. © Amusement Press, Game Machine January 15, 1989 #348 p19." height="1622" loading="lazy" src="assets/tatsumi-electronics/apache-launch.webp" width="1365"/></button><figcaption>Apache 3 original launch article with moving and fixed cockpit photos, pricing and release distinctions. © Amusement Press, Game Machine January 15, 1989 #348 p19. <a href="#C05">[C05]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Fixed Apache 3 cockpit advertisement, with authentic manufacturer's dimensions and 140 kg weight. © Amusement Press, Game Machine January 1, 1989 #347 p16." height="1117" loading="lazy" src="assets/tatsumi-electronics/apache-ad.webp" width="1645"/></button><figcaption>Fixed Apache 3 cockpit advertisement, with authentic manufacturer's dimensions and 140 kg weight. © Amusement Press, Game Machine January 1, 1989 #347 p16. <a href="#C04">[C04]</a></figcaption></figure>
+<p>The Japanese product article dated January 15, 1989 identifies Tatsumi and gives the release of the moving model in mid-November 1988. A non-moving cockpit was planned for February. This is useful precision: it tells us why a title dated 1988 may have a fixed-cockpit advertisement from early 1989. The fixed unit's exact first shipment is not established by the planned date alone.</p>
+<p>The moving cabinet is depicted perched on a wide mechanical base, with a shell decorated with artwork and the name printed above the aperture. The fixed cabinet photograph has a closely related shell but lacks that exposed support structure. Both are sizable pieces of arcade furniture. An original January 1, 1989 advertisement for the fixed cockpit gives depth 1,700 mm, width 670 mm (maximum 785 mm), height 1,570 mm, weight 140 kg, and 155 W at AC 100 V. Those are dimensions of the fixed form stated by the manufacturer. They are not dimensions of the mechanism beneath the moving version, which remain unconfirmed. [<a href="#C04">C04</a>, <a href="#C05">C05</a>]</p>
+<p>The moving model's operator price was ¥985,000, versus ¥685,000 for the fixed cockpit. Using the 1988 average yen exchange rate and historical U.S. inflation, those figures are approximately $21,800 and $15,200 respectively. An optional machine offering movement at an additional ¥300,000 has a different cost structure from the smaller upright/cockpit price difference of Lock-On. It costs more to produce and maintain mechanical apparatus than a static shell, but exact costs and margins are unknown. The period record confirms the price difference and equipment, not how individual component costs were calculated. [<a href="#C05">C05</a>, <a href="#B15">B15</a>, <a href="#B16">B16</a>]</p>
+<p>Apache 3's game is a sequence of twelve advertised phases in which the player is shown a moving landscape with a virtual mission and targets. The simulated forward view, movement effect, and specialized controls distinguish its play from a stationary side-scrolling game. Its historical importance here is its combination of a graphical experience and a mechanically responsive amusement machine. The report explicitly discusses the two cabinet variants alongside the same game, so it is neither necessary nor correct to assume every original machine moved.</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="1989 Electrocoin UK distribution promotion includes Tatsumi Apache 3 alongside unrelated manufacturers' titles; TAFA/Andy Welburn." height="1153" loading="lazy" src="assets/tatsumi-electronics/apache-electrocoin.webp" width="850"/></button><figcaption>1989 Electrocoin UK distribution promotion includes Tatsumi Apache 3 alongside unrelated manufacturers' titles; TAFA/Andy Welburn. <a href="#C09">[C09]</a></figcaption></figure>
+<p>The original export evidence supplies another connection to a known regional manufacturer. A 1989 promotional sheet from Britain's Electrocoin Sales shows the Apache 3 cabinet prominently, alongside other firms' products including the Gang Hunter upright, Ikari III and Bally's Truck Stop. That is evidence of an Electrocoin distribution offer in the United Kingdom. It is not evidence that Tatsumi manufactured the other products pictured, nor does it establish the number of Apache 3 units shipped. A surviving American flyer is catalogued separately in the Arcade Flyer Archive as a 1989 title. No corresponding original American retail invoice or confirmed US production total has been recovered. [<a href="#C09">C09</a>, <a href="#C20">C20</a>]</p>
+<p>MAME's current source records an Apache 3 variant licensed to Kana Corporation, identified as revision G, alongside Tatsumi revisions E and F. The source records a graphics-imperfection warning. It supports the existence of distinct preserved variants but does not indicate the full territory or terms of the Kana agreement. We do not know precisely how many cabinets or boards were produced for that licensee. The distinction deserves to be retained in any regional catalog rather than replaced by one universal developer/publisher entry. [<a href="#C16">C16</a>]</p>
+<h2 id="round-up-5-back-to-the-three-screen-chase">Round Up 5: back to the three-screen chase</h2>
+<p>The company had not abandoned its wide-screen racing experience while pursuing moving cabinets. Its 1989 show entry was Round Up 5, subtitled Super Delta Force in contemporary advertising. The October 15 show report and November 1 detailed product article show the three-panel view and a cockpit cabinet. The latter places its Japanese release at the beginning of November 1989. [<a href="#B03">B03</a>, <a href="#B04">B04</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="27th AM Show coverage includes Tatsumi's panoramic Round Up 5 attraction. © Amusement Press, Game Machine October 15, 1989 #366, PDF p5." height="666" loading="lazy" src="assets/tatsumi-electronics/roundup-show.webp" width="529"/></button><figcaption>27th AM Show coverage includes Tatsumi's panoramic Round Up 5 attraction. © Amusement Press, Game Machine October 15, 1989 #366, PDF p5. <a href="#B03">[B03]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Round Up 5 product report, three-screen view, cabinet photo, price and dimensions. © Amusement Press, Game Machine November 1, 1989 #367 p25." height="1538" loading="lazy" src="assets/tatsumi-electronics/roundup-launch.webp" width="875"/></button><figcaption>Round Up 5 product report, three-screen view, cabinet photo, price and dimensions. © Amusement Press, Game Machine November 1, 1989 #367 p25. <a href="#B04">[B04]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Color Round Up 5 Super Delta Force factory advertisement, with cockpit and several screen photographs. © Amusement Press, Game Machine December 1, 1989 #369 p5." height="1147" loading="lazy" src="assets/tatsumi-electronics/roundup-ad.webp" width="1568"/></button><figcaption>Color Round Up 5 Super Delta Force factory advertisement, with cockpit and several screen photographs. © Amusement Press, Game Machine December 1, 1989 #369 p5. <a href="#B05">[B05]</a></figcaption></figure>
+<p>The premise is a fast arcade chase in which the player pursues five fictional suspects across as many stages. The central screen shows the player vehicle and the road ahead, while the two outer displays carry the continuing scenery and game information. The driver chooses among branches, and the game extends the available time when the chase makes progress. A boost function on the shift lever increases the speed of the virtual car for a short interval. This is an arcade decision about managing the available time, not a driving simulator requiring a full simulation of real vehicle dynamics.</p>
+<p>The original picture of the connected screen shows a road crossing the center and continuing naturally into the left and right areas. A row of faces and indicators shows the suspects still to be encountered; time and score remain visible. The color advertisement, in green and red, contains several screenshots that convey how the fictional road environments change. The sense of continuity across the screens recalls TX-1, even though this is a quite different type of arcade objective.</p>
+<p>The November 1 report is noteworthy for giving approximate overall dimensions of 1.3 metres width, 1.9 metres depth and 1.8 metres height. The operator price was ¥1,280,000, around $25,100 in late-2026 purchasing power. The higher real-dollar equivalent than Buggy Boy's similarly sized yen figure partly reflects the intervening change in the exchange rate. The December 1 factory advertising states that the cabinet had three eighteen-inch color monitors, weighed 330 kg (280 kg front and 50 kg rear), and consumed 301 W at AC 100 V. These are the actual specifications of the promoted Japanese panoramic cockpit. [<a href="#B04">B04</a>, <a href="#B05">B05</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Period advertisement fine print identifies 18-inch monitors, weight and power; three-screen cabinet only. © Amusement Press, Game Machine December 1, 1989 #369 p5." height="159" loading="lazy" src="assets/tatsumi-electronics/roundup-spec.webp" width="682"/></button><figcaption>Period advertisement fine print identifies 18-inch monitors, weight and power; three-screen cabinet only. © Amusement Press, Game Machine December 1, 1989 #369 p5. <a href="#B05">[B05]</a></figcaption></figure>
+<p>The earlier three-monitor machine weighed 235 kg in its Japanese specification and was priced almost two million yen. Round Up 5 has a much larger stated mass of 330 kg and a lower nominal yen price. We do not know the exact engineering reason for the mass difference, nor do we have the manufacturing bill of materials. The figures make clear that sharing a concept did not mean reusing all of the original cabinet design. The 1989 photograph shows a different physical unit with front and rear shell, roof panel and colored graphics; the factory advertisement supplies the specific measurements.</p>
+<p>The currently preserved Round Up 5 implementation needs to be distinguished from this factory material. The driver identifies the game under its full title and has an imperfect-graphics flag; preserved configurations do not necessarily replicate the original three separate monitors or the entire physical presentation. That is especially relevant for a historian trying to reconcile a video capture of the program with a newspaper photograph of the original equipment. One shows the game in a particular preservation environment; the other documents what Tatsumi offered its operators. [<a href="#C17">C17</a>]</p>
+<h2 id="cycle-warriors-the-cv-system-takes-the-road">Cycle Warriors: the CV System takes the road</h2>
+<p>A 1991 factory flyer identifies Cycle Warriors as the first entry of the Tatsumi CV System. The badge appears prominently alongside the original character illustrations, and the copyright and manufacturer information are printed at the bottom. Akagi's directory assigns the Japanese release to March 1991. A February 15 original trade report on a European exhibition mentions the completed game in the Electrocoin portion of its coverage, placing it before the directory month. This establishes an export exhibition and company relationship, not an exact first European shipment. [<a href="#A22">A22</a>, <a href="#C06">C06</a>, <a href="#C09a">C09a</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original Cycle Warriors factory flyer introduces four illustrated riders and identifies the first Tatsumi CV System title; TAFA/David Andrews." height="1194" loading="lazy" src="assets/tatsumi-electronics/cycle-flyer.webp" width="850"/></button><figcaption>Original Cycle Warriors factory flyer introduces four illustrated riders and identifies the first Tatsumi CV System title; TAFA/David Andrews. <a href="#C09a">[C09a]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="European trade exhibition coverage identifies Cycle Warriors in Electrocoin's display context. © Amusement Press, Game Machine February 15, 1991 #397, PDF p6." height="856" loading="lazy" src="assets/tatsumi-electronics/cycle-show.webp" width="1650"/></button><figcaption>European trade exhibition coverage identifies Cycle Warriors in Electrocoin's display context. © Amusement Press, Game Machine February 15, 1991 #397, PDF p6. <a href="#C06">[C06]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Flyer detail of six game photographs: riders, road scenery, score information and recovery interludes; TAFA/David Andrews." height="681" loading="lazy" src="assets/tatsumi-electronics/cycle-gameplay.webp" width="434"/></button><figcaption>Flyer detail of six game photographs: riders, road scenery, score information and recovery interludes; TAFA/David Andrews. <a href="#C09a">[C09a]</a></figcaption></figure>
+<p>The four people on the factory art are bounty hunters in an absurdly violent futuristic road setting. The screen images put several riders on the same roadway, with their life information and score above them; up to four positions are shown. Rather than a dedicated steering cockpit, the attraction presents a brawler-like experience from behind the motorcycle. The riders move across the width of the road, clash with exaggerated enemies and navigate attacks and obstacles. The unusual viewpoint brings together the rapid scaling of vehicles from a driving game and the close-range confrontations of a scrolling action game.</p>
+<p>The original flyer is full of playful illustrations of its different scenery. One image shows a crowded street, another the factory interior. It identifies interludes called Munch Time, in which characters encounter helpers for damage recovery. There is a contrast between the premise's threatening road and the colorful characters. This becomes a distinct game rather than just another application of a high-end racing cabinet. It is another direction for Tatsumi's image processing: the enlarged moving figures are part of the action itself.</p>
+<p>The Japanese operator survey printed on September 1, 1991 retains Cycle Warriors in its chart with an eighth-place entry and a stated twenty-three weeks. That gives us additional evidence of commercial circulation outside the nominal release-date list. It is not a count of sold units, gross earnings, or a full nationwide ranking. It is one reported survey at one date. [<a href="#B06">B06</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="1991 trade chart includes Cycle Warriors; operator-survey evidence, not production count. © Amusement Press, Game Machine September 1, 1991 #410, PDF p9." height="1650" loading="lazy" src="assets/tatsumi-electronics/cycle-chart.webp" width="1145"/></button><figcaption>1991 trade chart includes Cycle Warriors; operator-survey evidence, not production count. © Amusement Press, Game Machine September 1, 1991 #410, PDF p9. <a href="#B06">[B06]</a></figcaption></figure>
+<p>The preservation source identifies three programs, one unnumbered and two labelled B and C. The driver notes differences between CPU code revisions and marks their graphics imperfect. Those evidence points help establish a software lineage but do not prove which program corresponds to the European show, or that all photographed screens in the Japanese brochure exactly represent any one revision. The original flyer is still useful for the identity and the promoted gameplay, while the preservation project identifies what has survived. [<a href="#C15">C15</a>]</p>
+<h2 id="big-fight-an-unusual-two-in-one-game-closes-the-conventional-line">Big Fight: an unusual two-in-one game closes the conventional line</h2>
+<p>Big Fight — Big Trouble in the Atlantic Ocean is the 1992 title listed in Tatsumi's corporate chronology, and the precise date is established by the surviving Japanese product report. The combined January 1/15, 1993 issue of Game Machine, page 27, gives December 8 as its introduction. It explicitly calls Big Fight a scrolling combat game with eight-direction input and two buttons, and identifies it as a two-player simultaneous game in which a second player can join during play. The board was sold by itself with an operator price of ¥165,000, or about $3,120 in late-2026 U.S. dollars. [<a href="#B07">B07</a>, <a href="#A19">A19</a>]</p>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original Big Fight product announcement establishes December 8, 1992 introduction and board-only operator price. © Amusement Press, Game Machine January 1/15, 1993 #441 p27." height="1146" loading="lazy" src="assets/tatsumi-electronics/bigfight-report.webp" width="420"/></button><figcaption>Original Big Fight product announcement establishes December 8, 1992 introduction and board-only operator price. © Amusement Press, Game Machine January 1/15, 1993 #441 p27. <a href="#B07">[B07]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button aria-label="Enlarge illustration" class="image-enlarge" type="button"><img alt="Original Big Fight gameplay photograph associated with report about the story and versus modes. © Amusement Press, Game Machine January 1/15, 1993 #441 p27." height="262" loading="lazy" src="assets/tatsumi-electronics/bigfight-screen.webp" width="280"/></button><figcaption>Original Big Fight gameplay photograph associated with report about the story and versus modes. © Amusement Press, Game Machine January 1/15, 1993 #441 p27. <a href="#B07">[B07]</a></figcaption></figure>
+<p>The new machine let operators provide two kinds of play. The story mode is a scrolling confrontation in six stages, starting with a chosen character and travelling through successive scenes. The distinctive element stated in the factory product report is that defeated boss opponents can become available as playable characters after a stage. There is also a two-player competitive mode in which the characters face each other, with different individual abilities. The report specifies eight fighters for that mode. The same board could therefore provide the cooperative two-player experience of a belt-scrolling game and the closer confrontation associated with a head-to-head fighter.</p>
+<p>This is a fascinating change of business scale. Big Fight's board-only operator price was a small fraction of the early three-monitor cockpit's cost, even after allowing for the exchange-rate and inflation changes. An entire TX-1 included its enormous physical installation, display equipment and controls; a required cabinet or video display is not included in Big Fight's board-only price. Thus the comparison is not a loss of value for a formerly expensive kind of game. It is a way of seeing that Tatsumi was now supplying a different sort of product. A salon or amusement location could use compatible equipment rather than buying another several-hundred-kilogram attraction.</p>
+<p>There is also a clear sense of continuity in the graphics operation. The current MAME source places Big Fight and Cycle Warriors in related video hardware work, although their perspective and gameplay differ. Both remain represented with imperfect-graphics flags. A Japanese revision F and another parent set are currently recorded for Big Fight. Whether that parent set exactly matches a particular formally licensed export version has not been established, so it is not assigned an invented territorial label. [<a href="#C15">C15</a>]</p>
+<p>The conventional video-game line visible in the original trade evidence is short by the standards of the biggest manufacturers. It is important not to confuse this fact with an absence of ideas. Within that relatively small line, there is a three-screen driving machine, a follow-up, a playful obstacle racer and compact variant, a virtual flight attraction, an unshipped motion prototype, a released motion and fixed attraction, a panoramic chase, a motorcycle brawler and a scrolling combat/versus hybrid. Those are substantively different types of games and equipment. There is no need to invent a long list of titles to establish that Tatsumi was a creative engineering firm.</p>
+<h2 id="a-role-controlled-chronological-catalogue">A role-controlled chronological catalogue</h2>
+<p>This catalogue uses the earliest relevant original documentary evidence where available and the directory's month-level dates otherwise. Exhibition, announced dates, commercial release and surviving program revisions are distinct categories. It is a catalogue of the documented arcade and closely related amusement line, not an exhaustive register of later smartphone products.</p>
+<ul>
+<li><strong>King Derby</strong> — Tatsumi named on 1981 exhibition and 1982 vendor material; medal video game, table variants, equipment approval 95-2085 dated 1980. A separate 95-1882 marking in 1982. Specific preserved PCB identification remains tentative. [<a href="#A01">A01</a>, <a href="#A02">A02</a>, <a href="#A03">A03</a>, <a href="#A12">A12</a>, <a href="#C13">C13</a>]</li>
+<li><strong>TX-1</strong> — Tatsumi developer; prototype summer 1983, commercial Japanese late October; Taito overseas license and Namco/Atari arrangement in the Americas. Atari American preview late 1983 and planned February/March 1984; catalogued March. Three connected CRTs; distinct Japanese and Atari cabinet specifications. [A04–A09,B01,B09–B12]</li>
+<li><strong>TX-1 V.8</strong> — Tatsumi 1984 sequel/revision exhibited in autumn; updated twenty-six-inch screens and further game changes, modern authorized reissue verifies original 1984 year. [<a href="#A10">A10</a>, <a href="#C19">C19</a>]</li>
+<li><strong>Buggy Boy</strong> — Tatsumi, late July 1985 Japan; three-monitor obstacle racer. Data East displayed the same game family as Speed Buggy in America in 1986. [<a href="#A11">A11</a>, <a href="#A13">A13</a>, <a href="#B14">B14</a>]</li>
+<li><strong>Buggy Boy Junior / Speed Buggy upright</strong> — compact single-screen form documented 1986, separate from the full panorama. Preservation listings identify both. [<a href="#A14">A14</a>, <a href="#B14">B14</a>, <a href="#C18a">C18a</a>]</li>
+<li><strong>Lock-On</strong> — Tatsumi, mid-November 1986 Japan; cockpit and upright. [<a href="#C02">C02</a>, <a href="#C03">C03</a>, <a href="#A15">A15</a>]</li>
+<li><strong>Gray Out</strong> — Tatsumi, 1987 show and original factory brochure; not shipped according to 1988 press and no later commercial delivery established. Prototype, not a confirmed production release. [<a href="#B02">B02</a>, <a href="#A17">A17</a>, <a href="#C07">C07</a>, <a href="#C08">C08</a>]</li>
+<li><strong>Apache 3</strong> — Tatsumi, motion model introduced mid-November 1988; fixed cockpit planned February 1989; UK distribution offer by Electrocoin, separate Kana license in preserved program. [<a href="#A16">A16</a>, <a href="#A17">A17</a>, <a href="#C04">C04</a>, <a href="#C05">C05</a>, <a href="#C09">C09</a>, <a href="#C16">C16</a>]</li>
+<li><strong>Round Up 5 / Super Delta Force</strong> — Tatsumi, early November 1989. The original Japanese trade article specifies the panoramic three-screen cockpit. [B03–B05,C17]</li>
+<li><strong>Cycle Warriors</strong> — Tatsumi CV System first title, February 1991 European exhibit and March Japanese directory month; later operator survey. [<a href="#C06">C06</a>, <a href="#C09a">C09a</a>, <a href="#B06">B06</a>, <a href="#A22">A22</a>]</li>
+<li><strong>Big Fight / Big Trouble in the Atlantic Ocean</strong> — Tatsumi, December 8, 1992, board-only operator offering. Six-stage story and versus play. [<a href="#B07">B07</a>]</li>
+<li><strong>Dōshite Sō Naru no</strong> — Tatsumi palm-reading experience machine, April 1997 directory/corporate timeline. Separate interactive experience product, not established as a continuation of the conventional video-game board line. [<a href="#A22">A22</a>, <a href="#A19">A19</a>]</li>
+</ul>
+<p>The chronological list also identifies two areas still requiring more evidence. The first is any other early medal or amusement product before TX-1. The company was more than a decade old by 1983, but its capital history is not a catalogue of those products. The second is any game that might have been tried or promoted privately without a surviving advertisement or trade report. Gray Out demonstrates that such material can exist even when the released-program list is short. A missing entry is an invitation to document something, not an excuse to invent it.</p>
+<h2 id="a-manufacturer-that-did-not-vanish">A manufacturer that did not vanish</h2>
+<p>Some modern summaries stop with Big Fight and say that Tatsumi went out of the arcade business, without distinguishing the conventional video game line from the company's later amusement equipment. Its corporate timeline and current profile supply a more detailed account. The company changed its emphasis while retaining a recognizable identity.</p>
+<p>In April 1997 Tatsumi moved into an experience-based palm-reading machine, making use of image analysis for an entirely different amusement purpose. The company's history describes this explicitly as an adaptation of its expertise in high-speed picture processing. In August 1998 it introduced a card-printing experience called Lovegety STATION. It followed with print-sticker machines in August 2001, at a time when the broader Japanese amusement market had developed a thriving business in booths offering photographic souvenirs. The present corporate account acknowledges Sega's original Print Club innovation and does not claim Tatsumi invented that field. [<a href="#A19">A19</a>]</p>
+<p>The competitive difference it stresses is the quality of the picture and its ability to make the equipment and associated software in-house. These are company claims about its own strengths, not independent evidence that competing machines could not match them. There is a reasonable line from the earlier company's skilled control over electronic images to the later business of manipulating and printing photographs. It is more precise to regard this as an evolution of a technical capability than an uninterrupted series of the same game machines.</p>
+<p>Later developments include a photo download service known as DecoPica in 2007, smartphone applications in the following decade, a move into systems solutions in January 2019 and a compact print-sticker machine that March. The company records the introduction of a new prize-machine product Pitarion in March 2023. Its current product and service pages describe the machine as accommodating four prize positions, and identify the design, manufacture, management and support of modern amusement equipment as continuing activities. [A19,C10–C12]</p>
+<p>The current official profile identifies Satoshi Tatsumi as president, capital of thirty million yen, and the Nara headquarters at the modern Toichi-chō address. The government registry identifies the legal entity independently. There is no evidence in these sources of a legal dissolution or a successor company replacing a failed arcade concern in 1992. The continuing company has made changes in what it produces, and now has multiple offices and broader commercial services. The current staff interviews even include a description of first encountering Tatsumi through a magazine feature on Lock-On and being impressed at the engineering of a smaller manufacturer. That is a present employee's recollection of encountering the game, not an original production credit. [<a href="#A19">A19</a>, <a href="#A20">A20</a>, <a href="#C12">C12</a>]</p>
+<h2 id="the-preservation-problem-is-bigger-than-the-program">The preservation problem is bigger than the program</h2>
+<p>The surviving program listings give one perspective on Tatsumi's output. Inspecting the current MAME project code places TX-1 in its original Japan B and C revisions as well as a World version credited with the Atari/Namco/Taito license. The current entries mark sound imperfect on those versions. The Buggy Boy family includes cockpit revisions from 1985 and 1986, and a Junior/Speed Buggy single-screen release from 1986. Lock-On, Apache 3, Round Up 5, Cycle Warriors and Big Fight have their own driver records, with certain graphics limitations noted. King Derby has the documentary uncertainty already discussed. Gray Out and TX-1 V.8 are absent from the inspected registrations.</p>
+<p>This kind of preservation information is useful but is not the entire record. If an emulator can run the game logic while not fully recreating the original sound, monitor arrangement, physical vibration or control panel, it is possible to play a recognizable version while missing important parts of the intended arcade experience. That is particularly true of Tatsumi. Its distinctive attraction was so often the surrounding equipment that a conventional screenshot can make it look less extraordinary than it was.</p>
+<p>An authorized modern reissue is also a separate kind of preservation. The July 30 and November 19, 2026 releases of TX-1 and TX-1 V.8 credit Tatsumi explicitly as the original maker. The latter offers current players an opportunity to try a title not registered in the inspected MAME driver, without implying that the original machine and its large screens are suddenly commonplace. The source dates matter here: a claim that V.8 had not been accessible before a particular time can become outdated very quickly when a licensed release appears. [<a href="#C18">C18</a>, <a href="#C19">C19</a>]</p>
+<p>That is why the archive retains diagrams, license reports, product advertisements, photographs and price records in addition to the current emulator project metadata. We know from the original brochure how the proposed Gray Out would appear and how large it would have been, even though no release has been confirmed. We know from the actual Atari operator manual how three parts of TX-1 were delivered, what the complete cabinet weighed and how many speakers it had. We know from the publication that showed Big Fight just after its introduction how two modes fit together in one board offer. These are different classes of evidence and none can fully substitute for the others.</p>
+<p>A final note on the prices in this history: the Japanese figures have been converted at the Federal Reserve's annual average exchange rate for the relevant year, then adjusted using the ratio of November 2026 U.S. all-items consumer price index to the annual historical U.S. index. This is a general purchasing-power illustration, not a translation of Japanese domestic inflation, not a valuation of surviving arcade cabinets, and not a prediction of operator revenue. Where a precise contemporary asking price remains unverified it has been left unconfirmed. The same restraint applies to unit counts, employees' individual development roles and export terms. [<a href="#B15">B15</a>, <a href="#B16">B16</a>, <a href="#B17">B17</a>]</p>
+<p>Tatsumi's standing in arcade history is not dependent on being the largest company, the maker of the most machines, or having an incontestable claim to every technical first. What sets its history apart is the way its projects repeatedly link game design to the physical machine. There is an original Japanese TX-1 patent and a surviving American operator manual that both tell us something the other cannot. There is a detailed, dated photograph of an attraction that did not ship. There is the extraordinary size of Round Up 5, the alternative cabinet form of Speed Buggy, and the rather different concept of playing a defeated enemy in Big Fight. There is a continuing manufacturer that eventually directed much of its electronic imaging experience into another amusement industry.</p>
+<p>The panoramic cabinet is the company's most immediately recognizable image. Tatsumi made it so convincing that in some markets the overseas manufacturer became the name people remembered. The surviving source trail brings the designer's name back into view, and gives the individual engineering contribution its proper place.</p>
+<h2 id="related-histories">Related Arcade Side B histories</h2><p>Explore <a href="irem.html">Irem</a>, <a href="gaelco.html">Gaelco</a>, and <a href="tecmo-tehkan.html">Tecmo / Tehkan</a> for related arcade manufacturing, cabinet engineering and international licensing histories.</p><h2 id="references">References</h2><ol class="source-list">
+<li id="A01"><strong>A01.</strong> <a href="https://onitama.tv/gamemachine/pdf/19811115p.pdf#page=7">Game Machine, 1981-11-15 (PDF p7)</a> — King Derby exhibition</li>
+<li id="A02"><strong>A02.</strong> <a href="https://onitama.tv/gamemachine/pdf/19820201p.pdf#page=14">Game Machine, 1982-02-01 (PDF p14)</a> — King Derby original advert, p27</li>
+<li id="A03"><strong>A03.</strong> <a href="https://onitama.tv/gamemachine/pdf/19820415p.pdf#page=13">Game Machine, 1982-04-15 (PDF p13)</a> — King Derby alternate table, p24</li>
+<li id="A04"><strong>A04.</strong> <a href="https://onitama.tv/gamemachine/pdf/19831001p.pdf#page=3">Game Machine, 1983-10-01 (PDF p3)</a> — TX-1 prototype, p4</li>
+<li id="A05"><strong>A05.</strong> <a href="https://onitama.tv/gamemachine/pdf/19831101p.pdf#page=5">Game Machine, 1983-11-01 (PDF p5)</a> — TX-1 AM Show</li>
+<li id="A06"><strong>A06.</strong> <a href="https://onitama.tv/gamemachine/pdf/19831201p.pdf#page=14">Game Machine, 1983-12-01 (PDF p14)</a> — TX-1 release p26</li>
+<li id="A07"><strong>A07.</strong> <a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf#page=2">Game Machine, 1983-12-15 (PDF p2)</a> — Territorial license p3</li>
+<li id="A08"><strong>A08.</strong> <a href="https://onitama.tv/gamemachine/pdf/19840201p.pdf#page=14">Game Machine, 1984-02-01 (PDF p14)</a> — TX-1 factory advert p26</li>
+<li id="A09"><strong>A09.</strong> <a href="https://onitama.tv/gamemachine/pdf/19840301p.pdf#page=15">Game Machine, 1984-03-01 (PDF p15)</a> — TX-1 factory technical advertisement p28</li>
+<li id="A10"><strong>A10.</strong> <a href="https://onitama.tv/gamemachine/pdf/19841015p.pdf#page=7">Game Machine, 1984-10-15 (PDF p7)</a> — TX-1 V.8 exhibition p13</li>
+<li id="A11"><strong>A11.</strong> <a href="https://onitama.tv/gamemachine/pdf/19850901p.pdf#page=11">Game Machine, 1985-09-01 (PDF p11)</a> — Buggy Boy launch p20</li>
+<li id="A12"><strong>A12.</strong> <a href="https://onitama.tv/gamemachine/pdf/19851001p.pdf#page=14">Game Machine, 1985-10-01 (PDF p14)</a> — Equipment approval register</li>
+<li id="A13"><strong>A13.</strong> <a href="https://onitama.tv/gamemachine/pdf/19851101p.pdf#page=6">Game Machine, 1985-11-01 (PDF p6)</a> — Buggy Boy AM Show</li>
+<li id="A14"><strong>A14.</strong> <a href="https://onitama.tv/gamemachine/pdf/19860301p.pdf#page=5">Game Machine, 1986-03-01 (PDF p5)</a> — Buggy Boy smaller upright</li>
+<li id="A15"><strong>A15.</strong> <a href="https://onitama.tv/gamemachine/pdf/19870101p.pdf#page=12">Game Machine, 1987-01-01 (PDF p12)</a> — Lock-On color ad p22</li>
+<li id="A16"><strong>A16.</strong> <a href="https://onitama.tv/gamemachine/pdf/19881101p.pdf#page=5">Game Machine, 1988-11-01 (PDF p5)</a> — Apache 3 exhibit p9</li>
+<li id="A17"><strong>A17.</strong> <a href="https://onitama.tv/gamemachine/pdf/19881101p.pdf#page=14">Game Machine, 1988-11-01 (PDF p14)</a> — Gray Out non-shipment English report</li>
+<li id="A18"><strong>A18.</strong> <a href="https://onitama.tv/gamemachine/pdf/19890701p.pdf#page=12">Game Machine, 1989-07-01 (PDF p12)</a> — Manufacturer directory 1989</li>
+<li id="B01"><strong>B01.</strong> <a href="https://onitama.tv/gamemachine/pdf/19831101p.pdf#page=18">Game Machine, 1983-11-01 (PDF p18)</a> — English show report, president and prototype</li>
+<li id="B02"><strong>B02.</strong> <a href="https://onitama.tv/gamemachine/pdf/19871101p.pdf#page=5">Game Machine, 1987-11-01 (PDF p5)</a> — Gray Out AM Show</li>
+<li id="B03"><strong>B03.</strong> <a href="https://onitama.tv/gamemachine/pdf/19891015p.pdf#page=5">Game Machine, 1989-10-15 (PDF p5)</a> — Round Up 5 exhibition</li>
+<li id="B04"><strong>B04.</strong> <a href="https://onitama.tv/gamemachine/pdf/19891101p.pdf#page=13">Game Machine, 1989-11-01 (PDF p13)</a> — Round Up 5 launch p25</li>
+<li id="B05"><strong>B05.</strong> <a href="https://onitama.tv/gamemachine/pdf/19891201p.pdf#page=3">Game Machine, 1989-12-01 (PDF p3)</a> — Round Up 5 advertisement p5</li>
+<li id="B06"><strong>B06.</strong> <a href="https://onitama.tv/gamemachine/pdf/19910901p.pdf#page=9">Game Machine, 1991-09-01 (PDF p9)</a> — Cycle Warriors survey</li>
+<li id="B07"><strong>B07.</strong> <a href="https://onitama.tv/gamemachine/pdf/19930101p.pdf#page=14">Game Machine, 1993-01-01 (PDF p14)</a> — Big Fight introduction p27</li>
+<li id="C01"><strong>C01.</strong> <a href="https://onitama.tv/gamemachine/pdf/19851015p.pdf#page=11">Game Machine, 1985-10-15 (PDF p11)</a> — Buggy Boy catalogue</li>
+<li id="C02"><strong>C02.</strong> <a href="https://onitama.tv/gamemachine/pdf/19861201p.pdf#page=10">Game Machine, 1986-12-01 (PDF p10)</a> — Lock-On launch p18</li>
+<li id="C03"><strong>C03.</strong> <a href="https://onitama.tv/gamemachine/pdf/19870101p.pdf#page=17">Game Machine, 1987-01-01 (PDF p17)</a> — Lock-On catalogue p32–33</li>
+<li id="C04"><strong>C04.</strong> <a href="https://onitama.tv/gamemachine/pdf/19890101p.pdf#page=9">Game Machine, 1989-01-01 (PDF p9)</a> — Apache 3 fixed cockpit specifications</li>
+<li id="C05"><strong>C05.</strong> <a href="https://onitama.tv/gamemachine/pdf/19890115p.pdf#page=10">Game Machine, 1989-01-15 (PDF p10)</a> — Apache 3 motion and fixed introduction p19</li>
+<li id="C06"><strong>C06.</strong> <a href="https://onitama.tv/gamemachine/pdf/19910215p.pdf#page=6">Game Machine, 1991-02-15 (PDF p6)</a> — European Cycle Warriors exhibition</li>
+<li id="A19"><strong>A19.</strong> <a href="https://www.tatsu-mi.co.jp/company">Tatsumi official company profile and timeline</a> — Incorporation, corporate capital, chronology, current legal identity and activity</li>
+<li id="A20"><strong>A20.</strong> <a href="https://info.gbiz.go.jp/hojin/ichiran?hojinBango=9150001010685">Japan government gBizINFO registry</a> — Corporate number and current registry</li>
+<li id="A22"><strong>A22.</strong> Masumi Akagi, Arcade TV Game List (2006), original p46 and overseas section (private reference, no download) — Domestic catalogue and overseas dates; no private pages reproduced</li>
+<li id="B08"><strong>B08.</strong> <a href="https://patents.google.com/patent/US4760388A/en">US Patent 4,760,388, July 26, 1988</a> — Inventors, assignee, Japanese priority and filing, coordinated display drawings</li>
+<li id="B09"><strong>B09.</strong> <a href="https://files.arcadertfm.com/TX-1_TM-262_1st_Printing.pdf">Atari TM-262 first printing operator manual</a> — Original Western manufacture, installation characteristics, licensing and assembly</li>
+<li id="B10"><strong>B10.</strong> <a href="https://elibrary.arcade-museum.com/Atari-Coin-Connection/1983-December-7-11/1">Atari Coin Connection, December 1983, vol.7 no.11 p2</a> — AMOA preview and manufacturer/license</li>
+<li id="B11"><strong>B11.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1984-January-15/65">Play Meter, January 15, 1984, printed p62</a> — Period operator evaluation</li>
+<li id="B12"><strong>B12.</strong> <a href="https://elibrary.arcade-museum.com/classic/Star-Tech-Journal/1983-December-5-10/3">Star Tech Journal, December 1983, p3</a> — Contemporary attribution to Tazmi</li>
+<li id="B13"><strong>B13.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-June-15/75">Play Meter, June 15, 1986, printed p76</a> — Used-machine asking price</li>
+<li id="B14"><strong>B14.</strong> <a href="https://elibrary.arcade-museum.com/Play-Meter/1986-April-01/20">Play Meter, April 1, 1986, p20</a> — Data East Speed Buggy formats</li>
+<li id="B15"><strong>B15.</strong> <a href="https://fred.stlouisfed.org/data/AEXJPUS">Federal Reserve annual yen exchange rates AEXJPUS</a> — Historical average currency conversion</li>
+<li id="B16"><strong>B16.</strong> <a href="https://www.bls.gov/news.release/cpi.t01.htm">BLS November 2026 CPI-U</a> — Current U.S. consumer price index</li>
+<li id="B17"><strong>B17.</strong> <a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202111.pdf">BLS historic CPI-U table</a> — Historical annual index averages</li>
+<li id="C07"><strong>C07.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3917">Tatsumi original Gray Out brochure front; TAFA/Dphower (1987)</a> — Archived original marketing design</li>
+<li id="C08"><strong>C08.</strong> <a href="https://flyers.arcade-museum.com/videogame-flyers/3/gray-out-03912-02.jpg">Tatsumi original Gray Out brochure reverse; TAFA/Dphower (1987)</a> — Factory elevations and specification</li>
+<li id="C09"><strong>C09.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/3995">Electrocoin 1989 distribution flyer; TAFA/Andy Welburn</a> — UK Apache 3 distribution offer</li>
+<li id="C09a"><strong>C09a.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/2695">Tatsumi original Cycle Warriors flyer; TAFA/David Andrews (1991)</a> — First CV System product and factory screenshots</li>
+<li id="C10"><strong>C10.</strong> <a href="https://www.tatsu-mi.co.jp/service">Tatsumi business operations</a> — Current business and in-house product development</li>
+<li id="C11"><strong>C11.</strong> <a href="https://www.tatsu-mi.co.jp/pitalion">Tatsumi Pitarion product page</a> — Ongoing prize machine products</li>
+<li id="C12"><strong>C12.</strong> <a href="https://www.tatsu-mi.co.jp/staffvoice">Tatsumi official staff interviews</a> — Modern manufacturer continuity and recollection</li>
+<li id="C13"><strong>C13.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tatsumi/kingdrby.cpp">MAME project source: kingdrby.cpp</a> — Tentative identification, separate bootleg derivatives</li>
+<li id="C14"><strong>C14.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tatsumi/lockon.cpp">MAME project source: lockon.cpp</a> — Revision records</li>
+<li id="C15"><strong>C15.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tatsumi/cyclwarr.cpp">MAME project source: cyclwarr.cpp</a> — Cycle Warriors and Big Fight preserved registrations</li>
+<li id="C16"><strong>C16.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tatsumi/apache3.cpp">MAME project source: apache3.cpp</a> — Revisions and Kana licensed record</li>
+<li id="C17"><strong>C17.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tatsumi/roundup5.cpp">MAME project source: roundup5.cpp</a> — Current preservation registration</li>
+<li id="C18a"><strong>C18a.</strong> <a href="https://github.com/mamedev/mame/blob/master/src/mame/tatsumi/tx1.cpp">MAME project source: tx1.cpp</a> — TX-1 and Buggy Boy variant registrations</li>
+<li id="C18"><strong>C18.</strong> <a href="https://www.arcadearchives.com/en/title/aca-421/">HAMSTER official Arcade Archives TX-1</a> — Authorized reissue July 30, 2026</li>
+<li id="C19"><strong>C19.</strong> <a href="https://www.arcadearchives.com/en/title/aca-437/">HAMSTER official Arcade Archives TX-1 V.8</a> — Authorized reissue November 19, 2026</li>
+<li id="C20"><strong>C20.</strong> <a href="https://flyers.arcade-museum.com/videogames/show/40">Tatsumi Apache 3 US brochure catalog entry (1989)</a> — Catalogued brochure, not evidence of actual shipment</li>
+</ol></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Tatsumi Electronics · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 28, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
