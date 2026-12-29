@@ -1,7 +1,7 @@
 /* Arcade Side B archive totals — derived from the published directory cards. */
 (function () {
   "use strict";
-  var fallback = { companies: 63, games: 66 };
+  var fallback = { companies: 64, games: 67 };
 
   function countCards(html, selector) {
     var doc = new DOMParser().parseFromString(html, "text/html");
