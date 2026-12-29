@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Sun Electronics / SUNSOFT | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The Japanese electronics firm behind Funky Fish, Kangaroo, Arabian and Ikki: original cabinets, Atari and Sega licenses, the American subsidiary, Shanghai and later arcade development.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/sun-electronics.html">
+<meta property="og:title" content="Sun Electronics / SUNSOFT | Arcade Side B">
+<meta property="og:description" content="The Japanese electronics firm behind Funky Fish, Kangaroo, Arabian and Ikki: original cabinets, Atari and Sega licenses, the American subsidiary, Shanghai and later arcade development.">
+<meta property="og:url" content="https://arcadesideb.com/sun-electronics.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sun Electronics / SUNSOFT", "description": "The Japanese electronics firm behind Funky Fish, Kangaroo, Arabian and Ikki: original cabinets, Atari and Sega licenses, the American subsidiary, Shanghai and later arcade development.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://arcadesideb.com/sun-electronics.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style><style>article .source-list li{font:14px/1.45 Arial,Helvetica,sans-serif;margin:8px 0} article .overview-box li{font:16px/1.5 Arial,Helvetica,sans-serif} article .source-list a{overflow-wrap:anywhere}</style><style>.catalogue-entry{border-bottom:1px solid #c8beab;padding:4px 0}.catalogue-entry h3{font-size:21px}.catalogue-entry p{font-size:16px;overflow-wrap:anywhere}.image-enlarge{border:0;background:none;display:block;width:100%;padding:0;cursor:zoom-in}.inline-archive-figure img{height:auto;max-width:100%}article{overflow-wrap:anywhere}</style>
+<style>.source-note{font:14px/1.5 Arial,Helvetica,sans-serif;color:#62625b}.source-list li{overflow-wrap:anywhere}article .source-list li{margin:8px 0}.inline-archive-figure{max-width:min(100%,620px)}.inline-archive-figure figcaption{overflow-wrap:anywhere}article section{scroll-margin-top:12px}</style><style>.research-sources li{font:14px/1.55 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}.catalogue-entry{border-bottom:1px solid #c8beab;padding:5px 0}.inline-archive-figure figcaption{overflow-wrap:anywhere}article .catalogue-entry{font-size:16px;line-height:1.55}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="semicom.html" rel="prev" aria-label="Previous company: SEMiCOM">← Previous Company</a><a href="tatsumi-electronics.html" rel="next" aria-label="Next company: Tatsumi Electronics">Next Company →</a></nav><div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › Sun Electronics / SUNSOFT</div><section class="hero"><div class="eyebrow">Company history</div><h1>Sun Electronics / SUNSOFT</h1><p class="deck">The Japanese electronics firm behind Funky Fish, Kangaroo, Arabian and Ikki: original cabinets, Atari and Sega licenses, the American subsidiary, Shanghai and later arcade development.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 29, 2026 · Last updated: December 29, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-and-historical-snapshot">Technical and historical snapshot</a><a href="#electronics-before-the-arcade">Electronics before the arcade</a><a href="#gifu-tokki-and-sun-s-formative-years">Gifu Tokki and Sun&#x27;s formative years</a><a href="#speak-rescue">Speak &amp; Rescue</a><a href="#route-16-two-scales-of-navigation">Route 16: two scales of navigation</a><a href="#funky-fish-two-factory-cabinet-sizes-and-a-different-sort-of-shooter">Funky Fish: two factory cabinet sizes and a different sort of shooter</a><a href="#kangaroo-and-the-atari-agreement">Kangaroo and the Atari agreement</a><a href="#arabian-separate-markets-and-a-second-major-atari-venture">Arabian: separate markets and a second major Atari venture</a><a href="#markham-an-odd-shooter-with-a-precise-original-sale-date">Markham: an odd shooter with a precise original sale date</a><a href="#guinness-original-development-and-a-licensed-record-book-theme">Guinness: original development and a licensed record-book theme</a><a href="#pettan-pyuu-from-a-proposal-to-a-location-test-and-retail-game">Pettan Pyuu: from a proposal to a location test and retail game</a><a href="#ikki-farmers-instead-of-a-familiar-hero">Ikki: farmers instead of a familiar hero</a><a href="#joe-robbins-and-the-american-subsidiary">Joe Robbins and the American subsidiary</a><a href="#the-effort-to-develop-original-arcade-games-in-america">The effort to develop original arcade games in America</a><a href="#the-late-eighties-sega-connection-tough-turf-and-bay-route">The late-eighties Sega connection: Tough Turf and Bay Route</a><a href="#shanghai-a-contract-development-that-created-a-durable-arcade-business">Shanghai: a contract development that created a durable arcade business</a><a href="#a-later-range-of-puzzle-and-variety-games">A later range of puzzle and variety games</a><a href="#a-genuine-sunsoft-cabinet-runa">A genuine Sunsoft cabinet: Runa</a><a href="#neo-geo-galaxy-fight-and-waku-waku-7">Neo Geo: Galaxy Fight and Waku Waku 7</a><a href="#astra-superstars-an-independent-developer-and-an-airborne-fighter">Astra Superstars: an independent developer and an airborne fighter</a><a href="#punky-doodle-and-the-uncertain-american-return">Punky Doodle and the uncertain American return</a><a href="#the-company-after-its-arcade-era">The company after its arcade era</a><a href="#arcade-catalogue-and-verification-boundaries">Arcade catalogue and verification boundaries</a><a href="#sources">Sources and references</a></nav><div class="sidebar-note">Kōnan, Aichi, Japan · founded April 16, 1971 · Sun Electronics and SUNSOFT arcade history.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical-and-historical-snapshot" class="overview-box"><h2>Technical and historical snapshot</h2>
+<p>Sun Electronics (サン電子株式会社, Sun Denshi Kabushiki Kaisha) was incorporated on April 16, 1971, in Kōnan, Aichi Prefecture, Japan. Founded by Masami Maeda, it began as an electronics manufacturer rather than a specialist amusement company. The company&#x27;s official chronology dates commercial video-game development and sales to October 1978, when its other business already encompassed ticket-machine work and computerized management equipment for pachinko halls. SUNSOFT became its games identity; the modern company identifies itself in English as SUN CORPORATION. The Japanese parent remained active in 2026. [<a href="#src-1">1</a>–<a href="#src-4">4</a>]</p>
+<p>Its arcade portfolio extended from subcontracted block games and licensed derivatives through internally developed games including Speak &amp; Rescue, Route 16, Funky Fish, Kangaroo, Arabian, Markham, Pettan Pyuu and Ikki. Later releases appeared on Sega System 16B, SNK Neo Geo MVS and Sega ST-V hardware. Its roles encompassed original development, cabinet manufacture, licensed manufacture, regional licensing, distribution and publishing of outside developers&#x27; projects. Important partners included Gifu Tokki, Tehkan, Sega, Atari, NSM/Löwen, Namco, Success, SNK, Tecmo, Taito and independent developer SANTACLAUS. In North America, Sun acquired Kitkorp in 1986, establishing its wholly owned subsidiary Sun Corporation of America. Its documented arcade catalogue reached into the early 2000s with a Shanghai title for Taito&#x27;s G-Net. A corporate brand in a cabinet or advertisement is not invariably the original developer, and the Japanese parent did not disappear in the middle of the 1990s. [<a href="#src-5">5</a>–<a href="#src-12">12</a>]</p>
+</section><figure class="inline-archive-figure narrow"><button type="button" class="image-enlarge" aria-label="Enlarge original Sun Electronics logo"><img src="assets/sun-electronics/sun-period-logo-1982.jpg" alt="Original stylized S and Japanese Sun Electronics wordmark from the June 15, 1982 Game Machine Kangaroo advertisement, printed p18. This is period artwork, not a modern redraw." width="1121" height="186" loading="eager"></button><figcaption>Original stylized S and Japanese Sun Electronics wordmark from the June 15, 1982 Game Machine Kangaroo advertisement, printed p18. This is period artwork, not a modern redraw. <a href="https://onitama.tv/gamemachine/pdf/19820615p.pdf#page=10">Original period source</a></figcaption></figure><figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/sunsoft-1989-period-ad-detail.jpg" alt="The original pink SUNSOFT wordmark visible on the March 15, 1989 Shanghai II advertisement. Color scan detail, printed p11." width="207" height="58"></button><figcaption>Figure 1. The original pink SUNSOFT wordmark visible on the March 15, 1989 Shanghai II advertisement. Color scan detail, printed p11. <a href="https://onitama.tv/gamemachine/pdf/19890315p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<section id="electronics-before-the-arcade" class="company-story-section"><h2>Electronics before the arcade</h2>
+<p>The Sun story begins in a broader technological world than the formative home-console cartridges suggest. In the early 1970s, electronic control was replacing mechanical and manual processes in Japanese commercial equipment. The official corporate history preserves photographs and recollections from that era: Maeda&#x27;s early company, the equipment it produced, and later an arcade cabinet being assembled. Its initial manufacturing assignment was single-function automatic ticket machines for Tateishi Electric, now Omron. Producing reliable electronics for public-facing machinery teaches a different lesson from designing a household gadget: failure interrupts the customer&#x27;s operation and revenue. [<a href="#src-1">1</a>–<a href="#src-3">3</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/founder-history-1971-01.jpg" alt="SUNTAC equipment pictured in Sun&#x27;s official retrospective. Image placement within the corporate history does not establish the equipment&#x27;s exact manufacture date." width="528" height="528"></button><figcaption>Figure 2. SUNTAC equipment pictured in Sun&#x27;s official retrospective. Image placement within the corporate history does not establish the equipment&#x27;s exact manufacture date. <a href="https://www.sun-denshi.co.jp/wp-content/themes/sundenshi/strength/img/history/strength_history_1971_01.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/founder-history-1971-02.jpg" alt="Masami Maeda, Sun Electronics founder, official historical photograph." width="528" height="528"></button><figcaption>Figure 3. Masami Maeda, Sun Electronics founder, official historical photograph. <a href="https://www.sun-denshi.co.jp/wp-content/themes/sundenshi/strength/img/history/strength_history_1971_02.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>In May 1974 Sun began selling computer-based management equipment for pachinko halls. An operator needs to track the installation, manage transactions and support the machinery; an administrative system is not a video game, but reliable control electronics are familiar territory to an arcade manufacturer. Sun dated its arcade entry to October 1978; its READY1 personal computer followed in December, its pachinko-control-board business in March 1980, and SUNTAC-PC series in April 1984. Several different electronics markets were opening at once. These dates do not show that any one of those computers served as a particular game&#x27;s development system, but they explain why the business was never limited to video entertainment. [<a href="#src-2">2</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/founder-history-1980-01.jpg" alt="A close view of a Sun electronics component in the official corporate history, recalling the wider hardware engineering business." width="528" height="528"></button><figcaption>Figure 4. A close view of a Sun electronics component in the official corporate history, recalling the wider hardware engineering business. <a href="https://www.sun-denshi.co.jp/wp-content/themes/sundenshi/strength/img/history/strength_history_1980_01.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/founder-history-1980-02.jpg" alt="Sun&#x27;s official retrospective photograph of a worker assembling an arcade table cabinet. Exact individual game date is not assigned." width="528" height="528"></button><figcaption>Figure 5. Sun&#x27;s official retrospective photograph of a worker assembling an arcade table cabinet. Exact individual game date is not assigned. <a href="https://www.sun-denshi.co.jp/wp-content/themes/sundenshi/strength/img/history/strength_history_1980_02.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>Programmer Akito Takeuchi later recalled that the earliest arcade work took place within a broader engineering department rather than a separate dedicated game unit. Its staff also developed other electronics products. The team that would become recognizable as SUNSOFT arose out of that organization rather than replacing the rest of it. [<a href="#src-13">13</a>]</p>
+</section><section id="gifu-tokki-and-sun-s-formative-years" class="company-story-section"><h2>Gifu Tokki and Sun&#x27;s formative years</h2>
+<p>The November 29, 1982, issue 201 of Game Machine, printed p20, provides an unusually useful contemporary retrospective of Japanese manufacturing relationships. It identifies Gifu Tokki as employing Sun as a subcontractor before Sun itself became a manufacturer. G.T. Block Perfect was listed in November 1978 and G.T. Block Challenger in December; an original Band Japan advertisement published April 15, 1979 depicts Challenger in a black tabletop housing. Neither the evidence of that particular cabinet nor the advertisement establishes that all the early units were exactly the same. Both the contemporary product listing and the dated photograph are therefore helpful. [<a href="#src-5">5</a>,<a href="#src-14">14</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19821129-pdf11.jpg" alt="The original English manufacturer list, Game Machine Nov29 1982 p20, showing Sun/Gifu Tokki&#x27;s subcontract relationship and early game sequence." width="874" height="1243"></button><figcaption>Figure 6. The original English manufacturer list, Game Machine Nov29 1982 p20, showing Sun/Gifu Tokki&#x27;s subcontract relationship and early game sequence. <a href="https://onitama.tv/gamemachine/pdf/19821129p.pdf#page=11" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19790415-pdf16.jpg" alt="Original Band Japan commercial advertising with G.T. Challenger tabletop illustration, Game Machine Apr15 1979 p31." width="883" height="1260"></button><figcaption>Figure 7. Original Band Japan commercial advertising with G.T. Challenger tabletop illustration, Game Machine Apr15 1979 p31. <a href="https://onitama.tv/gamemachine/pdf/19790415m.pdf#page=16" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The subsequent entries include Galaxy Force and a color CL variant in April 1979, Run-away in July, Third Planet in September, and Warp I in December. Run-away is specifically documented as a Sega license associated with Head On; it should not be attributed to Atari or represented as an entirely independent Sun invention. The original newspaper layout contains narrow columns with several adjacent corporate histories, making OCR particularly prone to mixing entries from different makers. The sequence was checked visually against Masumi Akagi&#x27;s later industry directory. We have not found distinct programming credits or precise original quantities for all these formative machines. [<a href="#src-5">5</a>,<a href="#src-8">8</a>]</p>
+<p>Development, manufacturing and selling were less neatly bounded than a modern single-company logo might suggest. Companies bought licensed designs, supplied parts, commissioned software and offered original products in parallel. Gifu Tokki might sell a cabinet bearing its own identity while Sun supplied the underlying work, then Sun would become a cabinet manufacturer as well. This relationship should not disappear from a title&#x27;s history because a modern database expects one developer and one publisher.</p>
+</section><section id="speak-rescue" class="company-story-section"><h2>Speak &amp; Rescue</h2>
+<p>By 1980 Sun was promoting its own original arcade concepts. June 1, 1980 Game Machine #143 p10 presents Speak &amp; Rescue in a photographed tabletop, crediting Sun&#x27;s development and Gifu Tokki&#x27;s manufacturing role and naming Maeda as president. The report draws considerable attention to its Japanese speech and bills it as a novelty. This is strong evidence of what the maker considered notable; the headline does not establish an unqualified worldwide first. [<a href="#src-15">15</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/speak-rescue-japanese-price-detail.jpg" alt="Detail of the original June1 1980 Speak &amp; Rescue report, where the factory table is priced at ¥580,000." width="1201" height="728"></button><figcaption>Figure 8. Detail of the original June1 1980 Speak &amp; Rescue report, where the factory table is priced at ¥580,000. <a href="https://onitama.tv/gamemachine/pdf/19800601p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>In the game&#x27;s original description the player rescues threatened humans while dealing with enemies, with red and yellow targets worth 100 and 50 points. Rescued humans and the number remaining are part of the game&#x27;s structure rather than mere decoration. The game can award a bonus announcement in Japanese. The initial lives are operator-selectable; the report gives a 5,000-point extend. Such a machine would be offering an additional way of communicating with a player as well as attracting customers in a room where many cabinets competed for attention. The speech was a real feature, not an audio file recreated for this history.</p>
+<p>The original table price was ¥580,000, roughly $10,440 in November 2026 U.S. purchasing power using the 1980 average rate and CPI. The price represented a complete piece of operator equipment. A novel feature needed to entice sufficient customers to justify that purchase. [<a href="#src-15">15</a>,<a href="#src-67">67</a>–<a href="#src-69">69</a>]</p>
+<p>The November 1, 1980, Game Machine photograph of Sun&#x27;s booth at the 18th Amusement Machine Show also situates the company among the commercial equipment manufacturers. Cosmopolis, dated October 1980 in the contemporary retrospective, belongs here. Original sources do not establish its individual developers, cabinet dimensions or export shipment dates, though the trade-show photograph and the listing provide genuine historical footprints of the expansion. [<a href="#src-5">5</a>,<a href="#src-16">16</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19801101-pdf7.jpg" alt="Contemporary photographs of the 18th AM Show including the Sun Electronics exhibition; Game Machine Nov1 1980." width="1250" height="486"></button><figcaption>Figure 9. Contemporary photographs of the 18th AM Show including the Sun Electronics exhibition; Game Machine Nov1 1980. <a href="https://onitama.tv/gamemachine/pdf/19801101p.pdf#page=7" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+</section><section id="route-16-two-scales-of-navigation" class="company-story-section"><h2>Route 16: two scales of navigation</h2>
+<p>Route 16 arrived in early 1981 and took a recognizable maze idea in an unusual direction. Whereas many games simply showed the immediate playfield, Route 16 has an overall navigation view and a closer view of the individual sections. The March 1, 1981 original product report emphasizes the interplay between the larger overview and the detailed maze screens. [<a href="#src-17">17</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19810301-pdf11.jpg" alt="Route 16 in the Japanese trade report, Game Machine Mar1 1981, showing the original screen and product context." width="893" height="773"></button><figcaption>Figure 10. Route 16 in the Japanese trade report, Game Machine Mar1 1981, showing the original screen and product context. <a href="https://onitama.tv/gamemachine/pdf/19810301p.pdf#page=11" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19810515-pdf14.jpg" alt="Tehkan advertisement for Route 16 in Game Machine May15 1981, documenting Sun manufacturing permission." width="883" height="657"></button><figcaption>Figure 11. Tehkan advertisement for Route 16 in Game Machine May15 1981, documenting Sun manufacturing permission. <a href="https://onitama.tv/gamemachine/pdf/19810515p.pdf#page=14" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The car collects items, avoids pursuits and must manage fuel. The report lists dollars worth 200 points, checkered items at 500 and bells at 800, plus mystery scoring. The larger view allows the player to think ahead; the close view demands attention to immediate obstacles and enemies. A detour that looks profitable may consume the fuel needed for the next region. This is not simply a larger maze. It changes how the player plans the run and interprets information at two scales.</p>
+<p>Tehkan&#x27;s May 15, 1981 original advertisement explicitly records manufacturing permission from Sun. The retrospective contains further Sega and Tehkan license-related dates. The February commercial listing, January/April license entries, and March and May trade coverage answer separate questions and should not be combined into a single universal release date. Route 16 is a Sun game with verifiable activities by multiple partners, rather than a game that one can simply credit to the best-remembered name. [<a href="#src-5">5</a>,<a href="#src-17">17</a>,<a href="#src-18">18</a>]</p>
+</section><section id="funky-fish-two-factory-cabinet-sizes-and-a-different-sort-of-shooter" class="company-story-section"><h2>Funky Fish: two factory cabinet sizes and a different sort of shooter</h2>
+<p>At the nineteenth Amusement Machine Show, Funky Fish appeared beside Sun&#x27;s System A location-management equipment. November 1, 1981 Game Machine includes a photograph of its booth; the December 1 subsequent product report describes the machine. The 1982 retrospective and Akagi both place its Japanese launch in October 1981. An exact day is not established, and the December report does not move the launch to December. [<a href="#src-5">5</a>,<a href="#src-19">19</a>,<a href="#src-20">20</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19811101-pdf5.jpg" alt="The 19th Amusement Machine Show photographic report in Game Machine Nov1 1981, including the actual Sun booth." width="893" height="779"></button><figcaption>Figure 12. The 19th Amusement Machine Show photographic report in Game Machine Nov1 1981, including the actual Sun booth. <a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf#page=5" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/funky-fish-japanese-price-detail.jpg" alt="Original Japanese Funky Fish pricing detail: 14-inch table ¥500,000 and 20-inch ¥540,000. Game Machine Dec1 1981 p19." width="1250" height="609"></button><figcaption>Figure 13. Original Japanese Funky Fish pricing detail: 14-inch table ¥500,000 and 20-inch ¥540,000. Game Machine Dec1 1981 p19. <a href="https://onitama.tv/gamemachine/pdf/19811201p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/funky-fish-flyer.jpg" alt="Original Sun Electronics 1981 English-language Funky Fish factory flyer with gameplay, screen examples and both cabinet models&#x27; measurements. TAFA, Dphower collection." width="850" height="1193"></button><figcaption>Figure 14. Original Sun Electronics 1981 English-language Funky Fish factory flyer with gameplay, screen examples and both cabinet models&#x27; measurements. TAFA, Dphower collection. <a href="https://flyers.arcade-museum.com/videogame-flyers/0/funky-fish-00390-01.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>Funky Fish&#x27;s fundamental task is to shoot creatures, transform them into fruit and eat the result before the fruit sinks. The original English manufacturer flyer explains the fish&#x27;s extending tongue and the fuel mechanism. A piece of fruit that drops to the seabed can awaken a dangerous creature; the player must move around the large sea creatures and ultimately exploit the refueling opportunity. The original report describes an eight-way lever and firing button, three fish at the start, a 10,000-point extend, and 100 points for the small enemies. Other creatures and docking/refueling have mystery scoring. Energy and radar are visible on the screen. Success depends on positioning and time as well as firing, because a shot creates a temporary opportunity rather than eliminating the object immediately.</p>
+<p>That is an unusual tactical rhythm. The player has to close the distance to collect the fruit, and an uncollected reward can turn back into a threat. One must judge when it is safe to move toward an object and when to preserve fuel. The original flyer describes alternating fruit and gives cherries as the first round. In an arcade full of space shooters, the underwater subject and the fish&#x27;s tongue make its underlying timing problem memorable. This is precisely the kind of distinctive, less familiar early design for which an original instruction document is illuminating.</p>
+<p>The December 1981 Japanese report lists a 14-inch table for ¥500,000 and 20-inch for ¥540,000; a separate board is mentioned without a price. Sun&#x27;s surviving English flyer specifies the actual cabinet at 860 mm wide, 560 mm deep and adjustable from 600 to 720 mm high. The 14-inch setup weighs 58 kg, draws 71 watts and uses 100 VAC; the 20-inch cabinet weighs 63 kg and draws 76 watts, both at 50/60 Hz. These are original factory figures, subject to the maker&#x27;s specification-change notice, not woodworking measurements. The prices equal approximately $8,380 and $9,050 in today&#x27;s purchasing power. The larger CRT added ¥40,000 and five kilograms to the installation. [<a href="#src-20">20</a>,<a href="#src-21">21</a>,<a href="#src-67">67</a>–<a href="#src-69">69</a>]</p>
+<p>The English-language export flyer establishes authentic international marketing, not an export shipment total. The booth shows System A beside the game, distinct products within Sun&#x27;s broader interest in amusement facilities. Original gameplay, Japanese launch chronology and measured cabinetry survive together, making Funky Fish an especially worthwhile subject for cabinet collectors.</p>
+</section><section id="kangaroo-and-the-atari-agreement" class="company-story-section"><h2>Kangaroo and the Atari agreement</h2>
+<p>Sun&#x27;s 1982 Kangaroo marks an important step in its international business. The mother kangaroo rescues her young from troublesome monkeys, punching enemies, assembling fruit scores and climbing through four screen patterns. Japanese period advertising explains the bell restores the fruit and a 2,000-point countdown bonus. The player must coordinate punching, movement, and collection, rather than taking every opportunity without regard to the monkey threats. [<a href="#src-22">22</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19820615-pdf10.jpg" alt="Original Japanese Kangaroo advertisement, screen patterns, cabinet and Sun logo; Game Machine Jun15 1982 p18." width="883" height="578"></button><figcaption>Figure 15. Original Japanese Kangaroo advertisement, screen patterns, cabinet and Sun logo; Game Machine Jun15 1982 p18. <a href="https://onitama.tv/gamemachine/pdf/19820615p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19820515-pdf2.jpg" alt="Japanese account and conference photograph of Sun&#x27;s Atari Kangaroo agreement, Game Machine May15 1982 p3." width="570" height="874"></button><figcaption>Figure 16. Japanese account and conference photograph of Sun&#x27;s Atari Kangaroo agreement, Game Machine May15 1982 p3. <a href="https://onitama.tv/gamemachine/pdf/19820515p.pdf#page=2" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19820515-pdf14.jpg" alt="Original English-language coverage of the Kangaroo international manufacturing pact, Game Machine May15 1982 pp26–27." width="874" height="591"></button><figcaption>Figure 17. Original English-language coverage of the Kangaroo international manufacturing pact, Game Machine May15 1982 pp26–27. <a href="https://onitama.tv/gamemachine/pdf/19820515p.pdf#page=14" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The May 15, 1982 Game Machine coverage records parallel Japanese and English accounts of the overseas agreement. The Hotel Okura press conference occurred April 24. Present were Masami Maeda, Atari chairman Raymond Kassar and senior vice president Charles Paul, and consultant Joe Robbins. The negotiations took around three months; Maeda described it as the first such direct foreign manufacturing arrangement for Sun, and acknowledged Robbins&#x27;s assistance. Atari was licensed for international coin-operated manufacture <strong>except Japan and West Germany</strong>, with California and Ireland production planned. NSM/Löwen separately received the West German coin-op manufacturing license. Atari&#x27;s consumer agreement was internationally applied; Japanese Sun manufacture and sale through a domestic distributor were planned to begin after May 20. The licensing agreement does not by itself establish actual shipment totals for each region. [<a href="#src-23">23</a>]</p>
+<p>The June 15 Sun ad identifies the two Japanese tabletop approval numbers, 95-2094 and 95-1736. A later October 1985 qualification register documents approval 95-2094 on November 10, 1980, an earlier cabinet approval rather than Kangaroo&#x27;s original release date. A manufacturer was capable of placing new games in previously approved machinery. [<a href="#src-22">22</a>,<a href="#src-24">24</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/atari-factory-ledger-kangaroo.jpg" alt="Atari factory production ledger dated Aug31 1999, p4. Kangaroo and Arabian price and total-build rows, cropped from the original archived page." width="1250" height="608"></button><figcaption>Figure 18. Atari factory production ledger dated Aug31 1999, p4. Kangaroo and Arabian price and total-build rows, cropped from the original archived page. <a href="https://web.archive.org/web/20130510143012/http://www.atarigames.com/atarinumbers90s.pdf#page=4" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>Atari&#x27;s retrospectively compiled factory ledger dated August 31, 1999, p4 supplies Kangaroo&#x27;s June 1982 listing, $2,095 regular operator price and 9,803 total U.S./Ireland build, with price drops to $895 by November 1982 and $695 by February 1983. In November 2026 dollars those are about $7,300, $3,120 and $2,350. Significant cuts in operator price reveal a quickly changing industry rather than a modern judgment of the game&#x27;s entertainment value. The number of builds does not tell us whether each unit sold or at what price. [<a href="#src-25">25</a>,<a href="#src-67">67</a>–<a href="#src-69">69</a>]</p>
+<p>Tony Temple&#x27;s later article preserves an Atari internal memorandum and a factory-line photograph with their original provenance, providing valuable context on how foreign licensed games could cause internal debate among employees. The contemporary licensing decision and the views of particular engineers are two different kinds of evidence. Finally, December 15, 1982 Game Machine reports Sun&#x27;s ¥25 million demand against Tokyo AV over alleged Kangaroo copies. August 1, 1983 coverage describes a June 27 settlement involving Sun and Global AM; that is a differently named counterparty and not established as the outcome of the earlier Tokyo AV complaint. Both show Sun&#x27;s concern with protecting the commercial rights to its original games. [<a href="#src-26">26</a>–<a href="#src-28">28</a>]</p>
+</section><section id="arabian-separate-markets-and-a-second-major-atari-venture" class="company-story-section"><h2>Arabian: separate markets and a second major Atari venture</h2>
+<p>Arabian continued the Atari relationship in 1983. It is original Sun work, not an Atari-developed game that was merely sent to Japan. The nimble player maneuvers across fantastic settings, collecting brass pots marked with the letters of the title, avoiding or repelling enemies and timing movement and kicks. The original Gifu Tokki advertisement describes eight-direction control including jumping and a kick button. The Japanese and American factory material do not describe every behavior identically, so their gameplay hints and regional documentation should remain separate. [<a href="#src-29">29</a>–<a href="#src-32">32</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19830601-pdf2.jpg" alt="Game Machine Jun1 1983 p3, contemporary report including Arabian licensing news." width="883" height="1196"></button><figcaption>Figure 19. Game Machine Jun1 1983 p3, contemporary report including Arabian licensing news. <a href="https://onitama.tv/gamemachine/pdf/19830601p.pdf#page=2" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19830701-pdf4.jpg" alt="Original Gifu Tokki Arabian trade advertisement, Game Machine Jul1 1983 p7, depicting the tabletop and gameplay." width="883" height="445"></button><figcaption>Figure 20. Original Gifu Tokki Arabian trade advertisement, Game Machine Jul1 1983 p7, depicting the tabletop and gameplay. <a href="https://onitama.tv/gamemachine/pdf/19830701p.pdf#page=4" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19830701-pdf12.jpg" alt="Original Arabian product-report context, including Japanese commercial machines and game screen; Game Machine Jul1 1983 p22." width="874" height="891"></button><figcaption>Figure 21. Original Arabian product-report context, including Japanese commercial machines and game screen; Game Machine Jul1 1983 p22. <a href="https://onitama.tv/gamemachine/pdf/19830701p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The June 1, 1983 Game Machine issue dates the Atari license to late March. The overseas arcade deal was for international board manufacture except Japan, Southeast Asia and Australia, a different scope from Kangaroo; the consumer territory remained undecided. Atari&#x27;s American distributors saw the game in Orlando May 10–14. The July 1 Japanese issue supplies two distinct sale dates: the complete 20-inch table went on sale June 21 at ¥430,000, and the board June 30 at ¥118,000. Using the June 1983 exchange rate and CPI, these amount to approximately $6,050 and $1,660 in November 2026 dollars. For an operator with an existing cabinet, the separate board could represent a considerably lower investment.</p>
+<p>Atari&#x27;s own factory ledger places Arabian in May 1983, $1,995 regular operator price, a $695 reduction in September, and 1,950 U.S./Ireland builds. An earlier Atari internal memorandum dated July 25 estimates 1,950 domestic sales, but the two figures are different types of evidence. The preceding ASB study of Arabian preserves the actual U.S. factory specifications: 71 inches high, 26.75 inches wide, 25.25 inches deep, 307 pounds, 200 watts, 19-inch monitor. The Japanese tabletop&#x27;s dimensions are not established by those figures. [<a href="#src-25">25</a>,<a href="#src-29">29</a>–<a href="#src-32">32</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19830601-pdf3.jpg" alt="Original Sun Arabian legal notice (left) and new Kōnan headquarters building coverage (right), Game Machine Jun1 1983 pp4–5." width="1250" height="441"></button><figcaption>Figure 22. Original Sun Arabian legal notice (left) and new Kōnan headquarters building coverage (right), Game Machine Jun1 1983 pp4–5. <a href="https://onitama.tv/gamemachine/pdf/19830601p.pdf#page=3" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>Sun&#x27;s legal notice signed May 12 explicitly identifies Arabian as independently developed and warns against unauthorized copying. The same newspaper issue reports the new Kōnan headquarters: a reinforced-concrete three-story building with approximately 3,300 square metres of floor space, completed in March and used for operations from April 1. The report photographs the actual building. We know that Sun expanded its physical headquarters while signing substantial arcade deals, but do not know whether the proceeds from one particular license financed the building. [<a href="#src-2">2</a>,<a href="#src-29">29</a>]</p>
+</section><section id="markham-an-odd-shooter-with-a-precise-original-sale-date" class="company-story-section"><h2>Markham: an odd shooter with a precise original sale date</h2>
+<p>By the end of 1983 Sun was still pursuing new themes. Markham is a scrolling shooter with multiple background layers, in which the player&#x27;s craft proceeds through successive landscapes and deals with the enemies and installations in its path. The December 15, 1983 primary product report records the eight-way lever and firing button, scenery moving at different speeds to suggest depth, and a final Antarctic enemy encampment. The original report describes three craft and successive challenges with recognizable landscapes. This is an example of presenting a sense of depth with the available two-dimensional graphics rather than a claim of three-dimensional simulation. [<a href="#src-33">33</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19831215-pdf13.jpg" alt="Markham product report, original screen and Japanese retail board evidence, Game Machine Dec15 1983 p25." width="304" height="536"></button><figcaption>Figure 23. Markham product report, original screen and Japanese retail board evidence, Game Machine Dec15 1983 p25. <a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19831215-pdf7.jpg" alt="Original Kawakusu dealer advertisement showing Markham among other commercial video games, Game Machine Dec15 1983." width="883" height="377"></button><figcaption>Figure 24. Original Kawakusu dealer advertisement showing Markham among other commercial video games, Game Machine Dec15 1983. <a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf#page=7" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19840101-pdf9.jpg" alt="Gifu Tokki&#x27;s original Markham illustrated advertisement, Game Machine Jan1 1984." width="883" height="642"></button><figcaption>Figure 25. Gifu Tokki&#x27;s original Markham illustrated advertisement, Game Machine Jan1 1984. <a href="https://onitama.tv/gamemachine/pdf/19840101p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>That same newspaper states that the Japanese PCB sale began December 6 and prices the set at ¥128,000, approximately $1,820 in today&#x27;s purchasing power. Sun development and Gifu Tokki&#x27;s sale role are explicit, supported by original period advertisements. The January 1, 1984 ad illustrates a craft over stylized ground with an imposing background structure. It is valuable evidence even in the absence of a confirmed separate dedicated factory cabinet. No Markham cabinet measurements have been guessed.</p>
+<p>The current public MAME source documentation identifies a related Sun board family, emulating two four-megahertz Z80 processors. Markham, Strength &amp; Skill and BanBam/Pettan Pyuu are separate configurations and titles even within the family. The emulator&#x27;s source lists remaining research issues rather than guaranteeing that every component&#x27;s real-world behavior has been established. It should not substitute for a missing production schematic or a developer&#x27;s documented credit. [<a href="#src-34">34</a>]</p>
+</section><section id="guinness-original-development-and-a-licensed-record-book-theme" class="company-story-section"><h2>Guinness: original development and a licensed record-book theme</h2>
+<p>The Guinness, known as Strength &amp; Skill in another market, occupies a very different part of the Sun catalogue. Rather than merely depicting the great athletic feats of the period, it makes the record-book concept into six different competitions. The May 1984 advertisement and legal notice explicitly state that Sun independently developed the product and obtained authorization from Guinness Superlatives for its use in the Japanese market. The contemporary photographs, advertisement and subsequent quarterly record are direct evidence of an original and commercially offered licensed-theme game. [<a href="#src-35">35</a>,<a href="#src-36">36</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19840501-pdf13.jpg" alt="Sun&#x27;s period The Guinness advertisement and legal notice, expressly identifying the original design and licensed Guinness theme; Game Machine May1 1984 p25." width="883" height="662"></button><figcaption>Figure 26. Sun&#x27;s period The Guinness advertisement and legal notice, expressly identifying the original design and licensed Guinness theme; Game Machine May1 1984 p25. <a href="https://onitama.tv/gamemachine/pdf/19840501p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19840515-pdf13.jpg" alt="The Guinness commercial product photograph and reporting in Game Machine May15 1984 p25." width="883" height="1210"></button><figcaption>Figure 27. The Guinness commercial product photograph and reporting in Game Machine May15 1984 p25. <a href="https://onitama.tv/gamemachine/pdf/19840515p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19840701-pdf12.jpg" alt="Focused original Game Machine Jul1 1984 p22 quarterly entry of The Guinness: tabletop photograph and board price/credit." width="161" height="229"></button><figcaption>Figure 28. Focused original Game Machine Jul1 1984 p22 quarterly entry of The Guinness: tabletop photograph and board price/credit. <a href="https://onitama.tv/gamemachine/pdf/19840701p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The July 1 1984 quarterly catalogue gives a board-only price of ¥130,000, about $1,770 today, crediting both Sun and Gifu Tokki. It associates six challenges with the Guinness records, such as log sawing and driving stakes. The operator could fit the board into an appropriate existing cabinet rather than necessarily buy a new housing. We do not have uniform proof of a complete dedicated cabinet for this title.</p>
+<p>A firsthand recollection from idea contributor Kōji Kenjō in 2018 describes why the company developed the theme. Konami&#x27;s Hyper Olympic had demonstrated the appeal of sports action. At a concept meeting the Sun team considered a prehistoric athletic competition, felt that the idea lacked force, and embraced another participant&#x27;s spontaneous suggestion of using Guinness records instead. Kenjō confirmed that official permission was secured, just as the period legal notice indicates. His account describes a collective concept meeting, not a claim that he alone authored or programmed the final game. [<a href="#src-37">37</a>]</p>
+<p>Kenjō&#x27;s testimony also reveals how Sun used its Tokyo office to recruit young enthusiasts who followed games in the capital. Staff from Aichi traveled to meet the participants approximately monthly, listening to their account of the arcade scene and gathering feedback on prototypes. They could also submit original design concepts. In a small developing industry, listening to avid players could be as important as obtaining expensive engineering equipment. Kenjō&#x27;s own most interesting contribution to Sun came through this route.</p>
+</section><section id="pettan-pyuu-from-a-proposal-to-a-location-test-and-retail-game" class="company-story-section"><h2>Pettan Pyuu: from a proposal to a location test and retail game</h2>
+<p>Pettan Pyuu is an unusually good example of that approach to arcade design. Its angled view and patterned maze are arranged around objects placed within the screen. Rather than firing a weapon the player carries everywhere, the characters manipulate upright plates at particular positions in the environment. Charging into a plate topples it, and the button can raise it toward the indicated direction. Different types of plate change the opportunities offered, so an object can be used against a pursuing enemy or traversed in different ways. Fixed objects provide a variable tactical problem instead of simply obliging the player to retreat from each threat.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19841215-pdf10.jpg" alt="Gifu Tokki Pettan Pyuu advertisement, Game Machine Dec15 1984 p18. Release date, ¥99,800 board and ¥59,800 Guinness conversion voucher are printed at the foot." width="874" height="610"></button><figcaption>Figure 29. Gifu Tokki Pettan Pyuu advertisement, Game Machine Dec15 1984 p18. Release date, ¥99,800 board and ¥59,800 Guinness conversion voucher are printed at the foot. <a href="https://onitama.tv/gamemachine/pdf/19841215p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The original Japanese product advertisement of December 15, 1984, printed p18, is exceptionally informative. Gifu Tokki announces the December 12 release, its ¥99,800 operator board price, and a special offer. An operator buying a board receives one voucher for conversion of a previous The Guinness at ¥59,800. These represent roughly $1,360 and $815 today. This is direct original merchandising evidence and should not be erased because Akagi&#x27;s later listing associates the title with Sega. The contemporary notice clearly identifies Gifu Tokki as a commercial channel; the exact nature of any additional Sega distribution remains a question rather than an implied exclusive arrangement. [<a href="#src-8">8</a>,<a href="#src-38">38</a>,<a href="#src-67">67</a>–<a href="#src-69">69</a>]</p>
+<p>The ad describes twenty unusual maze environments, four types of plate, a scoring opportunity associated with meeting Pettan-ko, and a timed flower-garden challenge stage. An uninitiated person might understand little of that from a single cabinet photograph. The products of these small experimental teams deserve detailed attention precisely because their unusual mechanics are often explained better in an original flyer than in generic modern descriptions.</p>
+<p>At the 2018 event, Kenjō described his original written proposal as Plate Banban. The location-test title became Banban and the final product Pettan Pyuu. His quarter-view approach made it possible to see the spatial effect of a falling plate. Some original proposal mechanics were modified by the finished designers; he expressly does not identify himself as the final programmer/developer. The export title BanBam is preserved in MAME along with the Japanese Pettan Pyuu as a related configuration. Similarity in naming does not establish that a current set exactly represents the original location-test machine. [<a href="#src-34">34</a>,<a href="#src-37">37</a>]</p>
+</section><section id="ikki-farmers-instead-of-a-familiar-hero" class="company-story-section"><h2>Ikki: farmers instead of a familiar hero</h2>
+<p>The July 1985 arcade release Ikki is yet another example of Sun&#x27;s willingness to use unusual characters. Enemies pursue farmers while the player collects money, traverses the screen and uses attacks that belong to this comic rebellion rather than to a standard fantasy or space setting. The July 15, 1985 primary product report in Game Machine #264 credits Sun&#x27;s development and Namco&#x27;s release, announcing mid-July availability. [<a href="#src-39">39</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19850715-pdf12.jpg" alt="Original Ikki product report and screen, Game Machine Jul15 1985 p23. Sun development, Namco sale." width="342" height="595"></button><figcaption>Figure 30. Original Ikki product report and screen, Game Machine Jul15 1985 p23. Sun development, Namco sale. <a href="https://onitama.tv/gamemachine/pdf/19850715p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>Takeuchi&#x27;s 2020 KDDI interview provides the sort of first-person design account that is scarce for Sun&#x27;s formative games. The original proposal by a supervisor, referred to by an initial, envisioned two characters whose use could be alternated. At a development meeting, the team considered substituting farmers for generic soldiers. This became the distinctive theme. Takeuchi also remembered that the arcade balance differed from the subsequent Famicom version and that the original arcade development was internal, while the home conversion was a separate outsourced production. Neither the popularity of the later home cartridge nor a contractor&#x27;s work on it should take away the original arcade development credit. [<a href="#src-13">13</a>]</p>
+<p>Sun&#x27;s official timeline dates entry into home-game software to the same month, July 1985. The two activities were therefore overlapping, not sequential phases in which the arcade industry abruptly disappeared. The organization was beginning to approach different audiences on different platforms, with their own distribution relationships and technical limitations. It would become better known to many people as a home-game publisher, but that reputation obscures the continuing arcade work. <a href="ikki.html">Arcade Side B's standalone Ikki history</a> treats the individual mechanics and regional release evidence more extensively.</p>
+</section><section id="joe-robbins-and-the-american-subsidiary" class="company-story-section"><h2>Joe Robbins and the American subsidiary</h2>
+<p>Four years after Robbins helped broker the agreement for Kangaroo, he became central to Sun&#x27;s American business. Both the July 26, 1986 Cash Box article on p33 and the August 15, 1986 Game Machine English reporting describe Sun Electronics acquiring his company Kitkorp. The resulting wholly owned subsidiary, Sun Corporation of America, was located in Elk Grove Village, Illinois. It was responsible for selling Sun products in North and South America and could also market other companies&#x27; products. The appointments were Maeda as chairman, Joe Robbins as president, Richard Robbins as vice president of operations and sales, Kiharu Yoshida as vice president of software and Anthony Elvikis as technical service manager. Both sources establish the acquisition in 1986, rather than an approximate date based on a later copyright line. [<a href="#src-9">9</a>,<a href="#src-10">10</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/cashbox19860726-pdf33.jpg" alt="Cash Box July26 1986 p33 original Sun Electronics acquisition report, with Masami Maeda and Joe Robbins photographed." width="1114" height="1500"></button><figcaption>Figure 31. Cash Box July26 1986 p33 original Sun Electronics acquisition report, with Masami Maeda and Joe Robbins photographed. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1986/Cash-Box-1986-07-26.pdf#page=33" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19860815-pdf12.jpg" alt="English-language Game Machine Aug15 1986 report confirms Sun acquired Kitkorp and established Sun Corporation of America." width="317" height="653"></button><figcaption>Figure 32. English-language Game Machine Aug15 1986 report confirms Sun acquired Kitkorp and established Sun Corporation of America. <a href="https://onitama.tv/gamemachine/pdf/19860815p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The subsidiary inherited an existing industry relationship. Kitkorp&#x27;s operations already encompassed distribution of products from companies other than Sun. The North American chapter of Akagi&#x27;s reference lists examples including the Tehkan-developed Bomb Jack and Strength &amp; Skill in October 1984, before the direct acquisition. It associates later American Sun selling with Namco&#x27;s Sky Kid VS and Sega&#x27;s Body Slam, Quartet 2 and Alien Syndrome, as well as Sunsoft-marketed VS games Freedom Force and Platoon. This should be read as evidence of local business activity, not proof that Sun developed or manufactured every associated game or that every marketed game was shipped in the same quantities. [<a href="#src-8">8</a>–<a href="#src-10">10</a>]</p>
+<p>The difference between 1982 and 1986 is revealing. Atari&#x27;s agreement granted manufacturing rights in particular foreign markets; four years later Sun bought an organization with its own distribution experience in the United States. It could now sell its products through direct relationships as well. At the same time as this expansion, the Japanese business still had multiple non-game electronics projects. The acquisition of Aiwa Kasei in December 1988, later E-Dream, was intended to improve manufacturing capacity, and Sun&#x27;s later modem and amusement-business management products differentiate it from the image of a standalone console publisher. [<a href="#src-2">2</a>]</p>
+</section><section id="the-effort-to-develop-original-arcade-games-in-america" class="company-story-section"><h2>The effort to develop original arcade games in America</h2>
+<p>As Japanese arcade makers established their own local subsidiaries, an American company dependent on distributing other manufacturers&#x27; games had fewer products available. In firsthand interviews reported by Gaming Alexandria in 2019, Richard Robbins described a desire to develop Original American Sun arcade products rather than leave the subsidiary entirely dependent on outside suppliers. Around 1989 he recruited Howard Shere, a former Bally Midway programmer who had worked on arcade games including Xenophobe. Programmer Ken Picha and artist Todd M. Papaleo were among the recruits. They had different backgrounds in coin-operated games and computer software, and the resulting development team was quite distinct from the Japanese studios. [<a href="#src-11">11</a>]</p>
+<p>One project was Doomwalkers, an original arcade action concept. Papaleo identified Shere and himself among the principal designers; the work was never verified as a finished shipped arcade title. Another was Dino-Hockey. Picha, an amateur hockey player, described the influence of his own experiences and his interest in animating a comic prehistoric sport. The prototype plans featured roaming referees and linesmen, a special control encouraging comic unsporting behavior and distinctive animation. Artist Ike Hobbs worked on rink graphics, and Al Artus was involved in the proposed rotary joystick interface.</p>
+<p>The commercial problem of encouraging a customer to add another coin without the convenient natural break of a lost life was one of the team&#x27;s puzzles. Shere&#x27;s proposed approach was to incorporate an interruption in play when an injured character had to be carried away. This is an original designer&#x27;s recollection of an experimental arcade idea, not an instruction manual or proof of a released cabinet. The team worked across different prototypes; separate home Dino-Hockey development does not establish the arcade game&#x27;s launch. The eventual Illinois-to-California move was accompanied by the departure of much of the group. The precise internal business decision that led to each original arcade project&#x27;s termination has not been established. [<a href="#src-11">11</a>]</p>
+<p>These firsthand interviews explain what the company tried to do rather than merely listing titles that survived. They also remind us not to assign commercial release dates to every project that an employee remembers. Well-documented experiments deserve a place in a company history precisely because their absence from modern player collections can otherwise conceal this development work.</p>
+</section><section id="the-late-eighties-sega-connection-tough-turf-and-bay-route" class="company-story-section"><h2>The late-eighties Sega connection: Tough Turf and Bay Route</h2>
+<p>While the American group was experimenting, the Japanese Sun team was working with Sega&#x27;s arcade systems. The February 15, 1989 Game Machine report identifies Tough Turf as Sun-developed, marketed through Sega as the general Japanese distributor, using Sega&#x27;s System 16B. Its sale began in late January. The original description presents an urban fighting scenario with punches, kicks, jumps, dodges and combination moves, using an eight-direction lever and three buttons. This period report provides direct development and hardware attribution instead of conflating Sega&#x27;s system and distribution role with authorship of the game. [<a href="#src-40">40</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19890215-pdf10.jpg" alt="Tough Turf primary Japanese product report, Game Machine Feb15 1989 p19, crediting Sun development and Sega distribution." width="437" height="401"></button><figcaption>Figure 33. Tough Turf primary Japanese product report, Game Machine Feb15 1989 p19, crediting Sun development and Sega distribution. <a href="https://onitama.tv/gamemachine/pdf/19890215p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19890315-pdf6.jpg" alt="Color Sunsoft advertisement, Game Machine Mar15 1989 p11, Shanghai II with Tough Turf and Bay Route promoted below." width="883" height="1235"></button><figcaption>Figure 34. Color Sunsoft advertisement, Game Machine Mar15 1989 p11, Shanghai II with Tough Turf and Bay Route promoted below. <a href="https://onitama.tv/gamemachine/pdf/19890315p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19890515-pdf9.jpg" alt="The Bay Route original product report and screen appear in this section of Game Machine May15 1989 p17, alongside Golden Axe." width="741" height="831"></button><figcaption>Figure 35. The Bay Route original product report and screen appear in this section of Game Machine May15 1989 p17, alongside Golden Axe. <a href="https://onitama.tv/gamemachine/pdf/19890515p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>A remarkably colorful March 15 Sunsoft advertisement promotes Shanghai II together with Tough Turf and Bay Route. It supplies a period SUNSOFT wordmark as well as documentation of different genres under that identity. The May 15, 1989 report identifies Bay Route&#x27;s development by Sun, Sega distribution on System 16B, late-April release and board operator price ¥148,000. It gives a smaller ¥78,000 kit planned for mid-May, corroborated in the July 15 quarterly summary. These are approximately $2,910 and $1,530 today. The exact primary price is ¥148,000, not the erroneous ¥138,000 that one badly interpreted text extraction would suggest. The later September 1, 1990 industry System 16 listing also identifies both Sun-developed titles. [<a href="#src-41">41</a>–<a href="#src-44">44</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19890715-pdf13.jpg" alt="Bay Route entry in the original Game Machine Jul15 1989 p24 quarterly product listing: screen, Sun/Sega business credit and board/kit prices." width="157" height="258"></button><figcaption>Figure 36. Bay Route entry in the original Game Machine Jul15 1989 p24 quarterly product listing: screen, Sun/Sega business credit and board/kit prices. <a href="https://onitama.tv/gamemachine/pdf/19890715p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19900901-pdf6.jpg" alt="Period Japanese multi-game hardware catalogue, Game Machine Sep1 1990 p11, listing Sega System 16 titles including the Sun-developed games." width="864" height="885"></button><figcaption>Figure 37. Period Japanese multi-game hardware catalogue, Game Machine Sep1 1990 p11, listing Sega System 16 titles including the Sun-developed games. <a href="https://onitama.tv/gamemachine/pdf/19900901p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>In Bay Route the player progresses through side-scrolling challenges, with a movement lever and different attack and jump functions, changing equipment choices and managing enemies and obstacles. It is to be understood as a videogame design, not as real-world weapon behavior. The official period description presents the weapons as game features and notes changing scenes and enemy encounters. Both titles make it clear that Sun did not stop arcade development when its home-console identity grew. The 1989 games and the contemporary price lists document efforts to market complete arcade boards and conversion products through established manufacturing partners.</p>
+</section><section id="shanghai-a-contract-development-that-created-a-durable-arcade-business" class="company-story-section"><h2>Shanghai: a contract development that created a durable arcade business</h2>
+<p>A different game in the 1989 advertisement is Shanghai II, evidence of the parallel business Sun was building around a puzzle rather than the latest shooting or fighting genre. The origin of Sun&#x27;s Shanghai series is unusually well documented by firsthand evidence from the management of another company, Success. In an interview published on Success&#x27;s official fortieth-anniversary site on July 22, 2016, the company&#x27;s founder and president Yoshinari described his employees playing the Japanese PC-98 version of the original American Macintosh game during lunch breaks. His colleagues were so engrossed that they continued playing after the break. The game removes pairs of matching exposed mahjong tiles from a layered layout. Yoshinari realized that the activity, familiar to computer players, might also be attractive in the arcade. [<a href="#src-45">45</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19880301-pdf8.jpg" alt="Original Sunsoft Shanghai 1988 color advertising with Activision credit, Game Machine Mar1 1988 p15." width="791" height="660"></button><figcaption>Figure 38. Original Sunsoft Shanghai 1988 color advertising with Activision credit, Game Machine Mar1 1988 p15. <a href="https://onitama.tv/gamemachine/pdf/19880301p.pdf#page=8" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19890215-pdf12.jpg" alt="Original operator ratings chart in Game Machine Feb15 1989, showing commercial game performance rather than total production." width="791" height="1091"></button><figcaption>Figure 39. Original operator ratings chart in Game Machine Feb15 1989, showing commercial game performance rather than total production. <a href="https://onitama.tv/gamemachine/pdf/19890215p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>When Success contacted the original publisher it discovered that Sun had already secured the rights. Instead, Sun asked Success if it could develop a commercial arcade version, both the board and software, in six months. Yoshinari agreed, then faced the problem of supplying hardware before programmers could develop the final version. His solution was to create a PCB resembling the PC-98 computer environment and develop the software in parallel on existing PC-98 equipment. The process made it possible to devote the six months to both tasks without waiting for the initial finished circuit board. The resulting arrangement was thus not a case of a modern company developing a puzzle game alone and later selling it under a different brand. Sun controlled the publication/rights relationship and commissioned the arcade adaptation; Success supplied the hardware and software development. [<a href="#src-45">45</a>,<a href="#src-46">46</a>]</p>
+<p>Success&#x27;s anniversary chronology describes the project in 1987. This is a development year: the March 1, 1988 original Game Machine advertisement gives both SUNSOFT and Activision 1988 copyright credits and promotes the product to Japanese operators. The date of the underlying American game, the original adaptation work, and the commercial arcade marketing are separate. The newspaper&#x27;s later chart associates the commercial game with Sun, as expected from the company&#x27;s rights and selling role. [<a href="#src-46">46</a>,<a href="#src-47">47</a>]</p>
+<p>The series provides an interesting contrast with a conventional three-life game. It offers a relatively quiet pattern-recognition puzzle, suitable for people who enjoy the familiar imagery of mahjong tiles but prefer the different problem of identifying and removing pairs. The commercial machine could occupy a location alongside much more action-oriented games while appealing to a different customer. More important than the exact demographics, which aren&#x27;t documented here beyond the developer&#x27;s recollection and period marketing, is that the operator was being offered a different kind of game from the prevailing trend.</p>
+<p>Shanghai II followed in March 1989 according to Akagi, corroborated by the March 15 original Sunsoft advertisement. Shanghai III followed in November 1993 and was marketed in Japan through Taito. Its original American sales flyer is direct evidence of Sun Corporation of America&#x27;s promotion of the puzzle in that market. The March 1, 1994 issue of Game Machine lists Shanghai II at number 15 with a 6.02 rating and Shanghai III at number 17 with a 5.84 rating, demonstrating that an older product and a new installment could both remain visible in operators&#x27; reports. An annual chart published January 1996 ranks Shanghai III sixth with 2,455 rating points for the 1995 year. These are aggregated operator ratings based on reported location popularity and earnings, not production or shipment totals. [<a href="#src-41">41</a>,<a href="#src-48">48</a>–<a href="#src-50">50</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19940301-pdf15.jpg" alt="Original Game Machine Mar1 1994 Best Hit Games table; Shanghai II and Shanghai III appear simultaneously." width="791" height="1099"></button><figcaption>Figure 40. Original Game Machine Mar1 1994 Best Hit Games table; Shanghai II and Shanghai III appear simultaneously. <a href="https://onitama.tv/gamemachine/pdf/19940301p.pdf#page=15" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/shanghai-iii-us-flyer.jpg" alt="Original 1993 North American Shanghai III marketing flyer from Sunsoft, TAFA Original collection." width="850" height="1098"></button><figcaption>Figure 41. Original 1993 North American Shanghai III marketing flyer from Sunsoft, TAFA Original collection. <a href="https://flyers.arcade-museum.com/videogame-flyers/5/shanghai-iii-05354-01.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19960101-pdf13.jpg" alt="Game Machine Jan1/15 1996 annual-1995 operator rating history, with Shanghai III among the leading games." width="782" height="1134"></button><figcaption>Figure 42. Game Machine Jan1/15 1996 annual-1995 operator rating history, with Shanghai III among the leading games. <a href="https://onitama.tv/gamemachine/pdf/19960101p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The 1995 installment Shanghai: The Great Wall provides another unusually clear case of separating technical development from commercial brands. The September 1, 1995 Game Machine p24 advertisement shows the Activision brand and credits Sunsoft as the development-side business and Tecmo for sales. Yoshinari&#x27;s second official 2016 interview explains the actual cross-platform development process behind this fourth Shanghai game. Success had its own graphics editor, GE, and two designers used that tool for artwork across nine platforms. Programmers for the arcade, PlayStation, Saturn, Super Famicom and other machines attempted their respective adaptations. He explicitly included the arcade version in this description. Thus the original sales credit and the later technical recollection complement one another; it would be misleading to suppress the original Sun/Tecmo credits, or to ignore Success&#x27;s documented work. [<a href="#src-51">51</a>,<a href="#src-52">52</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19950901-pdf13.jpg" alt="Original Shanghai Great Wall color advertisement, Game Machine Sep1 1995 p24, identifying Sunsoft and Tecmo." width="782" height="546"></button><figcaption>Figure 43. Original Shanghai Great Wall color advertisement, Game Machine Sep1 1995 p24, identifying Sunsoft and Tecmo. <a href="https://onitama.tv/gamemachine/pdf/19950901p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19970101-pdf12.jpg" alt="Annual 1996 Best Hit Games rating report, Game Machine Jan1/15 1997, recording Shanghai Great Wall and Shanghai III." width="791" height="1122"></button><figcaption>Figure 44. Annual 1996 Best Hit Games rating report, Game Machine Jan1/15 1997, recording Shanghai Great Wall and Shanghai III. <a href="https://onitama.tv/gamemachine/pdf/19970101p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>Great Wall reached the Japanese arcade market in August 1995 according to the contemporary retrospective release chart. The January 1997 annual listing for 1996 shows it at number 13 with 1,914 points and Shanghai III still twentieth with 1,683. A puzzle title&#x27;s continuing place in the operator charts is useful evidence of longevity even when it is not perceived by modern collectors as a particularly famous coin-operated game.</p>
+<p>Sun&#x27;s Shanghai business continued through changing technical platforms. The fifth installment, Shanghai: Matekibuyu (真武勇), appeared with Astra Superstars at the 1998 AOU Expo. The August 1, 1998 issue carries a full-color period advertisement promoting the new polygon-based tiles, three play modes (classic, battle, and a rotating Loulan layout), and one- or two-player operation across all three modes. Activision has the trademark copyright, Sunsoft is presented as the developing organization, and Tecmo as manufacturer and seller. A November 15 trade summary describes the PlayStation-derived arcade board and lists the ¥180,000 operator price, equivalent to approximately $2,835 today. It is another instance of publishing and manufacturing credit being preserved separately from the people who prepared a specific platform&#x27;s software. [<a href="#src-53">53</a>–<a href="#src-55">55</a>,<a href="#src-67">67</a>–<a href="#src-69">69</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19980401-pdf5.jpg" alt="AOU Expo display photographs and game screens including Astra Superstars and Shanghai Matekibuyu, Game Machine Apr1 1998 p9." width="1250" height="508"></button><figcaption>Figure 45. AOU Expo display photographs and game screens including Astra Superstars and Shanghai Matekibuyu, Game Machine Apr1 1998 p9. <a href="https://onitama.tv/gamemachine/pdf/19980401p.pdf#page=5" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19980801-pdf12.jpg" alt="Original Sun/Tecmo/Activision Shanghai Matekibuyu advertisement, Game Machine Aug1 1998 p23, showing polygon tiles and three play modes." width="791" height="1104"></button><figcaption>Figure 46. Original Sun/Tecmo/Activision Shanghai Matekibuyu advertisement, Game Machine Aug1 1998 p23, showing polygon tiles and three play modes. <a href="https://onitama.tv/gamemachine/pdf/19980801p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19981115-pdf10.jpg" alt="Focused Shanghai Matekibuyu entry in Game Machine Nov15 1998 p18, original quarterly product price." width="127" height="221"></button><figcaption>Figure 47. Focused Shanghai Matekibuyu entry in Game Machine Nov15 1998 p18, original quarterly product price. <a href="https://onitama.tv/gamemachine/pdf/19981115p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>By 2002 a Shanghai title, 三國牌闘儀 (usually transliterated Sangoku Haitogi), was associated with Taito&#x27;s G-Net arcade system. Akagi attributes the February 2002 arcade product to Sunsoft, developer Warashi and Taito distribution; a surviving marketed arcade PCB at a Japanese specialty dealer independently demonstrates the G-Net format and Sun/Taito association. It does not establish an exact February day. The later PlayStation 2 and mobile products were distinct versions. The original arcade specification remains a matter for further individual study. [<a href="#src-8">8</a>,<a href="#src-56">56</a>]</p>
+</section><section id="a-later-range-of-puzzle-and-variety-games" class="company-story-section"><h2>A later range of puzzle and variety games</h2>
+<p>Sun&#x27;s Japanese arcade activity in the 1990s reached beyond Shanghai and other licensed puzzle products. Original 1993 AOU-related trade coverage displays Oishii Puzzle wa Irimasen ka, and a November 15 Game Machine chart records the game at number 20, rating 5.24, compared with number 9 previously. This demonstrates real reporting from the commercial location environment. Akagi credits Success in its retrospective September 1993 listing and also includes Saikyō Battler Retsuden with Epoch in that same month. The latter entries are useful cataloguing leads, but without new contemporaneous documentation we should not assign a more exact day or exclusive development responsibility beyond the reported associations. [<a href="#src-8">8</a>,<a href="#src-57">57</a>,<a href="#src-58">58</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19930901-pdf6.jpg" alt="Original 1993 trade exhibition coverage in Game Machine Sep1, including Sun&#x27;s Oishii Puzzle showing." width="1250" height="831"></button><figcaption>Figure 48. Original 1993 trade exhibition coverage in Game Machine Sep1, including Sun&#x27;s Oishii Puzzle showing. <a href="https://onitama.tv/gamemachine/pdf/19930901p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19931115-pdf13.jpg" alt="Original Game Machine Nov15 1993 chart with Oishii Puzzle and Shanghai II reported by arcade operators." width="791" height="1099"></button><figcaption>Figure 49. Original Game Machine Nov15 1993 chart with Oishii Puzzle and Shanghai II reported by arcade operators. <a href="https://onitama.tv/gamemachine/pdf/19931115p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>Another family of titles associated with the Sunsoft brand involves Hebereke. The July 1994 Akagi entry for Hebereke no Popūn identifies Success. That game is not the same as the title Hebereke no Pair Pair Wars seen at the 1996 AOU Expo. The March 1 and April 1, 1996 issues provide actual contemporary photographs/screens of the new Pair Pair Wars alongside Sun&#x27;s other games. They establish the title and exhibition, but the evidence available in this project has not established a final sale date or production count. This is an important distinction when building a chronological company catalogue: promotional footage or a title announced for an operator exhibition gives information about development, but not necessarily the date that a complete game started earning money on a public location. [<a href="#src-8">8</a>,<a href="#src-59">59</a>]</p>
+<p>The 1996 trade photographs also show a karaoke quiz cabinet, Intro Don Don. A surviving Japanese Sunsoft flyer presents it as a Sega ST-V game, with one- and two-player participation, twelve quiz categories and multiple stages. It is a quiz based on identifying recognizable musical introductions rather than a pure singing machine, and was marketed with comic characters and different question settings. The July 1, 1996 Game Machine chart records Karaoke Intro Don Don under Sun/Sega at number 20 and a rating of 5.14, from number 11 previously. Akagi lists an April 1996 release. Its music-oriented game mechanics are documented here without reproducing any music or soundtrack. [<a href="#src-8">8</a>,<a href="#src-59">59</a>,<a href="#src-60">60</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19960301-pdf7.jpg" alt="AOU preview coverage showing Intro Don Don, Pair Pair Wars and Waku Waku7, Game Machine Mar1 1996." width="782" height="1119"></button><figcaption>Figure 50. AOU preview coverage showing Intro Don Don, Pair Pair Wars and Waku Waku7, Game Machine Mar1 1996. <a href="https://onitama.tv/gamemachine/pdf/19960301p.pdf#page=7" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19960401-pdf6.jpg" alt="More original AOU game-screen photographs including the Sun titles, Game Machine Apr1 1996." width="782" height="685"></button><figcaption>Figure 51. More original AOU game-screen photographs including the Sun titles, Game Machine Apr1 1996. <a href="https://onitama.tv/gamemachine/pdf/19960401p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/karaoke-flyer.jpg" alt="Original 1996 Karaoke Quiz Intro Don Don ST-V flyer, showing character art and quiz screen examples. The Arcade Flyer Archive." width="495" height="696"></button><figcaption>Figure 52. Original 1996 Karaoke Quiz Intro Don Don ST-V flyer, showing character art and quiz screen examples. The Arcade Flyer Archive. <a href="https://flyers.arcade-museum.com/videogame-flyers/0/karaoke-quiz-intro-don-don-00521-01.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19960701-pdf11.jpg" alt="Game Machine Jul1 1996 commercial operator ratings, including Sun/Sega&#x27;s Karaoke Intro Don Don." width="791" height="1113"></button><figcaption>Figure 53. Game Machine Jul1 1996 commercial operator ratings, including Sun/Sega&#x27;s Karaoke Intro Don Don. <a href="https://onitama.tv/gamemachine/pdf/19960701p.pdf#page=11" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+</section><section id="a-genuine-sunsoft-cabinet-runa" class="company-story-section"><h2>A genuine Sunsoft cabinet: Runa</h2>
+<p>The company also produced a dedicated general-purpose housing, not tied to a single title. An undated original manufacturer sales flyer preserved by the Arcade Flyer Archive presents Runa (ラーナ) as an 18-inch modular commercial cabinet. The illustration depicts the entire machine, with a light-colored modern profile, front controls and display. Its stated application includes toys shops, small retailers and supermarkets, with the JAMMA-compatible harness permitting the use of general game-center boards. A smaller footprint was attractive where an arcade cabinet shared premises with other retail activity. [<a href="#src-61">61</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/runa-cabinet-flyer.jpg" alt="Sunsoft&#x27;s original undated Runa general-purpose 18-inch JAMMA cabinet flyer and factory W550 × D600 × H1350 mm dimensions. TAFA Original." width="492" height="690"></button><figcaption>Figure 54. Sunsoft&#x27;s original undated Runa general-purpose 18-inch JAMMA cabinet flyer and factory W550 × D600 × H1350 mm dimensions. TAFA Original. <a href="https://flyers.arcade-museum.com/videogame-flyers/1/runa-cabinet-01359-01.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The factory measures 550 mm wide, 600 mm deep and 1,350 mm high; weight 55 kg, rated consumption 105W, AC 100V 50/60Hz, Japanese type approval 95-4828. These primary specifications are substantially more complete than many modern images of obscure cabinets. They are not a measured panel-by-panel reconstruction, and the flyer gives no year. The 18-inch cabinet should not be wrongly assigned as the universal original cabinet for every Sunsoft arcade product. The actual flyer and a separate dossier have been preserved for further cabinet research. Sun&#x27;s production interests and operator-oriented cabinet design, evident in its early 1981 two tabletop forms, persisted in this compact modular housing.</p>
+</section><section id="neo-geo-galaxy-fight-and-waku-waku-7" class="company-story-section"><h2>Neo Geo: Galaxy Fight and Waku Waku 7</h2>
+<p>Sun&#x27;s partnership with SNK offered another major multi-game commercial platform. The February 15, 1995 Game Machine product report on p18 identifies Galaxy Fight: Universal Warriors as Sun-developed for Neo Geo MVS and distributed by SNK. Its contemporary text says both Galaxy Fight and the separately credited Eighting title described in the same article went on sale in late January. This corrects an easy chronological error: the later February retrospective date or report date is not the first sale. The original cartridge price remained undetermined at reporting. The March 15 trade advertisement explicitly credits SUNSOFT development and SNK&#x27;s general distribution and says the title is on sale. [<a href="#src-62">62</a>,<a href="#src-63">63</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19950215-pdf10.jpg" alt="Galaxy Fight primary reporting, Game Machine Feb15 1995 p18, documenting late January sale and the Sun/SNK relationship." width="425" height="414"></button><figcaption>Figure 55. Galaxy Fight primary reporting, Game Machine Feb15 1995 p18, documenting late January sale and the Sun/SNK relationship. <a href="https://onitama.tv/gamemachine/pdf/19950215p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19950315-pdf9.jpg" alt="Original Galaxy Fight Universal Warriors color advertisement, Sunsoft developer and SNK distributor, Game Machine Mar15 1995." width="782" height="1102"></button><figcaption>Figure 56. Original Galaxy Fight Universal Warriors color advertisement, Sunsoft developer and SNK distributor, Game Machine Mar15 1995. <a href="https://onitama.tv/gamemachine/pdf/19950315p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>Galaxy Fight is an action-fighting game set across planets in a future galaxy, with combatants motivated by the confrontation with a common enemy. The original description emphasizes the detailed graphics and interactions, an eight-direction lever and combinations of buttons, health measures, and a three-round match with a timer. The genre had grown crowded, but Sun&#x27;s choice of different combatants and planetary settings was a new theme for the company. Its association with SNK&#x27;s platform meant that an operator could install a MVS cartridge rather than treating each title as an entirely unrelated complete cabinet. Sun&#x27;s role is distinct from the hardware manufacturer and selling agent; the original trade advertisement confirms both.</p>
+<p>Its follow-up Waku Waku 7 was shown at the 1996 AOU Expo and photographed in March and April coverage. A colorful September 15, 1996 advertisement, printed p30, promotes Sunsoft&#x27;s second competition-fighting game and identifies the Neo Geo as SNK&#x27;s trademark. It also solicits development staff for Tokyo and Nagoya, an interesting glimpse of the company&#x27;s continued game operation. The December 1, 1996 issue #531 p16 states that Sun&#x27;s Neo Geo arcade product was released by SNK on November 21 at a cartridge operator price of ¥98,000. The visual reading is clear: the final number is eight thousand, not the seven thousand sometimes produced by the retrospective table&#x27;s OCR. This equates to roughly $1,930 in November 2026 dollars. [<a href="#src-59">59</a>,<a href="#src-64">64</a>,<a href="#src-65">65</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19960915-pdf16.jpg" alt="Original Waku Waku7 coming-soon advertisement and Sunsoft development staff recruitment, Game Machine Sep15 1996 p30." width="383" height="527"></button><figcaption>Figure 57. Original Waku Waku7 coming-soon advertisement and Sunsoft development staff recruitment, Game Machine Sep15 1996 p30. <a href="https://onitama.tv/gamemachine/pdf/19960915p.pdf#page=16" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19961201-pdf9.jpg" alt="Waku Waku7 Japanese launch report, Game Machine Dec1 1996 p16, naming Nov21 and ¥98,000 MVS cassette price." width="238" height="600"></button><figcaption>Figure 58. Waku Waku7 Japanese launch report, Game Machine Dec1 1996 p16, naming Nov21 and ¥98,000 MVS cassette price. <a href="https://onitama.tv/gamemachine/pdf/19961201p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19970301-pdf16.jpg" alt="Waku Waku7 original quarterly entry, Game Machine Mar1 1997 #536 p30, with Neo Geo and Sun/SNK role." width="127" height="232"></button><figcaption>Figure 59. Waku Waku7 original quarterly entry, Game Machine Mar1 1997 #536 p30, with Neo Geo and Sun/SNK role. <a href="https://onitama.tv/gamemachine/pdf/19970301p.pdf#page=16" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The premise, as the original report tells it, is that seven mysterious balls will fulfill the wish of the collector. Seven principal fighters compete for them, drawn from comic and fantastical character types. The controls include an eight-way lever and four buttons; punches, kicks and throws form part of the movement vocabulary. The Waku Waku gauge increases during successful play and enables major actions once it reaches the required level. The report also describes varying character abilities and two-player competition. The title&#x27;s number is not the count of prior sequels. The colorful presentation and exaggerated motion distinguish Sunsoft&#x27;s approach from the grounded martial-arts competition often associated with arcade fighting games.</p>
+<p>The September advertisement&#x27;s staffing notice identifies Sun&#x27;s Sunsoft business locations in Tokyo and Nagoya in addition to the company headquarters. This contemporary recruitment evidence is useful in the company&#x27;s wider history, showing the Japanese business still actively staffing game development in 1996. It should be kept separate from the contemporary contraction and resets of American game development.</p>
+</section><section id="astra-superstars-an-independent-developer-and-an-airborne-fighter" class="company-story-section"><h2>Astra Superstars: an independent developer and an airborne fighter</h2>
+<p>Astra Superstars extends the fighting-game chapter in a way that underlines the difference between genre continuity and the identical development team. Its 1998 original trade report credits Sun Electronics and Tecmo, and identifies the product in the Sega ST-V family. The July 1 report, printed p17, gives the exact June 11 sale date and ¥120,000 operator price for the cassette: approximately $1,890 in today&#x27;s purchasing power. Sun and Tecmo were identified at the spring AOU in the original trade photographs. [<a href="#src-53">53</a>,<a href="#src-66">66</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/gm19980701-pdf9.jpg" alt="Original Astra Superstars launch report and game screen, Game Machine Jul1 1998 p17, Sun/Tecmo, ST-V and June11 sale." width="226" height="498"></button><figcaption>Figure 60. Original Astra Superstars launch report and game screen, Game Machine Jul1 1998 p17, Sun/Tecmo, ST-V and June11 sale. <a href="https://onitama.tv/gamemachine/pdf/19980701p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The developer SANTACLAUS&#x27;s own site supplies a direct account. After six years employed at Sun, its creator left to establish SANTACLAUS in December 1994. Its page explicitly identifies its development of both the June 1998 arcade Astra Superstars and the August 6, 1998 Sega Saturn version. It states that Sunsoft and Tecmo sold the arcade product, Sunsoft the Saturn edition, and explicitly distinguishes its work from the original Neo Geo Galaxy Fight and Waku Waku 7; the independent creator handled related console projects but did not make those original arcades. In this way original trade business attribution and firsthand technical development attribution can both be preserved. [<a href="#src-70">70</a>,<a href="#src-71">71</a>]</p>
+<p>The arcade product is a notably airborne action-fighting game, in which movement and attacks can occur at different heights away from a fixed horizontal fighting plane. It has eight-direction control and six buttons arranged around different strength and distance-based attacks, and was designed to avoid the need for complex special-command input. This creates a more immediately accessible way of fighting, while repeated attacks can accumulate pressure leading to guard break and particular counterattack opportunities. The scoring of impressive actions matters when a fight goes to time, rather than simply awarding a win to the character with the greatest visible life bar, and the one-player game changes the opponent&#x27;s level using a psychological-test mechanism. SANTACLAUS describes the intention of encouraging expressive play and character personality. The resulting project was a partner development with a recognizable arcade design of its own, not a Neo Geo title simply moved to different hardware.</p>
+</section><section id="punky-doodle-and-the-uncertain-american-return" class="company-story-section"><h2>Punky Doodle and the uncertain American return</h2>
+<p>By the early 1990s the American home-game operation was well established, but the subsidiary considered returning to the coin-operated market with a different type of game. One of the rarest Sunsoft projects is Punky Doodle. An original 1993 American flyer, preserved with Steffen and Laschek provenance in the Arcade Flyer Archive, offers unusually detailed artwork and specifications for its proposed game: one or two players, 31 levels, 155 rounds and 50 enemy characters. Two cartoon characters protect a pumpkin patch by drawing lines with magic crayons, which interact with pumpkins to create an unusual defense mechanism. Its marketing specifically emphasizes a gentle, humorous game for players who might not respond to more violent cabinet themes. The flyer credits the Cypress, California, Sun Corporation of America division. [<a href="#src-72">72</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/punky-doodle-flyer.jpg" alt="Original 1993 Sun Corporation of America Punky Doodle sales flyer, Steffen and Laschek via TAFA. The advertisement demonstrates marketing, not verified commercial shipment." width="850" height="1106"></button><figcaption>Figure 61. Original 1993 Sun Corporation of America Punky Doodle sales flyer, Steffen and Laschek via TAFA. The advertisement demonstrates marketing, not verified commercial shipment. <a href="https://flyers.arcade-museum.com/videogame-flyers/5/punky-doodle-05287-01.jpg" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img loading="lazy" decoding="async" src="assets/sun-electronics/playmeter199411-p117.jpg" alt="Original Nov1994 Play Meter p117 AMOA operator report mentioning Punky Doodle and Shanghai, evidence of renewed 1994 exhibition coverage." width="1148" height="1500"></button><figcaption>Figure 62. Original Nov1994 Play Meter p117 AMOA operator report mentioning Punky Doodle and Shanghai, evidence of renewed 1994 exhibition coverage. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1994-11/PlayMeter-1994-11-117.pdf" target="_blank" rel="noopener noreferrer">Source</a></figcaption></figure>
+<p>The October 12, 1993 Los Angeles Times report describes director of product development David Siller&#x27;s desire to capture audiences reminiscent of the Pac-Man era. It announced the planned appearance at the 1993 Amusement and Music Operators Expo in Anaheim and a scheduled December release. An original November 1994 Play Meter article about the following year&#x27;s AMOA includes an operator&#x27;s appreciative comments about both Shanghai and Punky Doodle as entertainment suited to younger guests. The sources are especially valuable because they disclose evidence of promotion at two points rather than a single isolated mock-up. [<a href="#src-73">73</a>,<a href="#src-74">74</a>]</p>
+<p>Later, former Sunsoft employee René Boutin explicitly identified Punky Doodle as a canceled arcade project in a firsthand interview. The surviving flyer and play reports of planned and exhibited products are evidence, but they do not prove that a final commercial product was delivered in volume. A later account of cancellation does not mean no playable prototype ever existed. The appropriate company-catalogue entry is consequently a documented announced/exhibited American arcade title, commercial shipment unconfirmed—not a claim that a production set was destroyed or that every possible surviving artifact was lost. [<a href="#src-75">75</a>]</p>
+</section><section id="the-company-after-its-arcade-era" class="company-story-section"><h2>The company after its arcade era</h2>
+<p>The arcade company was not the entirety of Sun. Its December 1988 acquisition of Aiwa Kasei strengthened manufacturing. The 1990s brought communications investment and self-branded SUNTAC modems, with its industry networked pachinko-hall system another part of the Japanese business. The company continued to sell electronics, entertainment, and other technological products. The official Japanese press release announcing acquisition of more than 100 Telenet game intellectual-property titles and renewed entry into the North American consumer market in December 2009 refers specifically to its U.S. game business in 1986. The release calls the 2009 effort a renewed North American consumer-market entry after about eight years; this is not equivalent to a Japanese parent company dissolution in 1995. [<a href="#src-2">2</a>,<a href="#src-76">76</a>]</p>
+<p>The official 2008 corporate statement retrospectively associates SUNSOFT with the game business dating to 1978. The historical period ads show the early stylized S and Sun Electronics Japanese wordmark in 1982 and a genuine colored SUNSOFT wordmark in 1989. The retrospective claim does not establish a separately incorporated SUNSOFT legal company in 1978, and the actual legal date in the corporate overview remains April 16, 1971. The 2026 overview records 307 group employees, of whom 215 were in the parent, and a capitalization of ¥2,097 million as of March 31; the company is listed on the Tokyo Stock Exchange Standard Market. Its registered location remains Kōnan, and its business includes entertainment. Its active official game-service page traces the SUNSOFT brand from the original arcade market through later computing, consoles and modern platforms. [<a href="#src-1">1</a>–<a href="#src-4">4</a>,<a href="#src-76">76</a>,<a href="#src-77">77</a>]</p>
+</section><section id="arcade-catalogue-and-verification-boundaries" class="company-story-section"><h2>Arcade catalogue and verification boundaries</h2>
+<p>The following compact chronology distinguishes the types of evidence rather than treating every dated entry as an identical global launch:</p>
+<p class="catalogue-entry">• 1978–79: G.T. Block Perfect (Nov 1978) and Challenger (Dec 1978), Gifu Tokki/subcontract origin; Galaxy Force and CL (Apr 1979), Sega-licensed Run-away (Jul), Third Planet (Sep), Warp I (Dec, Gifu Tokki). Period retrospective.</p>
+<p class="catalogue-entry">• 1980: Speak &amp; Rescue (May, Sun/Gifu Tokki), Cosmopolis (Oct). Contemporary maker/report records and retrospective.</p>
+<p class="catalogue-entry">• 1981: Route 16 (Feb, Sun; licensed Tehkan manufacture also documented), Funky Fish (Oct, Sun), documented complete tables and boards. Exact sale day unresolved.</p>
+<p class="catalogue-entry">• 1982: Kangaroo (May Japanese planned sale after May20; Atari ledger Jun82), Sun original, Atari international coin-op manufacture except Japan and West Germany, NSM/Löwen German manufacture.</p>
+<p class="catalogue-entry">• 1983: Arabian (Jun21 Japanese table, Jun30 board, Atari ledger May), Markham (Dec6 Japanese board). Sun development, Gifu Tokki sales and documented Atari territory for Arabian.</p>
+<p class="catalogue-entry">• 1984: The Guinness / Strength &amp; Skill (Apr, Guinness theme permission documented; Gifu Tokki sales), Pettan Pyuu/BanBam (Dec12 Japanese sale; Gifu Tokki ad vs retrospective Sega association). Kenjō original concept contribution to latter, not final program.</p>
+<p class="catalogue-entry">• 1985: Ikki (mid-Jul, Sun development/Namco distribution). Home conversion separate.</p>
+<p class="catalogue-entry">• 1988–89: Shanghai (Mar1988 advertising; Success 1987 development under Sun/Activision relationship), Shanghai II (Mar1989, SUNSOFT marketing), Tough Turf (late Jan1989 Sega), Bay Route (late Apr1989 Sega; mid-May kit), Sun-developed System 16B.</p>
+<p class="catalogue-entry">• 1993–94: Oishii Puzzle, Saikyō Battler Retsuden, Shanghai III (Nov1993 Taito), Hebereke no Popūn (Jul1994), role distinctions from primary and retrospective reference; Punky Doodle US scheduled/exhibited but final commercial shipment unresolved.</p>
+<p class="catalogue-entry">• 1995–96: Galaxy Fight (late Jan1995 SNK MVS), Shanghai Great Wall (Aug1995 Success development process/Sunsoft/Tecmo sales), Karaoke Intro Don Don (Apr1996 ST-V/Sega), Waku Waku 7 (Nov21 SNK MVS); Hebereke no Pair Pair Wars exhibition only.</p>
+<p class="catalogue-entry">• 1998–2002: Astra Superstars (Jun11 1998 ST-V, SANTACLAUS development/Sunsoft/Tecmo), Shanghai Matekibuyu (Aug1998 Sun/Tecmo PS-derived board), Shanghai Sangoku Haitogi (Feb2002 retrospective Warashi/Sun/Taito G-Net). [<a href="#src-5">5</a>,<a href="#src-8">8</a>,<a href="#src-12">12</a>,<a href="#src-23">23</a>,<a href="#src-25">25</a>,<a href="#src-38">38</a>,<a href="#src-44">44</a>,<a href="#src-45">45</a>,<a href="#src-51">51</a>,<a href="#src-53">53</a>–<a href="#src-75">75</a>]</p>
+<p>Outside these Japanese arcade entries, American Kitkorp/Sun distribution and prototype work must be considered separately. Actual title-screen license markings, operator advertisements, original cabinet photographs, and firsthand recollections are not interchangeable evidence. The figures quoted in this history are documented original operator prices; their current U.S. equivalents use the historical exchange rate and U.S. consumer-price index, not a promise of contemporary collectible value. This study preserves original period pictures, the Funky Fish and Runa cabinet documents, and legitimate period wordmarks, without claiming unverified factory cabinets or redistributing game programs or music.</p>
+<p>Sun&#x27;s arcade lineage is particularly compelling because it connects early commercial electronics with distinctive individual games: the talking Speak &amp; Rescue, dual-scale Route 16, fruit-collecting Funky Fish, licensed international Kangaroo, creative Pettan Pyuu, farmers of Ikki, licensed Shanghai puzzle development, unusual fighting games and experimental American projects. Its work for other companies and its commissioning of outside development are not peripheral complications; they are a large part of the story. Sun&#x27;s history is richer when those roles are visible, and the elusive smaller games have an identity beyond the modern reputation of its console software.</p>
+</section><section id="sources" class="company-story-section"><h2>Sources and references</h2><ol class="source-list research-sources">
+<li id="src-1">Sun Electronics, current corporate overview and legal incorporation/location. <a href="https://www.sun-denshi.co.jp/company/information/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-2">Sun Electronics, official corporate chronology. <a href="https://www.sun-denshi.co.jp/company/history/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-3">Sun Electronics, founder and historical photographs. <a href="https://www.sun-denshi.co.jp/strength/history/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-4">Sun Electronics, official corporate profile, pp1–2. <a href="https://www.sun-denshi.co.jp/wp-content/themes/sundenshi/img/pdf/conpany-profile.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-5">Game Machine, Nov29 1982 #201 p20, contemporary manufacturer retrospective. <a href="https://onitama.tv/gamemachine/pdf/19821129p.pdf#page=11" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-6">Sun Electronics, official current game-business page. <a href="https://www.sun-denshi.co.jp/service/game-content/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-7">Game Machine, Aug1 1998 #569 p23, later arcade catalogue and Sun/Tecmo roles. <a href="https://onitama.tv/gamemachine/pdf/19980801p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-8">Masumi Akagi, Arcade TV Game List: Domestic and Overseas Edition, 1971–2005 (2006), printed p31 and overseas manufacturer entries. Private reference consulted; no pages reproduced. </li>
+<li id="src-9">Cash Box, July26 1986 p33, Sun acquisition of Kitkorp, original trade report. <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1986/Cash-Box-1986-07-26.pdf#page=33" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-10">Game Machine, Aug15 1986 #290 p22, acquisition report. <a href="https://onitama.tv/gamemachine/pdf/19860815p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-11">Gaming Alexandria, The Lost Sunsoft Games, 2019, firsthand interviews with Richard Robbins and American development staff. <a href="https://www.gamingalexandria.com/wp/2019/07/the-lost-sunsoft-games/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-12">SANTACLAUS, own developer profile and arcade/console credits. <a href="https://santaxsanta.com/about.html" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-13">KDDI Tobira, Dec1 2020, firsthand interview with Akito Takeuchi on Ikki. <a href="https://time-space.kddi.com/au-kddi/20201201/3018.html" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-14">Game Machine, Apr15 1979 #117 p31, Band Japan Challenger advertisement. <a href="https://onitama.tv/gamemachine/pdf/19790415m.pdf#page=16" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-15">Game Machine, Jun1 1980 #143 p10, Speak &amp; Rescue product report and price. <a href="https://onitama.tv/gamemachine/pdf/19800601p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-16">Game Machine, Nov1 1980 #153 pp12–13, 18th AM Show Sun booth. <a href="https://onitama.tv/gamemachine/pdf/19801101p.pdf#page=7" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-17">Game Machine, Mar1 1981 #160 p20, Route 16 original report. <a href="https://onitama.tv/gamemachine/pdf/19810301p.pdf#page=11" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-18">Game Machine, May15 1981 #165 p27, Tehkan Route 16 manufacturing-license ad. <a href="https://onitama.tv/gamemachine/pdf/19810515p.pdf#page=14" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-19">Game Machine, Nov1 1981 #176 p9, 19th AM Show Sun booth. <a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf#page=5" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-20">Game Machine, Dec1 1981 #178 p19, Funky Fish product and factory table prices. <a href="https://onitama.tv/gamemachine/pdf/19811201p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-21">Sun Electronics, Funky Fish original English flyer, 1981, Dphower / TAFA. <a href="https://flyers.arcade-museum.com/videogames/show/389" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-22">Game Machine, Jun15 1982 #190 p18, Sun Kangaroo advertisement and wordmark. <a href="https://onitama.tv/gamemachine/pdf/19820615p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-23">Game Machine, May15 1982 #188 pp3,26–27, domestic and English Kangaroo agreement report. <a href="https://onitama.tv/gamemachine/pdf/19820515p.pdf#page=14" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-24">Game Machine, Oct1 1985 #269 p27, original period approval register. <a href="https://onitama.tv/gamemachine/pdf/19851001p.pdf#page=14" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-25">Atari factory production ledger, Aug31 1999 p4, Kangaroo and Arabian build/price rows. <a href="https://web.archive.org/web/20130510143012/http://www.atarigames.com/atarinumbers90s.pdf#page=4" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-26">Tony Temple, Atari Kangaroo: The elephant in the arcade, 2017, historical account with original Atari memo/line photograph. <a href="https://arcadeblogger.com/2017/11/10/atari-kangaroo-the-elephant-in-the-arcade/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-27">Game Machine, Dec15 1982 #203 p3, Sun Tokyo AV claim. <a href="https://onitama.tv/gamemachine/pdf/19821215p.pdf#page=2" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-28">Game Machine, Aug1 1983 #217 p3, Sun/Global AM copying settlement. <a href="https://onitama.tv/gamemachine/pdf/19830801p.pdf#page=2" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-29">Game Machine, Jun1 1983 #213 pp3–5, Arabian license and legal notice, Sun headquarters. <a href="https://onitama.tv/gamemachine/pdf/19830601p.pdf#page=3" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-30">Game Machine, Jul1 1983 #215 p7, original Gifu Tokki Arabian advertisement. <a href="https://onitama.tv/gamemachine/pdf/19830701p.pdf#page=4" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-31">Atari internal sales estimate, Jul25 1983, original archival memorandum. <a href="https://web.archive.org/web/20211020200920/http://www.atarigames.com/pdffiles/salesestimates1.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-32">Arcade Side B, Arabian standalone history, original independent archival investigation and factory cabinet dossier. <a href="https://arcadesideb.com/arabian.html" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-33">Game Machine, Dec15 1983 #226 p25, Markham product sale and price report. <a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-34">MAME project, official BSD-licensed Markham/Strength &amp; Skill board driver, textual source only. <a href="https://github.com/mamedev/mame/blob/master/src/mame/sunelectronics/markham.cpp" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-35">Game Machine, May1 1984 #235 p25, original Guinness advertisement and Sun legal notice. <a href="https://onitama.tv/gamemachine/pdf/19840501p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-36">Game Machine, Jul1 1984 #239 pp22–23, Guinness operator price, contemporary product catalogue. <a href="https://onitama.tv/gamemachine/pdf/19840701p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-37">AKIBA PC Hotline!, 2018, original Kōji Kenjō firsthand talk about The Guinness and Pettan Pyuu. <a href="https://akiba-pc.watch.impress.co.jp/docs/news/news/1155698.html" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-38">Game Machine, Dec15 1984 #250 p18, original Gifu Tokki Pettan Pyuu advertisement; board and conversion coupon pricing. <a href="https://onitama.tv/gamemachine/pdf/19841215p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-39">Game Machine, Jul15 1985 #264 p23, original Ikki product report. <a href="https://onitama.tv/gamemachine/pdf/19850715p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-40">Game Machine, Feb15 1989 #350 p19, Tough Turf product report. <a href="https://onitama.tv/gamemachine/pdf/19890215p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-41">Game Machine, Mar15 1989 #352 p11, Sunsoft original Shanghai II/Tough Turf/Bay Route advertisement. <a href="https://onitama.tv/gamemachine/pdf/19890315p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-42">Game Machine, May15 1989 #356 p17, original Bay Route sale and kit prices. <a href="https://onitama.tv/gamemachine/pdf/19890515p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-43">Game Machine, Jul15 1989 #360 p24, quarterly catalogue corroborating Bay Route price. <a href="https://onitama.tv/gamemachine/pdf/19890715p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-44">Game Machine, Sep1 1990 #387 p11, System 16 catalogue. <a href="https://onitama.tv/gamemachine/pdf/19900901p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-45">Success official fortieth anniversary, Yoshinari founder interview, Jul22 2016, six-month Shanghai PCB/software development. <a href="https://blog.success-corp.co.jp/yoshinari/2016/07/22/%E3%80%8C%E3%81%A0%E3%81%A3%E3%81%9F%E3%82%89%E3%80%81%E8%87%AA%E5%88%86%E3%81%A7%E4%BD%9C%E3%82%8C%E3%81%B0%E3%81%84%E3%81%84%E3%80%8D%EF%BC%88%EF%BC%94%EF%BC%89/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-46">Success official fortieth-anniversary timeline, Shanghai development. <a href="https://www.success-corp.co.jp/info/40th_anniversary/timeline/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-47">Game Machine, Mar1 1988 #327 p15, original Shanghai advertisement. <a href="https://onitama.tv/gamemachine/pdf/19880301p.pdf#page=8" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-48">Game Machine, Mar1 1994 #463 p29, Shanghai II and III operator ratings. <a href="https://onitama.tv/gamemachine/pdf/19940301p.pdf#page=15" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-49">Sun Corporation of America, Shanghai III original USA sales flyer, TAFA Original. <a href="https://flyers.arcade-museum.com/videogames/show/5361" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-50">Game Machine, Jan1/15 1996 #510 p25, 1995 annual Best Hit Games aggregate. <a href="https://onitama.tv/gamemachine/pdf/19960101p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-51">Game Machine, Sep1 1995 #502 p24, Shanghai Great Wall period advertisement. <a href="https://onitama.tv/gamemachine/pdf/19950901p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-52">Success official founder interview, Aug12 2016, Great Wall cross-platform development. <a href="https://blog.success-corp.co.jp/yoshinari/2016/08/12/%E3%82%B3%E3%83%B3%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%9E%E3%83%BC%E3%81%B8%E3%81%AE%E6%8C%91%E6%88%A6%EF%BC%88%EF%BC%93%EF%BC%89/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-53">Game Machine, Apr1 1998 #561 p9, AOU Expo display of Astra and Shanghai Matekibuyu. <a href="https://onitama.tv/gamemachine/pdf/19980401p.pdf#page=5" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-54">Game Machine, Aug1 1998 #569 p23, original Shanghai Matekibuyu advertisement. <a href="https://onitama.tv/gamemachine/pdf/19980801p.pdf#page=12" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-55">Game Machine, Nov15 1998 #576 pp18–19, quarterly product price report. <a href="https://onitama.tv/gamemachine/pdf/19981115p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-56">Tops specialty arcade dealer, surviving 2002 Shanghai Sangoku Haitogi G-Net board record. <a href="https://www.tops-game.jp/products/detail.php?product_id=4106" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-57">Game Machine, Sep1 1993 #456 p11, Oishii Puzzle trade coverage. <a href="https://onitama.tv/gamemachine/pdf/19930901p.pdf#page=6" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-58">Game Machine, Nov15 1993 #461 p25, operator chart Oishii Puzzle and Shanghai II. <a href="https://onitama.tv/gamemachine/pdf/19931115p.pdf#page=13" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-59">Game Machine, Mar1 1996 #513 p12, AOU preview including Pair Pair Wars and Waku Waku7. <a href="https://onitama.tv/gamemachine/pdf/19960301p.pdf#page=7" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-60">Sunsoft, Karaoke Quiz Intro Don Don factory flyer, TAFA. <a href="https://flyers.arcade-museum.com/videogames/show/520" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-61">Sunsoft, original undated Runa cabinet specification flyer, TAFA Original. <a href="https://flyers.arcade-museum.com/videogames/show/1359" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-62">Game Machine, Feb15 1995 #489 p18, Galaxy Fight original release report. <a href="https://onitama.tv/gamemachine/pdf/19950215p.pdf#page=10" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-63">Game Machine, Mar15 1995 #491 p17, Galaxy Fight advertisement with developer/distributor credit. <a href="https://onitama.tv/gamemachine/pdf/19950315p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-64">Game Machine, Sep15 1996 #526 p30, Waku Waku7 original ad and recruitment. <a href="https://onitama.tv/gamemachine/pdf/19960915p.pdf#page=16" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-65">Game Machine, Dec1 1996 #531 p16, Waku Waku7 Nov21 release and cartridge price. <a href="https://onitama.tv/gamemachine/pdf/19961201p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-66">Game Machine, Jul1 1998 #567 p17, Astra Superstars commercial launch and price. <a href="https://onitama.tv/gamemachine/pdf/19980701p.pdf#page=9" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-67">Federal Reserve Bank of St Louis, historical annual Japanese yen to U.S. dollar exchange rates. <a href="https://fred.stlouisfed.org/data/AEXJPUS" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-68">U.S. Bureau of Labor Statistics, historical CPI-U tables. <a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202111.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-69">U.S. Bureau of Labor Statistics, November 2026 CPI release. <a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-70">SANTACLAUS, developer&#x27;s own Astra Superstars introduction, arcade and Saturn credits. <a href="https://santaxsanta.com/ast/abt.html" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-71">SANTACLAUS, developer&#x27;s own career and original arcade credit distinctions. <a href="https://santaxsanta.com/about.html" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-72">Sun Corporation of America, 1993 Punky Doodle original sales flyer, Steffen and Laschek / TAFA. <a href="https://flyers.arcade-museum.com/videogames/show/5294" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-73">Los Angeles Times, Oct12 1993, David Siller, announced Punky Doodle. <a href="https://www.latimes.com/archives/la-xpm-1993-10-12-fi-44882-story.html" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-74">Play Meter, Nov1994 p117, AMOA 1994 report including Punky Doodle. <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1994-11/PlayMeter-1994-11-117.pdf" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-75">Nintendo World Report, firsthand René Boutin interview on Sunsoft projects including cancellation of Punky Doodle. <a href="https://www.nintendoworldreport.com/interview/52922/rene-boutin-discusses-cool-spot-sunsoft-licensed-games-and-the-16-bit-era-beauty-the-beast-looney-tunes-and-speedy-gonzalez" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-76">Sun Electronics, Dec10 2009 corporate release, North American market re-entry and 1986 subsidiary history. <a href="https://www.sun-denshi.co.jp/soft/news/091210/" target="_blank" rel="noopener noreferrer">Source</a></li>
+<li id="src-77">Sun Electronics, Jun25 2008 corporate release and retrospective 1978 brand claim. <a href="https://www.sun-denshi.co.jp/soft/news/080625/01/index.html" target="_blank" rel="noopener noreferrer">Source</a></li>
+</ol></section></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Sun Electronics / SUNSOFT · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 29, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
