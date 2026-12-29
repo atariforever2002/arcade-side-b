@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Alpha Denshi / ADK | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The Japanese hardware engineers behind Champion Baseball, Equites, Time Soldiers, the Neo Geo partnership and World Heroes; original trade records, cabinet evidence and developer recollections.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/alpha-denshi-adk.html">
+<meta property="og:title" content="Alpha Denshi / ADK | Arcade Side B">
+<meta property="og:description" content="The Japanese hardware engineers behind Champion Baseball, Equites, Time Soldiers, the Neo Geo partnership and World Heroes; original trade records, cabinet evidence and developer recollections.">
+<meta property="og:url" content="https://arcadesideb.com/alpha-denshi-adk.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Alpha Denshi / ADK", "description": "The Japanese hardware engineers behind Champion Baseball, Equites, Time Soldiers, the Neo Geo partnership and World Heroes; original trade records, cabinet evidence and developer recollections.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://arcadesideb.com/alpha-denshi-adk.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style><style>article .source-list li{font:14px/1.45 Arial,Helvetica,sans-serif;margin:8px 0} article .overview-box li{font:16px/1.5 Arial,Helvetica,sans-serif} article .source-list a{overflow-wrap:anywhere}</style><style>.catalogue-entry{border-bottom:1px solid #c8beab;padding:4px 0}.catalogue-entry h3{font-size:21px}.catalogue-entry p{font-size:16px;overflow-wrap:anywhere}.image-enlarge{border:0;background:none;display:block;width:100%;padding:0;cursor:zoom-in}.inline-archive-figure img{height:auto;max-width:100%}article{overflow-wrap:anywhere}</style>
+<style>.source-note{font:14px/1.5 Arial,Helvetica,sans-serif;color:#62625b}.source-list li{overflow-wrap:anywhere}article .source-list li{margin:8px 0}.inline-archive-figure{max-width:min(100%,620px)}.inline-archive-figure figcaption{overflow-wrap:anywhere}article section{scroll-margin-top:12px}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="amenip.html" rel="next" aria-label="Next company: Amenip Corporation">Next Company →</a></nav><div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › Alpha Denshi / ADK</div><section class="hero"><div class="eyebrow">Company history</div><h1>Alpha Denshi / ADK</h1><p class="deck">The Japanese hardware engineers behind Champion Baseball, Equites, Time Soldiers, the Neo Geo partnership and World Heroes; original trade records, cabinet evidence and developer recollections.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 28, 2026 · Last updated: December 28, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-snapshot">Technical snapshot</a><a href="#adk-section-2">The company before the logo</a><a href="#adk-section-3">A mahjong cabinet that helped finance the next generation</a><a href="#adk-section-4">Kural, Crush Roller, Dora-chan and the early credit problem</a><a href="#adk-section-5">Talbot and Shogi: original designs under distinct commercial names</a><a href="#adk-section-6">Champion Baseball and the Sega route to international arcades</a><a href="#adk-section-7">Exciting Soccer and the company&#x27;s first tenable home</a><a href="#adk-section-8">A 16-bit change in direction</a><a href="#adk-section-9">Splendor Blast and High Voltage</a><a href="#adk-section-10">1986: common platforms and contested names</a><a href="#adk-section-11">Battle Field, Time Soldiers and the SNK/Romstar route</a><a href="#adk-section-12">Gold Medalist, Sky Soldiers and evidence that does not agree</a><a href="#adk-section-13">Gang Wars, Super Champion Baseball and Sky Adventure</a><a href="#adk-section-14">Neo Geo: a platform rather than a succession of one-game boards</a><a href="#adk-section-15">Magician Lord, Ninja Combat and the first distinct arcade catalogue</a><a href="#adk-section-16">World Heroes: an abandoned cabinet and a successful new identity</a><a href="#adk-section-17">The arcade years under the new name</a><a href="#adk-section-18">A count that explains rather than conceals</a><a href="#adk-section-19">The end of the business and the persistence of the name</a><a href="#sources">Sources and further reading</a></nav><div class="sidebar-note">Ageo, Saitama, Japan · founded 1980 · electronics, arcade software and Neo Geo partnership.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical-snapshot" class="overview-box"><h2>Technical snapshot</h2>
+<p>Founded: July 1980, Saitama Prefecture, Japan, according to its own 2001 company profile. Principal executive: Kazuo Arai. Early business: electronics, independently designed game boards and contract software; mid-1980s export through Sega and later SNK; 1990s co-development of Neo Geo arcade hardware and a major line of original software. Names: Alpha Denshi Co., Ltd.; separately documented Alpha Denshi Kogyo Co., Ltd. as the development/manufacturing entity; legal ADK name documented by March 1993, with the new black-and-red logo in use by May 1993. Company operation had ceased by approximately the early 2000s; exact bankruptcy and operating cessation dates remain unconfirmed. Japanese corporate register was closed by registrar on January 29, 2025. Distinguish that administrative endpoint from the much earlier business cessation.</p>
+<p>Key hardware: early separately engineered boards; Champion Baseball, Exciting Soccer and related custom protection architecture; Motorola 68000-based Equites and Splendor Blast generations; Alpha68K II/III/V families associated with SNK-era licenses; Neo Geo Multi Video System (MVS), developed in cooperation with SNK. Important partners: Kural/Craul, Sanritsu Giken, Central Leisure System, Tehkan, Coreland Technology, Sega, Volt Electronics, SNK and regional distributors. Core arcade output: Janputer, Crush Roller-related games, Talbot, Shogi, Champion Baseball, Exciting Soccer, Equites, Bull Fighter, Splendor Blast, High Voltage, Super Stingray, Kyros, Battle Field/Time Soldiers, Gang Wars, Magician Lord, Ninja Combat, Blue&#x27;s Journey, Crossed Swords, Ninja Commando, World Heroes series, Aggressors of Dark Kombat, Shogi no Tatsujin, Over Top, Ninja Master&#x27;s and Twinkle Star Sprites. Further titles and disputed roles are separated below.</p>
+</section><figure class="inline-archive-figure narrow"><button type="button" class="image-enlarge" aria-label="Enlarge original ADK logo"><img src="assets/alpha-denshi-adk/adk-logo-1993.jpg" alt="Authentic red and black ADK logo, original 1993 developer advertisement" width="1100" height="287"></button><figcaption>Authentic ADK red-and-black wordmark from <a href="https://onitama.tv/gamemachine/pdf/19930515p.pdf#page=3">Game Machine, May 15, 1993, p. 5</a>; not the earlier ALPHA mark.</figcaption></figure><section id="adk-section-2" class="company-story-section"><h2>The company before the logo</h2>
+<p>A player who remembers World Heroes or Magician Lord might understandably file ADK away as a Neo Geo studio. This is accurate for one particularly productive part of its history, but it misses the business that made that later work possible. A decade before those games, engineers working under the Alpha name had already designed complicated coin-operated products, had formed relationships with distributors substantially bigger than themselves, and were making software that asked unusually specific things of arcade hardware. They had already gone through multiple generations of logic and video designs before a single Neo Geo coin slot saw use. The company&#x27;s attraction for preservationists is therefore twofold: its games are interesting on their own terms, and they show what a comparatively small technical business could accomplish by connecting the design bench with the production and distribution operations around it.</p>
+<p>The company placed its foundation in July 1980 and described its earlier name as Alpha Denshi. Its own Japanese-language profile was preserved by the Internet Archive in August 2001 on the Z-channel service website, a remarkably revealing late snapshot. It identified Kazuo Arai as representative director, an office in Ageo, Saitama, capitalization of ¥37 million and twelve employees. The named shareholders included Arai, SNK, Mitsui Bussan and CSK-ele, and the named affiliates were Miraisoft and Alphasoft. This was not a startup-sized balance sheet from 1980 being quoted in the present tense: it was a snapshot two decades into the organization&#x27;s life. At the 2001 average exchange rate of about ¥121.5 to the U.S. dollar, the ¥37 million figure translates to approximately $305,000 in 2001, or roughly $550,000 in recent U.S. purchasing power. Capitalization is not annual sales, profits, or an estimate of the value of the enterprise.</p>
+<p>The site also gave a useful summary of the shift away from arcade-only work. That portfolio encompassed consumer games, information services for mobile phones and internet content; later corporate claims included mobile standby-screen services connected with advertising and a pending patent. This establishes what management was pursuing at the time, rather than whether the patent issued or the service became profitable. The profile&#x27;s own historical section provides a useful roadmap, but it is far from infallible. Its placement of Champion Baseball in 1984, for example, conflicts with a printed 1983 trade announcement that supplies considerably stronger release evidence. Its account of SNK&#x27;s Neo Geo development and Alpha&#x27;s circuit-design contribution, however, is corroborated independently by SNK&#x27;s own institutional history. The technique of checking the retrospective against contemporary sources is central to reconstructing this company.</p>
+<p>Former designer and director Akira Ushizawa recalled in a 1994 Gamest interview that the company had started with audio equipment and was unusually comfortable making its own printed circuit boards and hardware. He described early Sega distribution followed by a close relationship with SNK. These statements make much more sense alongside the 2001 company profile and surviving pre-Neo Geo boards than when read as a claim that it began life solely as an arcade software outfit. Retrospective accounts occasionally identify the first game as Janputer in 1980, but responsibility for designing a machine, the first announcement and its real commercial availability are different events. The evidence below does not require compressing them into a single date.</p>
+<p>Former staff member Takashi Hatono has also discussed the intercompany history in interviews preserved by BEEP. His recollections place Arai&#x27;s previous employment and technical lineage at Nissan Denshi, rather than making him a former employee of Kural by default. Kural&#x27;s experience included subcontracting and board sales. Hatono describes a relationship in which Kural wanted original software it could sell and encouraged a separate development business. He joined Alpha in 1986, so his accounts of events from 1980–82 should be identified as retrospective, even when supported by later testimony. They provide a plausible explanation for why multiple names appear on early games without making every manufacturer&#x27;s name a software author. This is an industry in which the firm creating a program, the firm manufacturing a printed circuit board, the cabinet maker and the firm introducing the machine to operators could all be distinct.</p>
+<p>Eiji Fukatsu is identified in later research and interviews as an early programmer and hardware engineer. BEEP&#x27;s editorial account connects him specifically with Janputer and Shogi. The strength of such attribution is greater than an anonymous online list, but it still merits the distinction between a named developer&#x27;s recalled work and a complete, original staff-credit sheet. Similarly, the hardware lineage ultimately leading toward the Neo Geo is frequently associated with Fukatsu, but the available original corporate and SNK documentation establishes Alpha&#x27;s contribution collectively, not sole individual responsibility for each chip or circuit. That difference will matter again when we encounter SNK&#x27;s own development claims.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-01-adk-2001-building.jpg" alt="The Ageo company building as pictured in ADK&#x27;s 2001 archived corporate profile; date of original photograph unspecified." loading="lazy" width="1200" height="900"></button><figcaption>The Ageo company building as pictured in ADK&#x27;s 2001 archived corporate profile; date of original photograph unspecified. <a href="https://web.archive.org/web/20010803022135/http:/z-ch.miraisoft.co.jp/adk.php3">Source [17]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-17">[17]</a>, <a href="#adk-ref-20">[20]</a>, <a href="#adk-ref-21">[21]</a>, <a href="#adk-ref-22">[22]</a>, <a href="#adk-ref-23">[23]</a>, <a href="#adk-ref-26">[26]</a>, <a href="#adk-ref-27">[27]</a>, <a href="#adk-ref-79">[79]</a>, <a href="#adk-ref-92">[92]</a></p>
+</section><section id="adk-section-3" class="company-story-section"><h2>A mahjong cabinet that helped finance the next generation</h2>
+<p>The early game that Alpha itself cited with pride was Janputer, a mahjong simulation with a computer opponent. Original Game Machine reporting places it in public trade circulation by April 15, 1981. The April report describes a new tabletop device from Central Leisure System and explains a timed system in which success could extend play. A June 15 roundup associates the game and the ¥580,000 asking price with Sanritsu Giken. That price was a considerable business expense: approximately $2,630 at the average 1981 exchange rate, or about $9,500 in recent U.S. purchasing power. It does not establish that every vendor charged the same price or that a U.S. operator had to pay that amount. It does establish the scale of investment the Japanese report expected its audience to contemplate.</p>
+<p>The May 1, 1981 issue gives a second dimension to the story. It describes manufacturing licenses connected with Sanritsu Giken and multiple firms; an original Sigma advertisement in that issue describes a licensed Sanritsu machine with a fourteen-inch color display. The presence of the same basic product in more than one business channel is not an accidental duplication of a database entry. It is evidence of a commercial model in which serial production and access to operators could be distributed between companies. The wording of a specific license notice is more valuable here than a later assertion that Alpha itself manufactured every machine.</p>
+<p>Technically, simulating mahjong required a different design orientation from simply drawing an object moving around a screen. The machine had to represent the tiles and manage meaningful interaction with a computer opponent in an arcade context. The operator needed a machine that a player already acquainted with mahjong could immediately understand, but that could still make a coin payment feel worthwhile. Janputer&#x27;s timing rules illustrate the intersection between the design of the game and the management of playing time. It was not necessarily the first digital mahjong game anywhere or the first game Alpha worked on, but contemporary evidence makes it a secure commercial landmark in that company&#x27;s early arcade history.</p>
+<p>Alpha&#x27;s later publicity repeatedly returned to Janputer. In a 1984 advertisement for Exciting Soccer, the company invoked Janputer and Champion Baseball as earlier successes. Reading this as a self-selected line of commercial milestones is useful; reading it as an exhaustive numbered bibliography is not. The company also had early work connected with other publishers and regional licenses that would be strange omissions if the advertisement were ever mistaken for its total release count.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-02-gm-19810415-leaf7.jpg" alt="April 1981 Janputer trade report, including the cabinet photograph and the quoted ¥580,000 price." loading="lazy" width="702" height="260"></button><figcaption>April 1981 Janputer trade report, including the cabinet photograph and the quoted ¥580,000 price. <a href="https://onitama.tv/gamemachine/pdf/19810415p.pdf#page=7">Source [1]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-03-gm-19810501-leaf3.jpg" alt="Sigma&#x27;s May 1981 licensed Sanritsu Janputer advertisement, documenting the fourteen-inch display." loading="lazy" width="806" height="410"></button><figcaption>Sigma&#x27;s May 1981 licensed Sanritsu Janputer advertisement, documenting the fourteen-inch display. <a href="https://onitama.tv/gamemachine/pdf/19810501p.pdf#page=3">Source [2]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-1">[1]</a>, <a href="#adk-ref-2">[2]</a>, <a href="#adk-ref-3">[3]</a>, <a href="#adk-ref-4">[4]</a></p>
+</section><section id="adk-section-4" class="company-story-section"><h2>Kural, Crush Roller, Dora-chan and the early credit problem</h2>
+<p>Crush Roller is an example of the sort of colorful maze game that could readily disappear into separate commercial identities in different countries. The player paints the paths of a maze, pursuers threaten the route, and the rollers can be turned to advantage while the objective is to cover the board. The distinctive idea is not simply survival against moving opponents, but the interaction between completing a visible task and using specially placed equipment in the maze. Game Machine in November 1981 documents the Japanese trade life, including a manufacturing/distribution notice on November 1 and a product report in the same issue. A November 15 listing prices a board at ¥95,000, approximately $1,540 in recent U.S. terms. A board-only price must not be compared as though it represented an entire Janputer cabinet.</p>
+<p>The relationship with <a href="kural.html">Kural, also rendered Craul in later sources</a>, is particularly important. Hatono&#x27;s account, coupled with the 1981 trade evidence, describes Kural&#x27;s involvement in obtaining and selling original games rather than automatically establishing who performed every development task. The private Reading Room reference, Masumi Akagi&#x27;s 2006 directory, associates Crush Roller with Craul in October 1981 and lists the related Korosuke Roller in December. These titles should not be turned into a list of independent software projects without checking their program relationship. The directory is a retrospective reference, and the underlying commercial arrangements can be more complicated than a single manufacturer heading.</p>
+<p><a href="dorachan.html">Dora-chan</a> is even more slippery. The surviving title program carries a 1980 copyright date and the names Alpha Denshi and Craul Denshi, whereas the Akagi directory places its entry in 1982. Current preservation identifies the unusual rotated display and a title without working sound in its documented emulation record. The program copyright is genuine evidence, but it is neither a release announcement nor an invoice proving shipment in 1980. No contemporary advertisement or exact launch date was recovered in the preceding Arcade Side B Dora-chan investigation. No reliable primary evidence for a recall or lawsuit was found, either. The result is unusual, but uncertainty is part of the historical record: a title copyright can survive intact while the details of its commercial release disappear.</p>
+<p>Jump Bug, also associated with the 1981 Coreland/Sega trail in the directory, belongs in the commercial relationship discussion, not in a simplified chart of games solely developed at Alpha without qualification. The game couples platform movement with shooting in a scrolling environment, and its credited development and distribution history deserves its own independent profile. Akagi&#x27;s Alpha listing and Coreland/Sega association indicate the relevant contemporary industry network, not a complete employee roster. The same rule applies when using preserved credit screens: they can establish a company mark or a license line, yet seldom explain how work was divided inside or between firms.</p>
+<p class="source-note">Sources: <a href="#adk-ref-5">[5]</a>, <a href="#adk-ref-6">[6]</a>, <a href="#adk-ref-21">[21]</a>, <a href="#adk-ref-24">[24]</a>, <a href="#adk-ref-25">[25]</a>, <a href="#adk-ref-64">[64]</a></p>
+</section><section id="adk-section-5" class="company-story-section"><h2>Talbot and Shogi: original designs under distinct commercial names</h2>
+<p>The October 1, 1982 Game Machine advertisement provides a delightful contrast. Instead of a later recollection, it presents two actual Alpha products of the period, Shogi and Talbot, with a conspicuous ALPHA X maker mark and the company&#x27;s Ageo address. The September 1 Shogi advertisement had already described a full game of Japanese chess rather than a succession of isolated mate puzzles, with a two-player mode and the involvement of eighth-dan shogi professional Nobuyuki Ouchi in supervision. At the time of such an advertisement a machine could be announced before broad availability; the October advertisement&#x27;s coming-soon wording should not be treated as contradictory proof of multiple releases. Akagi locates the first Shogi in September 1982 through the <a href="tecmo-tehkan.html">Tehkan commercial trail</a> and Shogi II in December. Preserved program lines identify Tehkan licensing; the later company name Tecmo should not be placed retroactively on early 1982 material.</p>
+<p>Shogi&#x27;s presence in an arcade lineup is revealing. Its attraction was not necessarily the same as a score-chasing shooter: it invited a player to engage with a traditional ruleset, potentially in simultaneous competition. The technical problem was representing a large collection of different pieces and legal moves while offering an understandable coin-operated experience. Alpha had just demonstrated an ability to bring a traditional strategy game to a cabinet with Janputer; Shogi placed the company in similarly specialized territory. Its later 1995 return to the game on the Neo Geo was thus not an arbitrary late-career product. It revisited a genre in which the company had already established a genuine history.</p>
+<p>Talbot reveals a more whimsical design. One player contests rabbits against a computer opponent or two people can play simultaneously. A dog named Talbot assists, and the original Japanese instructions in the advertising material explain that its command buttons can distract an enemy or dig a trap. Opponents&#x27; rabbits may be stolen, while the fruit and juice elements offer protection against counterattack. The player is balancing collection and interference rather than treating every moving figure as an ordinary shooter target. It is precisely the sort of slightly eccentric interpretation of a familiar maze game that distinguishes an independent early arcade designer. Current preserved code identifies an Alpha Denshi/Volt Electronics license association, the original advertisement identifies Alpha, and Hatono&#x27;s account connects Kural with the surrounding sales network. None of those pieces independently dates the Volt contract.</p>
+<p>Akagi lists Talbot in August 1982 and a Talbot II in January 1983. The latter is a documented retrospective entry worth including, but its exact difference from the first product, regional variants and real distribution remain less securely documented. An exhibition report in the November 1, 1982 Game Machine issue provides independent evidence that Talbot was being shown in the trade. The evidence supports an original game, a genuine late-1982 commercial trail and a later listed sequel, not a precise worldwide shipment timeline.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-04-alpha-talbot-shogi-ad.jpg" alt="Alpha&#x27;s October 1, 1982 joint Talbot and Shogi advertisement: original products, rules and the period ALPHA X mark." loading="lazy" width="1200" height="492"></button><figcaption>Alpha&#x27;s October 1, 1982 joint Talbot and Shogi advertisement: original products, rules and the period ALPHA X mark. <a href="https://onitama.tv/gamemachine/pdf/19821001p.pdf#page=8">Source [9]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-05-gm-19820901-leaf11.jpg" alt="September 1982 Shogi advertisement identifying a full traditional game and professional supervision." loading="lazy" width="401" height="408"></button><figcaption>September 1982 Shogi advertisement identifying a full traditional game and professional supervision. <a href="https://onitama.tv/gamemachine/pdf/19820901p.pdf#page=11">Source [8]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-8">[8]</a>, <a href="#adk-ref-9">[9]</a>, <a href="#adk-ref-10">[10]</a>, <a href="#adk-ref-21">[21]</a>, <a href="#adk-ref-59">[59]</a>, <a href="#adk-ref-62">[62]</a></p>
+</section><section id="adk-section-6" class="company-story-section"><h2>Champion Baseball and the Sega route to international arcades</h2>
+<p>Champion Baseball offers one of the most concrete opportunities to check the company&#x27;s own memory. Alpha&#x27;s 2001 profile puts the game in 1984. The May 1, 1983 issue of Game Machine reports that it was being sold in Japan from the middle of March that year and names Alpha Denshi as its developer. It describes the commercial relationship running through Coreland Technology to Sega, the latter responsible for domestic sale. The July 15 issue separately reports the American release in mid-June, establishing that the overseas launch followed the Japanese one. These contemporary records supersede the later year in the firm&#x27;s history.</p>
+<p>Arcade baseball posed an unusual design problem: the action that matters to a batter is not necessarily the action a fielding team needs to see. The original game presents batting on one side and the view of the field on the other, and uses a four-direction lever and three buttons. Players must manage hitting, running and fielding instead of passively watching a play unfold on one screen. The subject is familiar enough for a casual spectator to understand, but the interaction turns each pitch or fielding attempt into a decision within a timed, paid experience. The Japanese commercial advertisement and American flyer make a particularly useful combination because they place gameplay in the context of how the system was actually being sold.</p>
+<p>Japanese documentation lists two cabinet forms, an eighteen-inch tabletop at ¥480,000 and a sixteen-inch mini upright at ¥380,000. Using the period exchange rate of around ¥237.5 per dollar and inflation, the prices correspond to roughly $6,650 and $5,270 in recent U.S. dollars. These are conversion estimates for Japanese prices, not contemporary American sticker prices. The size numbers refer to the displays, not the outside width or height of the cabinets.</p>
+<p>Sega&#x27;s American flyer supplies the rare extra detail needed by a cabinet builder. The full-height upright measured 70.89 inches high, 25.4 inches wide, and 31.87 inches deep, with a stated weight of 335 pounds. The sit-down machine was 28⅝ inches high, 34⅝ inches wide and 30½ inches deep, at 165 pounds. The lower cabinet&#x27;s extra width makes sense for a seated form and should not be interpreted as the same upright simply shortened. These are factory exterior dimensions, not internal woodworking drawings. A preservation dossier with the original flyer and appropriate caveats has been retained separately for future cabinet work.</p>
+<p>The 1984 Wico conversion-kit promotion shows a different route into American locations. The article date associated with a flyer database may say 1983, but its printed rights notices identify Wico 1984 and Sega license 1983. It displays a board cage, wiring, installation hardware, marquee and overlay material, side decals and control parts. It was marketed for conversion in existing raster-monitor cabinets, which changed an operator&#x27;s economics compared with purchasing an entire new Sega machine. The operator was buying not only a program but the appropriate hardware and visual identity necessary to present it as a playable new game. The presence of the Wico kit also means that a surviving Champion Baseball encountered in the wild cannot be classified as one of the two factory cabinet forms solely from its marquee title.</p>
+<p>Part II is documented by American and Japanese original flyers. The Japanese pair-play advertisement includes Alpha branding and an SNK commercial reference, a particularly valuable reminder that SNK was in the company&#x27;s commercial orbit before the Neo Geo. It describes simultaneous offense and defense by two people with a points system beginning at 5,000, and the winner can go on to subsequent innings against the computer. This is not a trivial visual update if the contest puts greater emphasis on two players making concurrent decisions. The Japanese flyer is not a copy of the U.S. Sega sale material, and it should not be used to assert an exclusive agency contract whose text is unavailable.</p>
+<p>The surviving MAME implementation identifies American Sega licensing, Japanese revisions, the sequel, and the separate Taikyoku Baseball variant in which the protection microcontroller is not fully resolved. It is worth distinguishing these different kinds of preservation entry: a working regional release, a gameplay revision and an incomplete preservation are not equally informative about the complete commercial record. The reconstructed board model also helps explain why these machines can still be historically interesting even when only a program or a partial board survives. A company with genuine hardware design expertise could deliver variants designed around real boards, not merely put its name on code.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-06-champion-baseball-1983-trade-detail.jpg" alt="May 1, 1983 original Champion Baseball report, which identifies Alpha as developer and documents mid-March Japanese sales." loading="lazy" width="736" height="690"></button><figcaption>May 1, 1983 original Champion Baseball report, which identifies Alpha as developer and documents mid-March Japanese sales. <a href="https://onitama.tv/gamemachine/pdf/19830501p.pdf#page=11">Source [11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-07-champion-baseball-1983-rules-prices.jpg" alt="Japanese cabinet forms and prices from the contemporary report; eighteen-inch tabletop and sixteen-inch mini upright." loading="lazy" width="468" height="727"></button><figcaption>Japanese cabinet forms and prices from the contemporary report; eighteen-inch tabletop and sixteen-inch mini upright. <a href="https://onitama.tv/gamemachine/pdf/19830501p.pdf#page=11">Source [11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-08-tafa-champion-baseball-02551-01.jpg" alt="Sega&#x27;s original American Champion Baseball sales flyer, showing the product&#x27;s upright and sit-down presentation." loading="lazy" width="850" height="1100"></button><figcaption>Sega&#x27;s original American Champion Baseball sales flyer, showing the product&#x27;s upright and sit-down presentation. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=2553&amp;image=1">Source [66]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-09-tafa-champion-baseball-02551-02.jpg" alt="Reverse of the Sega American flyer with cabinet exterior measurements and weights." loading="lazy" width="850" height="1103"></button><figcaption>Reverse of the Sega American flyer with cabinet exterior measurements and weights. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=2553&amp;image=2">Source [67]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-10-tafa-champion-baseball-03002-01.jpg" alt="Original Wico conversion kit promotion, with FCC board cage, installation components, original copyright and license notices." loading="lazy" width="850" height="1105"></button><figcaption>Original Wico conversion kit promotion, with FCC board cage, installation components, original copyright and license notices. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=3004&amp;image=1">Source [68]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-11-tafa-pair-play-champion-baseball-part-ii-04115-01.jpg" alt="Japanese pair-play Champion Baseball Part II flyer, with Alpha identity and SNK commercial association." loading="lazy" width="815" height="1150"></button><figcaption>Japanese pair-play Champion Baseball Part II flyer, with Alpha identity and SNK commercial association. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=4120&amp;image=1">Source [76]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-12-tafa-pair-play-champion-baseball-part-ii-04115-02.jpg" alt="Reverse side of the period pair-play flyer: scoring and simultaneous offense/defense gameplay." loading="lazy" width="815" height="1150"></button><figcaption>Reverse side of the period pair-play flyer: scoring and simultaneous offense/defense gameplay. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=4120&amp;image=2">Source [77]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-11">[11]</a>, <a href="#adk-ref-12">[12]</a>, <a href="#adk-ref-13">[13]</a>, <a href="#adk-ref-59">[59]</a>, <a href="#adk-ref-66">[66]</a>, <a href="#adk-ref-67">[67]</a>, <a href="#adk-ref-68">[68]</a>, <a href="#adk-ref-69">[69]</a>, <a href="#adk-ref-70">[70]</a>, <a href="#adk-ref-71">[71]</a>, <a href="#adk-ref-76">[76]</a>, <a href="#adk-ref-77">[77]</a></p>
+</section><section id="adk-section-7" class="company-story-section"><h2>Exciting Soccer and the company&#x27;s first tenable home</h2>
+<p>A January 1, 1984 original advertisement for Exciting Soccer describes it with unusual pride, invoking earlier milestones Janputer and Champion Baseball. The game belongs to a recognizable shift toward sports and group play but should not be written off as merely another exercise in a successful theme. The player must direct football action in real time, make choices about positioning and moving the ball, and respond to opponents rather than wait for the next pitch. It represents a very different sort of programming rhythm from baseball or shogi. Preserved references identify variants of Exciting Soccer in Japan and America and later bootleg versions; the subtitle II presents another dating issue, with 1984 program evidence and a later retrospective 1985 date. A copyright year and a retrospective commercial year can coexist without one automatically being fabricated.</p>
+<p>The strongest non-game fact in this part of Alpha&#x27;s history is the May 15, 1984 Game Machine article, printed page 9. It distinguishes Alpha Denshi Kogyo, the manufacturing and development concern, associated with Kitamoto and Kazuo Arai, from the Ageo sales concern named Alpha Denshi. It reports the completion of a new reinforced-concrete four-story building on March 20 and the beginning of operation on April 1. Development and planning were part of the purpose of the new arrangements. The description is vastly more useful than an undated photograph of an anonymous office, particularly because later corporate material still placed Alpha/ADK in Ageo. It demonstrates that the expansion of the firm had a physical location and an organizational structure.</p>
+<p>The company nomenclature is important for a later legal change. A retrospective account from the programmer associated with Equites describes an administrative mix-up involving the names designated for manufacturing and development. That is a personal recollection, not a legally authenticated registry extract for the early entities. What can be asserted independently is that a contemporary 1984 trade account itself recognized the two Alpha names and their roles, and that the 1993 official trade notice later identified Alpha Denshi Kogyo as ADK&#x27;s predecessor. This avoids confusing an apparent change in product branding with a wholly different company formation. The office building also provided the environment in which Alpha&#x27;s more ambitious hardware generations were developed.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-13-gm-19840101-leaf5.jpg" alt="January 1984 Exciting Soccer original color advertisement, recalling Janputer and Champion Baseball as milestones." loading="lazy" width="810" height="581"></button><figcaption>January 1984 Exciting Soccer original color advertisement, recalling Janputer and Champion Baseball as milestones. <a href="https://onitama.tv/gamemachine/pdf/19840101p.pdf#page=5">Source [14]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-14-alpha-building-1984-detail.jpg" alt="The May 1984 trade notice describing the newly completed Alpha development and sales office building." loading="lazy" width="776" height="470"></button><figcaption>The May 1984 trade notice describing the newly completed Alpha development and sales office building. <a href="https://onitama.tv/gamemachine/pdf/19840515p.pdf#page=5">Source [15]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-14">[14]</a>, <a href="#adk-ref-15">[15]</a>, <a href="#adk-ref-51">[51]</a>, <a href="#adk-ref-59">[59]</a></p>
+</section><section id="adk-section-8" class="company-story-section"><h2>A 16-bit change in direction</h2>
+<p>In the middle of the 1980s, Alpha&#x27;s internal hardware and its software began to form a particularly interesting family. The July 15, 1984 Game Machine advertisement called Equites a 16-bit product and described a combat game incorporating air, ground and underground action. An October 1 color advertisement placed Equites and Bull Fighter together, alongside a title called Champion Croquet. The two known games had quite different play goals; the croquet advertisement is important in its own right because it establishes that a product of that name was promoted under Alpha&#x27;s branding. The actual commercial release has not been recovered. Modern lists sometimes call it unreleased, but the source behind that conclusion could not be independently substantiated. It belongs among advertised products with uncertain shipment, not among securely released games or confirmed destroyed prototypes.</p>
+<p>Preservation code for Equites and Bull Fighter documents a Motorola 68000 platform running at a nominal 3 MHz in the emulated board configuration. The important feature is not the prestige of a processor name but what the hardware permitted the software to do. Its designers were grappling with the number of visible characters, sprite patterns and the ability to draw a busy screen. A firsthand 2007 recollection, attributed to Masashi Yamaguchi by the Game Developer Research Institute and published under the blog name yamama009ma, explains the development of Equites, Splendor Blast and High Voltage. His account describes adoption of the MC68000, expanded sprite and character/color capacity, reductions in the number of displayed scanlines and a switch from a line-buffer approach to a frame-buffer approach in which the screen was drawn during vertical blanking. This is direct retrospective technical testimony rather than an original signed schematic, and the clock information in the preservation code provides a complementary independent check.</p>
+<p>Yamaguchi recalls four substantial HP in-circuit-emulation units connected by HPIP in the new company building, with a shared hard disk remembered as about twenty megabytes. That small-looking capacity is enlightening in light of the substantial creative output the company later became famous for: the storage and development environment were once hard-won capital items rather than an unlimited utility. The work involved more than drafting game rules and waiting for a graphics engine to produce a picture. It involved the tools for transferring, examining and debugging programs on the arcade target itself.</p>
+<p>Equites took inspiration from the vertically scrolling action of Xevious but made a distinct attempt to combine different heights and forms of movement. Its underground portions affected the game state in an unusual way: the former programmer recalled that the enemies froze during that portion of play. One of the recurring design arguments he remembers concerned memory distribution between the quantity of enemy types and each enemy&#x27;s motion patterns. A designer might request more types for a greater variety of opposition, while the programmer had to consider where the animation data would fit. That is the substance of the constraints that collectors often romanticize: the defining silhouette of a creature, the number of frames in its movement and the number of other objects it can share the screen with were intertwined.</p>
+<p>Bull Fighter used related hardware and was sold in a commercial relationship that included Sega. The two games are preserved under both relevant companies&#x27; credit associations. The same family later included High School Baseball, and preservation documents other games on closely related hardware. Gekisou is identified with Eastern Corporation and Bingo Time with CLS. Common circuit design is insufficient to claim those titles as independently created by Alpha. A platform model can support software from another firm, just as a Neo Geo cartridge can be made by a company other than SNK. This principle is essential when interpreting the later Alpha68K board names.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-15-gm-19840715-leaf18.jpg" alt="July 1984 Alpha advertisement for Equites/Bull Fighter, emphasizing 16-bit technology and different levels of action." loading="lazy" width="784" height="1150"></button><figcaption>July 1984 Alpha advertisement for Equites/Bull Fighter, emphasizing 16-bit technology and different levels of action. <a href="https://onitama.tv/gamemachine/pdf/19840715p.pdf#page=18">Source [28]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-16-gm-19841001-leaf10.jpg" alt="October 1984 period advertisement showing Champion Croquet alongside Equites and Bull Fighter. Advertised, shipment unproven." loading="lazy" width="810" height="621"></button><figcaption>October 1984 period advertisement showing Champion Croquet alongside Equites and Bull Fighter. Advertised, shipment unproven. <a href="https://onitama.tv/gamemachine/pdf/19841001p.pdf#page=10">Source [29]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-17-tafa-equites-01613-01.jpg" alt="Original Equites color flyer, with Alpha and Sega association and distinct aerial/ground combat artwork." loading="lazy" width="811" height="1150"></button><figcaption>Original Equites color flyer, with Alpha and Sega association and distinct aerial/ground combat artwork. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=1613&amp;image=1">Source [72]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-18-tafa-equites-01613-02.jpg" alt="Original Equites reverse flyer: gameplay description and instructions." loading="lazy" width="811" height="1150"></button><figcaption>Original Equites reverse flyer: gameplay description and instructions. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=1613&amp;image=2">Source [73]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-28">[28]</a>, <a href="#adk-ref-29">[29]</a>, <a href="#adk-ref-51">[51]</a>, <a href="#adk-ref-60">[60]</a>, <a href="#adk-ref-72">[72]</a>, <a href="#adk-ref-73">[73]</a>, <a href="#adk-ref-79">[79]</a>, <a href="#adk-ref-92">[92]</a></p>
+</section><section id="adk-section-9" class="company-story-section"><h2>Splendor Blast and High Voltage</h2>
+<p>By 1985, a new approach to scaling was being marketed. The April 1 Game Machine advertisement pairs Splendor Blast with The High School Baseball. Splendor Blast pursues a pseudo-three-dimensional racing-and-shooting premise, with movement toward the scene on a display that remains a two-dimensional raster. The carefully managed changes in apparent size and position suggest approaching objects, which is a very different burden on a video board from scrolling a flat tile background. The preserved board design identifies a nominal 6 MHz 68000, twice the nominal rate of the earlier Equites system, and Yamaguchi&#x27;s account describes the new hardware used for the scaling effects. It is reasonable to connect the game design to an expanding capability, without inventing a particular chip specification unavailable in the surviving documentation.</p>
+<p>The same programmer recalled the spaceship-themed High Voltage as another application of the system. The July 29 launch is reported in the August 15, 1985 Game Machine trade report, which names a price of ¥148,000 for the PCB. The October 15 retrospective listing repeats the price. At the 1985 annual exchange rate of about ¥238.5 to the U.S. dollar, and adjusting for U.S. inflation, that amounts to approximately $1,890 in recent dollars. The game depicts a cockpit-like environment and includes a helper robot, a striking idea for a system that had previously relied heavily on vertical shooting and sports.</p>
+<p>Yamaguchi was not entirely complimentary about his own result. His account acknowledged that the collision region was large and that some hidden conditions were too strict. This is an important kind of evidence for the game historian. A contemporary review might have called the game unfair or difficult, but the creator&#x27;s own explanation shows that the behavior was understood as an interaction of game design and implementation. A genuinely sympathetic account of the game need not ignore those flaws. The player can appreciate an ambitious sense of approaching motion and still recognize the constraints visible in the way collisions are handled.</p>
+<p>Splendor Blast exists in three preserved revisions. A separate Splendor Blast II with a 1985 program date is also identified in the preservation record, but this is not in itself a confirmed commercial shipment. It is better to include such a title with its preservation status than increase the historical output count by quietly promoting it to an independently documented retail product. The October 15 trade listing also mentions Perfect Janputer, an updated mahjong product priced at ¥128,000 for its board, or around $1,630 in recent U.S. dollars. Its computer opposition was designed to adapt to player capability. This is a useful reminder that Alpha&#x27;s engineering ambitions extended to games of judgment and strategy, even during the years when visually impressive shooting and action systems were grabbing attention.</p>
+<p>Yamaguchi&#x27;s April 27 blog entry describes his departure into other projects. Invited by Coreland&#x27;s president to work on WEC Le Mans 24, he encountered custom Konami-supplied hardware, an FRP car body built by a race-car specialist and a drive-motor engineer formerly associated with Sega. He later worked at N.H. System on Märchen Maze. These are important parts of an individual technical career and useful context for a researcher studying connections between manufacturers. They are not additional Alpha-developed games merely because their creator had previously been employed there. Their separation also helps illustrate how engineering expertise moved between companies without the branding on a cabinet recording the entire human story.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-19-gm-19850401-leaf7.jpg" alt="April 1985 period advertisement pairing Splendor Blast with High School Baseball." loading="lazy" width="810" height="590"></button><figcaption>April 1985 period advertisement pairing Splendor Blast with High School Baseball. <a href="https://onitama.tv/gamemachine/pdf/19850401p.pdf#page=7">Source [30]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-30">[30]</a>, <a href="#adk-ref-31">[31]</a>, <a href="#adk-ref-32">[32]</a>, <a href="#adk-ref-51">[51]</a>, <a href="#adk-ref-63">[63]</a></p>
+</section><section id="adk-section-10" class="company-story-section"><h2>1986: common platforms and contested names</h2>
+<p>The 1986 group offers multiple examples of the same commercial and technical caution. Super Stingray appears in the contemporary developer association and the preservation code for the Alpha68K predecessor system. Its top-view armored-vehicle action brings another perspective to the studio&#x27;s broad catalogue of shooting games. Kyros, known in Japanese trade material as Kairos no Yakata, was shown at the AM exhibition reported in the November 1 issue and subsequently appeared in a January 15, 1987 product report. Akagi places it in December 1986. The March 15, 1987 listing prices its board at ¥98,000, approximately $1,950 in recent U.S. dollars. A World Games license association is documented for the 1987 export version.</p>
+<p>Kyros takes an action player through a monster-haunted environment, and the business-side documentation shows that the game&#x27;s regional identity could change without the underlying design having to become an entirely different title. The later export naming and license credits are best read together with the original Japanese report. The preservation record distinguishes variants and also helps identify the common platform on which the game was implemented. None of this is a basis for inferring that the board was advertised at the same price on every continent.</p>
+<p>Flower presents an especially useful warning against automatic manufacturer attribution. It appears in the September 1, 1986 trade listing with the Alpha/Sega commercial association and a ¥98,000 board price, approximately $1,735 in recent U.S. purchasing power given the changed exchange rate that year. The preserved entries identify Clarue/Komax in the American context and Clarue with Sega/Alpha Denshi licensing for the Japanese version. Akagi&#x27;s listing similarly connects Komax with the Craul/Sega network. These pieces establish a regional commercial partnership and distinct credit lines, not an independently demonstrated Alpha original. The game can be discussed in the story of Alpha&#x27;s business without confusing the company that was associated with sale or licensing with the original creator. The distinction matters especially because the Japanese directory&#x27;s neighboring entries can be misread by automated text extraction, and Flower&#x27;s relationship should not be used to annex another game in the adjacent row.</p>
+<p>The mahjong block titles Jongbou and Jongbou II appear in preservation under SNK credit, while Meijinsen has both an SNK preservation credit and a retrospective ADK connection in Akagi, with protection not fully emulated. This is a different kind of evidence from the original 1982 Shogi advertisement signed by Alpha. It shows why a catalogue must have room for a commercial association, a preserved publisher credit, a documented developer and an unresolved attribution. A company history that reports only a total without those categories obscures as much as it reveals.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-20-gm-19861101-leaf5.jpg" alt="The original AM show game-screen photograph of Kairos no Yakata, labeled Alpha Denshi/Sega in Game Machine, Nov. 1, 1986." loading="lazy" width="140" height="181"></button><figcaption>The original AM show game-screen photograph of Kairos no Yakata, labeled Alpha Denshi/Sega in Game Machine, Nov. 1, 1986. <a href="https://onitama.tv/gamemachine/pdf/19861101p.pdf#page=5">Source [34]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-33">[33]</a>, <a href="#adk-ref-34">[34]</a>, <a href="#adk-ref-35">[35]</a>, <a href="#adk-ref-36">[36]</a>, <a href="#adk-ref-55">[55]</a>, <a href="#adk-ref-61">[61]</a>, <a href="#adk-ref-65">[65]</a></p>
+</section><section id="adk-section-11" class="company-story-section"><h2>Battle Field, Time Soldiers and the SNK/Romstar route</h2>
+<p>The October 1987 launch of Battle Field was reported in the November 1 Game Machine issue, printed page 20. The game was introduced by SNK, allowed two simultaneous players and involved traveling through different time periods to mount a rescue. The Japanese report supplied a board price of ¥158,000, approximately $3,140 in recent U.S. purchasing power. The figures are an especially useful illustration of the yen&#x27;s changing relationship to the dollar. Even though this nominal yen price was only moderately higher than High Voltage two years earlier, the present-dollar conversion is substantially higher because the dollar bought fewer yen by 1987. It would be erroneous to use a single contemporary exchange rate across all the company&#x27;s product history.</p>
+<p>Time Soldiers, the overseas version, is documented by Romstar&#x27;s original flyer identifying its SNK license. The game&#x27;s core rhythm is top-view movement and action across changing time periods; two-player cooperation is part of its appeal. Its cabinet controls and comparatively ambitious field of action make it more interesting than a generic name association between several companies. The preserved game entries distinguish the Japanese Battle Field and American Time Soldiers revisions. Romstar&#x27;s printed license line establishes a relationship with SNK for marketing this product. Although Alpha&#x27;s technical role is strongly supported, the flyer is not evidence that Romstar negotiated directly with Alpha, nor that there was one universal global distributor.</p>
+<p>The II/V board family in the preservation literature illustrates the next stage of the company&#x27;s hardware development. These models used Motorola 68000 main processing and Z80-based secondary processing, with a custom Alpha microcontroller able to access main memory. The V generation increased memory and color capacity over the II model; the nominal preserved V arrangement clocks the 68000 at 10 MHz from a 20 MHz source divided by two and the Z80 at 6 MHz from a 24 MHz source divided by four. These details are useful technical fingerprints, not claims that every title used precisely the same circuit of every revision. Some protection and timing remain unresolved in emulation. Therefore the preservation of a program and the complete reverse engineering of a board cannot be regarded as synonymous.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-21-tafa-time-soldiers-01153-01.jpg" alt="Romstar&#x27;s original Time Soldiers flyer expressly identifies the SNK license." loading="lazy" width="850" height="1128"></button><figcaption>Romstar&#x27;s original Time Soldiers flyer expressly identifies the SNK license. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=1153&amp;image=1">Source [78]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-37">[37]</a>, <a href="#adk-ref-38">[38]</a>, <a href="#adk-ref-52">[52]</a>, <a href="#adk-ref-56">[56]</a>, <a href="#adk-ref-78">[78]</a></p>
+</section><section id="adk-section-12" class="company-story-section"><h2>Gold Medalist, Sky Soldiers and evidence that does not agree</h2>
+<p>Gold Medalist was promoted by SNK in July 1988. A July 1 anti-copy notice asserts independent development and production by SNK. Its color advertisement that issue lists the planned July 4 date and a ¥138,000 price, about $3,000 in recent U.S. dollars. The July 15 report describes the release, with nine sports events and as many as four simultaneous players. Competition between multiple participants changes the physical cabinet arrangements and the software interaction, and the product reflected a renewed commercial role for public participation in sporting events.</p>
+<p>Current preservation identifies Gold Medalist on both Alpha68K II and III board variants, under SNK credit. Akagi associates the title with ADK. These separate pieces make an unequivocal single-company developer attribution difficult. The official anti-copy notice may reflect the party asserting commercial and legal responsibility, while the board family may reflect Alpha&#x27;s engineering contribution, and retrospective attribution may reflect an actual contracted relationship. They do not establish that any particular employee or department wrote every game routine. The fair result is to leave the evidence in view and refrain from converting an ambiguous role into a definite developer credit.</p>
+<p>Sky Soldiers offers a sharper connection to operator response. The September 1, 1988 Game Machine table-video rankings place Sky Soldiers fourth, with a rating of 7.00, and Gold Medalist eighth at 6.27. A RePlay chart reproduced in the November 1 issue has Gold Medalist listed eighth in American best software with 7.64, while Sky Soldiers stands ninth at 7.57; the U.S. entries associate SNK/Romstar with the titles. A Hong Kong chart in the December 1 issue records Sky Soldiers fifth after sixteen weeks at the individual Flashback location. This is tangible evidence of games circulating and being evaluated in three different geographical markets, but none of these ratings is a count of machines produced or sold. The figures are useful precisely when their different contexts are preserved.</p>
+<p>The shooting format of Sky Soldiers belonged to a market that could still sustain specialized vertical action games in the late 1980s. It is preserved as an overseas SNK of America/Romstar product, with the board history connected to Alpha. Like the baseball and Japanese strategy games before it, it occupies part of a software and hardware partnership, not simply an entry under one name. The relationship between the partners was becoming especially significant as they approached a more ambitious shared hardware project.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-22-gm-19880701-leaf7.jpg" alt="Original color Gold Medalist advertisement with the planned July 4 launch and price." loading="lazy" width="795" height="1150"></button><figcaption>Original color Gold Medalist advertisement with the planned July 4 launch and price. <a href="https://onitama.tv/gamemachine/pdf/19880701p.pdf#page=7">Source [40]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-23-gm-19880901-leaf11.jpg" alt="Original September 1988 table-game rankings, including Sky Soldiers and Gold Medalist." loading="lazy" width="792" height="1150"></button><figcaption>Original September 1988 table-game rankings, including Sky Soldiers and Gold Medalist. <a href="https://onitama.tv/gamemachine/pdf/19880901p.pdf#page=11">Source [42]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-24-gm-19881101-leaf13.jpg" alt="American RePlay software ratings reprinted in November 1988, listing the SNK/Romstar titles." loading="lazy" width="792" height="396"></button><figcaption>American RePlay software ratings reprinted in November 1988, listing the SNK/Romstar titles. <a href="https://onitama.tv/gamemachine/pdf/19881101p.pdf#page=13">Source [43]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-39">[39]</a>, <a href="#adk-ref-40">[40]</a>, <a href="#adk-ref-41">[41]</a>, <a href="#adk-ref-42">[42]</a>, <a href="#adk-ref-43">[43]</a>, <a href="#adk-ref-44">[44]</a>, <a href="#adk-ref-52">[52]</a>, <a href="#adk-ref-54">[54]</a></p>
+</section><section id="adk-section-13" class="company-story-section"><h2>Gang Wars, Super Champion Baseball and Sky Adventure</h2>
+<p>The June 15, 1989 Game Machine color advertisement makes the last pre-Neo Geo action lineup much less abstract. SNK promoted Gang Wars and the new Super Champion Baseball, the latter carrying the Japanese subtitle Kaettekita Champion Baseball, or the returning Champion Baseball. The Gang Wars Japanese flyer describes Mike and Jackie, selectable styles that emphasize attack, defense, speed or an average balance, five grades for each stage and a power-up point system. The controls are an eight-direction lever and three buttons for kick, jump and punch. The role of the points is important: alongside the immediate satisfaction of a street-fighting move, the player can consider the longer progression of his chosen character rather than treating those characters as cosmetic alternatives.</p>
+<p>The game is connected with Alpha by preserved credits, and the Japanese SNK flyer demonstrates its commercial presentation. A retrospective Hatono interview associates the success of overseas Gang Wars sales with the opportunity for planner Maruyama to work on what eventually became Ninja Combat. That is a much more informative link than a visual resemblance between two separate titles. The later 1998 staff interview independently recalls that Ninja Combat began as a ninja reworking of Gang Wars. The team was carrying lessons learned from one system into a different environment rather than replacing every design idea when the board changed.</p>
+<p>Super Champion Baseball similarly returned to one of Alpha&#x27;s strongest early genres, with preserved Alpha/SNK of America credits in the United States. The 68000 platform and increased hardware capability gave the later game a different implementation context than the early 1983 arcade baseball circuit. Preservation notes that incomplete protection behavior affects pitching; this is a reminder that an emulated game may boot and show recognizable play while still not reproducing every rule correctly. It would be misleading to use an emulator&#x27;s current behavior as proof of a particular timing or scoring issue in a verified original cabinet.</p>
+<p>Sky Adventure, promoted in August 1989, is another disputed role at the edge of the shared hardware era. A contemporary SNK notice asserts independent development, while the preserved world/Japanese entries identify Alpha and the American version identifies SNK of America; Akagi connects ADK through SNK. The August 15 trade advertisements and news place it as forthcoming, followed by a September 1 release report and a December 1 catalogue entry with ¥138,000 price, approximately $2,640 in recent U.S. dollars. Four aircraft can be selected, changes and items affect the stages, and a second player can join. The product&#x27;s genuine original promotion and regional evidence are firmer than an inferred explanation of the competing corporate credits. The early appearance of a credit on shared hardware is a strong reason to discuss the company connection, not a warrant to resolve an unknown allocation of authoring responsibilities.</p>
+<p>By this point, Alpha&#x27;s list of work and associations extended from mahjong and shogi to sports, maze games, racing simulations, vertical shooting and scrolling action. The studio&#x27;s hardware knowledge was unusually valuable in a field changing toward stronger processors, more elaborate displays and new approaches to international sales. That knowledge would be deployed not just inside individual games but in the architecture of a system designed to support many titles.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-25-gm-19890615-leaf7.jpg" alt="June 1989 SNK advertisement presents Gang Wars and Super Champion Baseball together." loading="lazy" width="796" height="1150"></button><figcaption>June 1989 SNK advertisement presents Gang Wars and Super Champion Baseball together. <a href="https://onitama.tv/gamemachine/pdf/19890615p.pdf#page=7">Source [45]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-26-tafa-gang-wars-02791-01.jpg" alt="Japanese Gang Wars sales flyer, with Mike and Jackie and SNK commercial branding." loading="lazy" width="815" height="1150"></button><figcaption>Japanese Gang Wars sales flyer, with Mike and Jackie and SNK commercial branding. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=2793&amp;image=1">Source [74]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-27-tafa-gang-wars-02791-02.jpg" alt="Reverse of the original Gang Wars flyer explaining controls, character styles and progression." loading="lazy" width="815" height="1150"></button><figcaption>Reverse of the original Gang Wars flyer explaining controls, character styles and progression. <a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=2793&amp;image=2">Source [75]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-28-gm-19890815-leaf7.jpg" alt="Period Sky Adventure advertisement showing the new shooting game." loading="lazy" width="793" height="1150"></button><figcaption>Period Sky Adventure advertisement showing the new shooting game. <a href="https://onitama.tv/gamemachine/pdf/19890815p.pdf#page=7">Source [47]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-22">[22]</a>, <a href="#adk-ref-45">[45]</a>, <a href="#adk-ref-46">[46]</a>, <a href="#adk-ref-47">[47]</a>, <a href="#adk-ref-48">[48]</a>, <a href="#adk-ref-49">[49]</a>, <a href="#adk-ref-50">[50]</a>, <a href="#adk-ref-56">[56]</a>, <a href="#adk-ref-74">[74]</a>, <a href="#adk-ref-75">[75]</a></p>
+</section><section id="adk-section-14" class="company-story-section"><h2>Neo Geo: a platform rather than a succession of one-game boards</h2>
+<p>SNK&#x27;s institutional history of the Neo Geo explicitly states that the Osaka-based developer received technical assistance from Alpha Denshi in creating its new hardware. Alpha&#x27;s archived 2001 profile is more specific in claiming responsibility for circuit design, and its firsthand designer Ushizawa discusses the established relationship with SNK that allowed Alpha to become an early third-party developer. These sources are complementary rather than mutually exclusive. SNK developed the platform in partnership with Alpha, whose electronics expertise and experience developing arcade software made it an appropriate collaborator. The available evidence does not specify the complete division of responsibility across the processor selection, memory and every specialized circuit. In particular, credit for an individual engineer in later preservation discussions is not a reason to write SNK out of the development story.</p>
+<p>The commercial proposition of the Multi Video System was dramatic compared with the company&#x27;s earlier experience. An operator could insert multiple cartridges in compatible slots and allow the customer to select among them, rather than replace an entire game board or a cabinet whenever popular software changed. SNK&#x27;s own account notes that up to six cartridges could be installed in one system and that four-cartridge cabinets were common. An arcade PCB or cabinet platform represented a substantial capital item, whereas a cartridge could be sold for relatively few tens of thousands of yen. The museum&#x27;s historical comparison mentions conventional arcade costs around ¥200,000, equivalent to about $3,450 in recent U.S. purchasing power at 1990 exchange rates and inflation. It is a general economic illustration, not an original listed price for a specific MVS cabinet.</p>
+<p>There was a second audience for much of the software in the related home Neo Geo format. The operator and the home purchaser were not necessarily looking for the same experience, despite the game&#x27;s shared ancestry. A designer might develop a situation playable in the arcade for a short coin payment yet rewarding to a player able to practice at home. It is especially instructive in the case of Magician Lord, which Ushizawa recalled was initially developed with the prospect of a home version. The location test was relatively easy, he said, but the developers increased the difficulty out of concern that the experience was too uninteresting. He acknowledged that the result was a famously hard arcade game. The comments underline the tension between repeat play, short sessions and the individual player&#x27;s ability to learn a particularly challenging route.</p>
+<p>SNK&#x27;s official modern catalogue differentiates the MVS cartridge, the home Neo Geo cartridge and the CD editions with separate release dates. This protects against a particularly common arcade-history problem: the most familiar home release date can be mistaken for the original arcade introduction. A Game Machine report on April 15, 1990 describes Magician Lord as software for SNK&#x27;s Neo Geo and mentions a cabinet form, while the museum records April 26 as the arcade release date. Ninja Combat follows on July 24. Although both titles are credited retrospectively to ADK in the museum, the contemporary company still operated as Alpha Denshi. It would be misleading to rebrand a period advertisement for one of those games with the later ADK corporate name.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-29-gm-19900415-leaf11.jpg" alt="April 1990 trade report on Magician Lord for SNK&#x27;s new Neo Geo system." loading="lazy" width="670" height="401"></button><figcaption>April 1990 trade report on Magician Lord for SNK&#x27;s new Neo Geo system. <a href="https://onitama.tv/gamemachine/pdf/19900415p.pdf#page=11">Source [80]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-17">[17]</a>, <a href="#adk-ref-19">[19]</a>, <a href="#adk-ref-20">[20]</a>, <a href="#adk-ref-80">[80]</a>, <a href="#adk-ref-92">[92]</a>, <a href="#adk-ref-96">[96]</a></p>
+</section><section id="adk-section-15" class="company-story-section"><h2>Magician Lord, Ninja Combat and the first distinct arcade catalogue</h2>
+<p>Magician Lord, April 26, 1990, established the company&#x27;s early Neo Geo role with a side-scrolling fantasy platform game. A magician changes into alternate forms that alter his approach to combat and survival while traversing hostile stages. It is an ambitious marriage of detailed graphics and precise movement; the unusual variety of forms offers a choice beyond the ordinary incremental increase in firepower. Ushizawa&#x27;s memories place it among his earliest experiences with the new development environment. He also recalls the adjusted difficulty and the expectation that it would reach the home market. The result is a useful case study of how an arcade game could be developed with more than one mode of distribution already in mind.</p>
+<p>Ninja Combat, July 24, 1990, developed the ideas of the earlier Gang Wars into a side-scrolling action game designed around a more flamboyant cast. A 1998 recollection from an ADK staff member describes the original idea as a ninja reworking of the older game, with the popularity of ninja films in the international market encouraging the setting. The studio had already learned from international distribution that players in other markets could respond to Japanese cultural subjects interpreted in deliberately fantastic ways. Ninja action provided a degree of freedom in characterization and unexpected attacks that a straightforward contemporary military-themed game might not have permitted. The result was not only a market calculation but a recurring aesthetic that the company itself would later joke about.</p>
+<p>Raguy, or Blue&#x27;s Journey, followed on March 14, 1991. It provides a colorful alternative to the studio&#x27;s fantasy and martial-arts action: a side-scrolling journey through a world of exaggerated characters, platforms and hazards. Looking at it alongside the two 1990 releases shows the flexibility of the new board. It allowed the company to offer quite different experiences in a comparatively short span without commissioning a new dedicated hardware architecture for each title.</p>
+<p>Crossed Swords, July 25, 1991, makes particularly interesting use of depth in a first-person fantasy contest. The player reads an opponent&#x27;s position and attack, defends and counterattacks rather than navigating a conventional side-scrolling series of platforms. Ushizawa had participated in its planning and identified it as one of the most personally memorable projects in 1994. The atmospheric design also illustrates that Alpha&#x27;s identity was not limited to the deliberately comic or pleasantly absurd characters of its ninja titles. A later sequel, Crossed Swords II, is dated May 2, 1995 in the official catalogue as a Neo Geo CD release. Later conversions do not establish an original commercially released MVS cartridge in 1995.</p>
+<p>Rally Chase, associated with the overseas Thrash Rally title, is dated November 8, 1991 for MVS. The studio&#x27;s return to racing in a top-down format is a contrast with the visual approach of Splendor Blast. A separate museum entry for Thrash Rally refers to the home cartridge date of December 20, rather than establishing a second arcade game. Consolidating these regional/platform names conserves a reliable count without erasing meaningful differences in release history.</p>
+<p>Ninja Commando, April 30, 1992, changes the perspective from a horizontally traversed action stage to an overhead action-shooting adventure. Players use distinct characters and a highly animated look, building on the company&#x27;s interest in international ninja themes. According to the 1998 recollections, an opening sequence and screen dialogue were added relatively late to give the game more personality. Those elements, initially seen by developers as hurried additions, became salient to players. Here the game was not simply an implementation of a single finished design document. It evolved under the constraints of release schedules and the team&#x27;s desire to give the arcade audience something visibly different.</p>
+<p class="source-note">Sources: <a href="#adk-ref-20">[20]</a>, <a href="#adk-ref-80">[80]</a>, <a href="#adk-ref-92">[92]</a></p>
+</section><section id="adk-section-16" class="company-story-section"><h2>World Heroes: an abandoned cabinet and a successful new identity</h2>
+<p>The first World Heroes is dated July 28, 1992 in the official MVS catalogue. Alpha&#x27;s original August 1 advertisement identifies the copyright as ALPHA 1992 and advertises two competitive modes, a conventional battle and a deathmatch format with arena hazards. The September 1 issue lists the game third in the Japanese table-game rating chart at 7.33. This is direct trade evidence of enthusiastic commercial reception, not proof of an exact production number. The company&#x27;s archived profile later claimed sales or distribution of more than 200,000 World Heroes arcade units. That is a company statement made years afterward; the available material supplies neither a contemporaneous shipment ledger nor the definition of whether the claim covers only the original or the entire franchise. It is appropriate to acknowledge the claimed magnitude and the independently documented popularity without treating the former as an audited figure.</p>
+<p>Former designer Kimitoshi Yokoo&#x27;s 2019 interview in 4Gamer reveals a rather marvelous alternative history of the game. He had joined around 1991, a time when the company still used the Alpha Denshi name. His training proposal became the basis of a project for an experimental in-house MVS cabinet supporting four people. The original concept was a belt-scrolling action game and reached a playable state. Four-player competitive development was also explored. He describes the problems of writing CPU decision logic for both four- and two-player circumstances, including computer-controlled characters choosing to fight one another while the human player effectively disappeared from their priorities. At the same time arcades were beginning to install cabinets arranged for two-person competitive play. The economics of making a new four-player cabinet widespread were less persuasive than the possibility of competing in the rapidly growing fighting-game market. The team concentrated on the two-person fighter.</p>
+<p>This is firsthand design testimony, not documentation of a released four-player World Heroes cabinet. No factory drawing or surviving prototype board was recovered. Nevertheless, Yokoo&#x27;s story changes how we should understand the title: it began with an attempt to solve a new hardware and multiplayer problem, and its popular released form was the product of that experiment being redirected. It joins earlier evidence of Alpha&#x27;s unconventional designs as an example of creativity which was subjected to operator and distribution realities rather than developed independently of them.</p>
+<p>Yokoo also distinguishes his trainee proposal and graphic work from the actual direction of the finished game. The director conceived many of the most unusual features, including taking inspiration from recognizable historical and other characters. Yokoo recalls his initial design for Janne being difficult to animate and that the director eventually handled the character; Hanzo went to the graphics chief. He credits himself with creating most of the first Rasputin character, then Madman and Jack the Ripper in subsequent games. The graphics personnel ordinarily animated their own work. Later in the series the teams became more specialized as development time shrank. The first World Heroes took roughly a year, while the Jet entry was made in about six months. This provides an actual accounting of the human work behind the strange enemies and familiar silhouettes, rather than a generic label saying that the studio employed artists and programmers.</p>
+<p>The company expanded after the first World Heroes success, including its move to a larger nearby building, as Yokoo remembers. Ushizawa also explained that the Alpha Denshi name sounded more like an electronics manufacturer than a game developer. A March 1, 1993 World Heroes 2 advertisement already uses the legal ADK name while retaining the earlier ALPHA graphic mark. More definitively, Game Machine&#x27;s May 1 corporate name-change notice identifies the predecessor by its full manufacturing/development legal name Alpha Denshi Kogyo Co., Ltd., not simply the short name printed in earlier games. The notice places the firm at the Leben Building, Atago 1-16-8, Ageo, with Kazuo Arai as president. The May 15 World Heroes 2 advertisement visibly uses the new black-and-red ADK mark. These three separate contemporary records demonstrate the legal and visual transition by spring 1993. They do not state an exact day on which the company registration took effect. The frequently repeated January date can be treated as a secondary claim rather than reproducing it as a verified original fact.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-30-gm-19920801-leaf9.jpg" alt="August 1992 World Heroes advertisement, with ©ALPHA 1992 and contemporary Neo Geo identity." loading="lazy" width="828" height="613"></button><figcaption>August 1992 World Heroes advertisement, with ©ALPHA 1992 and contemporary Neo Geo identity. <a href="https://onitama.tv/gamemachine/pdf/19920801p.pdf#page=9">Source [81]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-31-gm-19920901-leaf16.jpg" alt="September 1992 trade ratings chart: the first World Heroes listed third at 7.33." loading="lazy" width="791" height="1150"></button><figcaption>September 1992 trade ratings chart: the first World Heroes listed third at 7.33. <a href="https://onitama.tv/gamemachine/pdf/19920901p.pdf#page=16">Source [83]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-32-gm-19930301-leaf3.jpg" alt="March 1993 World Heroes 2 teaser shows the old ALPHA wordmark alongside the new legal company name." loading="lazy" width="819" height="628"></button><figcaption>March 1993 World Heroes 2 teaser shows the old ALPHA wordmark alongside the new legal company name. <a href="https://onitama.tv/gamemachine/pdf/19930301p.pdf#page=3">Source [84]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-33-adk-1993-05-01-rename-notice.jpg" alt="May 1, 1993 company rename notice identifies the previous legal name as Alpha Denshi Kogyo, and Kazuo Arai as president." loading="lazy" width="1200" height="1046"></button><figcaption>May 1, 1993 company rename notice identifies the previous legal name as Alpha Denshi Kogyo, and Kazuo Arai as president. <a href="https://onitama.tv/gamemachine/pdf/19930501p.pdf#page=4">Source [85]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-20">[20]</a>, <a href="#adk-ref-81">[81]</a>, <a href="#adk-ref-83">[83]</a>, <a href="#adk-ref-84">[84]</a>, <a href="#adk-ref-85">[85]</a>, <a href="#adk-ref-86">[86]</a>, <a href="#adk-ref-93">[93]</a></p>
+</section><section id="adk-section-17" class="company-story-section"><h2>The arcade years under the new name</h2>
+<p>World Heroes 2, April 26, 1993, expanded the original from eight playable historical-inspired figures to fourteen. Its original period advertisements emphasize more heroes and changes to the deathmatch mode with a ten-count rule; SNK&#x27;s later official overview identifies throw returns and projectile reflection as significant mechanics. These additions change how players respond to an opponent rather than merely increasing the number of visually distinctive fighters. Ushizawa recalled a demanding and relatively short development cycle incorporating counter-throws. On June 15, 1993, Game Machine&#x27;s table-game ranking placed it first at 7.91. The measure belongs to operators&#x27; reported response, rather than constituting the unit count of cartridges.</p>
+<p>World Heroes 2 Jet, April 26, 1994, was released during an intense period of competing fighting-game releases. Its May 1 original advertisement explicitly labels SNK the publisher and ADK the developer, wonderful evidence of the two partners&#x27; respective roles. The promotional copy emphasizes faster competition and variations of play. Yokoo&#x27;s recollection of the shorter development window gives the historical reader an unusually direct connection to the conditions of this particular game. The studio could develop on an existing platform, but there were still limits set by how rapidly its competitors and publisher expected a new title to arrive.</p>
+<p>On July 26, 1994 ADK released Tsukai Gangan Koshinkyoku, known internationally as Aggressors of Dark Kombat. It uses movement in depth during a close competitive fight instead of strictly confining competitors to a single horizontal line. In a period when fighting games often emphasized extremely familiar structures, the studio had still found room for an experiment. The English subtitle&#x27;s initials are also the same as the company&#x27;s shortened name, a bit of branding appropriate to the studio&#x27;s international identity. The official arcade catalogue lists the MVS date followed by distinct home dates; a home cartridge or CD date is not the arcade debut.</p>
+<p>World Heroes Perfect, May 25, 1995, completed the four-game arcade series. It concentrated on refinements to fighting, choice and timing, building on a now recognizable set of characters. The four original MVS dates form a clear sequence of new entries, not an artifact of the release of CD editions. The publisher&#x27;s later archival materials explain how the story was reissued to different audiences, but they do not retroactively collapse all the games into one original title. Yokoo continued through the series as a designer and later chief artist and recalled how the more accelerated environment divided the visual and action-design work into specialist jobs.</p>
+<p>Shogi no Tatsujin, September 28, 1995, returned to the Japanese chess genre. It is an intriguing continuation of the company&#x27;s early 1982 work, demonstrating that an arcade developer&#x27;s specialized business did not necessarily disappear when its platform became synonymous with fighting games. ADK could support a strategy audience with a traditional subject inside the same MVS format as visually extravagant combat. The official catalogue provides its arcade cartridge date, distinct AES and CD release dates in October, and the company attribution.</p>
+<p>Over Top, April 26, 1996, added a racing game that makes the player read turns, terrain and traffic from an elevated perspective. It is another example of ADK&#x27;s long history of trying to communicate automotive movement in two-dimensional graphics, yet distinct from the earlier Thrash Rally. Ninja Master&#x27;s: Haoh Ninpo Cho, May 27, 1996, developed another competitive fighting system around a more serious visual world. The 1998 staff account describes two design aims: a range of possible attacks in different situations and a more restrained atmosphere compared with the team&#x27;s reputation for comic fantasy. Yokoo recalled serving as design and graphics chief while continuing to draw key characters. The designer&#x27;s testimony and actual output both confirm that the studio wanted to push against the image it had established for itself.</p>
+<p>Twinkle Star Sprites, November 25, 1996, is a fitting way to close ADK&#x27;s documented commercial MVS catalogue. It combines vertically directed shooting and direct competition in two simultaneous playfields, where successful shooting produces chains and effects that can interfere with the other contestant. The shooting is colorful and welcoming, but the player must read the approaching patterns while considering the struggle unfolding on the other side. This stands in striking contrast to Ushizawa&#x27;s 1994 explanation that the Neo Geo was not especially suited to traditional vertical-screen shooting and that exporting shooting games could be commercially challenging. Twinkle Star Sprites doesn&#x27;t simply contradict the observation: it illustrates an alternate answer, using the horizontal monitor for two vertical-oriented playfields and making shooting work as a competitive experience. The game came to later home formats in 1997. Its arcade date, not the later dates, belongs in the coin-operated chronology.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-34-gm-19930515-leaf3.jpg" alt="May 1993 World Heroes 2 advertisement credits developer ADK and shows the period red-and-black wordmark." loading="lazy" width="819" height="603"></button><figcaption>May 1993 World Heroes 2 advertisement credits developer ADK and shows the period red-and-black wordmark. <a href="https://onitama.tv/gamemachine/pdf/19930515p.pdf#page=3">Source [86]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-35-gm-19930615-leaf15.jpg" alt="June 1993 Game Machine ratings chart: World Heroes 2 ranks first with 7.91." loading="lazy" width="797" height="1150"></button><figcaption>June 1993 Game Machine ratings chart: World Heroes 2 ranks first with 7.91. <a href="https://onitama.tv/gamemachine/pdf/19930615p.pdf#page=15">Source [87]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-36-gm-19940501-leaf3.jpg" alt="May 1994 original World Heroes 2 Jet advertisement explicitly identifies SNK as publisher and ADK as developer." loading="lazy" width="819" height="616"></button><figcaption>May 1994 original World Heroes 2 Jet advertisement explicitly identifies SNK as publisher and ADK as developer. <a href="https://onitama.tv/gamemachine/pdf/19940501p.pdf#page=3">Source [88]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-20">[20]</a>, <a href="#adk-ref-86">[86]</a>, <a href="#adk-ref-87">[87]</a>, <a href="#adk-ref-88">[88]</a>, <a href="#adk-ref-92">[92]</a>, <a href="#adk-ref-93">[93]</a>, <a href="#adk-ref-97">[97]</a></p>
+</section><section id="adk-section-18" class="company-story-section"><h2>A count that explains rather than conceals</h2>
+<p>The official SNK museum identifies fifteen distinct original MVS games associated with ADK if the duplicate regional/home entries for Rally Chase and Thrash Rally are not counted as two arcade releases. The original list includes Magician Lord, Ninja Combat, Raguy, Crossed Swords, Rally Chase, Ninja Commando, World Heroes, World Heroes 2, Jet, Aggressors of Dark Kombat, Perfect, Shogi no Tatsujin, Over Top, Ninja Master&#x27;s and Twinkle Star Sprites. The dates used in the preceding paragraphs are the museum&#x27;s MVS cartridge dates, cross-checked where available against contemporary trade coverage. The official catalogue separately lists Crossed Swords II, ADK World and Oshidashi Zintrick (May 2 and November 10, 1995 and March 22, 1996 respectively) as Neo Geo CD releases. These are legitimate works, but there is no original commercial MVS shipment in the museum entries. The corporate profile claims seventeen Neo Geo software titles through 1998; the company&#x27;s counting definition is not explained and cannot be confidently matched against the museum&#x27;s format-specific grouping. The apparently different counts should be reported with their scopes rather than forced into agreement.</p>
+<p>The MVS and home conversions are only one portion of the firm&#x27;s life. By 1998, the company profile says it was developing Neo Geo Pocket software and pursuing other products. This was a move away from the arcade experience that is the subject of this article. Related company names such as Miraisoft and Alphasoft are identified as affiliates by the 2001 profile, and should be described in that sense without assuming the exact contents of confidential agreements with SNK. The existence of PlayStation or later portable software does not in itself prove that an exclusive contract was breached, cancelled or renegotiated. None of those contractual texts has been retrieved.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/alpha-denshi-adk/adk-37-gm-19980801-leaf6.jpg" alt="August 1998 system-software catalogue, a period record of the arcade cartridge lineup." loading="lazy" width="774" height="1150"></button><figcaption>August 1998 system-software catalogue, a period record of the arcade cartridge lineup. <a href="https://onitama.tv/gamemachine/pdf/19980801p.pdf#page=6">Source [89]</a></figcaption></figure>
+<p class="source-note">Sources: <a href="#adk-ref-17">[17]</a>, <a href="#adk-ref-89">[89]</a>, <a href="#adk-ref-92">[92]</a></p>
+</section><section id="adk-section-19" class="company-story-section"><h2>The end of the business and the persistence of the name</h2>
+<p>In its final years, ADK was attempting to develop mobile and internet products, including services described in the corporate profile. Former designer Hatono&#x27;s own retrospective project site preserves traces of that work, such as a mobile-information service for pachinko locations called Dorubako Information Bureau. His notes explain that the relevant work took place during the transition to Phonecast following ADK&#x27;s bankruptcy and that the old name remained visible on the project flyer. He describes Miraisoft and Phonecast operating the project and identifies his own contributions to graphic design. This confirms that some staff work and projects continued under an adjacent name, rather than proving that an intact arcade development company was transferred as a single operating business.</p>
+<p>The commonly reported early-2000s cessation of the original game company is consistent with this testimony and the small late corporate profile. The exact date and case record of its bankruptcy have not been recovered from original judicial documentation, and it would be misleading to provide a precise day or to present the commercial cessation of about 2003 as a formally verified legal liquidation date. What has now been recovered is a later official administrative record. Japan&#x27;s National Tax Agency corporate-number site records the entity under 株式会社エーデイーケイ, at Atago 1-16-8 in Ageo, number 4030001041227. Its registration record was closed by the registrar on January 29, 2025; the record was updated January 30. The corporate number had been assigned in October 2015. That corporate-number date neither creates a new foundation in 2015 nor proves continuous game production through the 2020s. The register closure is a distinctly later administrative fact. Separate commercial closure and administrative closure are both worth recording because they answer different questions.</p>
+<p>The arcade works survived independently of the operational business. SNK&#x27;s official page for the 2008 ADK Damashii compilation identifies five of the studio&#x27;s games: Ninja Master&#x27;s, Ninja Combat, Ninja Commando, Aggressors of Dark Kombat and Twinkle Star Sprites. The December 18 release establishes specific commercial reissue activity. Later official pages and the current catalogue likewise recognize the studio and its major series. These materials support the practical survival and continued distribution of particular titles. They do not constitute a contract proving that every 1980s Alpha game, every related Kural license and every non-SNK-distributed program is universally owned by one contemporary company. That would require separate evidence. The ADK company described here is also not the unrelated contemporary Japanese advertising business using the same initials.</p>
+<p>The evidence of Alpha&#x27;s contribution survives not only in readily playable Neo Geo titles. It can be found in the early Kural and Sega licensing trail, in color advertisements for games that have not been securely located as commercial releases, in the detailed dimensions of two Champion Baseball cabinet forms and in a set of firsthand recollections of the tools people used to implement moving sprites on early 68000 systems. It can be found in a former artist&#x27;s memory of creating Rasputin and in his account of a four-player cabinet plan that never became the public World Heroes machine. It can even be found in the problems preserved by MAME when a particular protection routine remains incompletely understood.</p>
+<p>Those traces point to a company whose contribution was far wider than its most famous franchise. It helped give an early Japanese arcade mahjong game a commercial life; made games built around traditional strategy, baseball, strange maze mechanisms and ambitious scrolling; provided an electronics foundation to partners in multiple territories; and then worked with SNK in the development of one of the most recognizable interchangeable cartridge arcade systems. Some of those games will never attract the attention of World Heroes, but their hardware, visual identity and unusual play are just as much a part of Alpha Denshi&#x27;s history. The appropriate conclusion is therefore not that the studio merely produced a string of Neo Geo fighting games. Its central contribution was the persistent connection between the board, the software, the people making them and the business that carried them into public arcades.</p>
+<p class="source-note">Sources: <a href="#adk-ref-17">[17]</a>, <a href="#adk-ref-90">[90]</a>, <a href="#adk-ref-91">[91]</a>, <a href="#adk-ref-94">[94]</a>, <a href="#adk-ref-95">[95]</a></p>
+</section><section id="sources" class="company-story-section"><h2>Sources and further reading</h2><ol class="source-list">
+<li id="adk-ref-1"><a href="https://onitama.tv/gamemachine/pdf/19810415p.pdf#page=7">Game Machine 19810415, PDF leaf7</a></li>
+<li id="adk-ref-2"><a href="https://onitama.tv/gamemachine/pdf/19810501p.pdf#page=3">Game Machine 19810501, PDF leaf3</a></li>
+<li id="adk-ref-3"><a href="https://onitama.tv/gamemachine/pdf/19810501p.pdf#page=4">Game Machine 19810501, PDF leaf4</a></li>
+<li id="adk-ref-4"><a href="https://onitama.tv/gamemachine/pdf/19810615p.pdf#page=10">Game Machine 19810615, PDF leaf10</a></li>
+<li id="adk-ref-5"><a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf#page=13">Game Machine 19811101, PDF leaf13</a></li>
+<li id="adk-ref-6"><a href="https://onitama.tv/gamemachine/pdf/19811101p.pdf#page=2">Game Machine 19811101, PDF leaf2</a></li>
+<li id="adk-ref-7"><a href="https://onitama.tv/gamemachine/pdf/19811115p.pdf#page=12">Game Machine 19811115, PDF leaf12</a></li>
+<li id="adk-ref-8"><a href="https://onitama.tv/gamemachine/pdf/19820901p.pdf#page=11">Game Machine 19820901, PDF leaf11</a></li>
+<li id="adk-ref-9"><a href="https://onitama.tv/gamemachine/pdf/19821001p.pdf#page=8">Game Machine 19821001, PDF leaf8</a></li>
+<li id="adk-ref-10"><a href="https://onitama.tv/gamemachine/pdf/19821101p.pdf#page=5">Game Machine 19821101, PDF leaf5</a></li>
+<li id="adk-ref-11"><a href="https://onitama.tv/gamemachine/pdf/19830501p.pdf#page=11">Game Machine 19830501, PDF leaf11</a></li>
+<li id="adk-ref-12"><a href="https://onitama.tv/gamemachine/pdf/19830715p.pdf#page=12">Game Machine 19830715, PDF leaf12</a></li>
+<li id="adk-ref-13"><a href="https://onitama.tv/gamemachine/pdf/19831215p.pdf#page=17">Game Machine 19831215, PDF leaf17</a></li>
+<li id="adk-ref-14"><a href="https://onitama.tv/gamemachine/pdf/19840101p.pdf#page=5">Game Machine 19840101, PDF leaf5</a></li>
+<li id="adk-ref-15"><a href="https://onitama.tv/gamemachine/pdf/19840515p.pdf#page=5">Game Machine 19840515, PDF leaf5</a></li>
+<li id="adk-ref-16"><a href="https://onitama.tv/gamemachine/pdf/19841001p.pdf#page=14">Game Machine 19841001, PDF leaf14</a></li>
+<li id="adk-ref-17"><a href="https://web.archive.org/web/20010803022135/http:/z-ch.miraisoft.co.jp/adk.php3">Official ADK company profile 2001-08-03</a></li>
+<li id="adk-ref-18"><a href="https://web.archive.org/web/20010803022135id_/http://z-ch.miraisoft.co.jp/img/Pic00062.jpg">Official building photo through archive</a></li>
+<li id="adk-ref-19"><a href="https://neogeomuseum.snk-corp.co.jp/english/whats/index.php">SNK Neo Geo official museum Apr2010 feature</a></li>
+<li id="adk-ref-20"><a href="https://shmuplations.com/adkninjas/">Gamest 122 1994 Ushizawa interview, translated</a></li>
+<li id="adk-ref-21"><a href="https://www.beep-shop.com/column_entry/90891/">Hatono 2026-09-14 retrospective</a></li>
+<li id="adk-ref-22"><a href="https://www.beep-shop.com/column_entry/89492/">Hatono 2026-08-03 retrospective</a></li>
+<li id="adk-ref-23"><a href="https://www.beep-shop.com/column_entry/16459/">BEEP editor on Fukatsu etc.</a></li>
+<li id="adk-ref-24"><a href="https://arcadesideb.com/dorachan.html">ASB Dora-chan</a></li>
+<li id="adk-ref-25"><a href="https://arcadesideb.com/kural.html">ASB Kural</a></li>
+<li id="adk-ref-26"><a href="https://data.bls.gov/timeseries/CUUR0000SA0">USD CPI-U</a></li>
+<li id="adk-ref-27"><a href="https://fred.stlouisfed.org/series/AEXJPUS">US exchange rates historical</a></li>
+<li id="adk-ref-28"><a href="https://onitama.tv/gamemachine/pdf/19840715p.pdf#page=18">Game Machine 1984-07-15, PDF leaf 18</a></li>
+<li id="adk-ref-29"><a href="https://onitama.tv/gamemachine/pdf/19841001p.pdf#page=10">Game Machine 1984-10-01, PDF leaf 10</a></li>
+<li id="adk-ref-30"><a href="https://onitama.tv/gamemachine/pdf/19850401p.pdf#page=7">Game Machine 1985-04-01, PDF leaf 7</a></li>
+<li id="adk-ref-31"><a href="https://onitama.tv/gamemachine/pdf/19850815p.pdf#page=9">Game Machine 1985-08-15, PDF leaf 9</a></li>
+<li id="adk-ref-32"><a href="https://onitama.tv/gamemachine/pdf/19851015p.pdf#page=11">Game Machine 1985-10-15, PDF leaf 11</a></li>
+<li id="adk-ref-33"><a href="https://onitama.tv/gamemachine/pdf/19860901p.pdf#page=10">Game Machine 1986-09-01, PDF leaf 10</a></li>
+<li id="adk-ref-34"><a href="https://onitama.tv/gamemachine/pdf/19861101p.pdf#page=5">Game Machine 1986-11-01, PDF leaf 5</a></li>
+<li id="adk-ref-35"><a href="https://onitama.tv/gamemachine/pdf/19870115p.pdf#page=6">Game Machine 1987-01-15, PDF leaf 6</a></li>
+<li id="adk-ref-36"><a href="https://onitama.tv/gamemachine/pdf/19870315p.pdf#page=9">Game Machine 1987-03-15, PDF leaf 9</a></li>
+<li id="adk-ref-37"><a href="https://onitama.tv/gamemachine/pdf/19871101p.pdf#page=11">Game Machine 1987-11-01, PDF leaf 11</a></li>
+<li id="adk-ref-38"><a href="https://onitama.tv/gamemachine/pdf/19880101p.pdf#page=15">Game Machine 1988-01-01, PDF leaf 15</a></li>
+<li id="adk-ref-39"><a href="https://onitama.tv/gamemachine/pdf/19880701p.pdf#page=5">Game Machine 1988-07-01, PDF leaf 5</a></li>
+<li id="adk-ref-40"><a href="https://onitama.tv/gamemachine/pdf/19880701p.pdf#page=7">Game Machine 1988-07-01, PDF leaf 7</a></li>
+<li id="adk-ref-41"><a href="https://onitama.tv/gamemachine/pdf/19880715p.pdf#page=7">Game Machine 1988-07-15, PDF leaf 7</a></li>
+<li id="adk-ref-42"><a href="https://onitama.tv/gamemachine/pdf/19880901p.pdf#page=11">Game Machine 1988-09-01, PDF leaf 11</a></li>
+<li id="adk-ref-43"><a href="https://onitama.tv/gamemachine/pdf/19881101p.pdf#page=13">Game Machine 1988-11-01, PDF leaf 13</a></li>
+<li id="adk-ref-44"><a href="https://onitama.tv/gamemachine/pdf/19881201p.pdf#page=8">Game Machine 1988-12-01, PDF leaf 8</a></li>
+<li id="adk-ref-45"><a href="https://onitama.tv/gamemachine/pdf/19890615p.pdf#page=7">Game Machine 1989-06-15, PDF leaf 7</a></li>
+<li id="adk-ref-46"><a href="https://onitama.tv/gamemachine/pdf/19890815p.pdf#page=5">Game Machine 1989-08-15, PDF leaf 5</a></li>
+<li id="adk-ref-47"><a href="https://onitama.tv/gamemachine/pdf/19890815p.pdf#page=7">Game Machine 1989-08-15, PDF leaf 7</a></li>
+<li id="adk-ref-48"><a href="https://onitama.tv/gamemachine/pdf/19890815p.pdf#page=9">Game Machine 1989-08-15, PDF leaf 9</a></li>
+<li id="adk-ref-49"><a href="https://onitama.tv/gamemachine/pdf/19890901p.pdf#page=8">Game Machine 1989-09-01, PDF leaf 8</a></li>
+<li id="adk-ref-50"><a href="https://onitama.tv/gamemachine/pdf/19891201p.pdf#page=13">Game Machine 1989-12-01, PDF leaf 13</a></li>
+<li id="adk-ref-51"><a href="https://web.archive.org/web/20140828203442/http:/blog.livedoor.jp/yamama009ma/archives/cat_50034389.html">Yamaguchi-attributed firsthand developer blog, April 26–27 2007 (archived)</a></li>
+<li id="adk-ref-52"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/alpha68k.cpp">MAME preservation source: alpha-alpha68k.cpp</a></li>
+<li id="adk-ref-53"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/alpha68k.h">MAME preservation source: alpha-alpha68k.h</a></li>
+<li id="adk-ref-54"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/alpha68k_i.cpp">MAME preservation source: alpha-alpha68k_i.cpp</a></li>
+<li id="adk-ref-55"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/alpha68k_n.cpp">MAME preservation source: alpha-alpha68k_n.cpp</a></li>
+<li id="adk-ref-56"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/alpha68k_v.cpp">MAME preservation source: alpha-alpha68k_v.cpp</a></li>
+<li id="adk-ref-57"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/alpha8201.cpp">MAME preservation source: alpha-alpha8201.cpp</a></li>
+<li id="adk-ref-58"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/alpha8201.h">MAME preservation source: alpha-alpha8201.h</a></li>
+<li id="adk-ref-59"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/champbas.cpp">MAME preservation source: alpha-champbas.cpp</a></li>
+<li id="adk-ref-60"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/equites.cpp">MAME preservation source: alpha-equites.cpp</a></li>
+<li id="adk-ref-61"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/meijinsn.cpp">MAME preservation source: alpha-meijinsn.cpp</a></li>
+<li id="adk-ref-62"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/shougi.cpp">MAME preservation source: alpha-shougi.cpp</a></li>
+<li id="adk-ref-63"><a href="https://github.com/mamedev/mame/blob/master/src/mame/alpha/splendor.cpp">MAME preservation source: alpha-splendor.cpp</a></li>
+<li id="adk-ref-64"><a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/dorachan.cpp">MAME preservation source: misc-dorachan.cpp</a></li>
+<li id="adk-ref-65"><a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/flower.cpp">MAME preservation source: misc-flower.cpp</a></li>
+<li id="adk-ref-66"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=2553&amp;image=1">The Arcade Flyer Archive: champion-baseball-02551-01</a></li>
+<li id="adk-ref-67"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=2553&amp;image=2">The Arcade Flyer Archive: champion-baseball-02551-02</a></li>
+<li id="adk-ref-68"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=3004&amp;image=1">The Arcade Flyer Archive: champion-baseball-03002-01</a></li>
+<li id="adk-ref-69"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=3004&amp;image=2">The Arcade Flyer Archive: champion-baseball-03002-02</a></li>
+<li id="adk-ref-70"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=3005&amp;image=1">The Arcade Flyer Archive: champion-baseball-2-03003-01</a></li>
+<li id="adk-ref-71"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=3005&amp;image=2">The Arcade Flyer Archive: champion-baseball-2-03003-02</a></li>
+<li id="adk-ref-72"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=1613&amp;image=1">The Arcade Flyer Archive: equites-01613-01</a></li>
+<li id="adk-ref-73"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=1613&amp;image=2">The Arcade Flyer Archive: equites-01613-02</a></li>
+<li id="adk-ref-74"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=2793&amp;image=1">The Arcade Flyer Archive: gang-wars-02791-01</a></li>
+<li id="adk-ref-75"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=2793&amp;image=2">The Arcade Flyer Archive: gang-wars-02791-02</a></li>
+<li id="adk-ref-76"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=4120&amp;image=1">The Arcade Flyer Archive: pair-play-champion-baseball-part-ii-04115-01</a></li>
+<li id="adk-ref-77"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=4120&amp;image=2">The Arcade Flyer Archive: pair-play-champion-baseball-part-ii-04115-02</a></li>
+<li id="adk-ref-78"><a href="https://www.arcadeflyers.com/?page=flyer&amp;db=videodb&amp;id=1153&amp;image=1">The Arcade Flyer Archive: time-soldiers-01153-01</a></li>
+<li id="adk-ref-79"><a href="https://gdri.smspower.org/wiki/index.php/ADK">GDRI ADK — firsthand/official or preservation (GDRI secondary)</a></li>
+<li id="adk-ref-80"><a href="https://onitama.tv/gamemachine/pdf/19900415p.pdf#page=11">Game Machine 1990-04-15, PDF leaf 11</a></li>
+<li id="adk-ref-81"><a href="https://onitama.tv/gamemachine/pdf/19920801p.pdf#page=9">Game Machine 1992-08-01, PDF leaf 9</a></li>
+<li id="adk-ref-82"><a href="https://onitama.tv/gamemachine/pdf/19920901p.pdf#page=11">Game Machine 1992-09-01, PDF leaf 11</a></li>
+<li id="adk-ref-83"><a href="https://onitama.tv/gamemachine/pdf/19920901p.pdf#page=16">Game Machine 1992-09-01, PDF leaf 16</a></li>
+<li id="adk-ref-84"><a href="https://onitama.tv/gamemachine/pdf/19930301p.pdf#page=3">Game Machine 1993-03-01, PDF leaf 3</a></li>
+<li id="adk-ref-85"><a href="https://onitama.tv/gamemachine/pdf/19930501p.pdf#page=4">Game Machine 1993-05-01, PDF leaf 4</a></li>
+<li id="adk-ref-86"><a href="https://onitama.tv/gamemachine/pdf/19930515p.pdf#page=3">Game Machine 1993-05-15, PDF leaf 3</a></li>
+<li id="adk-ref-87"><a href="https://onitama.tv/gamemachine/pdf/19930615p.pdf#page=15">Game Machine 1993-06-15, PDF leaf 15</a></li>
+<li id="adk-ref-88"><a href="https://onitama.tv/gamemachine/pdf/19940501p.pdf#page=3">Game Machine 1994-05-01, PDF leaf 3</a></li>
+<li id="adk-ref-89"><a href="https://onitama.tv/gamemachine/pdf/19980801p.pdf#page=6">Game Machine 1998-08-01, PDF leaf 6</a></li>
+<li id="adk-ref-90"><a href="https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4030001041227">Japan National Tax Agency corporate register, 4030001041227</a></li>
+<li id="adk-ref-91"><a href="https://game.snk-corp.co.jp/official/adk/">SNK official ADK Damashii compilation, December 18, 2008</a></li>
+<li id="adk-ref-92"><a href="https://neogeomuseum.snk-corp.co.jp/catalogue/index.php">SNK museum catalogue — firsthand/official or preservation (GDRI secondary)</a></li>
+<li id="adk-ref-93"><a href="https://www.4gamer.net/games/093/G009326/20190731161/">Kimitoshi Yokoo interview, 4Gamer, August 5, 2019</a></li>
+<li id="adk-ref-94"><a href="https://t-8100.com/dolbako_00.html">ADK001C.md — Firsthand Hatono transition; web-read only</a></li>
+<li id="adk-ref-95"><a href="https://t-8100.com/i-Pet_00.html">ADK001C.md — Firsthand Hatono; web-read only</a></li>
+<li id="adk-ref-96"><a href="https://www.beep-shop.com/column_entry/70132/">ADK001C.md — Firsthand Hatono; web-read only</a></li>
+<li id="adk-ref-97"><a href="https://game.snk-corp.co.jp/event/virtual-console/worldheroes2/index_worldheroes2_j.html">SNK official World Heroes 2 mechanics</a></li>
+<li id="adk-ref-98"><a href="https://www.snk-corp.co.jp/official/akeakaneogeo/worldheroes/">SNK official World Heroes description</a></li>
+</ol><p class="source-note">Private Reading Room reference consulted: Masumi Akagi, Arcade TV Game List (2006), pp. 17–18; no private pages reproduced. Historical USD equivalents are approximate, using annual JPY/USD and U.S. CPI-U (latest reference period). Complete source scans are retained privately; illustrations are contextual excerpts.</p></section></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Alpha Denshi / ADK · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 28, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
