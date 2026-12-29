@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>SETA Corporation | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="From Seta Kikaku and Super Real Mahjong to Twin Eagle, Arbalester, System SSV and Aleck64: original development, licenses, hardware engineering and the corporate history behind the games.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/seta.html">
+<meta property="og:title" content="SETA Corporation | Arcade Side B">
+<meta property="og:description" content="From Seta Kikaku and Super Real Mahjong to Twin Eagle, Arbalester, System SSV and Aleck64: original development, licenses, hardware engineering and the corporate history behind the games.">
+<meta property="og:url" content="https://arcadesideb.com/seta.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SETA Corporation", "description": "From Seta Kikaku and Super Real Mahjong to Twin Eagle, Arbalester, System SSV and Aleck64: original development, licenses, hardware engineering and the corporate history behind the games.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://arcadesideb.com/seta.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style><style>article .source-list li{font:14px/1.45 Arial,Helvetica,sans-serif;margin:8px 0} article .overview-box li{font:16px/1.5 Arial,Helvetica,sans-serif} article .source-list a{overflow-wrap:anywhere}</style><style>.catalogue-entry{border-bottom:1px solid #c8beab;padding:4px 0}.catalogue-entry h3{font-size:21px}.catalogue-entry p{font-size:16px;overflow-wrap:anywhere}.image-enlarge{border:0;background:none;display:block;width:100%;padding:0;cursor:zoom-in}.inline-archive-figure img{height:auto;max-width:100%}article{overflow-wrap:anywhere}</style>
+<style>.source-note{font:14px/1.5 Arial,Helvetica,sans-serif;color:#62625b}.source-list li{overflow-wrap:anywhere}article .source-list li{margin:8px 0}.inline-archive-figure{max-width:min(100%,620px)}.inline-archive-figure figcaption{overflow-wrap:anywhere}article section{scroll-margin-top:12px}</style><style>.research-sources li{font:14px/1.55 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}.catalogue-entry{border-bottom:1px solid #c8beab;padding:5px 0}.inline-archive-figure figcaption{overflow-wrap:anywhere}article .catalogue-entry{font-size:16px;line-height:1.55}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="semicom.html" rel="prev" aria-label="Previous company: SEMiCOM">← Previous Company</a><a href="sun-electronics.html" rel="next" aria-label="Next company: Sun Electronics / SUNSOFT">Next Company →</a></nav><div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › SETA Corporation</div><section class="hero"><div class="eyebrow">Company history</div><h1>SETA Corporation</h1><p class="deck">From Seta Kikaku and Super Real Mahjong to Twin Eagle, Arbalester, System SSV and Aleck64: original development, licenses, hardware engineering and the corporate history behind the games.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 29, 2026 · Last updated: December 29, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-snapshot">Technical snapshot</a><a href="#one-name-several-kinds-of-arcade-history">One name, several kinds of arcade history</a><a href="#the-three-dates-on-the-company-s-birth-certificate">The three dates on the company&#x27;s birth certificate</a><a href="#card-games-before-the-arcade-action-years-1982-86">Card games before the arcade action years, 1982–86</a><a href="#super-real-mahjong-establishment-of-a-long-running-arcade-franchise">Super Real Mahjong: establishment of a long-running arcade franchise</a><a href="#from-mahjong-to-moving-worlds-uag-and-twin-eagle">From mahjong to moving worlds: UAG and Twin Eagle</a><a href="#the-export-network-comes-into-focus-in-1989">The export network comes into focus in 1989</a><a href="#related-titles-and-a-clearer-definition-of-the-early-hardware-family">Related titles and a clearer definition of the early hardware family</a><a href="#the-32-bit-system-ssv-1993">The 32-bit System SSV, 1993</a><a href="#ssv-s-software-and-the-problem-of-dates">SSV&#x27;s software and the problem of dates</a><a href="#aleck64-and-nintendo-a-different-kind-of-gamble-1996-99">Aleck64 and Nintendo: a different kind of gamble, 1996–99</a><a href="#capital-forecasts-and-the-failed-sales-expectation">Capital, forecasts and the failed sales expectation</a><a href="#a-later-business-built-around-amusement-operations">A later business built around amusement operations</a><a href="#liquidation-and-the-separate-paths-of-the-surviving-games">Liquidation and the separate paths of the surviving games</a><a href="#role-coded-arcade-chronology">Role-coded arcade chronology</a><a href="#period-price-comparison">Period price comparison</a><a href="#what-the-evidence-still-leaves-open">What the evidence still leaves open</a><a href="#related-histories">Related Arcade Side B histories</a><a href="#references">References and source notes</a></nav><div class="sidebar-note">Japan · Seta Kikaku founded August 1982 · SETA incorporation October 1985 · arcade games, systems and corporate history.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical-snapshot" class="overview-box"><h2>Technical snapshot</h2>
+<p>Japan; founder and representative: Jun Fujimoto (富士本淳). Business origin: August 1982, Seta Kikaku (有限会社世田企画); incorporated/reorganized as SETA Corporation in October 1985. A separate legal shell with a November 1966 incorporation date absorbed the original corporation in June 1995 as part of the public-listing process; it is not the birth date of SETA's arcade operations. Public listing: May 1997. Majority investment: Aruze, effective February 5, 1999. Coin-operated business transferred to the group by 2002; liquidation decision December 24, 2008, followed by the formal 2009 process and Tokyo District Court's May 25, 2009 special-liquidation commencement. [<a href="#ref-A1">A1</a>–<a href="#ref-A5">A5</a>; <a href="#ref-C14">C14</a>–<a href="#ref-C17">C17</a>]</p>
+<p>Principal products: traditional card and mahjong video games, horizontal and vertical action games, sports games, coin-operated software and hardware projects with other manufacturers; interchangeable 32-bit System SSV with Sammy and Visco, introduced in 1993; Nintendo 64-derived Aleck64, completed in June 1997 and commercially introduced in 1998. Period arcade examples: Thundercade/UAG, Twin Eagle, DownTown, U.S. Classic, Arbalester, Meta Fox, Caliber Fifty, Super Real Mahjong, Twin Eagle II; later platform titles from other developers and licensees must not automatically be counted as SETA-developed. Main early arcade hardware includes 68000-class systems and custom X1-family graphics and sound components; SSV uses an NEC V60 and Ensoniq ES5506, with a separate game board. The Aleck64 family includes E92 and related E90 arcade hardware; the consumer Nintendo 64 cartridge is not interchangeable with the arcade cartridge. [<a href="#ref-A6">A6</a>–<a href="#ref-A16">A16</a>; <a href="#ref-B1">B1</a>–<a href="#ref-B16">B16</a>; <a href="#ref-C1">C1</a>–<a href="#ref-C13">C13</a>; <a href="#ref-C18">C18</a>–<a href="#ref-C20">C20</a>]</p>
+<p>The subject of this history is the arcade business, not an exhaustive list of SETA's console releases or gambling products. Company names on flyers, boards, software screens and copyright records are identified by role wherever possible. Original printed operator prices are distinguished from collector values, and modern purchasing-power examples are explicitly approximate. Relevant surviving images show period designs, not reconstructed factory cabinet plans.</p>
+</section><figure class="inline-archive-figure narrow"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/logo.webp" width="412" height="205" loading="eager" alt="Authentic SETA wordmark isolated from the 1989 Castle of Dragon Japanese Visco advertisement. No modern redraw." decoding="async"></button><figcaption>Authentic SETA wordmark isolated from the 1989 Castle of Dragon Japanese Visco advertisement. No modern redraw. <a href="#ref-B1">[B1]</a></figcaption></figure>
+<section id="one-name-several-kinds-of-arcade-history" class="company-story-section"><h2>One name, several kinds of arcade history</h2>
+<p>SETA is among the manufacturers whose arcade contribution is easy to underestimate if the historian begins with cabinet marques. A player who encountered a Taito cabinet could be playing SETA software without seeing the developer's name across the top of the machine. An arcade operator could buy an American Romstar kit, fit it to a cabinet already standing on location and think of the machine by the distributor printed on the service manual. A competitive Japanese title might appear in the trade charts under a pair of manufacturers, with neither label revealing which staff members wrote the program. In the 1990s a single underlying board could serve the software of several different companies. All of these situations occurred in the documented SETA story.</p>
+<p>The company was unusually well positioned between the written rules of traditional games and the hardware on which those rules were expressed. Mahjong, hanafuda, and shogi were not automatically static images or simple exercises in drawing tiles. They demanded comprehensible controls, convincing opponents, predictable operation, suitable display systems and commercial arrangements with the companies that sold the machines. For an operator, the player's experience also had to work within the economics of the coin drop. Much of SETA's story is the history of those decisions and the division of labor behind them. Its repertoire expanded to arcade action, sports, quizzes and graphical simulation, but the ability to make a platform support different sorts of software remained a thread connecting the work.</p>
+<p>It was also a comparatively small company operating in an industry with giants. The original Japanese trade press reports the business of SETA alongside Taito, Namco, Sega, Capcom and SNK, but these were not all the same kind of business. The difference becomes particularly clear in its dealings with Visco and Sammy and later Nintendo. SETA developed things for partners and built commercial products that were placed into the market by others. That distinction is worth making every time a game turns up with the company's name in an emulator's machine list. Such a list tells us a great deal about surviving software and the hardware necessary to preserve it. It is not a substitute for a company's records or a dated explanation of who manufactured or sold a particular game.</p>
+<p>The wordmark recovered for this history is not a newly invented retro logo. An original Visco advertisement in the July 15, 1989 edition of Game Machine prints the dark stylized SETA mark on a pale blue field next to Castle of Dragon, while its other panel sells U.S. Classic. A separate 1989 Japanese Caliber Fifty flyer uses white and blue versions. The images demonstrate the flexible application of an actual house mark in the period when SETA was working with multiple distributors. They also show why an individual logo can be a more discriminating historical source than a rectangular contemporary image labeled with a manufacturer's name by a modern catalogue. An image should be read for what the paper actually says. [<a href="#ref-B1">B1</a>, <a href="#ref-B11">B11</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/logo-blue.webp" width="143" height="62" loading="lazy" alt="Blue SETA mark from the reverse of the 1989 original Caliber Fifty Japanese flyer. Original period printing, cropped." decoding="async"></button><figcaption>Blue SETA mark from the reverse of the 1989 original Caliber Fifty Japanese flyer. Original period printing, cropped. <a href="#ref-B11">[B11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/logo-white.webp" width="95" height="67" loading="lazy" alt="White SETA mark and period copyright line from the 1989 Caliber Fifty Japanese flyer." decoding="async"></button><figcaption>White SETA mark and period copyright line from the 1989 Caliber Fifty Japanese flyer. <a href="#ref-B11">[B11]</a></figcaption></figure>
+</section><section id="the-three-dates-on-the-company-s-birth-certificate" class="company-story-section"><h2>The three dates on the company's birth certificate</h2>
+<p>The founding story merits care because the sources give dates that look incompatible until the business and legal entities are separated. The contemporary Japanese trade press looked back on a limited company known as Seta Kikaku, established in 1982, and identified October 1985 as the point at which it was reorganized as SETA Corporation. A later biography of Fujimoto in the Japanese amusement industry publication Greenbelt is considerably more precise: August 1982, representative of Seta Kikaku; October 1985, representative of the corporation. A published Universal Entertainment securities report confirms his leadership at the founding of the corporation in October 1985. These sources refer to the company that actually made and marketed games. [<a href="#ref-A1">A1</a>, <a href="#ref-A2">A2</a>, <a href="#ref-A3">A3</a>]</p>
+<p>Teikoku Databank's report on the special liquidation gives a different sort of corporate history. It traces the later registered entity to a company named Kanemasa (加根正), incorporated in November 1966. In June 1995 that entity merged with the old SETA, the company dating to the computer-game activity established in August 1982. The merger was carried out as part of arranging its capital structure for the planned public listing. In May 1997 it completed the listing. The distinction explains why an institutional record can attach 1966 to the firm without implying that a 1960s arcade video-game manufacturer named SETA existed. It also explains why 1982 and 1985 should appear together in an arcade history. The earlier is the origin of the game business; the latter is its recognizable corporate form. [<a href="#ref-A4">A4</a>]</p>
+<p>The date sequence matters for more than trivia. Japan's game industry's early years produced businesses which changed forms as they grew, and later investors had reasons to alter their legal relationship to the original operating companies. If the legal shell were mistaken for the business's foundation, SETA would appear older than the Japanese commercial video-game trade itself. If the 1985 incorporation were mistaken for its first activities, its earliest card and mahjong work would become detached from the same history. The documents give enough evidence to avoid both errors.</p>
+<p>Fujimoto's name is recorded in Japanese and in English, and his name appears again in apparently unrelated sources from the years when the company supplied arcade games overseas. That continuity is important. In the late 1980s, trade photography places him at the center of a group of regional video-game distributors; GDRI's transcription of game credits lists him as producer on projects involving SETA and Jordan. In the subsequent decade his name appears in patent records dealing with game technology. Later filings identify his role in the Aruze group. The presence of a named individual in these otherwise unrelated records is stronger evidence of continuity than the assumption that an unchanged brand alone proves an unchanged legal company. It does not mean that he personally designed or programmed every game.</p>
+<p>The available evidence does not give an exact day for the 1982 formation, or a full capitalization table for the original five years. The company's early ownership structure and the names of every founding worker remain less securely documented than the chronology. Those omissions should stay visible. They do not undermine the evidence that the game operation existed in 1982 before the October 1985 corporation. [<a href="#ref-A1">A1</a>–<a href="#ref-A4">A4</a>; <a href="#ref-B2">B2</a>; <a href="#ref-B15">B15</a>; <a href="#ref-C19">C19</a>]</p>
+</section><section id="card-games-before-the-arcade-action-years-1982-86" class="company-story-section"><h2>Card games before the arcade action years, 1982–86</h2>
+<p>Masumi Akagi's Japanese arcade directory places Seta's early business within a world of card and table-based software. It lists Hanafuda Koi Koi in 1982, Daifugō in March 1983 through Esco, and Hana Awase in June that year. Speed Attack, associated with Angel Planning, follows in 1984. These are valuable leads from a retrospective directory rather than automatically definitive first-day shipment records. Their variety does, however, help establish that Seta Kikaku's early activity was not simply a single line of mahjong games. It worked in a sector where recognizable Japanese card games could be adapted into electronic products for established amusement routes. [<a href="#ref-A5">A5</a>]</p>
+<p>Hanafuda games use illustrated cards organized by season and sets. Koi-koi is a contest in which players try to make scoring combinations from matching cards; unlike an action game, part of the appeal comes from recognizing patterns, choosing when to stop, and understanding the risk of giving an opponent another opportunity. Daifugō has a different structure, based on shedding cards and ranking their values. Players' decisions unfold over a series of turns. Hana Awase also uses the pattern and matching traditions of Japanese cards. These descriptions explain the source titles without asserting undocumented game-specific operator settings or claiming that every electronic implementation reproduced exactly the same local variant. Electronic opposition presents a particularly interesting software problem in this genre: a game has to display enough information to be legible without revealing information that should remain hidden. It needs to implement the actual rule set and apply it consistently to the computer's behavior.</p>
+<p>The May 15, 1983 issue of Game Machine supplies a period corroborator for Daifugō. In the original new-machine section on printed page 10, the report includes the game, its display and a table cabinet illustration. The photographic context matters: this was not simply a console title retrospectively described as having an arcade relationship. It was presented as coin-operated equipment in the contemporary industry's trade paper. The actual May report is more precise than the directory: the developer is explicitly named as Seta Kikaku, headed by Jun Fujimoto, and Esco began sales in mid-March. The paper describes six ranks of card players, including two simultaneous players; the cabinet uses a hood to keep cards hidden from the opponent. It identifies three outs as ending the game, and a printed list price of ¥520,000 for the table-type product. This is approximately $7,390 in November 2026 purchasing power, not the cost of a bare PCB. The date and the role distinction are especially valuable because the original report ties them together rather than relying on later recollection. The maker and Esco distribution association should be distinguished, not flattened into competing claims of authorship. [<a href="#ref-A6">A6</a>]</p>
+<p>Arcade cabinets of the early 1980s often used the space below a tabletop for a horizontally mounted monitor and game electronics. Such arrangements were especially compatible with the physical habits of playing traditional cards around a table. The original photograph in the 1983 report confirms a particular commercial configuration was presented to the trade; it does not furnish all the cabinet construction measurements. Reproduction of a cabinet should therefore use documented physical surveys or drawings rather than an assumed universal table size. The photograph is useful precisely because it shows what the company was selling through the arcade industry, rather than simply portraying a gameplay screen.</p>
+<p>By 1985 the firm had become SETA Corporation. Akagi's listings identify Real Mahjong Hai Hai in November 1985 through Alba, with further titles Jinji Idō Hen and Seichō Hen entering the catalogue in 1986. A January 1, 1986 issue of Game Machine contains an original Alba advertisement for Real Mahjong Hai Hai. It is another example of a company name on the commercial presentation differing from the company that developed the game. The association is meaningful, but one should not assume that every Alba-branded machine was built entirely in-house by SETA or that every SETA game was distributed by Alba. The original artifact and dated chronology are much stronger than a generic list credit. [<a href="#ref-A5">A5</a>, <a href="#ref-A7">A7</a>]</p>
+<p>Mahjong had particular requirements for practical coin-operated presentation. Unlike ordinary lever-and-fire-button games, its interface contains a selection of tile identifiers and buttons representing choices rather than actions in continuously moving space. A real table demands physical space for racks and a player's concealed hand. In electronics all of this has to be condensed into an intelligible display and the dedicated control surface. In the later company's commercial products, that interface was an essential aspect of its business. It is not safe to retroactively assign every later mahjong interface feature to the first versions, but it is clear why a studio able to develop specialized software for that audience had a useful commercial niche.</p>
+<p>The early names also establish a methodological warning. A catalogue that starts with the familiar 1987 action games and includes only games already recovered in one emulation family misses the earlier card-related business. Conversely a catalogue built exclusively from the Japanese book may overstate exact dates or collapse publisher and developer into one column. The useful approach is to retain Akagi as a finding aid, then test commercial dates and the roles of Esco, Alba and the game maker against original advertisements and reports. The available documents are enough to demonstrate the broad progression, even though there is still no comprehensive set of internal SETA design records for 1982–86.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/daifugo.webp" width="1400" height="1103" loading="lazy" alt="Daifugō original trade introduction, including picture of the table cabinet and price. SETA Kikaku development / Esco mid-March sale. © Amusement Press Inc., Game Machine, May 15, 1983 #212 p10." decoding="async"></button><figcaption>Daifugō original trade introduction, including picture of the table cabinet and price. SETA Kikaku development / Esco mid-March sale. © Amusement Press Inc., Game Machine, May 15, 1983 #212 p10. <a href="#ref-A6">[A6]</a></figcaption></figure>
+</section><section id="super-real-mahjong-establishment-of-a-long-running-arcade-franchise" class="company-story-section"><h2>Super Real Mahjong: establishment of a long-running arcade franchise</h2>
+<p>A significant release from the reconstituted company was Super Real Mahjong in 1987. Akagi places the original edition in March and Part II in June through Taito. Unlike later installments, the first version belongs to the older straightforward mahjong design lineage rather than the series' subsequent adult-oriented visual conventions. That distinction is important if the series is characterized across its entire existence. The product was not simply a single novelty category masquerading as a normal game. The documented commercial reception of the first edition was more interesting than such a summary suggests.</p>
+<p>Game Machine's May 15, 1987 arcade chart places the original at number four with an operator rating of 6.67. The August 15 edition places Part II at number three with 7.71 and the earlier game at number sixteen with 5.21. These numbers are the Japanese trade paper's measures of popularity and takings as evaluated by its surveyed operators, not quantities of circuit boards sold. The simultaneous appearance of the earlier and newer titles also gives a better picture of how arcade software could coexist in an operating market. A new edition did not necessarily cause the previous one to disappear immediately. Some locations could be operating older software while others had invested in the newer board. Nor should the change from one chart position to another be interpreted as a precise revenue loss. The rankings convey relative market attention in specified reporting periods. [<a href="#ref-A8">A8</a>, <a href="#ref-A9">A9</a>]</p>
+<p>The growing emphasis on animated character presentation in later editions was both a technical decision and a commercial one. The interactions expanded beyond the static representation of the tiles. Part III entered the Japanese catalogue in June 1988 and remained important after the newer action titles appeared. The original January 15, 1990 annual trade chart ranks it second among mahjong video games for 1989, with 2,284 cumulative points. That is evidence that the mahjong series was not merely an obscurity before SETA discovered more profitable lines. At least one of its main software families was a demonstrable part of the operator market. [<a href="#ref-A5">A5</a>, <a href="#ref-C12">C12</a>]</p>
+<p>Mahjong games are especially useful in understanding the company's range because they imposed demands on display, controls, opponent software and character animation different from those found in an arcade scrolling game. The physical interface is built to allow game-specific choices, and a player should be able to select pieces and claim or decline events quickly without losing the representation of the hand. An audio subsystem can provide speech or sound feedback, another important form of response in a game in which the player's movement is not the central attraction. This is not an attempt to reconstruct protected game audio; it is an account of how later advertisements described sound and animation as product features. Such requirements made the underlying board architecture important well beyond its use in shooting games.</p>
+<p>Some of the series was marketed as adult entertainment. The long-running franchise's existence and technical progress are historically relevant, but the present article uses suitable tile displays, cabinet-related information and documented title credits rather than explicit character illustrations. The original artist or staff identity is not attributed simply from style. Individual roles should be established through a credit or firsthand statement. In a generic game catalogue, an adult visual convention might appear to define every release; the period sources instead show a recognizable family of software moving through changing commercial and technological arrangements.</p>
+<p>What becomes particularly significant in the next decade is that SETA used a new general-purpose arcade board to launch another edition of this already established franchise. Super Real Mahjong was not merely one of many possible software examples for System SSV: a contemporary report explicitly describes Part IV as its first commercial software. Choosing a known product to demonstrate a new hardware system gave operators a familiar application against which to consider the system's capabilities. The 1987 and 1989 trade results explain why the company had a practical reason to make that choice. Later sections examine the precise 1993 launch notice and advertised specifications rather than treating the newer system as an unexplained leap in the catalogue. [<a href="#ref-C1">C1</a>–<a href="#ref-C3">C3</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/mahjong-1987.webp" width="980" height="1400" loading="lazy" alt="Contemporary original Japanese chart ranks Super Real Mahjong fourth at 6.67. © Amusement Press Inc., Game Machine May 15, 1987 #308, printed p21." decoding="async"></button><figcaption>Contemporary original Japanese chart ranks Super Real Mahjong fourth at 6.67. © Amusement Press Inc., Game Machine May 15, 1987 #308, printed p21. <a href="#ref-A8">[A8]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/mahjong-part2.webp" width="978" height="1400" loading="lazy" alt="The 1987 trade chart records Part II and its predecessor together. © Amusement Press Inc., Game Machine August 15, 1987 #314, printed p21." decoding="async"></button><figcaption>The 1987 trade chart records Part II and its predecessor together. © Amusement Press Inc., Game Machine August 15, 1987 #314, printed p21. <a href="#ref-A9">[A9]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/mahjong-1989.webp" width="977" height="1400" loading="lazy" alt="1989 annual game survey, including Super Real Mahjong Part III second among mahjong machines. © Amusement Press Inc., Game Machine January 15, 1990 p13." decoding="async"></button><figcaption>1989 annual game survey, including Super Real Mahjong Part III second among mahjong machines. © Amusement Press Inc., Game Machine January 15, 1990 p13. <a href="#ref-C12">[C12]</a></figcaption></figure>
+</section><section id="from-mahjong-to-moving-worlds-uag-and-twin-eagle" class="company-story-section"><h2>From mahjong to moving worlds: UAG and Twin Eagle</h2>
+<p>In the same year as the original Super Real Mahjong series, SETA became connected to a rather different arcade game. UAG (United Assault Game), also known internationally as Thundercade and Twin Formation, is a vertically scrolling action-shooting title. A November 15, 1987 Game Machine report under the regular new-machine feature identifies Taito and describes the game as a late-October release. It is a period anchor for the chronology rather than a date reconstructed from an emulator copyright field. The same report specifically describes a four-stage game, two simultaneous cooperative players, an eight-way lever, game-specific action buttons, selectable power-ups and an extra-life item, and a board-only operator price of ¥128,000 (approximately $2,620 today). The collaboration with Taito is an important recurring feature of this period. [<a href="#ref-A10">A10</a>]</p>
+<p>The early scrolling action games helped carry the company's software into the international arcade market. The experience a player received in Thundercade is quite removed from a mahjong table: continuously changing playfields, moving objects, enemy patterns and rapid player input. The technical significance is not that a traditional game was somehow turned into this action game, but that the development organization was capable of working on both. Systematic recognition of hardware families helps explain how a relatively compact Japanese developer could supply games of such different kinds, although each title's own program architecture could differ.</p>
+<p>Twin Eagle followed in 1988. The Japanese original report in the May 1, 1988 issue of Game Machine presents the helicopter-themed scrolling shooter alongside other contemporary arcade introductions. The article calls it a vertical scrolling game and gives late April as the Japanese release period. It describes two simultaneous players, an eight-way lever and two action buttons, the detailed graphical treatment of waves and foliage, the level-clear structure and a board-only operator price of ¥138,000 (approximately $3,060 today). Its place in the Japanese arcade trade does not require an exact international ship date to be useful. The American Taito promotion is a different body of evidence. A surviving original Taito America flyer presents colorful illustrated cover art and game screenshots, with Taito America's identification at the bottom. The original Japanese Taito flyer uses substantially different illustration and title treatment. Both were printed for the same software family, yet neither necessarily tells a player purchasing the kit that SETA supplied the underlying work. [<a href="#ref-A11">A11</a>–<a href="#ref-A13">A13</a>]</p>
+<p>That difference is a visible example of the commercial arrangement. The American flyer foregrounds Taito America and the game's theme rather than a Japanese developer relationship. The Japanese one foregrounds Taito Corporation. Its subtitle and artwork make a clear statement about which version of the product is being promoted, but the licensed presentation is not proof that Taito alone developed it. Conversely SETA's development connection is not proof that SETA owned every physical product bearing its title in each region. The original title material helps clarify how much the operator's experience might depend on local sales arrangements.</p>
+<p>The American trade chart gives evidence that the products were more than incidental exhibition curiosities. In June 1988, the RePlay market survey republished in the June 15 issue of Game Machine placed Twin Eagle at number two among the software titles surveyed, with a rating of 8.35. Thundercade appeared at number ten with 7.23 under Taito and Romstar. This is independent market evidence that the two pieces of related arcade work were reaching operators, and that Taito and Romstar had visible regional roles. It does not yield the number of boards manufactured or the amount paid to SETA under any contract. Those commercial details are still absent. [<a href="#ref-A14">A14</a>]</p>
+<p>The Japanese reports and American flyers together provide a better way to follow the game than a catalogue that simply lists one manufacturer and one region. They reveal a development company spreading its products through established sales organizations, and a successful program that could be presented to a regional audience under different marketing choices. Much of the company's subsequent international business follows the same pattern.</p>
+<p>A further piece of current evidence is the official Arcade Archives catalogue, which identifies Thundercade as a 1987 SETA game in its licensed reissue. This supports the continued public recognition of the developer relationship, but the modern release's credit is not proof of any particular contemporary distribution deal. The historical sources establish the trade relationships; the modern licensed product establishes a separate form of preservation. Together they show that a game obscured on the original regional art can re-emerge with its development identity intact. [<a href="#ref-C21">C21</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/uag-original.webp" width="1076" height="1400" loading="lazy" alt="UAG contemporary announcement from Taito; the original printed text also describes the game and price. Other product on same report is Williams' Fire pinball. © Amusement Press Inc., Game Machine November 15, 1987 #320 p20." decoding="async"></button><figcaption>UAG contemporary announcement from Taito; the original printed text also describes the game and price. Other product on same report is Williams' Fire pinball. © Amusement Press Inc., Game Machine November 15, 1987 #320 p20. <a href="#ref-A10">[A10]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/twin-eagle-original.webp" width="1283" height="1400" loading="lazy" alt="Original Twin Eagle introduction and gameplay image, from Taito, on the April launch trail. © Amusement Press Inc., Game Machine May 1, 1988 #331 p19." decoding="async"></button><figcaption>Original Twin Eagle introduction and gameplay image, from Taito, on the April launch trail. © Amusement Press Inc., Game Machine May 1, 1988 #331 p19. <a href="#ref-A11">[A11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/twin-eagle-us.webp" width="850" height="1099" loading="lazy" alt="Original 1988 Taito America Twin Eagle sales flyer, American presentation. International Arcade Museum / Dphower." decoding="async"></button><figcaption>Original 1988 Taito America Twin Eagle sales flyer, American presentation. International Arcade Museum / Dphower. <a href="#ref-A12">[A12]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/twin-eagle-jp.webp" width="850" height="1189" loading="lazy" alt="The separate original 1988 Japanese Twin Eagle sales flyer, Taito Corporation. International Arcade Museum / Dphower." decoding="async"></button><figcaption>The separate original 1988 Japanese Twin Eagle sales flyer, Taito Corporation. International Arcade Museum / Dphower. <a href="#ref-A13">[A13]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/replay-1988.webp" width="1400" height="1005" loading="lazy" alt="RePlay American survey as republished in Japan, including Twin Eagle and Thundercade ratings. © Amusement Press Inc., Game Machine June 15, 1988, with RePlay credit preserved." decoding="async"></button><figcaption>RePlay American survey as republished in Japan, including Twin Eagle and Thundercade ratings. © Amusement Press Inc., Game Machine June 15, 1988, with RePlay credit preserved. <a href="#ref-A14">[A14]</a></figcaption></figure>
+</section><section id="the-export-network-comes-into-focus-in-1989" class="company-story-section"><h2>The export network comes into focus in 1989</h2>
+<p>By 1989 SETA had a cluster of arcade releases spanning subjects as different as street fighting, golf, airborne action and medieval fantasy. This was not simply a change of theme from the early card games. The range illustrates the usefulness of a development firm that could produce software and work with other makers' sales networks. The Japanese trade's credits for the titles differed, as did the papers and art used in the American sales market. Examining those differing identities together is one of the most useful ways to reconstruct the company's position.</p>
+<p>The photograph printed in Game Machine on November 15, 1989, is unusually revealing. It shows four men in front of the sign of Romstar at the AMOA Expo in the United States. Its original caption identifies, from left to right, the president of Mitchell, Mr. Ozaki; the president of Visco, Mr. Akiyama; the president of Romstar, Mr. Hoki; and the president of SETA, Jun Fujimoto. The sign in the booth is prominent in the photograph. Fujimoto is not simply a name from a later corporate filing; he is visibly present with other participants in the international arcade trade during the period when SETA's games were represented by several of them. [<a href="#ref-B2">B2</a>]</p>
+<p>It would be tempting to read the photograph as evidence of a particular four-way contract, but it contains no contract. The more interesting interpretation is that the original trade paper shows how specific individuals in regional game sales actually intersected. One can then examine the products and publications that document the companies' precise roles. Mitchell's presence in the photograph does not prove it licensed a SETA title in that period, while Visco's and Romstar's involvement is documented elsewhere by original game material. This treatment keeps the visual evidence strong without making it do more work than it can support.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/fujimoto-romstar.webp" width="436" height="328" loading="lazy" alt="Original AMOA Expo photograph: Mitchell's Ozaki, Visco's Akiyama, Romstar's Hoki, and SETA's Fujimoto (left to right). © Amusement Press Inc., Game Machine November 15, 1989 #368 p8." decoding="async"></button><figcaption>Original AMOA Expo photograph: Mitchell's Ozaki, Visco's Akiyama, Romstar's Hoki, and SETA's Fujimoto (left to right). © Amusement Press Inc., Game Machine November 15, 1989 #368 p8. <a href="#ref-B2">[B2]</a></figcaption></figure>
+<h3 id="downtown-mokugeki">DownTown / Mokugeki</h3>
+<p>The Japanese title DownTown / Mokugeki entered Akagi's 1989 chronology under SETA and Taito in April. In the June 15, 1989 trade report, a Hong Kong operator chart ranks DownTown third with two weeks of reported placement; in July it is fifth, and in the September 1 report it appears tenth. These are reports from the Flashback arcade survey reproduced in the Japanese magazine, not nationwide Japanese rankings. They are especially interesting because they document a market outside of Japan and the United States. SETA's games reached an international distribution environment in which the same program could appear on several sales lists and with different commercial branding. [<a href="#ref-A5">A5</a>, <a href="#ref-B3">B3</a>–<a href="#ref-B5">B5</a>]</p>
+<p>DownTown gives a player directional movement through urban scenes, with an additional rotational control arrangement. On the contemporary product rather than a generalized game database, the rotary control is important: it lets the character face a different direction from the direction of travel. The Romstar association can be corroborated by original conversion documentation and modern archive holdings, although the exact dates and quantities of American kit shipments have not been established here. This was an arcade control problem distinct from the ordinary eight-way lever and a good example of why the original cabinets or control manuals matter when documenting hardware.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/downtown-hongkong.webp" width="1049" height="1400" loading="lazy" alt="Hong Kong's Bondeal/Flashback arcade survey. DownTown ranked fifth in this report; Arbalester is also listed. © Bondeal; reproduced by Amusement Press Inc., Game Machine July 15, 1989 #360 p21." decoding="async"></button><figcaption>Hong Kong's Bondeal/Flashback arcade survey. DownTown ranked fifth in this report; Arbalester is also listed. © Bondeal; reproduced by Amusement Press Inc., Game Machine July 15, 1989 #360 p21. <a href="#ref-B4">[B4]</a></figcaption></figure>
+<h3 id="arbalester-and-the-jorudan-connection">Arbalester and the Jorudan connection</h3>
+<p>Arbalester is an especially useful case because published primary records from an earlier Arcade Side B research project survive alongside the SETA evidence. Game Machine's June 15, 1989 issue gives the Japanese introduction as May 27, distributed by Taito. The board price is clearly printed as ¥138,000. The report describes a nine-stage game, and the original factory material confirms the board dimensions of 323 by 230 by 30 mm and JAMMA compatibility. From that actual price, using period annual exchange and United States CPI data as explained below, the inflation-adjusted approximate purchasing-power equivalent is $2,710 in November 2026 dollars. This is not an estimate of what a collector should pay for a preserved Arbalester board now. It is a comparison of the period operator price. [<a href="#ref-B6">B6</a>, <a href="#ref-B7">B7</a>]</p>
+<p>The title screen of a preserved version associates SETA U.S.A. and a Taito America license, and the software's regional presentation includes different possible licensing labels. We can establish that the title was offered through Taito in Japan and that an American license identity appears in the surviving game. A title-screen attribution is not independently a shipping invoice or a distributor's shipment record. Arbalester's Japanese date, however, is unusually secure because it is printed in a contemporary Japanese industry report. The earlier historical article contains more detailed gameplay and manual findings; in this company history its importance lies equally in establishing the working relationship with the smaller software business known as Jordan or Jorudan.</p>
+<p>The published GDRI credit transcription names SETA's Jun Fujimoto in a production role and separately lists people associated with Jordan. The source is a transcription rather than a complete official original credit sheet, so it is more accurate to report the roles actually present than to infer every job done by a person listed under a heading. Jorudan's own founding history and developer interviews independently establish its existence as an arcade programming company. Its early work for Nichibutsu illustrates a contractual production model in which the software team was not necessarily the company selling the final machine. The Arbalester material gives a named example of the pattern at SETA. [<a href="#ref-B7">B7</a>, <a href="#ref-B15">B15</a>]</p>
+<p>The preserved board electronics also contribute a useful identification. The official MAME driver records a 68000 central processor, a 65C02 auxiliary processor, the X1-010 sound device and X1-001/X1-012 graphics-related components for this hardware family. The board number P0-045A is noted in the preservation source. This is an engineering observation about the game board and an aid to recognizing the surviving hardware, not a claim about which individual designed a custom integrated circuit. Modern research into the involvement of Allumer and SETA in related hardware systems remains relevant; the geographical proximity or use of a chip family alone cannot settle the historical ownership of that design. [<a href="#ref-B16">B16</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/arbalester-trade.webp" width="927" height="1400" loading="lazy" alt="Primary Japanese launch report for Arbalester, with Taito and contemporary game picture. © Amusement Press Inc., Game Machine June 15, 1989 #358 p17." decoding="async"></button><figcaption>Primary Japanese launch report for Arbalester, with Taito and contemporary game picture. © Amusement Press Inc., Game Machine June 15, 1989 #358 p17. <a href="#ref-B6">[B6]</a></figcaption></figure>
+<h3 id="golf-image-capture-and-u-s-classic">Golf, image capture and U.S. Classic</h3>
+<p>The original Visco advertisement in the July 15, 1989 issue of Game Machine is a remarkable two-title presentation. The upper panel offers U.S. Classic, prominently identifying Taito and stating that the title is presented by SETA. The accompanying claims include the use of image capture and sixteen four-megabit ROM devices. The operator marketing is aimed at the realism of golf rather than an abstraction of brightly colored objects. A lower panel advertises Castle of Dragon with very different fantasy art, and the company's period mark appears there. The two products sit together on the same distributor's advertisement, demonstrating the breadth of the commercial catalogue without needing an assumption that the same people wrote both pieces of software. [<a href="#ref-B1">B1</a>]</p>
+<p>A separate September 1 advertisement reiterates the Japanese introduction of U.S. Classic and advertises it as number one in the United States. This particular claim should be retained as promotional language. There is no independently verified primary chart in this evidence pass demonstrating that it was the overall best-selling arcade product in America at a specified time. The Japanese advertisement nevertheless shows that the American market was worth invoking as part of the sales pitch. American original Taito America artwork establishes that the game also had a clearly separate regional presentation. [<a href="#ref-B5">B5</a>, <a href="#ref-B8">B8</a>]</p>
+<p>U.S. Classic is unusual among the company's games in the physical way the player supplies an action. The original Taito American flyer describes a rolling-ball control instead of the more typical joystick. The player considers the conditions of the hole, including distance, wind and direction, selects a club, and then rolls the ball with an intensity and direction appropriate to the desired shot. The flyer describes a choice of nine or eighteen holes and one or two competitors alternating. It describes additional holes as a reward for scoring under par, and two for a hole in one. The controls translate an athletic gesture into an arcade action while the screen supplies the information necessary to make a sensible choice. For a cabinet collector, the presence of an original trackball rather than a lever is an essential physical detail. [<a href="#ref-B8">B8</a>]</p>
+<p>There is an interesting discrepancy between the printed American description, which calls it a horizontal video game, and the vertical orientation listed in modern emulation information. One cannot silently choose whichever sounds plausible and then call it the factory cabinet layout. The artwork reproduces gameplay images, the board system is documented, and the actual player interface is independently described, but the orientation discrepancy requires additional physical cabinet or manufacturer evidence. It is marked here rather than disguised. The game serves as a practical example of why a conversion-kit source can be more useful than a generalized reconstruction based only on its title screen.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/us-classic-jp.webp" width="1400" height="1241" loading="lazy" alt="Japan sales advertisement for U.S. Classic using image capture claims, Taito identity and Presented by SETA. Original Visco advertisement in Game Machine July 15, 1989 #360 p20." decoding="async"></button><figcaption>Japan sales advertisement for U.S. Classic using image capture claims, Taito identity and Presented by SETA. Original Visco advertisement in Game Machine July 15, 1989 #360 p20. <a href="#ref-B1">[B1]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/us-classic-front.webp" width="850" height="1099" loading="lazy" alt="Original Taito America U.S. Classic artwork, with photographed/painted sporting imagery and publisher mark. International Arcade Museum / Dphower." decoding="async"></button><figcaption>Original Taito America U.S. Classic artwork, with photographed/painted sporting imagery and publisher mark. International Arcade Museum / Dphower. <a href="#ref-B8">[B8]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/us-classic-back.webp" width="850" height="1099" loading="lazy" alt="Original American flyer reverse: gameplay descriptions, trackball control, club choices and bonus-hole rules. Taito America / International Arcade Museum." decoding="async"></button><figcaption>Original American flyer reverse: gameplay descriptions, trackball control, club choices and bonus-hole rules. Taito America / International Arcade Museum. <a href="#ref-B8">[B8]</a></figcaption></figure>
+<h3 id="castle-of-dragon-dragon-unit">Castle of Dragon / Dragon Unit</h3>
+<p>The second product in the July advertisement is a fantasy-action game. The title Castle of Dragon appears in the English-oriented art, while Dragon Unit is an alternate commercial presentation. The lower half of the advertisement uses the SETA mark, and the Japanese dealer's identity is visible. The Japanese game data and subsequent modern evidence identify Athena as the development connection, with Able among the names associated with the Japanese distribution. These relationships are not mutually exclusive. SETA's role is an important part of the hardware and commercial history, but its presence on an advertisement does not make it the sole developer. [<a href="#ref-A5">A5</a>, <a href="#ref-B1">B1</a>, <a href="#ref-B16">B16</a>]</p>
+<p>The surviving game can be configured to present different title and license identities according to preservation records. Likewise a later Romstar conversion presentation stands in the line of international commercial arrangements that can be seen in the other 1989 games. An emulator driver family is often an engineering grouping of preserved machines, not a legal catalogue of copyrights. The most historically defensible listing therefore identifies the Athena/SETA relationship while retaining the title variants and the regional sales names. A specific developer cannot be removed from the record because a particular board happens to share a chip set with an earlier SETA game.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/castle-ad.webp" width="1400" height="653" loading="lazy" alt="Original Castle of Dragon Japanese artwork beneath the U.S. Classic promotion, showing the genuine SETA wordmark. Visco original ad, Game Machine July 15, 1989 #360 p20." decoding="async"></button><figcaption>Original Castle of Dragon Japanese artwork beneath the U.S. Classic promotion, showing the genuine SETA wordmark. Visco original ad, Game Machine July 15, 1989 #360 p20. <a href="#ref-B1">[B1]</a></figcaption></figure>
+<h3 id="caliber-fifty-and-the-economics-of-conversion">Caliber Fifty and the economics of conversion</h3>
+<p>Caliber Fifty was among the games represented at the 27th Amusement Machine Show in the autumn of 1989. Game Machine's October 15 coverage includes an actual image of the title's gameplay in its survey of games on exhibit. The Japanese retrospective chronology places it in November. The original December 15 Japanese trade chart then ranks Caliber Fifty second among tabletop video games with a rating of 7.63, attributing the product to SETA and Visco. The same edition reproduces the American RePlay figure of fourth and 8.50 under SETA and Romstar. That pair of contemporary charts gives a particularly direct demonstration of regional distribution: one game could be associated with different sales names in two markets during the same month. [<a href="#ref-A5">A5</a>, <a href="#ref-B9">B9</a>, <a href="#ref-B10">B10</a>]</p>
+<p>The original Japanese flyer similarly identifies Visco and SETA. Its front is a period commercial illustration with the SETA mark in white and the copyright date of 1989; the reverse includes a blue variation. It is a genuine period mark that can be useful in a logo archive. The Japanese artwork should not be misidentified as an American flyer simply because a modern catalogue files the game under the American distributor. The printed sheet itself is more specific evidence than that catalogue label. [<a href="#ref-B11">B11</a>]</p>
+<p>The American kit manual is more technically revealing. Romstar's original front cover identifies a universal JAMMA conversion kit for vertical raster display and two players, using two Loop-24 rotary joysticks with two gameplay buttons. Printed page 3 lists the package contents: the circuit board, bezel, fasteners and spacers, connecting harness, two special controllers and their cables, six button assemblies, marquee, control-panel overlay, side graphics, function labels and installation instructions. The six assemblies are a physical package total rather than a claim of six action buttons for each player. The power requirements in the original package are explicit: +5 V at seven amps minimum, +12 V and −5 V at one amp each, and a vertically mounted raster monitor with negative composite sync for JAMMA. These specifications describe a video arcade game kit, not a real-world weapon. [<a href="#ref-B12">B12</a>]</p>
+<p>What is missing from that list is also interesting: a new cabinet. The kit provided the electronics and decorative elements to transform a donor cabinet, rather than establishing one universal, dedicated SETA woodworking design. As a result a collector might encounter superficially different original-era Caliber Fifty conversions, each wearing the supplied arcade artwork on a cabinet that had started as another game. The manual is excellent evidence for the physical requirements of the package, but it would be misleading to turn its parts list into measurements for a hypothetical dedicated cabinet. No authentic original cabinet construction plans have been established by these documents.</p>
+<p>The same manual contains a candid look at the business behind playing an arcade game. Its returns policy specifies an authorization procedure and a minimum $50 non-warranty service charge. Romstar stated that repair or replacement boards would be shipped within 24 hours of receipt or request, subject to availability, and described a one-year low-charge repair or replacement arrangement. This is not merely an advertisement promising excitement. It illustrates the practical relationship between the kit supplier and the operator: there had to be a way to return equipment, obtain replacement boards and keep a machine collecting revenue rather than sitting dark on the route. The period service charge corresponds to approximately $136 in November 2026 purchasing power, using the stated adjustment method. [<a href="#ref-B12">B12</a>, <a href="#ref-C22">C22</a>–<a href="#ref-C24">C24</a>]</p>
+<p>Printed page 5 goes further by discussing the operator's settings. Romstar asserted that games of about two and a half minutes satisfied players and kept quarters flowing, and suggested checking and adapting settings when the average differed materially from that target. That statement is fascinating but must be attributed correctly. It is the manufacturer's practical advice and advertised conclusion, not an independently verified universal result of arcade economic research. It exemplifies the relationship between software difficulty and commercial use. The operator wanted sufficient play time to make the experience feel worthwhile, but excessively long average games would reduce the number of opportunities for new customers to pay. A kit that allowed adjustment offered flexibility to different arcades and players.</p>
+<p>Those original pages are concrete evidence of the commercial side of SETA's work. They explain how a Japanese developer's game could become an American arcade fixture without a dedicated factory cabinet. The visual art was part of the package, the specialized controls provided the appropriate interface, the board had known compatibility requirements, and the sales partner provided after-sales support. The evidence is much stronger than a list that simply says Romstar made the game or, conversely, removes Romstar from the story because SETA wrote it.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/cal50-jp.webp" width="850" height="1197" loading="lazy" alt="Original Japanese Caliber Fifty advertising, ©1989 SETA and Visco identity. International Arcade Museum / Dphower. A period video-game illustration, not an image of the original cabinet." decoding="async"></button><figcaption>Original Japanese Caliber Fifty advertising, ©1989 SETA and Visco identity. International Arcade Museum / Dphower. A period video-game illustration, not an image of the original cabinet. <a href="#ref-B11">[B11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/cal50-jp-back.webp" width="850" height="1197" loading="lazy" alt="Original reverse of the Japanese flyer, gameplay images and blue company mark. SETA / International Arcade Museum." decoding="async"></button><figcaption>Original reverse of the Japanese flyer, gameplay images and blue company mark. SETA / International Arcade Museum. <a href="#ref-B11">[B11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/cal50-manual.webp" width="878" height="1129" loading="lazy" alt="Original Romstar Caliber Fifty conversion-kit manual cover identifies vertical two-player game and Loop-24 arcade joysticks. Arcade videogame manual, International Arcade Museum." decoding="async"></button><figcaption>Original Romstar Caliber Fifty conversion-kit manual cover identifies vertical two-player game and Loop-24 arcade joysticks. Arcade videogame manual, International Arcade Museum. <a href="#ref-B12">[B12]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/cal50-package.webp" width="680" height="533" loading="lazy" alt="Original conversion-kit package contents and monitor/electrical requirements, printed p3. Romstar factory instruction manual, International Arcade Museum." decoding="async"></button><figcaption>Original conversion-kit package contents and monitor/electrical requirements, printed p3. Romstar factory instruction manual, International Arcade Museum. <a href="#ref-B12">[B12]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/cal50-repair.webp" width="694" height="920" loading="lazy" alt="Original RMA and service policy, including minimum non-warranty $50 service charge and conditional replacement timetable. Romstar factory instruction manual, International Arcade Museum." decoding="async"></button><figcaption>Original RMA and service policy, including minimum non-warranty $50 service charge and conditional replacement timetable. Romstar factory instruction manual, International Arcade Museum. <a href="#ref-B12">[B12]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/cal50-economics.webp" width="720" height="189" loading="lazy" alt="Romstar's original arcade-operator recommendation of approximately two and a half minutes per game, printed p5, not an independent universal statistic." decoding="async"></button><figcaption>Romstar's original arcade-operator recommendation of approximately two and a half minutes per game, printed p5, not an independent universal statistic. <a href="#ref-B12">[B12]</a></figcaption></figure>
+<h3 id="meta-fox-a-second-named-contract-development-team">Meta Fox: a second named contract-development team</h3>
+<p>The original American sales flyer for Meta Fox is valuable because the name it displays is not always the name given in later short game biographies. The sheet identifies I-VICS, International Video Consumer Systems, in Santa Clara, California. It markets the game as a vertical conversion kit with two-player interactive play and a continuation feature. The game itself is an aircraft scrolling shooter and the depicted player progression is part of the marketing. The surviving promotional material establishes that I-VICS offered a regional version. It does not show that I-VICS was the sole American distributor. The preserved software supports several alternate regional license identities, including SETA U.S.A./Romstar, Taito and Jordan. [<a href="#ref-B13">B13</a>, <a href="#ref-B16">B16</a>]</p>
+<p>The February 15, 1991 original RePlay chart reprinted in Game Machine supports the flyer: Meta Fox, attributed to SETA and I-VICS, is 23rd at 6.50. Caliber Fifty follows at 24th with SETA and Romstar. This is an unusually neat comparison inside one trade chart. It provides evidence that the distribution distinction was not a modern transcription accident. The title was also sold in Japan through Visco. Its chart position in March 1990 was fifteenth at 6.49; the April 1 issue placed it ninth with 6.67. The relative results confirm market activity without supplying the details of the contracts or revenue division. [<a href="#ref-B14">B14</a>]</p>
+<p>The development credits tell a separate part of the story. GDRI's transcription identifies Jun Fujimoto under SETA's production heading, with a group of SETA acknowledgments including Tooru Ishikawa, Nobuyuki Nonaka, Y. Ohta, Keiji Ishikawa, Toshihiro Tsuboi, Hiroyuki Watanabe and an unidentified K 11 credit. A separate Jordan group lists Mitoshi Asakawa, Kenichiro Watanabe, Katsunori Nakabayashi, Fumihiro Sugiura, Toshikazu Sato, J. Fujiwara and Takanori Wada. These are the names as transcribed; a short grouped attribution should not be expanded into invented assignments to enemy design, graphics, sound or individual programming routines. The continuity of Fujimoto and several other credited people helps make the contract development relationship visible, particularly when considered alongside the Arbalester record. [<a href="#ref-B15">B15</a>]</p>
+<p>The history of a small software developer often disappears inside the published title's ownership or distribution information. A fuller arcade record should recognize the work of both the developer and the commercial partner. For Meta Fox, the evidence currently supports SETA production and the Jordan team, as well as distinct regional sales arrangements with Visco and I-VICS and other license labels preserved in the software. That does not require choosing an exclusive single credited manufacturer. It requires retaining the real distinctions that made the commercial product possible.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/meta-fox-flyer.webp" width="850" height="1103" loading="lazy" alt="Original I-VICS Inc. Meta Fox American sales flyer, identifies vertical kit and I-VICS distribution. International Arcade Museum / Dphower." decoding="async"></button><figcaption>Original I-VICS Inc. Meta Fox American sales flyer, identifies vertical kit and I-VICS distribution. International Arcade Museum / Dphower. <a href="#ref-B13">[B13]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/meta-fox-chart.webp" width="1400" height="997" loading="lazy" alt="RePlay American operator survey reprinted in Japanese trade press, naming I-VICS with Meta Fox and Romstar with Caliber Fifty. © Amusement Press Inc. / RePlay, Game Machine February 15, 1991." decoding="async"></button><figcaption>RePlay American operator survey reprinted in Japanese trade press, naming I-VICS with Meta Fox and Romstar with Caliber Fifty. © Amusement Press Inc. / RePlay, Game Machine February 15, 1991. <a href="#ref-B14">[B14]</a></figcaption></figure>
+</section><section id="related-titles-and-a-clearer-definition-of-the-early-hardware-family" class="company-story-section"><h2>Related titles and a clearer definition of the early hardware family</h2>
+<p>The late 1980s and early 1990s were also the era of Championship Bowling, Thunder &amp; Lightning and other games that appear alongside SETA in surviving board and distribution records. Bowling, like golf, presents a different physical play style from a fantasy platform game. The industry could make a sporting action into a reason for a specialized controller, and companies supplying games could give distributors packages compatible with existing cabinets. Championship Bowling is placed in October 1989 by the Japanese directory, associated with Athena in the development and manufacture trail. Romstar's American distribution is separately documented. A defensible chronology preserves those connections without insisting that the same firm supplied every component.</p>
+<p>Thunder &amp; Lightning is represented by a surviving original Romstar American flyer. Its rear labels the product a one-player vertical conversion kit; the accompanying story language refers to playing alone or together. This discrepancy is worth preserving rather than describing two different claims as identical. The existing documents establish the conversion product and its sales artwork. They do not yet demonstrate exactly what the relevant operator settings or software variants did in every distribution territory. That sort of distinction matters in the catalogue. A later game screen can corroborate one player option without independently proving the exact contents of every kit shipped. [<a href="#ref-B17">B17</a>]</p>
+<p>In its early arcade work SETA used board families that can be distinguished through documented preservation sources and the markings visible on real electronics. The 68000-family central processor was one part of the architecture; on some boards a 65C02 served auxiliary functions. Custom X1-series devices assisted in composing graphical objects and backgrounds and reproducing sampled effects. The official MAME source for the X1-001 documents the closely paired X1-001A and X1-002A custom integrated circuits and variation across boards. That family appears in several game drivers, including products associated with Taito's systems as well as games associated with SETA. The presence of the same devices on different manufacturers' platforms is itself an important historical clue. [<a href="#ref-B16">B16</a>]</p>
+<p>The surviving program and PCB data demonstrate that there were technical relationships across the apparent boundaries of the arcade trade. The current preservation community has also discussed whether some of the custom-chip and related board design work should be attributed to Allumer rather than SETA. The discussion is not itself a primary historical design contract, and it would be premature to settle the ownership issue on its strength. The source therefore supports a description of the X1 hardware in use on SETA-related boards and a recognition of shared or disputed attribution, not a claim that the devices were unconditionally invented solely by SETA. This distinction avoids losing Allumer's possible part of the story while still documenting SETA's real commercial activity.</p>
+<p>A cabinet should be similarly distinguished from the board. A P0-numbered PCB used in an international kit, a conversion package with supplied side graphics, and a particular cabinet subsequently owned by a collector are three separate historical items. Board architecture describes the technical means by which a game works. A kit describes the intended transformation of a compatible host. A cabinet can be photographed, measured and traced to an operator's choices. Treating all of those as a single SETA factory cabinet would erase the physical history we actually want to preserve. The original Caliber Fifty documentation is unusually helpful because it gives the equipment and commercial service arrangements directly.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/thunder-lightning.webp" width="850" height="1099" loading="lazy" alt="Original Thunder &amp; Lightning Romstar American flyer reverse. Vertical conversion-kit identification and story synopsis. International Arcade Museum / Dphower." decoding="async"></button><figcaption>Original Thunder &amp; Lightning Romstar American flyer reverse. Vertical conversion-kit identification and story synopsis. International Arcade Museum / Dphower. <a href="#ref-B17">[B17]</a></figcaption></figure>
+</section><section id="the-32-bit-system-ssv-1993" class="company-story-section"><h2>The 32-bit System SSV, 1993</h2>
+<p>System SSV marked a clear generational change in SETA's contribution to arcade hardware. It also turned a pattern of inter-company relationships into a more public cooperative product. The May 15, 1993 issue of Game Machine gives unusually specific evidence: printed page 22 identifies Super Real Mahjong Part IV as the first software for the 32-bit SSV system and describes the hardware as jointly developed by SETA, Sammy and Visco. SETA developed the game, and Sammy released it on April 21, 1993. This is the kind of original launch report that establishes an exact date rather than a retrospective estimate for the system's first commercial use. [<a href="#ref-C1">C1</a>]</p>
+<p>The same issue contains an original colorful advertisement on page 21, with the SSV board photographed as a major part of the commercial presentation. Its specification panel describes the 32-bit NEC V60 running at 16 MHz. It advertises up to 2,047 graphical objects, ranging from 8 by 16 to 64 by 128 dots; zero through eight display layer arrangements; display resolutions of 320 by 240 or 512 by 400; a total set of 16,777,216 colors and up to 32,768 on-screen colors; 32 PCM voices; and support for expansions such as three-dimensional tilting effects. These are the advertised properties of the system, not independently measured capabilities in every game that ran on it. [<a href="#ref-C2">C2</a>]</p>
+<p>The significance of the claim is architectural. Compared with a single fixed-purpose program board, a system promoted on the strength of its graphics and expansion facilities invited the operator to think about the platform as a means of obtaining different games over time. The published specs encouraged developers and buyers to imagine a range of scenes, animated characters and game types. A standardized board could potentially make compatible games more economical to acquire and install. The commercial promise could therefore be as important as the graphic specifications. That promise was not unique to SSV in 1993; rival cartridge and exchange-board systems made similar arguments. But the SETA/Sammy/Visco documents establish how this particular coalition presented the idea to the Japanese trade.</p>
+<p>Current preservation documentation records the actual hardware's NEC V60, 16 MHz, and Ensoniq ES5506 sound chip, also at 16 MHz in the documented configuration. The main board contains central processing, memory, the custom circuitry and sound chips. A separate game-specific PCB plugs into the main assembly. The technical notes report an earlier STA-0001 board and a later STA-0001B, with compatibility limitations for some software. The architecture should therefore not be described as though every daughter board could simply be interchanged with every baseboard regardless of revision. The original sales claims and the preservation measurements complement each other. The advertisement identifies what was being sold as a commercial platform; the technical documentation helps establish how surviving boards can be differentiated. [<a href="#ref-C18">C18</a>]</p>
+<p>The original Part IV report explains why the first software was a continuation of SETA's established franchise. It emphasizes visual animation and voice acting, with approximately 500 cuts of animated material, and three opponents with varying play styles. The player uses a mahjong-specific control surface to make the game's customary choices. The score is handled in points and the game ends when the player's points have been exhausted. The original operator price for the SSV system board in this package is ¥178,000. Using the 1993 annual yen-dollar exchange rate and inflation adjustment gives approximately $3,730 in late 2026 U.S. purchasing power. It is a figure for a particular introductory product, not the constant price of every SSV game. [<a href="#ref-C1">C1</a>, <a href="#ref-C22">C22</a>–<a href="#ref-C24">C24</a>]</p>
+<p>The advertisement also promoted Pastel Island, a four-player puzzle-action game involving the collection of hearts, and the adventure quiz Keith &amp; Lucy. These two games demonstrate how the platform could be advertised for software quite unlike a conventional combat-oriented arcade machine. Keith &amp; Lucy used full-screen animation as a selling point. Pastel Island's original advertisement is direct evidence of the title and concept being marketed, but an authenticated commercial release has not been established from the sources in this research. It does not appear in the later 1998 platform list discussed below. An absence cannot prove cancellation, since the later list may have been selective, but it gives a reason to distinguish a title that can be shown in an original advertisement from one supported by a commercial release record. [<a href="#ref-C2">C2</a>, <a href="#ref-C3">C3</a>, <a href="#ref-C9">C9</a>]</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/ssv-spec.webp" width="1389" height="855" loading="lazy" alt="Original SSV advertisement specifies the V60, graphical limits, color modes and sound capability. Original Sammy ad, Game Machine May 15, 1993 #449 p21." decoding="async"></button><figcaption>Original SSV advertisement specifies the V60, graphical limits, color modes and sound capability. Original Sammy ad, Game Machine May 15, 1993 #449 p21. <a href="#ref-C2">[C2]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/ssv-piv-report.webp" width="766" height="1400" loading="lazy" alt="First SSV introduction report, April21 1993, Seta-developed PIV, Sammy distribution; original price in Japanese print. © Amusement Press Inc., Game Machine May 15, 1993 #449 p22." decoding="async"></button><figcaption>First SSV introduction report, April21 1993, Seta-developed PIV, Sammy distribution; original price in Japanese print. © Amusement Press Inc., Game Machine May 15, 1993 #449 p22. <a href="#ref-C1">[C1]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/ssv-other-titles.webp" width="922" height="1400" loading="lazy" alt="Original SSV software advertisement panels promoting the puzzle game Pastel Island and adventure quiz Keith &amp; Lucy; not proof of Pastel Island shipping. Sammy advert, Game Machine May 15, 1993 #449 p21." decoding="async"></button><figcaption>Original SSV software advertisement panels promoting the puzzle game Pastel Island and adventure quiz Keith &amp; Lucy; not proof of Pastel Island shipping. Sammy advert, Game Machine May 15, 1993 #449 p21. <a href="#ref-C2">[C2]</a></figcaption></figure>
+</section><section id="ssv-s-software-and-the-problem-of-dates" class="company-story-section"><h2>SSV's software and the problem of dates</h2>
+<p>The original trading material is particularly useful when the platform is viewed through its titles. A December 1, 1993 advertisement shows a range that includes Survival Arts, Super Real Mahjong Part IV and Dyna Gear. It lists Sammy as the general distributor, Visco in sales and development, and SETA as developer on the cooperative presentation; individual panels distinguish the makers. Survival Arts and Dyna Gear specifically identify Sammy development, while the mahjong game identifies SETA. The advertisement also shows a medal version of the latter, illustrating that the same recognizable game family could serve another kind of arcade location. The system's existence was cooperative; the software credits were not thereby transferred to a single manufacturer. [<a href="#ref-C3">C3</a>]</p>
+<p>The August 1, 1998 issue of Game Machine supplies a retrospective list of interchangeable-board systems and their software. The SSV section gives 14 recorded titles, ordered by date of release, identifying the system as the joint SETA/Sammy/Visco product. It lists the first Super Real Mahjong P4 in April 1993, followed by Keith &amp; Lucy in May and Survival Arts in October. Twin Eagle II appears under October 1994 and Drift Out 94 in November. Mahjong Hyper Reaction, attributed in the release footnotes to Sammy, appears in August 1995, followed by Gundam Final Shooting in November. Storm Blade appears in May 1996; Jan Jan Shimasho in October. The 1997 entries are Joryū Shōgi Kyōshitsu in April, Mahjong Hyper Reaction 2 in June, Monster Slider in August, Super Real Mahjong P7 in November, and Super Real Hanafuda Koi Koi Shimasho 2 in December. The printed catalogue does not establish that SETA itself designed or manufactured every listed cartridge or board, and individual entries can be compared with other original documents. [<a href="#ref-C9">C9</a>]</p>
+<p>Indeed, Twin Eagle II reveals a significant error that would otherwise have passed unchallenged. The 1998 table clearly prints October 1994 beside its name, but the original May 15, 1994 issue of the same magazine provides a specific release notice: Taito released SETA's Twin Eagle II on April 19, 1994. The article continues with the game description and an operator-price figure of ¥178,000 for the board. The June 1 issue prints an original Visco advertisement that specifically identifies the seller as Visco and the developer as SETA. The same issue's game chart places Twin Eagle II seventh at 6.10. In the chronological record, April 19 is plainly the stronger documented Japanese introduction date than the later October entry. A potential alternate edition or later reclassification is not excluded by these papers, but there is no justification for replacing the original April notice with the retrospective October date. [<a href="#ref-C4">C4</a>–<a href="#ref-C6">C6</a>]</p>
+<p>The report gives substantive detail beyond the launch. The game is a vertical scrolling follow-up to the earlier Twin Eagle, with an eight-direction lever and three controls. In the original description, the themed stages include three areas apiece, and the order in which the player takes on the major stages can be selected. The ability of one on-screen explosion to trigger other nearby explosions is presented as a visual and gameplay feature. Here the advanced display system can be understood in the context of a real program, rather than through numerical claims in a brochure alone. More elaborate graphics and the flexibility of stage selection were selling points for a sequel that needed to appeal both to established players and to arcade buyers.</p>
+<p>The same May 15 report announces another SETA software title, the shogi game Hayazashi Shōgi: Gogatsu Jin-sen, released April 25. It describes an accelerated thinking system using a separate RISC-type processor, a repertoire of roughly 10,000 opening moves and an average response time at the strongest level of approximately five seconds. The original game used an eight-direction lever and two buttons for handling and confirming pieces. Its board was offered at ¥158,000. Shogi is not just a differently illustrated puzzle; a competitive implementation has to decide which moves to consider, generate legal actions and choose a response within a tolerable amount of playing time. The trade paper treats the speed and the range of the computer's play as concrete features. The diversity of these two simultaneous releases is an excellent demonstration of SETA's technical range. [<a href="#ref-C4">C4</a>]</p>
+<p>Even their commercial prices are informative. The Twin Eagle II price of ¥178,000 corresponds to approximately $3,950 in late-2026 U.S. purchasing power, while the shogi board at ¥158,000 corresponds to roughly $3,510. The same nominal Japanese amount of ¥178,000 had been the quoted price for the 1993 SSV system package, but the period exchange rate and inflation calculation give a different American real-dollar figure for 1994. These are therefore comparable historical operator offers rather than an instruction to purchase a game or appraise a surviving board.</p>
+<p>In other configurations, SSV served racing, fighting, trivia, traditional board games and later scrolling shooters. The original April 1, 1996 exhibition report shows Storm Blade, with Visco named, as a displayed game at the AOU Expo. A 1997 RePlay chart reprinted in the September 15 Japanese issue identifies Twin Eagle II among American surveyed software titles at number nineteen and rating 6.90. A game platform could outlast the arrival of the industry's newer technologies in the actual operating market, as installed equipment remained in use. It was not necessary for every location to replace all of its existing machines each year. [<a href="#ref-C7">C7</a>, <a href="#ref-C8">C8</a>]</p>
+<p>The trajectory does not end at the 1998 catalogue. Game Machine's August 15, 2000 original introduction report identifies Visco's Vasara as the nineteenth SSV title and says it was scheduled for release in late August. It features a Japanese historical fighting theme reimagined as a scrolling action game. The number given by the contemporary trade paper identifies the game's position in the system's commercial series as then presented; it is not a complete list of every program ever preserved (including revisions and later titles). Visco's own role should be retained, as the article is reporting its release rather than attributing the work exclusively to SETA. The SSV system remained commercially relevant several years after the industry began moving toward more advanced polygon-oriented graphics. [<a href="#ref-C11">C11</a>]</p>
+<p>The game charts also place Super Real Mahjong's later installments in the context of the larger market. Part IV is second in the 1993 annual mahjong survey with 1,604 cumulative points and appears among widely played games in a May 1994 chart. The February 15, 1995 chart gives Part V sixth with a 7.25 rating, immediately alongside major action and fighting games of the period. Directly comparing these numbers to units sold or actual earnings would overstate what the survey tells us. The evidence instead illustrates the persistence of the franchise during the transition to SSV, the coexistence of a variety of board systems, and the different software lineups that supplied arcade locations.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/ssv-catalog.webp" width="1116" height="1047" loading="lazy" alt="Original August 1998 interchangeable-system software list, printed as 14 SSV releases. October 1994 for Twin Eagle II conflicts with period April 1994 release notice. © Amusement Press Inc., Game Machine August 1, 1998 #569 p10." decoding="async"></button><figcaption>Original August 1998 interchangeable-system software list, printed as 14 SSV releases. October 1994 for Twin Eagle II conflicts with period April 1994 release notice. © Amusement Press Inc., Game Machine August 1, 1998 #569 p10. <a href="#ref-C9">[C9]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/twin-eagle-ii-report.webp" width="1078" height="1177" loading="lazy" alt="Original trade article on Twin Eagle II and Speed Shogi, confirming April19/25 1994 releases and operator prices. © Amusement Press Inc., Game Machine May 15, 1994 #472 p18." decoding="async"></button><figcaption>Original trade article on Twin Eagle II and Speed Shogi, confirming April19/25 1994 releases and operator prices. © Amusement Press Inc., Game Machine May 15, 1994 #472 p18. <a href="#ref-C4">[C4]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/twin-eagle-ii-ad.webp" width="1400" height="998" loading="lazy" alt="Period Twin Eagle II original VISCO sales / SETA development advertisement. Game Machine June 1, 1994 #473." decoding="async"></button><figcaption>Period Twin Eagle II original VISCO sales / SETA development advertisement. Game Machine June 1, 1994 #473. <a href="#ref-C5">[C5]</a></figcaption></figure>
+</section><section id="aleck64-and-nintendo-a-different-kind-of-gamble-1996-99" class="company-story-section"><h2>Aleck64 and Nintendo: a different kind of gamble, 1996–99</h2>
+<p>The industry's hardware developments in the second half of the 1990s gave SETA a new opening. The move toward polygonal graphics meant that an arcade maker needed either to develop a complex hardware platform of its own or form relationships with companies that had already invested in the technology. Nintendo's new console technology was one such possibility. A licensed arcade adaptation offered a means of sharing some underlying architecture and development tools while creating a product suited to commercial operators.</p>
+<p>The August 1, 1997 English-language news section of Game Machine provides a detailed contemporary statement. SETA had obtained a license from Nintendo about a year earlier and announced the completion of development of the Aleck64 arcade graphics system in the middle of June 1997. Its design used Nintendo 64 mainboard technology, with two versions to be offered to other manufacturers: a standard form and a form with an additional two-dimensional circuit and sound source for sprite imagery. The article calls the standard version “A-type” in the technical description but appears to call it “S-type” in an earlier sentence. That discrepancy should be retained as an uncertainty in the period English-language report rather than resolved by inventing a separate confirmed version. [<a href="#ref-C10">C10</a>]</p>
+<p>The company advertised a polygon-processing capacity of approximately 350,000 per second and claimed a favorable balance of performance and price. It argued that Nintendo 64 development tools could facilitate the programming of arcade games and subsequent adaptation to home software. According to the report it had already begun distributing boards to unnamed other manufacturers and expected 10,000 units to ship in its first year. These are distinct things: a development announcement, a report of some deliveries to development customers, a marketing performance estimate, and a forecast of future shipments. They do not establish that 10,000 commercially installed arcade boards were ultimately sold. The subsequent financial report in fact establishes that sales did not meet expectations.</p>
+<p>The choice is more interesting when compared with other arcade system designs being introduced around the same time. A parallel article on the same printed page describes SNK's Hyper Neo Geo 64 and its cartridge software. The trade was clearly considering several ways to make complicated graphics engines available as repeat-use commercial products. The game owner would ideally be able to buy new software without paying for an entirely new machine, and the software developer could use a common development environment. SETA was therefore not unusual in wanting this sort of platform, although its access to Nintendo's architecture was a distinctive route. Nintendo's own involvement should not be inflated into a claim that Nintendo developed all Aleck64 arcade software.</p>
+<p>Another contemporary report helps clarify the result. The August 1, 1998 online Game Machine news reports that Capcom's Magical Tetris Challenge, using SETA's Aleck64 technology, was being shown alongside Arika's Tetris: The Grand Master, which used a PlayStation-based board. It specifically identifies the license arrangement for the Tetris game designs as being through BPS. Two related game concepts could be presented at the same time on very different arcade hardware. In the case of Capcom's product, the later original Japanese new-machine catalogue specifies a self-owned board based on Aleck64, rather than describing it simply as a cartridge for the standard system. The March 1999 English financial report also states that software development had not been completed on schedule. It says that the shooting game Variant Schwanzer, mahjong title Super Real Mahjong VS, and an unnamed shogi game were scheduled for shipment around April 1999. This documents an anticipated software slate, not completed shipments; the current source set does not establish commercial release of Variant Schwanzer. Its named appearance is therefore preserved as an open historical lead rather than a confirmed cabinet entry. [<a href="#ref-C13">C13</a>, <a href="#ref-C14">C14</a>]</p>
+<p>The first consumer-facing commercial system title reported by the industry was Eleven Beat, also known as Eleven Beat World Tournament. The February 15, 1999 original Game Machine catalogue identifies it as a 3D soccer game and the first work for SETA's Aleck64, with Hudson and Visco associated with the title's commercial presentation. Sixteen national teams were selectable. The period motherboard operator price is printed as ¥88,000, and the cartridge at ¥38,000. These were two separate product amounts: a new operator purchasing both at the printed figures would face a total of ¥126,000, while a location already possessing a compatible base could potentially add the software alone. This interpretation depends upon compatibility, not just the availability of a slot. [<a href="#ref-C13">C13</a>]</p>
+<p>The figures are particularly valuable when placed alongside the more expensive fixed or new-board releases of the same catalogue. The Capcom derivative Magical Tetris Challenge was quoted at ¥148,000. The older SSV launches of 1993 and 1994 were at ¥178,000 for particular offerings, while the Aleck64's modular economics now gave an operator a separate lower-priced software product. In late-2026 dollars the 1998 ¥88,000 motherboard represents around $1,385, its ¥38,000 cartridge around $600, and the total around $1,985. The Capcom ¥148,000 derivative board is around $2,330 in equivalent purchasing power. These are advertised operator prices, not a guarantee of actual transaction costs or of parity across all distribution territories.</p>
+<p>The original preservation documentation gives an engineering contrast between the related boards. The Eleven Beat game uses an E92 mother PCB with a removable cartridge which is not compatible with standard consumer Nintendo 64 cartridges. The E90 main board used for Magical Tetris Challenge is similar, but the arrangement of software and memory is different; the E92 has additional RAM according to the official source notes. The E92 board contains parts marked CPU-NUS and RCP-NUS, the central processor labeled VR4300, and SETA ST-0042/ST-0043 devices among other components. The recorded horizontal and vertical timing is consistent with an arcade monitor interface. It also includes the normal arcade JAMMA connection and additional audio outputs. These are historical board-identification observations, not a suggestion to modify the cartridges or bypass their protections. [<a href="#ref-C19">C19</a>]</p>
+<p>The structure illustrates what had to change when consumer technology entered a commercial setting. The board needed to fit a coin-operated location's controls and power arrangements, and the software had to support the arcade use case. A consumer Nintendo 64 and an Aleck64 arcade board are related in architecture, but they are not interchangeable products. It is useful to recognize the origin of the technology without conflating the console's game library with the arcade software catalogue.</p>
+<p>Other software associated with the later board family includes games such as Star Soldier: Vanishing Earth, puzzle games, and titles linked to the shogi and traditional-game line. Preservation documentation groups the configurations by their common architecture, recording the labels and game variants that can be identified. The actual work of Hudson, Visco, Capcom, the SETA team and other participants must be kept separate in a catalogue. Not every cartridge distributed for the platform was written by the company that designed its arcade hardware.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/aleck64-announcement.webp" width="882" height="1400" loading="lazy" alt="Contemporary English report announcing the completion of Aleck64 development. © Amusement Press Inc., Game Machine August 1, 1997 #546 p30." decoding="async"></button><figcaption>Contemporary English report announcing the completion of Aleck64 development. © Amusement Press Inc., Game Machine August 1, 1997 #546 p30. <a href="#ref-C10">[C10]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/eleven-beat-price.webp" width="576" height="960" loading="lazy" alt="Original printed Eleven Beat catalogue entry shows ¥88,000 motherboard and ¥38,000 cartridge, Hudson/Visco. © Amusement Press Inc., Game Machine February 15, 1999 #581 p18." decoding="async"></button><figcaption>Original printed Eleven Beat catalogue entry shows ¥88,000 motherboard and ¥38,000 cartridge, Hudson/Visco. © Amusement Press Inc., Game Machine February 15, 1999 #581 p18. <a href="#ref-C13">[C13]</a></figcaption></figure>
+</section><section id="capital-forecasts-and-the-failed-sales-expectation" class="company-story-section"><h2>Capital, forecasts and the failed sales expectation</h2>
+<p>The economic results were much less encouraging than the 1997 announcement had implied. A March 1, 1999 English-language Game Machine report, headed “Aruze Invests In Seta, Re-enter Video Biz,” explains that the Aleck64 was released in 1998 but sales had been disappointing. It describes the arrangement for distribution through Visco beginning in the autumn of that year, and reports that SETA was seeking new capital to overcome the financial difficulties it faced. These are contemporary statements rather than speculation inferred from the subsequent liquidation. [<a href="#ref-C14">C14</a>]</p>
+<p>The Japanese edition published February 15 reports that SETA had made its initial announcement on January 12, and the majority investment would become effective February 5, 1999. Aruze was to pay ¥1,240,200,000 and become the owner of 58.12 percent of the company's shares. The March 1 English article supplies the underlying arithmetic: 3.82 million shares had previously been outstanding, and SETA issued another 5.3 million at ¥234 per share, all purchased by Aruze. The percentage follows from the new capital rather than a purchase of all the outstanding shares. It was a controlling investment, not a complete absorption of every share. This difference is important both for the legal chronology and for understanding what the original report actually announced.</p>
+<p>The financial picture given in that English report is precise enough to examine without relying on vague retrospective expressions about the market declining. The interim revenue to November 1998 had risen to ¥1,117 million, up 26.4 percent from the comparable period, but the company reported a net loss of ¥283 million, compared with a loss of ¥317 million a year before. It forecast ¥3,704 million of revenue and a ¥313 million net loss for the fiscal year ending May 1999. The earlier fiscal year's reported loss had been ¥1,290 million. The forecast figures must not be mistaken for actual completed results. A business can be increasing its recorded sales while still losing money, and new technology may require spending before it produces a profitable installed base. The original report makes it possible to see that distinction in SETA's case rather than treating the new platform as a success simply because it had been technically ambitious.</p>
+<p>Aruze, previously named Universal, brought a different business history. The original period news reports that the older Universal amusement enterprise had moved strongly toward gaming and had changed its corporate name to Aruze in April 1998. Its investment in SETA was described as a means of re-entering the video-game market and participating in both the home and arcade software operations. This explains the contemporary logic of the partnership, rather than attributing its later purpose backwards. The initial press reporting presented participation in arcade and home video development as part of the future plan. Subsequent events showed a narrower use of SETA's expertise. [<a href="#ref-A1">A1</a>–<a href="#ref-A4">A4</a>, <a href="#ref-C14">C14</a>]</p>
+<p>It is particularly telling that the commercial documents do not substantiate the earlier forecast of 10,000 units. In this industry, ambitious stated targets could play an important role in attracting developers and buyers. Once a system had shipped, however, its installed base and operator appetite were separate questions. The 1999 financial news explicitly reports that the platform's sales had not met expectations. The original forecast and subsequent result should therefore be read together. This is one reason it would be inaccurate to turn a company's promotional claims into a production total on a historical cabinet catalogue.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/aruze-investment.webp" width="1400" height="965" loading="lazy" alt="Contemporary English financial report on Aruze's SETA investment, weak Aleck64 sales, actual and forecast results. © Amusement Press Inc., Game Machine March 1, 1999 #582." decoding="async"></button><figcaption>Contemporary English financial report on Aruze's SETA investment, weak Aleck64 sales, actual and forecast results. © Amusement Press Inc., Game Machine March 1, 1999 #582. <a href="#ref-C14">[C14]</a></figcaption></figure>
+</section><section id="a-later-business-built-around-amusement-operations" class="company-story-section"><h2>A later business built around amusement operations</h2>
+<p>After the majority investment, the company's direction gradually became more closely related to the amusement infrastructure of its new parent. The Japanese Game Machine report of September 15, 2002 says that Aruze had taken over SETA's commercial arcade operation and would introduce a new mahjong game called HiPai Paradise. The announcement is excellent evidence for the transfer of an operating business, but it does not establish that every prior arcade copyright or international license was acquired by the same mechanism. In the company history, the move marks a change in the relationship between a development house and the group in which it was now situated. [<a href="#ref-C15">C15</a>]</p>
+<p>The December 1, 2004 trade report supplies a later financial snapshot. SETA's consolidated interim revenues were ¥899 million, an 11.9-percent increase, but ordinary losses of ¥132 million and intermediate net losses of ¥176 million were reported. The portion of the enterprise responsible for game equipment, including Aleck64, had revenue of ¥48 million and an operating loss of ¥27 million. This is a striking contrast with the company's ambitions for the platform in the late 1990s. It does not prove that the Aleck64 alone caused the loss, since the quoted unit included equipment business and the corporate accounts document other activities. But it does show why the technology's historical significance should be separated from its commercial performance. [<a href="#ref-C16">C16</a>]</p>
+<p>Teikoku Databank identifies the company's later main operations as a multifaceted IC-card system, associated amusement and parlour peripherals, computers for location management and related royalty income, with a separate shogi communications-system leasing business. The same report states that, following its relationship with Aruze, its sales network served approximately 300 pachinko parlours and that revenue in the year ending March 2006 amounted to around ¥2,621 million. These details describe a large change in the kind of product that occupied the company. It was still working in technology related to the operation of games, but its business was no longer centered on designing standalone arcade video games for the coin-operated market of the 1980s. [<a href="#ref-A4">A4</a>]</p>
+<p>The patent record illustrates this change in a particularly useful way. U.S. patent 6,238,291, with Jun Fujimoto, Nobuyuki Nonaka and Masahiro Yamaguchi identified among its inventors, describes a game system that can present shared information on a common display while providing players with separate displays for private information. Its technical motivation is familiar from the older card and mahjong games: a player must be able to make decisions on the basis of information that other players should not see. The document describes a communication and cartridge-system concept rather than an arcade release that can be identified in a commercial catalogue. It cannot be used as proof that a particular complete product was manufactured. Nevertheless, it links the early problem of private hands to the company's later interest in game technology. [<a href="#ref-C20">C20</a>]</p>
+<p>Another patent, U.S. 7,258,612, concerns monitoring and management technology for game facilities and names Fujimoto in its original records. The patent's assignment history names SETA and Aruze in 2002 and later records specific assignments associated with the corporate restructuring, including 2010 and a 2016 sale of that patent to BOT M8. This is a documented path for one intellectual property asset. It does not establish that the entire SETA game catalogue followed that precise path, or that the later patent holder owns the music, graphics or code of any specific arcade title. Patent rights and game copyrights are different forms of legal property. The useful historical observation is that named people and legal entities from the arcade business appeared in the company's later technical work.</p>
+<p>The patent documents show that the transition was not necessarily the abandonment of technical ingenuity. The company's expertise could be applied to different commercial problems. The issue for arcade history is where that work took place and which products remained part of the arcade software lineup. It is possible to document the evolution without making a claim that the later non-arcade business was equivalent to the earlier production of coin-operated video games.</p>
+</section><section id="liquidation-and-the-separate-paths-of-the-surviving-games" class="company-story-section"><h2>Liquidation and the separate paths of the surviving games</h2>
+<p>On April 22, 2008, Japan's Securities and Exchange Surveillance Commission published a recommendation for an administrative monetary penalty following an inspection of SETA's financial statements. Its article describes a 2007 filing that presented a net loss of ¥6 million as a net profit of ¥291 million and listed net assets of ¥1,323 million rather than ¥1,024 million. The regulator identified the submission as containing materially false statements. That is the precise finding in the published regulator's notice; the recommendation is not a criminal conviction of an individual. It is significant for understanding the later listed company's troubles without having to repeat unattributed allegations about its management. [<a href="#ref-C17">C17</a>]</p>
+<p>The company's withdrawal from the market cannot be described simply as a clean buyout by its parent. Aruze had made a tender offer on October 25, 2007, followed by a December 12 decision concerning a proposed exchange of shares to obtain complete ownership. The original Aruze announcement of January 22, 2009, explicitly clarifies that the planned stock exchange was abandoned on January 31, 2008. Complete ownership was not accomplished under that proposal. This is important because a number of compressed company histories refer to the firm as though it had become a wholly owned subsidiary. The actual later statement describes the canceled transaction; the controlling relationship of 1999 had still existed, but the proposed final stock exchange should not be reported as completed. [<a href="#ref-A15">A15</a>]</p>
+<p>The same official filing dates the subsequent liquidation decision to December 24, 2008, elaborating on the economic conditions and credit difficulties that prompted it. The announced disposition connected the operating assets and liabilities associated with certain peripheral products to Aruze Marketing Japan. The later Japanese trade report records the February 2009 shareholders' decision initiating dissolution, and the May 25 Tokyo District Court commencement of special liquidation. Teikoku Databank independently confirms the court action. These are distinguishable events: a management decision, a formal corporate resolution, and a legal process. The historical dates can be presented accurately without attempting to turn them into one ambiguous day on which every SETA game stopped being operated. [<a href="#ref-A4">A4</a>, <a href="#ref-A15">A15</a>, <a href="#ref-A16">A16</a>]</p>
+<p>Universal Entertainment subsequently carried the story of certain arcade products further. Its own present published product catalogue names the arcade games HiPai Paradise, HiPai Paradise 2, Kuru Kuru Fever, Hanabi de Don, Tower &amp; Shaft and TypeTunes, among other discontinued products. Universal's catalogue states that the listed discontinued equipment ceased receiving support on March 31, 2016. That source is valuable evidence that identifiable later arcade products remained in the successor group's documented product portfolio. It does not settle the ownership of every earlier game's code or artwork. The same distinction applies to the modern officially licensed Thundercade reissue credited to SETA: it shows that the particular game has a modern licensed release, not that every historical distribution or intellectual property assignment has followed one simple uninterrupted line. [<a href="#ref-C21">C21</a>, <a href="#ref-C25">C25</a>]</p>
+<p>These strands form a more accurate closing chronology than an assertion that SETA ceased to exist on one day and all of its games vanished. Its standalone coin-operated business was already changing in the 2000s; its operating commitments became part of a larger enterprise; its later legal entity underwent liquidation; and several recognizably SETA-related arcade products continued to be tracked in the successor's catalogue. The games' preservation also involves physical arcade boards, photographs, installation documentation, promotional art and the surviving technology recorded by the preservation community. Each source answers a different kind of historical question.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/seta/aruze-filing.webp" width="764" height="947" loading="lazy" alt="Original Aruze TDnet clarification, January 22, 2009. Primary corporate evidence distinguishing the abandoned stock-exchange plan and liquidation decision." decoding="async"></button><figcaption>Original Aruze TDnet clarification, January 22, 2009. Primary corporate evidence distinguishing the abandoned stock-exchange plan and liquidation decision. <a href="#ref-A15">[A15]</a></figcaption></figure>
+</section><section id="role-coded-arcade-chronology" class="company-story-section"><h2>Role-coded arcade chronology</h2>
+<p>The following list summarizes the documented arcade work and selected platform releases without treating every item on a hardware family as a game authored by SETA. “Directory” indicates the retrospective Akagi date; “period” indicates contemporary press evidence; a later platform list may conflict with original introductions. A date accompanied by a month alone should not be assigned a day unless an original record establishes it.</p>
+<p class="catalog-entry">• <strong>1982 — Hanafuda Koi Koi</strong>: directory record, Seta Kikaku traditional card game.</p>
+<p class="catalog-entry">• <strong>mid-March 1983 — Daifugō</strong>: original May15 report names Seta Kikaku developer and Esco seller, table list ¥520,000.</p>
+<p class="catalog-entry">• <strong>June 1983 — Hana Awase</strong>: directory record, early card-game line.</p>
+<p class="catalog-entry">• <strong>1984 — Speed Attack</strong>: directory record, Angel Planning association; precise commercial arrangement not determined.</p>
+<p class="catalog-entry">• <strong>November 1985 — Real Mahjong Hai Hai</strong>: directory and January 1986 original Alba arcade advertisement.</p>
+<p class="catalog-entry">• <strong>1986 — Jinji Idō Hen, Seichō Hen</strong>: subsequent traditional-game software; directory gives December for the latter.</p>
+<p class="catalog-entry">• <strong>March and June 1987 — Super Real Mahjong and Part II</strong>: directory dates and original Japanese chart entries, SETA/Taito.</p>
+<p class="catalog-entry">• <strong>Late October 1987 — UAG / Thundercade / Twin Formation</strong>: November Japanese report, Taito distribution; American 1988 RePlay chart Taito/Romstar.</p>
+<p class="catalog-entry">• <strong>April 1988 — Twin Eagle</strong>: retrospective month and contemporary May article, Taito Japanese and American flyers; American survey corroboration.</p>
+<p class="catalog-entry">• <strong>June 1988 — Super Real Mahjong Part III</strong>: directory; strong 1989 Japanese annual mahjong chart.</p>
+<p class="catalog-entry">• <strong>April 1989 — DownTown</strong>: directory, SETA/Taito and Hong Kong operator charts; American Romstar association.</p>
+<p class="catalog-entry">• <strong>May 27, 1989 — Arbalester</strong>: precise contemporary Japanese report Taito, ¥138,000 board; SETA/Jordan team and Taito license identities.</p>
+<p class="catalog-entry">• <strong>1989 — U.S. Classic</strong>: original Japanese July advertisement then September Japanese introduction marketing; Taito America and Visco material, SETA-represented.</p>
+<p class="catalog-entry">• <strong>1989 — Castle of Dragon / Dragon Unit</strong>: Athena development connection, original SETA/Visco-advertised product and related regional labels.</p>
+<p class="catalog-entry">• <strong>October 1989 — Championship Bowling</strong>: directory Athena relationship, American Romstar product; no sole SETA authorship asserted.</p>
+<p class="catalog-entry">• <strong>November 1989 — Caliber Fifty</strong>: directory date, October exhibition, Dec15 domestic SETA/Visco and U.S. SETA/Romstar chart; documented conversion kit.</p>
+<p class="catalog-entry">• <strong>December 1989 — Meta Fox</strong>: directory; SETA/Jordan team credits and Visco Japanese, I-VICS American sales evidence, 1990 chart.</p>
+<p class="catalog-entry">• <strong>1990 — Thunder &amp; Lightning</strong>: surviving original Romstar American conversion flyer; different player-count wording requires qualification.</p>
+<p class="catalog-entry">• <strong>April 21, 1993 — Super Real Mahjong Part IV</strong>: original SSV first release, SETA-developed, Sammy seller; ¥178,000 system price.</p>
+<p class="catalog-entry">• <strong>1993 — Keith &amp; Lucy, Survival Arts, Dyna Gear</strong>: original SSV ads and period catalogue; distinguish Visco/Sammy individual work. Pastel Island advertised but confirmed commercial release not established.</p>
+<p class="catalog-entry">• <strong>April 19, 1994 — Twin Eagle II</strong>: original Japanese release report, ¥178,000; Taito introduction and Visco advertisement; later October catalogue date conflict noted.</p>
+<p class="catalog-entry">• <strong>April 25, 1994 — Hayazashi Shōgi: Gogatsu Jin-sen</strong>: SETA shogi program, original report, ¥158,000, distinct RISC thinking system.</p>
+<p class="catalog-entry">• <strong>1994–97 — Drift Out 94, Mahjong Hyper Reaction, Gundam Final Shooting, Storm Blade, Jan Jan Shimasho, Joryū Shōgi Kyōshitsu, Mahjong Hyper Reaction 2, Monster Slider, Super Real Mahjong P7, Super Real Hanafuda Koi Koi Shimasho 2</strong>: period SSV platform records with differing release companies, not all SETA development.</p>
+<p class="catalog-entry">• <strong>1994–95 — Super Real Mahjong Part V</strong>: contemporary February 1995 chart with SETA/Visco attribution; exact first-day sale not established here.</p>
+<p class="catalog-entry">• <strong>June 1997 — Aleck64 hardware development announced complete</strong>: Nintendo-license relationship, not consumer-console compatibility claim; commercial release follows.</p>
+<p class="catalog-entry">• <strong>1998 — Eleven Beat</strong>: Hudson/Visco; first commercial Aleck64 title per trade catalogue; motherboard ¥88,000, cartridge ¥38,000. Capcom's Magical Tetris Challenge uses a related derivative board, ¥148,000.</p>
+<p class="catalog-entry">• <strong>1998 onward — Aleck64-family software</strong>: Star Soldier: Vanishing Earth and other titles identified in modern hardware documentation; distinction between platform producer, individual software developer and regional sales remains necessary.</p>
+<p class="catalog-entry">• <strong>Late August 2000 scheduled — Vasara</strong>: Visco; contemporary report calls it SSV's nineteenth software release.</p>
+<p class="catalog-entry">• <strong>2002 onward — HiPai Paradise and later arcade products</strong>: group commercial takeover reported, later Universal successor catalogue provides evidence of continued portfolio and support cessation.</p>
+<p>This is a chronological selection of substantial evidence, not a definitive worldwide list of every SETA software release. Individual arcade titles should be expanded through their own original manuals, sales material and operator reports rather than extrapolating from the platform list.</p>
+</section><section id="period-price-comparison" class="company-story-section"><h2>Period price comparison</h2>
+<p>Amounts are advertised original board, system or service prices, not collector valuations. For Japanese amounts the annual average yen per U.S. dollar from the Federal Reserve's AEXJPUS series is used to convert the period yen to period U.S. dollars, then indexed using the Bureau of Labor Statistics annual all-items CPI-U and actual November 2026 CPI-U of 336.040. For an American charge already denominated in dollars, only CPI adjustment is needed. Relevant period annual yen-per-dollar values also include 237.5535 for 1983, 144.6023 for 1987 and 128.1742 for 1988; 138.0738 for 1989, 111.0755 for 1993, 102.1790 for 1994 and 130.9892 for 1998. Annual CPI-U values for 1983, 1987, 1988, 1989, 1993, 1994 and 1998 are 99.6, 113.6, 118.3, 124.0, 144.5, 148.2 and 163.0 respectively. Values are rounded deliberately; they measure historical U.S. purchasing-power equivalence and are not conversion at today's exchange rate, Japan-specific inflation estimates, or exact original dealer invoices. [<a href="#ref-C22">C22</a>–<a href="#ref-C24">C24</a>]</p>
+<p class="catalog-entry">• Daifugō tabletop cabinet (1983): ¥520,000, approximately $7,390.</p>
+<p class="catalog-entry">• UAG Japanese board (1987): ¥128,000, approximately $2,620.</p>
+<p class="catalog-entry">• Twin Eagle Japanese board (1988): ¥138,000, approximately $3,060.</p>
+<p class="catalog-entry">• Arbalester Japanese board (1989): ¥138,000, approximately $2,710 in November 2026 U.S. purchasing power.</p>
+<p class="catalog-entry">• Romstar minimum non-warranty board service fee (1989): $50, approximately $136 today.</p>
+<p class="catalog-entry">• SSV/Part IV introductory package board (1993): ¥178,000, approximately $3,730.</p>
+<p class="catalog-entry">• Twin Eagle II board (1994): ¥178,000, approximately $3,950.</p>
+<p class="catalog-entry">• Speed Shogi Gogatsu Jin-sen board (1994): ¥158,000, approximately $3,510.</p>
+<p class="catalog-entry">• Eleven Beat Aleck64 standard motherboard (1998): ¥88,000, approximately $1,385.</p>
+<p class="catalog-entry">• Eleven Beat cartridge (1998): ¥38,000, approximately $600.</p>
+<p class="catalog-entry">• Eleven Beat motherboard plus cartridge at the two printed prices: ¥126,000, approximately $1,985.</p>
+<p class="catalog-entry">• Magical Tetris Challenge Capcom derivative board (1998): ¥148,000, approximately $2,330.</p>
+</section><section id="what-the-evidence-still-leaves-open" class="company-story-section"><h2>What the evidence still leaves open</h2>
+<p>The available documents are particularly strong for the formation chronology, the trade relationships of the late 1980s, the exact introduction of several products, the SSV launch and Aleck64 announcements, and the later financial/legal history. Factory cabinet dimensions cannot be supplied merely because a board and conversion manual survive; the Caliber Fifty materials describe the components of a commercial conversion package, and the Daifugō photograph shows only the period appearance of one table-type product. A full measured survey of surviving original cabinets and documentation of individual factory arrangements would strengthen the physical record.</p>
+<p>Other unresolved questions include the exact internal design contributions of all early SETA and related Allumer hardware engineers, the exact commercial shipment totals of the individual 1980s games, the distribution territory and dates of every regional version, and the commercial release status of Pastel Island. The first-party advertisements and public company documents offer no complete list of contemporary employees assigned to every game. The surviving named program-credit transcription and documented people give evidence for a number of projects, but they should not be converted into an invented internal organization chart. The inconsistent orientation description in original U.S. Classic material and modern preservation documentation also merits further physical research.</p>
+<p>Research for this history included the authorized Reading Room reference, Akagi's Japanese arcade directory, contemporary Japanese Game Machine issues and printed price and annual survey records, original Japanese and American advertising preserved through the International Arcade Museum, earlier Jorudan and Arbalester research, modern hardware-preservation documents, official corporate and regulatory records and U.S. patent documentation. Alternative searches for Meta Fox, Caliber Fifty, U.S. Classic, Aleck64, Eleven Beat, System SSV, Jun Fujimoto and Japanese-language company and title variants in Internet Archive, Google Books and World Radio History did not surface additional directly useful indexed primary results in this pass. This does not mean that every physical collection or unindexed archive has been examined. It documents which additional paths did not resolve the specific questions, rather than pretending that gaps in early staff and shipment records have been exhaustively closed.</p>
+<p>The resulting history expands the scope of arcade preservation beyond familiar cabinet designs. SETA's story can be seen in a card-game report, a Japanese advertisement where a Taito and a SETA name occupy the same space, a photograph of four arcade-industry figures at a trade stand, a Romstar package listing the physical parts of a conversion, a technical table showing the graphics specifications of SSV, and a remarkable release record for an arcade adaptation of Nintendo's technology. These different artifacts give the game behind the game a place in the historical record, including the companies and people who made it possible. The result is not a complete reconstruction of every title or commercial agreement; it is a documented framework whose unresolved parts have been left open to further evidence.</p>
+</section><section class="company-story-section" id="related-histories"><h2>Related Arcade Side B histories</h2><p><a href="arbalester.html">Arbalester</a> · original 1989 arcade release and controls. <a href="jorudan.html">Jorudan</a> · the software contractor’s separately documented history.</p></section><section id="references" class="company-story-section sources"><h2>References and source notes</h2><ol class="research-references">
+<li id="ref-A1"><strong>A1</strong> — <a href="https://web-greenbelt.jp/00004751/">Greenbelt, June 2006, Jun Fujimoto career chronology</a></li>
+<li id="ref-A2"><strong>A2</strong> — <a href="https://f.irbank.net/pdf/E02452/ir/S100COT7.pdf#page=43">Universal Entertainment corporate securities report, official Fujimoto biography, PDF p43</a></li>
+<li id="ref-A3"><strong>A3</strong> — <a href="https://www.ampress.co.jp/backnumber/bn2006.06.15.htm">Game Machine, June 15, 2006, corporate personnel and founding chronology</a></li>
+<li id="ref-A4"><strong>A4</strong> — <a href="https://www.tdb.co.jp/report/bankruptcy/flash/3046/">Teikoku Databank, May 2009 SETA special liquidation report and company chronology</a></li>
+<li id="ref-A5"><strong>A5</strong> — Masumi Akagi, Arcade TV Game List: Domestic and Overseas Edition, 1971–2005 (2006), pp40–41; Reading Room authorized reference, not redistributed</li>
+<li id="ref-A6"><strong>A6</strong> — <a href="https://onitama.tv/gamemachine/pdf/19830515p.pdf#page=6">Game Machine, May 15, 1983 #212 p10, Daifugō launch/features/price</a></li>
+<li id="ref-A7"><strong>A7</strong> — <a href="https://onitama.tv/gamemachine/pdf/19860101p.pdf#page=15">Game Machine, January 1, 1986 #276 p29, Alba original advertisement for Real Mahjong Hai Hai</a></li>
+<li id="ref-A8"><strong>A8</strong> — <a href="https://onitama.tv/gamemachine/pdf/19870515p.pdf#page=11">Game Machine, May 15, 1987 #308, operator chart p20–21</a></li>
+<li id="ref-A9"><strong>A9</strong> — <a href="https://onitama.tv/gamemachine/pdf/19870815p.pdf#page=11">Game Machine, August 15, 1987 #314, operator chart p20–21</a></li>
+<li id="ref-A10"><strong>A10</strong> — <a href="https://onitama.tv/gamemachine/pdf/19871115p.pdf#page=11">Game Machine, November 15, 1987 #320 p20, UAG original release and operator price</a></li>
+<li id="ref-A11"><strong>A11</strong> — <a href="https://onitama.tv/gamemachine/pdf/19880501p.pdf#page=10">Game Machine, May 1, 1988 #331 p19, Twin Eagle original introduction and price</a></li>
+<li id="ref-A12"><strong>A12</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/1198">Taito America, 1988 Twin Eagle original sales flyer, International Arcade Museum, Dphower</a></li>
+<li id="ref-A13"><strong>A13</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/1199">Taito Corporation, 1988 Twin Eagle original sales flyer, International Arcade Museum, Dphower</a></li>
+<li id="ref-A14"><strong>A14</strong> — <a href="https://onitama.tv/gamemachine/pdf/19880615p.pdf#page=11">Game Machine, June 15, 1988, RePlay American survey republished in Japan</a></li>
+<li id="ref-A15"><strong>A15</strong> — <a href="https://buffett-code-archives.s3.amazonaws.com/tdnet_archives/6425-20090122-55EE4E34C4.pdf#page=1">Aruze, January 22, 2009 official TDnet supplemental announcement on SETA stock and liquidation</a></li>
+<li id="ref-A16"><strong>A16</strong> — <a href="https://www.ampress.co.jp/backnumber/bn2009.07.01.htm">Game Machine, July 1, 2009, liquidation and trade succession chronology</a></li>
+<li id="ref-B1"><strong>B1</strong> — <a href="https://onitama.tv/gamemachine/pdf/19890715p.pdf#page=11">Game Machine, July 15, 1989 #360 p20, original VISCO advertisement U.S. Classic and Castle of Dragon</a></li>
+<li id="ref-B2"><strong>B2</strong> — <a href="https://onitama.tv/gamemachine/pdf/19891115p.pdf#page=5">Game Machine, November 15, 1989 #368 p8, ROMSTAR AMOA photograph of Ozaki, Akiyama, Hoki and Fujimoto</a></li>
+<li id="ref-B3"><strong>B3</strong> — <a href="https://onitama.tv/gamemachine/pdf/19890615p.pdf#page=8">Game Machine, June 15, 1989 #358 pp14–15, Hong Kong Bondeal Flashback arcade chart</a></li>
+<li id="ref-B4"><strong>B4</strong> — <a href="https://onitama.tv/gamemachine/pdf/19890715p.pdf#page=11">Game Machine, July 15, 1989 #360 p21, Hong Kong chart</a></li>
+<li id="ref-B5"><strong>B5</strong> — <a href="https://onitama.tv/gamemachine/pdf/19890901p.pdf#page=9">Game Machine, September 1, 1989 #363 pp16–17, original VISCO ad and Hong Kong chart</a></li>
+<li id="ref-B6"><strong>B6</strong> — <a href="https://onitama.tv/gamemachine/pdf/19890615p.pdf#page=9">Game Machine, June 15, 1989 #358 p17, Arbalester launch and operator price</a></li>
+<li id="ref-B7"><strong>B7</strong> — <a href="https://www.arcade-museum.com/manuals-videogames/A/Arbalester.pdf">Original Arbalester operator manual, International Arcade Museum; prior Arcade Side B detailed primary source history</a></li>
+<li id="ref-B8"><strong>B8</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/1206">Taito America U.S. Classic original 1989 flyer, two sides, International Arcade Museum</a></li>
+<li id="ref-B9"><strong>B9</strong> — <a href="https://onitama.tv/gamemachine/pdf/19891015p.pdf#page=5">Game Machine, October 15, 1989 #366 pp8–9, Amusement Machine Show pictures</a></li>
+<li id="ref-B10"><strong>B10</strong> — <a href="https://onitama.tv/gamemachine/pdf/19891215p.pdf#page=12">Game Machine, December 15, 1989 #370 pp22–23, Japanese and American operator survey</a></li>
+<li id="ref-B11"><strong>B11</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/1776">SETA and VISCO original 1989 Japanese Caliber Fifty flyer, International Arcade Museum; catalog label Romstar differs from actual sheet</a></li>
+<li id="ref-B12"><strong>B12</strong> — <a href="https://www.arcade-museum.com/manuals-videogames/C/Cal.50-Universal-Jamma-Conversion-Kit-Instruction-Manual-With-Schematics.pdf">Romstar, Cal.50 Universal JAMMA Conversion Kit, original instruction manual, cover and printed pp2–5, International Arcade Museum</a></li>
+<li id="ref-B13"><strong>B13</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/2915">I-VICS, Meta Fox period American flyer, International Arcade Museum catalog #2915</a></li>
+<li id="ref-B14"><strong>B14</strong> — <a href="https://onitama.tv/gamemachine/pdf/19910215p.pdf#page=7">Game Machine, February 15, 1991, original reprinted RePlay American survey</a></li>
+<li id="ref-B14a"><strong>B14a</strong> — <a href="https://onitama.tv/gamemachine/pdf/19900315p.pdf#page=13">Game Machine, March 15, 1990 #376, Meta Fox Japan chart</a></li>
+<li id="ref-B14b"><strong>B14b</strong> — <a href="https://onitama.tv/gamemachine/pdf/19900401p.pdf#page=13">Game Machine, April 1, 1990 #377, Meta Fox Japan chart</a></li>
+<li id="ref-B15"><strong>B15</strong> — <a href="https://gdri.smspower.org/wiki/index.php/Jorudan_(credits)">Game Developer Research Institute, Jorudan credit transcription (Arbalester and Meta Fox; secondary transcription)</a></li>
+<li id="ref-B15a"><strong>B15a</strong> — <a href="https://igcc.jp/%E3%82%B8%E3%83%A7%E3%83%AB%E3%83%80%E3%83%B32/">Institute of Game Culture Conservation, Jorudan founders and early staff interview, 2019, middle installment</a></li>
+<li id="ref-B15b"><strong>B15b</strong> — <a href="https://arcadesideb.com/jorudan.html">Arcade Side B, Jorudan original evidence-based company history and source trail</a></li>
+<li id="ref-B15c"><strong>B15c</strong> — <a href="https://arcadesideb.com/arbalester.html">Arcade Side B, Arbalester source-supported full game history</a></li>
+<li id="ref-B16"><strong>B16</strong> — <a href="https://github.com/mamedev/mame/blob/master/src/mame/seta/downtown.cpp">MAME project, official downtown.cpp preservation driver and hardware identification</a></li>
+<li id="ref-B16a"><strong>B16a</strong> — <a href="https://github.com/mamedev/mame/blob/master/src/devices/video/x1_001.cpp">MAME project, official X1-001 graphics-device source and component usage notes</a></li>
+<li id="ref-B16b"><strong>B16b</strong> — <a href="https://github.com/mamedev/mame/issues/14747">MAME issue 14747, modern discussion of Allumer/SETA hardware attribution; not definitive historical evidence</a></li>
+<li id="ref-B16c"><strong>B16c</strong> — <a href="https://github.com/mamedev/mame/blob/master/src/mame/seta/seta.cpp">MAME project, official seta.cpp board family record</a></li>
+<li id="ref-B17"><strong>B17</strong> — <a href="https://flyers.arcade-museum.com/videogames/show/4289">Romstar original Thunder &amp; Lightning 1990 sales flyer, International Arcade Museum</a></li>
+<li id="ref-C1"><strong>C1</strong> — <a href="https://onitama.tv/gamemachine/pdf/19930515p.pdf#page=12">Game Machine, May 15, 1993 #449 p22, PIV original April21 release and price</a></li>
+<li id="ref-C2"><strong>C2</strong> — <a href="https://onitama.tv/gamemachine/pdf/19930515p.pdf#page=11">Game Machine, May 15, 1993 #449 p21, original SSV board advertisement and specifications</a></li>
+<li id="ref-C3"><strong>C3</strong> — <a href="https://onitama.tv/gamemachine/pdf/19931201p.pdf#page=10">Game Machine, December 1, 1993 #462 p19, SSV original joint sales advertisement</a></li>
+<li id="ref-C3a"><strong>C3a</strong> — <a href="https://onitama.tv/gamemachine/pdf/19930615p.pdf#page=10">Game Machine, June 15, 1993 #451 p18, SSV advert corroboration</a></li>
+<li id="ref-C4"><strong>C4</strong> — <a href="https://onitama.tv/gamemachine/pdf/19940515p.pdf#page=10">Game Machine, May 15, 1994 #472 p18, Twin Eagle II and Speed Shogi original release dates/features/prices</a></li>
+<li id="ref-C5"><strong>C5</strong> — <a href="https://onitama.tv/gamemachine/pdf/19940601p.pdf#page=3">Game Machine, June 1, 1994 #473, Twin Eagle II original VISCO/SETA advertisement</a></li>
+<li id="ref-C6"><strong>C6</strong> — <a href="https://onitama.tv/gamemachine/pdf/19940601p.pdf#page=13">Game Machine, June 1, 1994 #473 p25, Japanese operator ratings</a></li>
+<li id="ref-C7"><strong>C7</strong> — <a href="https://onitama.tv/gamemachine/pdf/19960401p.pdf#page=6">Game Machine, April 1, 1996 #515 p11, Storm Blade contemporary exhibition screen</a></li>
+<li id="ref-C8"><strong>C8</strong> — <a href="https://onitama.tv/gamemachine/pdf/19970915p.pdf#page=12">Game Machine, September 15, 1997, RePlay survey of American operators</a></li>
+<li id="ref-C9"><strong>C9</strong> — <a href="https://onitama.tv/gamemachine/pdf/19980801p.pdf#page=6">Game Machine, August 1, 1998 #569 p10, original contemporary interchangeable-system software catalogue (Twin Eagle II retrospective date conflicts with C4)</a></li>
+<li id="ref-C10"><strong>C10</strong> — <a href="https://onitama.tv/gamemachine/pdf/19970801p.pdf#page=16">Game Machine, August 1, 1997 #546 p30, English report SETA Develops ALECK64</a></li>
+<li id="ref-C11"><strong>C11</strong> — <a href="https://onitama.tv/gamemachine/pdf/20000815p.pdf#page=8">Game Machine, August 15, 2000 #616 p14, Visco Vasara scheduled late August, nineteenth SSV work</a></li>
+<li id="ref-C12"><strong>C12</strong> — <a href="https://onitama.tv/gamemachine/pdf/19900115p.pdf#page=7">Game Machine, January 15, 1990, p13 annual 1989 operator chart, Part III</a></li>
+<li id="ref-C12a"><strong>C12a</strong> — <a href="https://onitama.tv/gamemachine/pdf/19940101p.pdf#page=10">Game Machine, January 1, 1994, original 1993 annual charts, Part IV</a></li>
+<li id="ref-C12b"><strong>C12b</strong> — <a href="https://onitama.tv/gamemachine/pdf/19950215p.pdf#page=11">Game Machine, February 15, 1995 #489, chart Super Real Mahjong PV</a></li>
+<li id="ref-C13"><strong>C13</strong> — <a href="https://onitama.tv/gamemachine/pdf/19990215p.pdf#page=10">Game Machine, February 15, 1999 #581 pp18–19, original catalogue Eleven Beat ¥88k/38k and Magical Tetris Challenge ¥148k</a></li>
+<li id="ref-C14"><strong>C14</strong> — <a href="https://onitama.tv/gamemachine/pdf/19990301p.pdf#page=14">Game Machine, March 1, 1999 #582, English original Aruze Invests in Seta report and financial data</a></li>
+<li id="ref-C14a"><strong>C14a</strong> — <a href="https://www.ampress.co.jp/backnumber/bn1999.02.15.htm">Game Machine, February 15, 1999, Japanese original report of Feb5 takeover</a></li>
+<li id="ref-C14b"><strong>C14b</strong> — <a href="https://www.ampress.co.jp/backnumber/bn1998.08.01.htm">Game Machine, August 1, 1998, Capcom Aleck64 and Arika PS Tetris report</a></li>
+<li id="ref-C15"><strong>C15</strong> — <a href="https://www.ampress.co.jp/backnumber/bn2002.09.15.htm">Game Machine, September 15, 2002, Aruze inherits commercial arcade business, HiPai Paradise</a></li>
+<li id="ref-C16"><strong>C16</strong> — <a href="https://www.ampress.co.jp/backnumber/bn2004.12.01.htm">Game Machine, December 1, 2004, SETA interim financial results</a></li>
+<li id="ref-C17"><strong>C17</strong> — <a href="https://www.fsa.go.jp/sesc/news/c_2008/2008/20080422-1.html">Japan Securities and Exchange Surveillance Commission, April 22, 2008, official penalty recommendation</a></li>
+<li id="ref-C18"><strong>C18</strong> — <a href="https://github.com/mamedev/mame/blob/master/src/mame/seta/ssv.cpp">MAME project, official SSV driver/hardware documentation</a></li>
+<li id="ref-C19"><strong>C19</strong> — <a href="https://github.com/mamedev/mame/blob/master/src/mame/nintendo/aleck64.cpp">MAME project, official Aleck64-related hardware documentation</a></li>
+<li id="ref-C20"><strong>C20</strong> — <a href="https://patents.google.com/patent/US6238291B1/en">U.S. Patent 6,238,291, cartridge and bidirectional communication game system, original patent record</a></li>
+<li id="ref-C20a"><strong>C20a</strong> — <a href="https://patents.google.com/patent/US7258612B2/en">U.S. Patent 7,258,612, game facility monitoring system, original patent record and specific assignment history</a></li>
+<li id="ref-C21"><strong>C21</strong> — <a href="https://www.arcadearchives.com/en/title/">HAMSTER Corporation, official Arcade Archives title catalogue (Thundercade)</a></li>
+<li id="ref-C22"><strong>C22</strong> — <a href="https://fred.stlouisfed.org/data/AEXJPUS">Federal Reserve Board, annual Japanese yen–U.S. dollar spot exchange-rate series AEXJPUS; FRED</a></li>
+<li id="ref-C23"><strong>C23</strong> — <a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-201804.pdf#page=4">U.S. Bureau of Labor Statistics, historical CPI-U annual averages</a></li>
+<li id="ref-C24"><strong>C24</strong> — <a href="https://fred.stlouisfed.org/series/CPIAUCNS">U.S. Bureau of Labor Statistics, CPI-U all items, actual Nov2026 336.040; FRED</a></li>
+<li id="ref-C25"><strong>C25</strong> — <a href="https://www.universal-777.com/product/misc/">Universal Entertainment, official product catalogue and discontinuation support note</a></li>
+<li id="ref-C26"><strong>C26</strong> — <a href="https://www.4gamer.net/games/999/G999905/20220124001/">Taito Nakamura 2022 firsthand interview, 4Gamer, early Japanese game relationships</a></li>
+</ol></section></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · SETA Corporation · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 29, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
