@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Jorudan | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Jorudan / Jordan Information Service: the contract programmers behind Moon Cresta, Crazy Climber, Frisky Tom, Wiping, Captain Silver, SETA and Tecmo arcade work.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/jorudan.html">
+<meta property="og:title" content="Jorudan | Arcade Side B">
+<meta property="og:description" content="Jorudan / Jordan Information Service: the contract programmers behind Moon Cresta, Crazy Climber, Frisky Tom, Wiping, Captain Silver, SETA and Tecmo arcade work.">
+<meta property="og:url" content="https://arcadesideb.com/jorudan.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jorudan", "description": "Jorudan / Jordan Information Service: the contract programmers behind Moon Cresta, Crazy Climber, Frisky Tom, Wiping, Captain Silver, SETA and Tecmo arcade work.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://arcadesideb.com/jorudan.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style><style>article .source-list li{font:14px/1.45 Arial,Helvetica,sans-serif;margin:8px 0} article .overview-box li{font:16px/1.5 Arial,Helvetica,sans-serif} article .source-list a{overflow-wrap:anywhere}</style><style>.catalogue-entry{border-bottom:1px solid #c8beab;padding:4px 0}.catalogue-entry h3{font-size:21px}.catalogue-entry p{font-size:16px;overflow-wrap:anywhere}.image-enlarge{border:0;background:none;display:block;width:100%;padding:0;cursor:zoom-in}.inline-archive-figure img{height:auto;max-width:100%}article{overflow-wrap:anywhere}</style>
+</head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="jeutel.html" rel="prev" aria-label="Previous company: Jeutel">← Previous Company</a><a href="kaneko.html" rel="next" aria-label="Next company: Kaneko">Next Company →</a></nav>
+<div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › Jorudan</div><section class="hero"><div class="eyebrow">Company history</div><h1>Jorudan</h1><p class="deck">Jorudan / Jordan Information Service: the contract programmers behind Moon Cresta, Crazy Climber, Frisky Tom, Wiping, Captain Silver, SETA and Tecmo arcade work.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 28, 2026 · Last updated: December 28, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-snapshot">Technical snapshot</a><a href="#an-invisible-company-in-a-very-visible-industry">An invisible company in a very visible industry</a><a href="#before-jorudan-rolling-crash">Before Jorudan: Rolling Crash</a><a href="#moon-raker-and-the-problem-of-dates">Moon Raker and the problem of dates</a><a href="#moon-cresta-the-contract-that-established-the-business">Moon Cresta: the contract that established the business</a><a href="#crazy-climber-a-programmer-s-detail-hidden-inside-a-famous-game">Crazy Climber: a programmer&#x27;s detail hidden inside a famous game</a><a href="#software-economics-two-fees-no-royalty">Software economics: two fees, no royalty</a><a href="#frisky-tom-wiping-and-what-the-developers-did-not-make">Frisky Tom, Wiping and what the developers did not make</a><a href="#a-second-client-and-captain-silver">A second client and Captain Silver</a><a href="#seta-and-two-games-in-1989">SETA and two games in 1989</a><a href="#from-contract-development-tools-to-products-of-its-own">From contract development tools to products of its own</a><a href="#one-on-one-at-the-arcade-again">One on one, at the arcade again</a><a href="#a-company-that-remained-a-company">A company that remained a company</a><a href="#the-arcade-catalogue-with-roles-stated-rather-than-assumed">The arcade catalogue, with roles stated rather than assumed</a><a href="#a-final-perspective">A final perspective</a><a href="#sources">Sources and references</a></nav><div class="sidebar-note">Shinjuku, Tokyo, Japan · established December 1979 · contract software development and transport systems.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical-snapshot" class="overview-box"><h2>Technical snapshot</h2>
+<ul>
+<li>Corporate name: Jordan Information Service, Inc. (ジョルダン情報サービス), from December 1979; Jorudan Co., Ltd. (ジョルダン株式会社), from December 1989.</li>
+<li>Headquarters at formation: Hyakunincho, Shinjuku, Tokyo, Japan.</li>
+<li>Founding team: five; the named members documented in the available records include Toshikazu Sato, Mitsuo Honda and Hiroshi Sakaguchi.</li>
+<li>Business: contract computer software development, including video arcade games; later branded consumer software and transport information services.</li>
+<li>Arcade clients and partners supported by the evidence: Nichibutsu (Nihon Bussan), Data East, SETA and Tecmo.</li>
+<li>Hardware: the founders describe Nichibutsu supplying the boards for their early games. No original Jorudan-branded arcade cabinet or proprietary coin-operated hardware system has been established.</li>
+<li>Key arcade work: Moon Cresta, Crazy Climber, Frisky Tom, Wiping, Captain Silver (contract programming), Arbalester, Meta Fox and 1 on 1 Government. Rolling Crash belongs to the founders&#x27; earlier employment; Moon Raker straddles the transition to the new company. Several other alleged projects remain unsubstantiated.</li>
+<li>Status: Jorudan continues as a transport-information and software company. The later legal entity, the early contract team and its clients are distinct.</li>
+<li>Header mark: genuine orange-and-blue Jorudan corporate logo from its November 6, 2003 investor document; not an asserted 1979 arcade-era logo. <a href="#ref-1">[1–6]</a></li>
+</ul>
+</section><figure class="inline-archive-figure narrow"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/jorudan-logo-2003.webp" alt="Jorudan 2003 corporate logo"></button><figcaption>Authentic Jorudan logo from original November 6, 2003 corporate investor release. Not a claimed 1979 arcade-era mark. <a href="#ref-49">[49]</a></figcaption></figure>
+<section id="an-invisible-company-in-a-very-visible-industry"><h2>An invisible company in a very visible industry</h2>
+<p>The history of arcade games is often reconstructed from the wording on a cabinet, a flyer or a circuit board. That works remarkably well when the organization making the cabinet is also the one making the game. But once outside programmers and product companies divide the work, this familiar method produces a misleadingly simple picture. A name that sold thousands of machines might be famous to collectors, while the people who actually wrote the game remain unrecognized.</p>
+<p>The Tokyo software house Jorudan is an unusually illuminating example. It was not a factory with a recognizable row of wooden cabinets, nor a coin-machine distributor known for its American salesmen. Its clients chose the commercial product, manufactured the electronics and placed their own names in the trade papers. Jorudan&#x27;s early contribution was the software that made those machines interesting. Later generations encountered its name in a quite different setting: the route-planning service used to navigate Japanese railways.</p>
+<p>That contrast is not a coincidence or a case of two unrelated companies sharing a similar name. The corporate documentation and the developers&#x27; own recollections connect the two lines of work. The company&#x27;s 2024 regulatory history traces the legal entity back to December 1979, when Jordan Information Service was created to develop software. Its original office was at 1-19-3 Hyakunincho in Shinjuku, and it moved to 2-27-4 in the same district in August 1980. The corporate name changed to Jorudan in December 1989. The present company explains its name by reference to the French mathematician Camille Jordan, rather than basketball or the country of Jordan. <a href="#ref-1">[1–3]</a></p>
+<p>The most valuable source for the arcade period is a three-part interview published in March 2019 by Japan&#x27;s Institute of Game Culture Conservation. It brought together founder and president Toshikazu Sato and former programmer Kyoji Oda, with interviewers who knew the games and could ask specific questions about their peculiar behavior. This is not contemporary paperwork: four decades had passed, and the speakers repeatedly qualified their recollections. But the interview fixes relationships that a manufacturer&#x27;s advertisement could never settle. The documents of 1980 show what was sold; the participants explain who was behind the sale.</p>
+<p>The founders&#x27; own company&#x27;s 2023 news interviews provide additional corroboration. Hiroshi Sakaguchi remembered a group of five forming the new operation after experience at a computer business. Arcade commissions accounted for much of the initial work. The number of founders is clear; the surviving record does not provide a secure identification of every member. There is no reason to fill those two empty positions with guesses. <a href="#ref-4">[4–8]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-01.webp" alt="Figure 1. Jorudan&#x27;s 1997 grayscale website wordmark, preserved in Impress INTERNET, August 1997, p354. A genuine dated mark, not an inferred early arcade emblem." width="727" height="267" loading="lazy"></button><figcaption>Figure 1. Jorudan&#x27;s 1997 grayscale website wordmark, preserved in Impress INTERNET, August 1997, p354. A genuine dated mark, not an inferred early arcade emblem. <a href="#ref-50">[50]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-02.webp" alt="Figure 2. The legal history in Jorudan&#x27;s 2024 annual report identifies its December 1979 formation, the Shinjuku moves and subsequent 1989 name change." width="1191" height="1685" loading="lazy"></button><figcaption>Figure 2. The legal history in Jorudan&#x27;s 2024 annual report identifies its December 1979 formation, the Shinjuku moves and subsequent 1989 name change. <a href="#ref-2">[2]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-03.webp" alt="Figure 3. Photograph accompanying the first 2019 IGCC installment, documenting the later interview in which the company&#x27;s early contract work was recalled." width="800" height="600" loading="lazy"></button><figcaption>Figure 3. Photograph accompanying the first 2019 IGCC installment, documenting the later interview in which the company&#x27;s early contract work was recalled. <a href="#ref-8">[8]</a></figcaption></figure>
+</section>
+<section id="before-jorudan-rolling-crash"><h2>Before Jorudan: Rolling Crash</h2>
+<p>The notable thing about the company&#x27;s first years is that its founders did not enter the industry as cabinet manufacturers. Sato recalled the work of a small office-computer venture during the astonishing commercial expansion of Space Invaders. The business already had technical expertise and could turn that expertise toward commissioned software. Nichibutsu became a client.</p>
+<p>According to Sato, the prospective programmers did not simply want to implement somebody else&#x27;s existing attraction. Mitsuo Honda, a colleague interested in mathematical topology, proposed a different approach: a driving game with an unusual figure-eight route. That became Rolling Crash. The distinction from the familiar games of the previous year was not a vastly more powerful computer. It arose from the shape of the course and the relationships between the moving vehicles.</p>
+<p>Playing such a design means attending to the geometry. The player moves along a track consuming dots, while opposing traffic creates the immediate risk. Changes to the layout on alternating rounds alter the interaction. Additional outside routes can permit cars to run alongside one another, rather than merely encounter each other head-on. The attraction is the small set of rules opening into a more complicated field of decisions.</p>
+<p>The October and November 1979 listings in Masumi Akagi&#x27;s Japanese and overseas game directory identify Rolling Crash as a Nichibutsu product and distinguish the early multi-game combinations. An original Nichibutsu advertisement in Game Machine of November 1, 1979 shows Rolling Crash alongside Moon Base and Stunt Car. It demonstrates a commercial product already visible before Jorudan&#x27;s legal founding in December. That timing matters. The programmers who subsequently created Jordan Information Service were responsible for the precursor work; it should not be misleadingly recatalogued as a release by a corporate entity that had not yet been formed. <a href="#ref-8">[8–10]</a></p>
+<p>Sato&#x27;s description of this episode also explains why the founders chose independence. The project showed that their programming ability had a market, but the existing organization&#x27;s outlook did not necessarily reward such a new line of business. A recognizable coin-operated game therefore became an impetus to form a company whose public identity would eventually be quite unlike the games it made. In that transition, the client relationship with Nichibutsu proved particularly important.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-04.webp" alt="Figure 4. Nichibutsu&#x27;s November 1, 1979 advertisement lists Rolling Crash before Jorudan was legally formed, a product of the founder team&#x27;s previous employment." width="1258" height="1800" loading="lazy"></button><figcaption>Figure 4. Nichibutsu&#x27;s November 1, 1979 advertisement lists Rolling Crash before Jorudan was legally formed, a product of the founder team&#x27;s previous employment. <a href="#ref-10">[10]</a></figcaption></figure>
+</section>
+<section id="moon-raker-and-the-problem-of-dates"><h2>Moon Raker and the problem of dates</h2>
+<p>The interview raises another interesting question about the period immediately around the formation of Jordan Information Service. Oda names Moon Raker before Moon Cresta and Crazy Climber, while Sato remembers Moon Cresta as the new company&#x27;s first post-founding contract. Taken together, those statements strongly associate Moon Raker with the founder team but do not securely date the initial order or coding work relative to the legal incorporation.</p>
+<p>The original advertisements settle the game&#x27;s market chronology more firmly. On April 15, 1980, Game Machine printed a Nichibutsu advertisement featuring Moon Raker, written in Japanese as ムーンレイカー and with the stylized English word MOONRAKER. The player avoided mines and confronted spacecraft approaching from both directions. The maker promoted the game toward players who could manage a demanding shooting situation and rewarded hits when hostile UFOs came close. The layout turns an ordinary forward-facing shooting problem into one that requires attention to opposite parts of the screen.</p>
+<p>This advertisement is also an unusually useful cabinet document. Its table model had an adjustable height of 600–750 millimetres in five positions, width 836 mm, depth 536 mm and a stated weight of 35 kg. It used a 100-volt power supply. The standard price was ¥640,000, approximately $11,500 when converted at the 1980 average exchange rate and adjusted to late-2026 U.S. purchasing power.</p>
+<p>That cabinet was offered by Nichibutsu, not Jorudan. It would be incorrect to describe the measurements as a newly discovered Jorudan cabinet plan. They are, instead, exact printed measurements for the manufacturer&#x27;s commercial form of a game associated with the developers whose history we are investigating. The same page advertises Moon Alien Part II; it does not imply the two games shared a programmer. The interview is explicit about separating Moon Base and Moon Alien from the team&#x27;s work.</p>
+<p>The same April 15 issue contains an English-language Japanese Manufacturer List of Video Games. It identifies Nihon Bussan, its Osaka address, and Rolling Crash and Moon Raker as examples of its output. It does not identify software subcontractors. A May 1 Vend Japan advertisement again lists Moon Raker as a Nichibutsu game, corroborating the product&#x27;s circulation through dealer channels. These two pages are instructive precisely because they are entirely ordinary trade evidence: a contemporary reader could learn the manufacturer&#x27;s address and what it sold without learning who wrote the program. <a href="#ref-11">[11–13]</a></p>
+<p>An exact first shipment date has not been located. April 15 is therefore a documented deadline by which the game was on the market, not a reconstructed first day of release. A similar title in a July trade magazine refers to an unrelated British Crompton amusement machine imported by Sigma. Its appearance in the same industry publication is not evidence of an overseas edition of Nichibutsu&#x27;s video game.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-05.webp" alt="Figure 5. Original April 15, 1980 Nichibutsu advertisement for Moon Raker, cabinet, title artwork and playfield, with Moon Alien Part II separately below." width="1206" height="1800" loading="lazy"></button><figcaption>Figure 5. Original April 15, 1980 Nichibutsu advertisement for Moon Raker, cabinet, title artwork and playfield, with Moon Alien Part II separately below. <a href="#ref-11">[11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-06.webp" alt="Figure 6. The Moon Raker tabletop&#x27;s exact factory height, width, depth, weight, supply and ¥640,000 standard list price." width="492" height="182" loading="lazy"></button><figcaption>Figure 6. The Moon Raker tabletop&#x27;s exact factory height, width, depth, weight, supply and ¥640,000 standard list price. <a href="#ref-11">[11]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-07.webp" alt="Figure 7. April 1980 Japanese manufacturer directory: Nihon Bussan lists Rolling Crash and Moon Raker, without identifying contracted programmers." width="1206" height="1800" loading="lazy"></button><figcaption>Figure 7. April 1980 Japanese manufacturer directory: Nihon Bussan lists Rolling Crash and Moon Raker, without identifying contracted programmers. <a href="#ref-12">[12]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-08.webp" alt="Figure 8. May 1 Vend Japan advertisement identifies Moon Raker in its own product cell, corroborating the dealer channel." width="1201" height="1800" loading="lazy"></button><figcaption>Figure 8. May 1 Vend Japan advertisement identifies Moon Raker in its own product cell, corroborating the dealer channel. <a href="#ref-13">[13]</a></figcaption></figure>
+</section>
+<section id="moon-cresta-the-contract-that-established-the-business"><h2>Moon Cresta: the contract that established the business</h2>
+<p>Moon Cresta belongs among the most consequential products in Nichibutsu&#x27;s early catalogue. Its distinctive feature is the handling of the player&#x27;s ship as a succession of three usable components. The stages do not rely solely on the player&#x27;s ability to clear enemies. They place value on retaining and connecting parts of an increasingly capable spacecraft. A moment between waves can become a test of alignment rather than reflex shooting alone.</p>
+<p>The original manufacturer advertisement describes five types of enemies and a 30-second docking interval. The rocket has three stages. In play, saving useful parts and connecting them successfully strengthens the player&#x27;s capacity to deal with the next attack, but the docking sequence itself offers a chance to make a costly mistake. That alternation between ordinary shooting and a different sort of precision is one of the features that makes the game distinctive among its contemporaries.</p>
+<p>The development began around December 1979. Oda joined partway through and remembered completion shortly after Japan&#x27;s Golden Week holiday in May 1980. In the third installment of the 2019 interview, he and Sato discuss Honda&#x27;s involvement and the nature of the design refinement. It is not possible to assign every creature pattern or individual decision to a single engineer. The conversation nevertheless establishes that Honda was a major programmer and that the Jorudan team performed the commissioned software work, with Nichibutsu providing its hardware.</p>
+<p>Game Machine&#x27;s June 15, 1980 new-product report presents the game and its table cabinet, listing ¥580,000. The manufacturer&#x27;s October 1 advertisement retrospectively states that Moon Cresta was introduced in May. These records accommodate the developers&#x27; recollection of completing the work around Golden Week. They are also more informative than treating a later directory&#x27;s June 1980 entry as an exact launch date: production, presentation, published reporting and shipment do not necessarily begin on the same day. The Japanese tabletop price represents about $10,400 today.</p>
+<p>The October advertisement is a rare opportunity to compare original cabinet forms precisely. The table model is given as 836 mm wide and 536 mm deep, with five position settings between 600 and 780 mm height, 35 kg and a 100V supply. The upright is 630 mm wide, 790 mm deep, 1,800 mm high and weighs 95 kg; it also specifies 100V. Although the table looks very much like Moon Raker&#x27;s form, the published maximum heights differ by 30 mm. These values have been retained as factory specifications in the research dossier, not converted into a speculative woodworking drawing. <a href="#ref-14">[14–16]</a></p>
+<p>The advertisement also sets out a commercial dispute over unauthorized games and identifies overseas rights arrangements with Gremlin. Nichibutsu&#x27;s rights notice describes the company&#x27;s position, including transfers of rights covering North America and claimed registrations in overseas markets. It is evidence of the manufacturer&#x27;s commercial assertion; it is not an independently examined set of trademark registrations. More importantly, the presence of that legal statement does not negate the software contractor&#x27;s testimony. Both sides can be true: one company developed the software under commission, another controlled the resulting commercial product.</p>
+<p>There is a separate British connection. The original July 1, 1980 Game Machine report on the establishment of Nichibutsu UK names an alliance with Ace Coin. The latest product in that article is Moon Cresta; Ace Coin was to manufacture uprights at a planned rate of 100 per week, with joint marketing. That is an announced production arrangement, not an audited shipment count. The correct title is important here, because the left-hand facing page advertises the unrelated Crompton title Moon Raker, and automated text extraction can easily confuse the two. The Japanese report itself clearly says ムーンクレスタ.</p>
+<p>By November, another original trade report described Gremlin&#x27;s American upright product manufactured under Nichibutsu&#x27;s rights and referred to Astro&#x27;s American cocktail rights. The model shown in America should be identified as its overseas manufacturer&#x27;s cabinet, rather than treated as an object designed by the Tokyo programmers. The separate Japanese, British and American lines demonstrate how one programmed game could reach operators through several industrial arrangements. <a href="#ref-17">[17–18]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-09.webp" alt="Figure 9. June 15, 1980 trade report documents Moon Cresta&#x27;s tabletop cabinet and ¥580,000 price; earlier May introduction is separately stated by Nichibutsu." width="1200" height="1772" loading="lazy"></button><figcaption>Figure 9. June 15, 1980 trade report documents Moon Cresta&#x27;s tabletop cabinet and ¥580,000 price; earlier May introduction is separately stated by Nichibutsu. <a href="#ref-15">[15]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-10.webp" alt="Figure 10. October 1, 1980 Moon Cresta factory advertisement gives both cabinet specifications and Nichibutsu&#x27;s claim concerning overseas rights." width="1200" height="1724" loading="lazy"></button><figcaption>Figure 10. October 1, 1980 Moon Cresta factory advertisement gives both cabinet specifications and Nichibutsu&#x27;s claim concerning overseas rights. <a href="#ref-16">[16]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-11.webp" alt="Figure 11. Original July 1, 1980 article: Ace Coin planned to make Moon Cresta uprights at 100 weekly. The text says Moon Cresta, not Moon Raker." width="888" height="386" loading="lazy"></button><figcaption>Figure 11. Original July 1, 1980 article: Ace Coin planned to make Moon Cresta uprights at 100 weekly. The text says Moon Cresta, not Moon Raker. <a href="#ref-17">[17]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-12.webp" alt="Figure 12. November 1980 industry documentation of overseas Moon Cresta and the Gremlin upright commercial form, not a Jorudan factory cabinet." width="1234" height="1800" loading="lazy"></button><figcaption>Figure 12. November 1980 industry documentation of overseas Moon Cresta and the Gremlin upright commercial form, not a Jorudan factory cabinet. <a href="#ref-18">[18]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-13.webp" alt="Figure 13. Photograph accompanying the third 2019 IGCC installment, which discusses Moon Cresta and Frisky Tom development." width="600" height="800" loading="lazy"></button><figcaption>Figure 13. Photograph accompanying the third 2019 IGCC installment, which discusses Moon Cresta and Frisky Tom development. <a href="#ref-14">[14]</a></figcaption></figure>
+</section>
+<section id="crazy-climber-a-programmer-s-detail-hidden-inside-a-famous-game"><h2>Crazy Climber: a programmer&#x27;s detail hidden inside a famous game</h2>
+<p>Crazy Climber is built around a conspicuously different physical vocabulary. The player operates two control sticks to move the climber&#x27;s arms. Climbing involves coordinating the movements while responding to windows, people and other hazards. Controls that might have seemed unnecessarily difficult in another genre are integral to the concept. The capacity to coordinate the arms gives the player much of the pleasure of improving.</p>
+<p>The people interviewed in 2019 recalled a collaborative design relationship. The suggestion for the unusual mechanism came from Nichibutsu, and Sato associated its origin particularly with a man named Kijima, although he did not assert every connection with certainty. Honda worked through the program and the design, while Oda acted as a subordinate programmer and communicated with the client&#x27;s hardware staff. Early ideas were modified during the work. Oda recalled a system where activities were time-sliced, so errors could occur in the interaction of different game state changes.</p>
+<p>The most intriguing detail is that the four buildings of the released game were not the only ones on which the developers worked. Asked about indications of eight stages, the former programmers recalled four further stages that had been arranged with characters and were playable, but which were withdrawn because a defect arose near the deadline. The published four-building game is the one the public could buy and play. A design that had advanced further than that is a different matter, and it should not be presented as a shipped eight-stage edition.</p>
+<p>The interview also addresses the mysterious Happy Gondola depicted in overseas sales material. Oda did not remember encountering it as an actual working element. An illustrated element on a flyer can reflect concept art, advertising or an earlier design idea. Its presence in the surviving illustration is not enough to pronounce a complete lost additional game stage. Keeping that boundary preserves the more interesting confirmed fact: there really were additional playable stage arrangements that the development team remembered removing, even if their detailed content remains unresolved. <a href="#ref-19">[19–20]</a></p>
+<p>The original November 15, 1980 Game Machine report shows the Japanese cabinet and describes November 10 as the intended release date. It prices the table at ¥580,000 and the upright at ¥680,000, about $10,400 and $12,200 in current U.S. dollars. The neighboring Moon Quasar item has different figures, something that a researcher reading an isolated snippet could easily misassign to Crazy Climber. The manufacturer is Nichibutsu. The client managed the cabinets and products; the outsourced programmers made the unusual climbing game work.</p>
+<p>Even more revealing is a small detail in the game itself. Under a particular scoring and name-entry circumstance, the inscription JORDAN.LTD appears and the programmer&#x27;s recollection explains a reward of two credits. This is a genuine game-embedded trace connecting the software team to a product sold with somebody else&#x27;s name. The text should not be used as evidence of a printed Jordan corporate logo, and it is not one, but it is more valuable for arcade attribution than a modern graphic invented to make a company&#x27;s history look complete. <a href="#ref-19">[19–21]</a></p>
+<p>Sato also specifically rejected a connection between his team and Crazy Climber 2 and the Famicom conversion. The similarity of their titles, graphics or concept cannot substitute for a development credit. The new company&#x27;s name was largely absent from the contemporary advertising, but that absence does not provide a license to attach its name indiscriminately to its client&#x27;s entire catalogue.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-14.webp" alt="Figure 14. November 15, 1980 original Crazy Climber product report with cabinet photographs, November 10 planned date and correct table/upright prices." width="1233" height="1800" loading="lazy"></button><figcaption>Figure 14. November 15, 1980 original Crazy Climber product report with cabinet photographs, November 10 planned date and correct table/upright prices. <a href="#ref-20">[20]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-15.webp" alt="Figure 15. Overseas Crazy Climber flyer detail reproduced in IGCC. The illustrated Happy Gondola is not proof of a functioning unreleased stage." width="640" height="620" loading="lazy"></button><figcaption>Figure 15. Overseas Crazy Climber flyer detail reproduced in IGCC. The illustrated Happy Gondola is not proof of a functioning unreleased stage. <a href="#ref-19">[19]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-16.webp" alt="Figure 16. The JORDAN.LTD game inscription documented in the 2019 interview, a historical software credit rather than an original corporate graphic." width="1024" height="770" loading="lazy"></button><figcaption>Figure 16. The JORDAN.LTD game inscription documented in the 2019 interview, a historical software credit rather than an original corporate graphic. <a href="#ref-19">[19]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-17.webp" alt="Figure 17. Interview photograph from IGCC part two, the installment containing the discussion of Crazy Climber&#x27;s implementation and deleted stages." width="800" height="600" loading="lazy"></button><figcaption>Figure 17. Interview photograph from IGCC part two, the installment containing the discussion of Crazy Climber&#x27;s implementation and deleted stages. <a href="#ref-19">[19]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-18.webp" alt="Figure 18. Nichibutsu June 1981 advertising depicts Crazy Climber among its marketed products, illustrating the client&#x27;s commercial identity." width="1259" height="1800" loading="lazy"></button><figcaption>Figure 18. Nichibutsu June 1981 advertising depicts Crazy Climber among its marketed products, illustrating the client&#x27;s commercial identity. <a href="#ref-21">[21]</a></figcaption></figure>
+</section>
+<section id="software-economics-two-fees-no-royalty"><h2>Software economics: two fees, no royalty</h2>
+<p>The 2019 interviews are particularly valuable because the participants discussed the economics, rather than only the design. Sato remembered receiving approximately ¥3 million for Moon Cresta and perhaps ¥8 million for Crazy Climber. He was less certain about the latter amount. These are remembered flat development payments, not a cabinet price, a salary paid individually to each programmer or a share in the machine’s subsequent earnings.</p>
+<p>At 1980 average exchange and late-2026 U.S. inflation, those nominal fees are equivalent to roughly $54,000 and $144,000. They are useful orders of magnitude, not precise accounts verified against invoices. The comparison matters because each represents the entire software commission that the company remembered, while the Japanese cabinet price for one machine could already exceed ten thousand dollars in present U.S. purchasing power. The fee had to support development irrespective of how successful the final game became.</p>
+<p>Sato stated that there was no per-unit royalty for those contracts. He did not know the actual number of machines sold. It is tempting to multiply a familiar game&#x27;s assumed production by its retail price and compute a hypothetical lost fortune, but doing that would mix manufacturing cost, distributor markup, retail pricing, licensing, territory and an unverified sales total. The real insight is simpler: a flat fee gave the software contractor access to a market and paid for a definite job, while much of the potential benefit from a runaway production run remained with the businesses controlling the product.</p>
+<p>Sato&#x27;s retrospective explanation makes that experience relevant to the company&#x27;s later transition. Instead of constantly producing software on assignment, a company controlling its own consumer product can sell repetitions of the same program. The difficult technical work is still necessary, but each additional sale can return revenue to the developer. The founders&#x27; lessons from successful arcade contracts help explain the appeal of developing Jorudan&#x27;s own branded software. <a href="#ref-8">[8,19,22]</a></p>
+</section>
+<section id="frisky-tom-wiping-and-what-the-developers-did-not-make"><h2>Frisky Tom, Wiping and what the developers did not make</h2>
+<p>The Nichibutsu relationship continued into the early 1980s. Frisky Tom was an altogether different kind of game, a playful visual joke built around plumbing and creatures that interrupt it. The player has to prevent breaks and repair damaged sections, concentrating on the flow through a network rather than on the usual shooting-game objective. The challenge gives a mundane maintenance task its own arcade tension. The original themed graphics and animations are a large part of why the game is still memorable.</p>
+<p>Oda remembered that an early concept title was Peeping Tom, later changed before release, and that his initial responsibility was to program the title screen. His role developed beyond that task, including the demonstration animation. He remembered Honda and the client&#x27;s personnel in the design and iteration process. These are firsthand descriptions of work performed, but should not be treated as a complete formal staff roll.</p>
+<p>The commercial sources document a product appearing in the September 15, 1981 Vend Japan catalogue. Nichibutsu&#x27;s original October 1 and October 15 advertisements showcase the familiar title, screen and cabinet, and promote a customized CPU-related anti-copying feature. That last detail should remain Nichibutsu&#x27;s hardware marketing claim. The accounts say its boards were supplied to the software developers; there is no corresponding evidence that Jordan independently designed or manufactured the integrated circuit. <a href="#ref-23">[23–25]</a></p>
+<p>Wiping offers an instructive chronology problem. The frequently repeated year 1983 can be explained partly by a contemporary new-product report appearing in a January issue. But the directly inspected January 1/15, 1983 Game Machine item explicitly identifies December 10, 1982 as the release date. It gives a price of ¥420,000 for the 18-inch table game and ¥128,000 for a board. Converted approximately, those are $5,900 and $1,800 today. The different price points illustrate the cost of a complete machine versus an electronic installation in an operator&#x27;s existing cabinet.</p>
+<p>Sato explicitly includes Wiping in the expanded second page of the first 2019 interview installment. That page is easy to miss if the reader opens only the initial article. Together with the later preservation metadata identifying Wiping and the Rug Rats variant, the interview establishes the programmer-company&#x27;s participation, without requiring us to invent a distinct documented second development commission for every regional variation. The distinction between the December release and January reporting is retained. <a href="#ref-9">[9,26–27]</a></p>
+<p>The same page is valuable for the company history&#x27;s negative evidence. The programmers distinguish their work from Moon Base and Moon Alien. They reject a number of later Nichibutsu arcade associations, including Radical Radial, Dacholer, Itazura Tenshi and Terra Cresta; elsewhere they explicitly deny Crazy Climber 2 and the Famicom conversion. Other employees at their own business did participate in further work, so it would be similarly misleading to make a categorical claim covering every Moon-series product. The right approach is to give each title the evidence it actually has, rather than filling out a desirable full catalogue from visual similarity, date or customer relationship.</p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-19.webp" alt="Figure 19. September 1981 Vend Japan advertisement documents Frisky Tom with Nichibutsu as the product manufacturer." width="1245" height="1800" loading="lazy"></button><figcaption>Figure 19. September 1981 Vend Japan advertisement documents Frisky Tom with Nichibutsu as the product manufacturer. <a href="#ref-23">[23]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-20.webp" alt="Figure 20. Original Frisky Tom product advertisement, October 1, 1981, with the tabletop, game imagery and customized CPU promotion." width="1200" height="1713" loading="lazy"></button><figcaption>Figure 20. Original Frisky Tom product advertisement, October 1, 1981, with the tabletop, game imagery and customized CPU promotion. <a href="#ref-24">[24]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-21.webp" alt="Figure 21. October 15, 1981 original Frisky Tom advertising, the manufacturer&#x27;s promotional claim and not proof of Jorudan silicon manufacture." width="1255" height="1800" loading="lazy"></button><figcaption>Figure 21. October 15, 1981 original Frisky Tom advertising, the manufacturer&#x27;s promotional claim and not proof of Jorudan silicon manufacture. <a href="#ref-25">[25]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-22.webp" alt="Figure 22. Wiping new product report January 1/15 1983: December 10 release and table/board prices are in the actual text." width="1269" height="1800" loading="lazy"></button><figcaption>Figure 22. Wiping new product report January 1/15 1983: December 10 release and table/board prices are in the actual text. <a href="#ref-26">[26]</a></figcaption></figure>
+</section>
+<section id="a-second-client-and-captain-silver"><h2>A second client and Captain Silver</h2>
+<p>By the later 1980s Jordan Information Service was doing significant contracts beyond the initial Nichibutsu relationship. One particularly useful piece of evidence surfaced in an archived statement by former Data East programmer Akira Sakuma, posted on June 17, 2021. He recalled that Akiyama planned Captain Silver, that he himself designed its system and the communications between the 6809 processors, and that the actual programming implementation was contracted to Jordan Information Service.</p>
+<p>This is an important refinement of the usual statement that Data East made the game. The licensed or manufacturing credit identifies its product; the planning and system work belonged to the client&#x27;s staff; the programming implementation was outsourced. It does not turn the game into a separately branded Jorudan cabinet, and it does not identify an unverified individual employee within the subcontractor. The former programmer&#x27;s first-person testimony is preferable to merely matching names on a secondary developer catalogue.</p>
+<p>Captain Silver itself is a colorful action game in which a player advances across a series of dangerous environments, deals with opponents and bosses, and collects useful resources along the way. It provides a very different example of contract work from the deliberately restricted visual and control problems of Moon Cresta or Crazy Climber. A software house could contribute substantial engineering to a product whose theme, staff, system and cabinet were established by another business.</p>
+<p>The original Data East advertisement in August 1987 and the subsequent September 1 game chart document the market-facing product in Japan. The private Akagi directory places its release in June. The contemporary sources do not carry a full staff roll, and the later programmer post does not establish an exact shipment date, so these records serve separate purposes. The existing <a href="captain-silver.html">Captain Silver history</a> already supports the narrower contract-programming clarification, including a link to the archived June 17 testimony and the distinction between Data East&#x27;s architecture and Jorudan&#x27;s implementation. <a href="#ref-28">[28–30]</a></p>
+<p>Fire Trap is a materially different case. A connection to Jorudan appears in secondary developer lists, and the game has a distinctive climbing arrangement that might invite comparison with Crazy Climber. But the resemblance offers no firm author evidence. A MAME Testers discussion in 2017 explicitly treats the association as a rumor rather than established fact. The original Wood Place advertising and the company&#x27;s 1988 bankruptcy coverage attribute development of Fire Trap and production of circuit boards to Wood Place. This does not definitively exclude every conceivable outside contract, but it provides no basis for replacing the primary attribution with a speculative one. Fire Trap is excluded from the confirmed Jorudan arcade list. <a href="#ref-31">[31–33]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-23.webp" alt="Figure 23. Data East&#x27;s August 1987 advertising for Captain Silver documents the commercial product, distinct from later first-person subcontract testimony." width="1450" height="1031" loading="lazy"></button><figcaption>Figure 23. Data East&#x27;s August 1987 advertising for Captain Silver documents the commercial product, distinct from later first-person subcontract testimony. <a href="#ref-29">[29]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-24.webp" alt="Figure 24. Game Machine April 1, 1988 reporting on Wood Place bankruptcy credits that company with Fire Trap development and circuit-board manufacture." width="1450" height="1032" loading="lazy"></button><figcaption>Figure 24. Game Machine April 1, 1988 reporting on Wood Place bankruptcy credits that company with Fire Trap development and circuit-board manufacture. <a href="#ref-32">[32]</a></figcaption></figure>
+</section>
+<section id="seta-and-two-games-in-1989"><h2>SETA and two games in 1989</h2>
+<p>The evidence for Arbalester and Meta Fox is stronger. MAME&#x27;s documented driver for their hardware associates the software with Jordan I.S. and SETA. The secondary credit transcriptions distinguish SETA production from named Jordan staff. In the case of Arbalester, the names linked to the Jordan team include T. Sato and M. Honda as managers, while the SETA producer is listed as J. Fujimoto. These are transcriptions and archival metadata, not a newly discovered original personnel contract. Read together with the contemporary trade record, they are substantial evidence of a software development relationship.</p>
+<p>Arbalester is a vertical scrolling shooter. The player directs a craft through a sustained procession of enemy formations and environmental hazards, with a second item button providing a different means of affecting the playfield. That kind of design asks for a sustained sequence of decisions: what to attack, what to avoid, and whether to save or use resources. The original Japanese product material establishes a May 27, 1989 introduction and a ¥138,000 price. The <a href="arbalester.html">Arcade Side B Arbalester history</a> also documents the nine stages and Japanese Taito distribution. These are roles that must not be combined into a single claim of ownership: the developer, the producer and local distributor could be separate organizations.</p>
+<p>The evidence for Meta Fox extends beyond Japan. Akagi&#x27;s directory identifies the Japanese release in December 1989, associated with SETA and Visco; in America the listing identifies I-Vics in April 1990. A Japanese Game Machine April 1, 1990 chart has the video game at ninth position, up from fifteenth, and shows a rating of 6.67. This is an observed chart position, not a number of units shipped or total revenue. A February 15, 1991 report of a U.S. RePlay chart places the SETA/I-Vics game at twenty-third, with a 6.50 rating. Although the samples are not directly comparable, they show the title appearing in distinct markets.</p>
+<p>The American evidence is particularly concrete: in April 1990 Play Meter reported I-Vics displaying the product at ACME, and its July 1990 kit listing again identified the game. An original U.S. I-Vics flyer survives in a community scan; a surviving board photo and controls sheet provide additional visual records. The retained flyer is a small verified thumbnail, and it would be wrong to represent it as a high-resolution factory original. Its visible branding nevertheless establishes I-Vics&#x27; sales role in a corroborating period source.</p>
+<p>As with other arcade products, preservation metadata contains regional variations. The entry of a country option or license notice into the surviving software does not prove the number of machines actually distributed under it. For Meta Fox the period U.S. kit listing and show coverage are independent evidence of actual commercialization; for Arbalester the U.S. license metadata must be distinguished from an as-yet undocumented shipping trail. The divergence is informative, rather than something to smooth over in pursuit of a neat worldwide release table. <a href="#ref-34">[34–40]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-25.webp" alt="Figure 25. April 1, 1990 Japanese earnings chart includes Meta Fox, at ninth from fifteenth in this sample." width="1450" height="1029" loading="lazy"></button><figcaption>Figure 25. April 1, 1990 Japanese earnings chart includes Meta Fox, at ninth from fifteenth in this sample. <a href="#ref-37">[37]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-26.webp" alt="Figure 26. February 15, 1991 Japanese trade report of the American RePlay chart, recording SETA/I-Vics Meta Fox." width="1450" height="1041" loading="lazy"></button><figcaption>Figure 26. February 15, 1991 Japanese trade report of the American RePlay chart, recording SETA/I-Vics Meta Fox. <a href="#ref-38">[38]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-27.webp" alt="Figure 27. April 1990 Play Meter ACME exhibition reporting gives contemporary U.S. marketing evidence for Meta Fox." width="801" height="1064" loading="lazy"></button><figcaption>Figure 27. April 1990 Play Meter ACME exhibition reporting gives contemporary U.S. marketing evidence for Meta Fox. <a href="#ref-39">[39]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-28.webp" alt="Figure 28. July 1990 Play Meter trade listing corroborates I-Vics Meta Fox kit commercialization." width="804" height="1047" loading="lazy"></button><figcaption>Figure 28. July 1990 Play Meter trade listing corroborates I-Vics Meta Fox kit commercialization. <a href="#ref-40">[40]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-29.webp" alt="Figure 29. Small verified community scan of original I-Vics Meta Fox advertising. Native thumbnail resolution; not a newly recovered full-size original." width="217" height="281" loading="lazy"></button><figcaption>Figure 29. Small verified community scan of original I-Vics Meta Fox advertising. Native thumbnail resolution; not a newly recovered full-size original. <a href="#ref-54">[54]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-30.webp" alt="Figure 30. Community-documented Meta Fox circuit board photograph. Physical evidence of the commercial board; no assertion about an individual board&#x27;s shipment history." width="377" height="281" loading="lazy"></button><figcaption>Figure 30. Community-documented Meta Fox circuit board photograph. Physical evidence of the commercial board; no assertion about an individual board&#x27;s shipment history. <a href="#ref-54">[54]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-31.webp" alt="Figure 31. Meta Fox playfield image in the community archive, illustrating the vertical shooting format." width="163" height="281" loading="lazy"></button><figcaption>Figure 31. Meta Fox playfield image in the community archive, illustrating the vertical shooting format. <a href="#ref-54">[54]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-32.webp" alt="Figure 32. Meta Fox title screen from the community image archive, illustrating the preserved presentation rather than a physical marquee." width="163" height="281" loading="lazy"></button><figcaption>Figure 32. Meta Fox title screen from the community image archive, illustrating the preserved presentation rather than a physical marquee. <a href="#ref-54">[54]</a></figcaption></figure>
+</section>
+<section id="from-contract-development-tools-to-products-of-its-own"><h2>From contract development tools to products of its own</h2>
+<p>The founders&#x27; recollection of their working methods includes an interesting detail from later hardware generations. When the home-console business expanded, the company made development tools based on a commercially available Sharp X68000, particularly for work with sprites and related tasks. The interview contrasts this lower-cost arrangement with expensive equipment such as Sony NEWS workstations. The company also sold equipment to Enix Game School and Japan Electronics College. This was decades before today&#x27;s ubiquitous development workstations.</p>
+<p>The anecdote is not proof that Jorudan used the X68000 when writing Moon Cresta in 1979; that machine belongs to a subsequent era. Rather, it helps establish a recurring company characteristic. The programmers built tools around the available equipment, were capable of selling some of those tools, and could be commercially flexible about what software development meant. A designer of game behavior, a specialist in computer programming and a company selling information products could all be part of the same lineage.</p>
+<p>The original legal history fixes the company&#x27;s new name in December 1989, the same month as the Japanese Meta Fox directory listing. Although the later name is the one familiar to contemporary users, Jordan Information Service is historically appropriate when identifying the early contracts. The company did not cease to be the same legal enterprise merely because the label changed. Its business increasingly included its own products. <a href="#ref-1">[1–3,9]</a></p>
+<p>The official 30th-anniversary documentation of its transit software is unusually precise. A Tokyo route finder appeared for electronic books in May 1993. A Windows 3.1 version followed in March 1994, with coverage extended nationwide that December. In August 1995 a Macintosh version appeared and in April 1996 the company brought route planning to the Internet. The original interfaces are documented in the anniversary release, including an electronic-book search and a Windows display with maps and route options.</p>
+<p>There is a direct structural relationship to the company&#x27;s earlier lesson about contract fees. Software that answers repeated requests can be developed as a product with a recognizable consumer brand and updated as information changes. Jorudan&#x27;s later transportation service did not require the company to manufacture a railway network, just as its former arcade contracts did not require it to manufacture a cabinet. Its technical expertise was portable across industries. The analogy should not obscure the substantial differences between commercial entertainment code and the reliable timetable, network and fare data used in transport services. <a href="#ref-41">[41–42]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-33.webp" alt="Figure 33. Jorudan&#x27;s 2023 anniversary chronology documents its 1993 electronic-book and March 1994 Windows 3.1 Tokyo route planners." width="625" height="885" loading="lazy"></button><figcaption>Figure 33. Jorudan&#x27;s 2023 anniversary chronology documents its 1993 electronic-book and March 1994 Windows 3.1 Tokyo route planners. <a href="#ref-41">[41]</a></figcaption></figure>
+</section>
+<section id="one-on-one-at-the-arcade-again"><h2>One on one, at the arcade again</h2>
+<p>Jorudan had not instantly departed the game industry. Its 1998 PlayStation basketball title 1on1 was a collaboration closely associated with illustrator Takehiko Inoue, whose work on Slam Dunk made the visual connection especially appropriate. The founders&#x27; recollection gives an unlikely explanation for the relationship: an individual connected with Inoue was a user of Jorudan&#x27;s route-planning software. That connection brought together people who otherwise might not have worked together on an entertainment product.</p>
+<p>A surviving official exhibitor listing for the spring 1998 Tokyo Game Show includes the Mathilda label associated with Jorudan and identifies plans for Paranoiascape and 1on1 Single Basketball, with anticipated prices of ¥5,800 each. Those are announced home software prices, equivalent to about $91 today, not coin-machine prices or proof of the exact first shipments. An official Jorudan statement of September 25, 2009 confirms the 1998 PlayStation game&#x27;s history and celebrates its digital release the previous day. Inoue&#x27;s official career documentation likewise identifies the art connection.</p>
+<p>By October 1999 a different basketball product appeared in the original Japanese arcade trade reporting: 1 on 1 Government. Game Machine&#x27;s October 15 issue, pages 8–9, places the title at the Tecmo booth. It expressly identifies Jorudan as the developer and describes the reference exhibition of one-versus-one and two-versus-two play. The accompanying game image bears the Jorudan and Tecmo association. This is vital primary evidence that the company was still engaged in arcade development nearly twenty years after its foundation, notwithstanding the success of its transport software.</p>
+<p>The report establishes exhibition, not a completed wide-scale roll-out of machines. Akagi&#x27;s December 1999 Japanese listing and the current preservation entry&#x27;s 2000 dating should not be conflated with a first day on which an operator could purchase it. The underlying Tecmo TPS hardware, derived from the PlayStation family, provides evidence of the distribution platform; it does not establish Jorudan as a proprietary board designer. An actual original period advertising poster reproduced in an arcade database places the attraction in that same Tecmo hardware system.</p>
+<p>The arcade game remains interesting at a design level as a competitive basketball attraction with quite a different purpose from the earlier single-player shooting and platform titles. One-on-one play reduces many of the tactical complexities of a team sports game to maneuvering against one opposing character; the expanded two-versus-two option provides a different configuration for players at an arcade machine. The original booth description matters more than attempting to infer exact game modes from the earlier home release. <a href="#ref-43">[43–48]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-34.webp" alt="Figure 34. Home PlayStation 1on1 illustration reproduced by IGCC; distinct from the later coin-operated Government title." width="320" height="240" loading="lazy"></button><figcaption>Figure 34. Home PlayStation 1on1 illustration reproduced by IGCC; distinct from the later coin-operated Government title. <a href="#ref-8">[8]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-35.webp" alt="Figure 35. Original trade coverage of the Tecmo booth at the 1999 amusement show. The report expressly identifies Jorudan as developer of 1 on 1 Government." width="1450" height="1047" loading="lazy"></button><figcaption>Figure 35. Original trade coverage of the Tecmo booth at the 1999 amusement show. The report expressly identifies Jorudan as developer of 1 on 1 Government. <a href="#ref-46">[46]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-36.webp" alt="Figure 36. Period 1 on 1 Government screenshot from the same Japanese trade report, with Jorudan and Tecmo credit context." width="270" height="215" loading="lazy"></button><figcaption>Figure 36. Period 1 on 1 Government screenshot from the same Japanese trade report, with Jorudan and Tecmo credit context. <a href="#ref-46">[46]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-37.webp" alt="Figure 37. Tecmo TPS period promotional poster reproduced by Neo-Arcadia, documenting the arcade product line and platform." width="711" height="1000" loading="lazy"></button><figcaption>Figure 37. Tecmo TPS period promotional poster reproduced by Neo-Arcadia, documenting the arcade product line and platform. <a href="#ref-48">[48]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-38.webp" alt="Figure 38. An archived photograph of the 1 on 1 Government arcade game from Neo-Arcadia; not an original cabinet blueprint." width="512" height="480" loading="lazy"></button><figcaption>Figure 38. An archived photograph of the 1 on 1 Government arcade game from Neo-Arcadia; not an original cabinet blueprint. <a href="#ref-48">[48]</a></figcaption></figure>
+</section>
+<section id="a-company-that-remained-a-company"><h2>A company that remained a company</h2>
+<p>Jorudan&#x27;s official history records the February 1999 creation of a game-development subsidiary, Nekogumi, at the Hyakunincho address. That subsidiary&#x27;s liquidation in March 2001 is a specific corporate event, not a demonstrated date on which Jorudan stopped making every type of game. It also formed an American business in California in November 1999 for its transportation information servers. The latter was liquidated in March 2002. This purpose is clearly identified in the regulatory filings; it would be incorrect to present the American business as an overseas coin-machine distributor.</p>
+<p>In October 2001 Jorudan moved its head office to another Shinjuku address. In April 2003 it listed on the Osaka securities market&#x27;s Hercules division; its stock-market history later continued through JASDAQ. A 2003 official disclosure is the source of a particularly crisp orange-and-blue company emblem and bold wordmark, and 1997 and 1998 original magazine articles preserve an earlier grayscale mark associated with its website. They are authentic dated company branding, but they do not magically create an original 1979 cabinet badge.</p>
+<p>The 2010 official business description still identified game-software development as one of the company&#x27;s activities. That makes an absolute claim that Jorudan stopped producing games at a particular date in 2004 or simply ceased operating when its arcade line ended unsupportable. The surviving evidence describes changes in business emphasis and in the market for its work, not an abrupt disappearance of the company.</p>
+<p>The continued availability of its train and route tools is perhaps the most unusual epilogue to the arcade story. Where a machine developer or cabinet factory closed, the company&#x27;s legal registration and surviving corporate records often become the best place to find even the most basic business facts. Here the programmer&#x27;s company continued to operate. The original corporate name, founding location and eventual shift of activities are therefore unusually well documented. Its own institutional memory was also available to the interviewers who asked about its arcade beginnings. <a href="#ref-2">[2,5,6,41,49–51]</a></p>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-39.webp" alt="Figure 39. Jorudan November 6, 2003 investor document carrying the fully documented orange-and-blue corporate mark used in this article&#x27;s header." width="804" height="1137" loading="lazy"></button><figcaption>Figure 39. Jorudan November 6, 2003 investor document carrying the fully documented orange-and-blue corporate mark used in this article&#x27;s header. <a href="#ref-49">[49]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-40.webp" alt="Figure 40. February 1998 Impress INTERNET report, corroboration of the earlier company website wordmark." width="804" height="1060" loading="lazy"></button><figcaption>Figure 40. February 1998 Impress INTERNET report, corroboration of the earlier company website wordmark. <a href="#ref-55">[55]</a></figcaption></figure>
+<figure class="inline-archive-figure"><button type="button" class="image-enlarge" aria-label="Enlarge archival figure"><img src="assets/jorudan/figure-41.webp" alt="Figure 41. 2011 annual report corporate chronology, corroborating formation, renaming, subsidiary and address history." width="1191" height="1684" loading="lazy"></button><figcaption>Figure 41. 2011 annual report corporate chronology, corroborating formation, renaming, subsidiary and address history. <a href="#ref-56">[56]</a></figcaption></figure>
+</section>
+<section id="the-arcade-catalogue-with-roles-stated-rather-than-assumed"><h2>The arcade catalogue, with roles stated rather than assumed</h2>
+<p>The following catalogue is intentionally limited to the evidence examined. Some of the entries were conceived or displayed in one calendar year and more widely reported in the next. A documented manufacturer or distributor is not automatically a developer; a credited programmer need not control the product&#x27;s retail rights.</p>
+<div class="catalogue-list">
+<div class="catalogue-entry"><h3>Rolling Crash</h3><p><strong>1979, advertised November 1</strong> — Work by founder team before formal company. Nichibutsu commercial product. <em>Firsthand recollection + period ad</em></p></div>
+<div class="catalogue-entry"><h3>Moon Raker</h3><p><strong>By April 15, 1980</strong> — Founder-team / transitional project recalled by Oda; exact formal commission timing uncertain; Nichibutsu maker. <em>Interview + original manufacturer and dealer ads</em></p></div>
+<div class="catalogue-entry"><h3>Moon Cresta</h3><p><strong>May 1980 manufacturer statement; June 15 report</strong> — Jordan Information Service programmed for Nichibutsu; Gremlin, Astro and Ace Coin overseas arrangements documented separately. <em>Firsthand + contemporary trade reports and factory advertising</em></p></div>
+<div class="catalogue-entry"><h3>Crazy Climber</h3><p><strong>November 10, 1980 planned release</strong> — Client idea and hardware, Jorudan program with Honda and Oda; additional stage work removed from release. <em>Firsthand + period ad/report + embedded inscription</em></p></div>
+<div class="catalogue-entry"><h3>Frisky Tom</h3><p><strong>September 1981 catalogue</strong> — Jorudan contract programming, Honda/Oda firsthand; Nichibutsu product. <em>Firsthand + manufacturer and dealer ads</em></p></div>
+<div class="catalogue-entry"><h3>Wiping</h3><p><strong>December 10, 1982; January 1983 trade report</strong> — Direct Sato attribution; Nichibutsu commercial product. <em>Interview + period report</em></p></div>
+<div class="catalogue-entry"><h3>Rug Rats</h3><p><strong>1983 preservation metadata</strong> — Regional Wiping relationship; no independent separate contract established. <em>Preservation source</em></p></div>
+<div class="catalogue-entry"><h3>Captain Silver</h3><p><strong>1987, Akagi June; August ad</strong> — Data East planning/system; Jordan Information Service contracted programming implementation. <em>Sakuma firsthand + Data East ad/report</em></p></div>
+<div class="catalogue-entry"><h3>Arbalester</h3><p><strong>May 27, 1989 Japan</strong> — Jordan I.S. software and SETA production, Taito Japanese distribution. <em>Archival metadata, credit transcription + period trade evidence</em></p></div>
+<div class="catalogue-entry"><h3>Meta Fox</h3><p><strong>December 1989 Japan, U.S. 1990</strong> — Jordan I.S./SETA, Visco in Japan; I-Vics U.S. kits and exhibition. <em>Metadata + trade evidence, original flyer</em></p></div>
+<div class="catalogue-entry"><h3>1 on 1 Government</h3><p><strong>October 1999 show; December 1999 directory; preservation year 2000</strong> — Jorudan development, Tecmo booth/product and TPS platform; no exact commercial shipping date. <em>Contemporary explicit development statement</em></p></div>
+<div class="catalogue-entry"><h3>Fire Trap</h3><p><strong>1986</strong> — Not established; Wood Place&#x27;s own documentary claim to development/board production. <em>Unconfirmed association only</em></p></div>
+<div class="catalogue-entry"><h3>Moon Base, Moon Alien, Radical Radial, Dacholer, Itazura Tenshi, Terra Cresta, Crazy Climber 2 and Crazy Climber Famicom port</h3><p><strong>Various</strong> — Founder-team exclusions / explicit denials; not counted as confirmed Jordan contracts. <em>Firsthand interview</em></p></div>
+</div>
+</section>
+<section id="a-final-perspective"><h2>A final perspective</h2>
+<p>The most satisfying discovery in this history is not a lost cabinet or a secret company logo. It is the recovery of the distinction between the product and the programmer. An original manufacturer list identifying Nihon Bussan and not Jorudan is accurate as far as it goes. A modern preservation record containing the word Jordan is also useful. The personal recollections explain why the two kinds of records look different, while the period documentation grounds dates, product forms and commercial relationships in evidence from the time.</p>
+<p>The experience of Jorudan also helps put the creativity of this era in perspective. Honda&#x27;s unusual track design, the docking sequence of Moon Cresta, the two hands of Crazy Climber and the maintenance problem of Frisky Tom all took quite familiar actions in unexpected directions. Those differences were achievable not because the designers had unlimited processing resources, but because a small number of people could collaborate, test an idea and persuade a manufacturer that a distinctive concept might become a viable product.</p>
+<p>The surviving cabinet specifications describe the commercial form that the games occupied. The surviving interview describes how the behaviors came to exist. The distinction is worth maintaining because it makes the record larger and clearer: Nichibutsu, Data East, SETA and Tecmo still retain their proper roles, while the software contractor acquires a documented place in history. A careful company catalogue should recognize the people who made an obscure or celebrated game playable, and leave space for future evidence rather than projecting an unsupported credit backward across a manufacturer&#x27;s entire arcade output.</p>
+<p>Historical USD estimates use the period annual Federal Reserve exchange rate and Consumer Price Index for the corresponding year, adjusted to November 2026 U.S. CPI-U of 336.04. These approximations indicate purchasing power, not collector valuations, actual sales totals or inflation-adjusted Japanese retail prices. <a href="#ref-52">[52–53]</a></p>
+</section>
+<section id="sources"><h2>Sources and references</h2><ol>
+<li id="ref-1"><a href="https://about.jorudan.co.jp/company/data/history.html">Jorudan official corporate history</a></li>
+<li id="ref-2"><a href="https://about.jorudan.co.jp/ir/data/ir/report/202409/r6_4q.pdf#page=7">Jorudan 2024 annual report, p7</a></li>
+<li id="ref-3"><a href="https://about.jorudan.co.jp/company/data/profile.html">Jorudan official company profile</a></li>
+<li id="ref-4"><a href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=JD1701222422353">Jorudan News, Hiroshi Sakaguchi 2023 interview</a></li>
+<li id="ref-5"><a href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=JD1701740319503">Jorudan News, Toshikazu Sato 2023 interview</a></li>
+<li id="ref-6"><a href="https://info.gbiz.go.jp/hojin/ichiran?hojinBango=2011101009695">Japan government legal entity registry</a></li>
+<li id="ref-7"><a href="https://diamond.jp/articles/-/10735">Diamond interview with Sato, January 14, 2011</a></li>
+<li id="ref-8"><a href="https://igcc.jp/%E3%82%B8%E3%83%A7%E3%83%AB%E3%83%80%E3%83%B31/">IGCC 2019 interview, part one</a></li>
+<li id="ref-9"><a href="https://igcc.jp/%E3%82%B8%E3%83%A7%E3%83%AB%E3%83%80%E3%83%B31/2/">IGCC interview part one, second page</a></li>
+<li id="ref-10"><a href="https://onitama.tv/gamemachine/pdf/19791101p.pdf#page=22">Game Machine #130, November 1 1979, PDF22</a></li>
+<li id="ref-11"><a href="https://onitama.tv/gamemachine/pdf/19800415p.pdf#page=13">Game Machine #140, April 15 1980, p25</a></li>
+<li id="ref-12"><a href="https://onitama.tv/gamemachine/pdf/19800415p.pdf#page=10">Game Machine #140, April 15 1980, p18</a></li>
+<li id="ref-13"><a href="https://onitama.tv/gamemachine/pdf/19800501p.pdf#page=15">Game Machine #141, May 1 1980, p28</a></li>
+<li id="ref-14"><a href="https://igcc.jp/%E3%82%B8%E3%83%A7%E3%83%AB%E3%83%80%E3%83%B33/">IGCC interview part three, March 20 2019</a></li>
+<li id="ref-15"><a href="https://onitama.tv/gamemachine/pdf/19800615p.pdf#page=10">Game Machine #144 June 15 1980, p18</a></li>
+<li id="ref-16"><a href="https://onitama.tv/gamemachine/pdf/19801001p.pdf#page=12">Game Machine #151 October 1 1980, p23</a></li>
+<li id="ref-17"><a href="https://onitama.tv/gamemachine/pdf/19800701p.pdf#page=3">Game Machine #145 July 1 1980 p4, UK Ace Coin</a></li>
+<li id="ref-18"><a href="https://onitama.tv/gamemachine/pdf/19801115p.pdf#page=9">Game Machine #154 November 15 1980 PDF9, overseas rights</a></li>
+<li id="ref-19"><a href="https://igcc.jp/%E3%82%B8%E3%83%A7%E3%83%AB%E3%83%80%E3%83%B32/">IGCC 2019 interview part two, March 17</a></li>
+<li id="ref-20"><a href="https://onitama.tv/gamemachine/pdf/19801115p.pdf#page=6">Game Machine #154 November 15 1980 p10</a></li>
+<li id="ref-21"><a href="https://onitama.tv/gamemachine/pdf/19810601p.pdf#page=9">Game Machine #166 June 1 1981, PDF9</a></li>
+<li id="ref-22">Masumi Akagi, Arcade TV Game List, Domestic and Overseas Edition, 1971–2005 (2006), privately consulted reference, no scan reproduced</li>
+<li id="ref-23"><a href="https://onitama.tv/gamemachine/pdf/19810915p.pdf#page=14">Game Machine #173 September 15 1981 PDF14</a></li>
+<li id="ref-24"><a href="https://onitama.tv/gamemachine/pdf/19811001p.pdf#page=11">Game Machine #174 October 1 1981 p21</a></li>
+<li id="ref-25"><a href="https://onitama.tv/gamemachine/pdf/19811015p.pdf#page=14">Game Machine #175 October 15 1981 PDF14</a></li>
+<li id="ref-26"><a href="https://onitama.tv/gamemachine/pdf/19830101p.pdf#page=16">Game Machine #204 January 1/15 1983 p30</a></li>
+<li id="ref-27"><a href="https://github.com/mamedev/mame/blob/master/src/mame/nichibutsu/wiping.cpp">MAME project, Wiping driver metadata</a></li>
+<li id="ref-28"><a href="https://web.archive.org/web/20210617134445/https://twitter.com/reddrag64988892/status/1405520648634388484">Akira Sakuma, first-person Captain Silver testimony, June 17 2021, archived post</a></li>
+<li id="ref-29"><a href="https://onitama.tv/gamemachine/pdf/19870801p.pdf#page=3">Game Machine August 1 1987 PDF3, Data East</a></li>
+<li id="ref-30"><a href="https://onitama.tv/gamemachine/pdf/19870901p.pdf#page=12">Game Machine September 1 1987 PDF12, game chart</a></li>
+<li id="ref-31"><a href="https://onitama.tv/gamemachine/pdf/19861115p.pdf#page=7">Game Machine November 15 1986 PDF7, Wood Place advertisement</a></li>
+<li id="ref-32"><a href="https://onitama.tv/gamemachine/pdf/19880401p.pdf#page=14">Game Machine April 1 1988 PDF14, Wood Place bankruptcy report</a></li>
+<li id="ref-33"><a href="https://mametesters.org/view.php?id=6537&amp;nbn=2">MAME Testers #6537, April 2017 attribution discussion</a></li>
+<li id="ref-34"><a href="https://github.com/mamedev/mame/blob/master/src/mame/seta/downtown.cpp">MAME SETA Downtown family driver metadata</a></li>
+<li id="ref-35"><a href="https://gdri.smspower.org/wiki/index.php/Jorudan_(credits)">GDRI, Jorudan credits (secondary transcriptions)</a></li>
+<li id="ref-36"><a href="https://arcadesideb.com/arbalester.html">ASB Arbalester original documented history</a></li>
+<li id="ref-37"><a href="https://onitama.tv/gamemachine/pdf/19900401p.pdf#page=13">Game Machine #377 April 1 1990 PDF13</a></li>
+<li id="ref-38"><a href="https://onitama.tv/gamemachine/pdf/19910215p.pdf#page=7">Game Machine February 15 1991 PDF7, RePlay report</a></li>
+<li id="ref-39"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1990-04/PlayMeter-1990-04-074.pdf">Play Meter April 1990 p74</a></li>
+<li id="ref-40"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1990-07/PlayMeter-1990-07-003.pdf">Play Meter July 1990 p3 and community visual catalog</a></li>
+<li id="ref-41"><a href="https://about.jorudan.co.jp/company/data/pdf_pr/20230626_30th-anniversary.pdf#page=5">Jorudan official anniversary timeline June 26 2023 p5</a></li>
+<li id="ref-42"><a href="https://about.jorudan.co.jp/company/data/press/2023/20231214_30years-anniversary.html">Jorudan December 14 2023 anniversary official release</a></li>
+<li id="ref-43"><a href="https://web.archive.org/web/20021113021108/https://tgs.cesa.or.jp/98spring/booth/086.html">Tokyo Game Show spring 1998 exhibitor entry, archived</a></li>
+<li id="ref-44"><a href="https://itplanning.co.jp/works/">Takehiko Inoue official career works</a></li>
+<li id="ref-45"><a href="https://about.jorudan.co.jp/company/data/press/2009/20090925_1on1.html">Jorudan September 25 2009 home 1on1 rerelease notice</a></li>
+<li id="ref-46"><a href="https://onitama.tv/gamemachine/pdf/19991015p.pdf#page=5">Game Machine October 15 1999 pp8–9</a></li>
+<li id="ref-47"><a href="https://github.com/mamedev/mame/blob/master/src/mame/sony/zn.cpp">MAME Tecmo TPS/ZN driver metadata</a></li>
+<li id="ref-48"><a href="https://neo-arcadia.com/jeux/1-on-1-government/">Neo-Arcadia 1 on 1 Government, period TPS poster and game photo archive</a></li>
+<li id="ref-49"><a href="https://about.jorudan.co.jp/ir/data/ir/pdf_ir/org_20031106.pdf#page=1">Jorudan original 2003 investor release, logo</a></li>
+<li id="ref-50"><a href="https://iwparchives.jp/wp-content/themes/twentytwelve/bn/pdf/im199708-352-bizRep.pdf#page=3">Impress INTERNET 1997 Aug p354, website logo</a></li>
+<li id="ref-51"><a href="https://about.jorudan.co.jp/company/data/pdf_pr/20100426_teikei.pdf">Jorudan 2010 partnership official release p2</a></li>
+<li id="ref-52"><a href="https://fred.stlouisfed.org/series/AEXJPUS">Federal Reserve historical annual yen exchange rate</a></li>
+<li id="ref-53"><a href="https://data.bls.gov/timeseries/CUUR0000SA0">Bureau of Labor Statistics CPI-U</a></li>
+<li id="ref-54"><a href="https://gamesdb.launchbox-app.com/games/images/31191-meta-fox">LaunchBox Meta Fox flyer, boards, controls, screenshots, image catalogue</a></li>
+<li id="ref-55"><a href="https://iwparchives.jp/wp-content/themes/twentytwelve/bn/pdf/im199802-324-bizRep.pdf#page=3">Impress INTERNET February 1998 p326, further dated wordmark</a></li>
+<li id="ref-56"><a href="https://about.jorudan.co.jp/ir/data/ir/report/201109/23_4q.pdf#page=8">Jorudan 2011 annual report p8</a></li>
+<li id="ref-57"><a href="https://gdri.smspower.org/wiki/index.php/Jorudan">GDRI Jorudan company history, secondary</a></li>
+</ol></section></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Jorudan · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 28, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
