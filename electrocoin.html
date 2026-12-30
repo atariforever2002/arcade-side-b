@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Electrocoin | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="The British manufacturer and distributor behind Universal’s licensed games, Darius, Goliath and Xenon cabinets, Electrochoice MGX, Neo Geo and decades of arcade service.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/electrocoin.html">
+<meta property="og:title" content="Electrocoin | Arcade Side B">
+<meta property="og:description" content="The British manufacturer and distributor behind Universal’s licensed games, Darius, Goliath and Xenon cabinets, Electrochoice MGX, Neo Geo and decades of arcade service.">
+<meta property="og:url" content="https://arcadesideb.com/electrocoin.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Electrocoin", "description": "The British manufacturer and distributor behind Universal’s licensed games, Darius, Goliath and Xenon cabinets, Electrochoice MGX, Neo Geo and decades of arcade service.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://arcadesideb.com/electrocoin.html"}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-story-section{scroll-margin-top:16px}.inline-archive-figure img{width:auto;max-width:100%;height:auto}.company-story-section h3{scroll-margin-top:16px}</style><style>.tose-facts{margin:0;display:grid;gap:9px}.tose-facts div{border-bottom:1px solid #d2c5af;padding:3px 0 8px}.tose-facts dt{font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#785b37}.tose-facts dd{margin:4px 0 0;font:15px/1.5 Arial,sans-serif;color:#26343b;overflow-wrap:anywhere}.inline-archive-figure img{object-fit:contain}.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.figure-grid>.inline-archive-figure{margin:0;min-width:0}.source-entry{overflow-wrap:anywhere}@media(max-width:600px){.figure-grid{grid-template-columns:1fr}}</style><style>@media(max-width:600px){.table-scroll[aria-label="Arcade development evidence table"]{overflow:visible}.table-scroll[aria-label="Arcade development evidence table"] table{display:block;min-width:0;width:100%;border:0}.table-scroll[aria-label="Arcade development evidence table"] caption{display:block;font-weight:700;padding:8px 0}.table-scroll[aria-label="Arcade development evidence table"] thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}.table-scroll[aria-label="Arcade development evidence table"] tbody,.table-scroll[aria-label="Arcade development evidence table"] tr{display:block;width:100%}.table-scroll[aria-label="Arcade development evidence table"] tr{margin:12px 0;border:1px solid #c8beab}.table-scroll[aria-label="Arcade development evidence table"] td{display:block;width:100%;padding:8px 10px;border:0;border-bottom:1px solid #d2c5af;overflow-wrap:anywhere}.table-scroll[aria-label="Arcade development evidence table"] td:before{content:attr(data-label);display:block;color:#785b37;font:700 10px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}.table-scroll[aria-label="Arcade development evidence table"] td:last-child{border-bottom:0}}</style><style>article .source-list li{font:14px/1.45 Arial,Helvetica,sans-serif;margin:8px 0} article .overview-box li{font:16px/1.5 Arial,Helvetica,sans-serif} article .source-list a{overflow-wrap:anywhere}</style><style>.catalogue-entry{border-bottom:1px solid #c8beab;padding:4px 0}.catalogue-entry h3{font-size:21px}.catalogue-entry p{font-size:16px;overflow-wrap:anywhere}.image-enlarge{border:0;background:none;display:block;width:100%;padding:0;cursor:zoom-in}.inline-archive-figure img{height:auto;max-width:100%}article{overflow-wrap:anywhere}</style>
+<style>.source-note{font:14px/1.5 Arial,Helvetica,sans-serif;color:#62625b}.source-list li{overflow-wrap:anywhere}article .source-list li{margin:8px 0}.inline-archive-figure{max-width:min(100%,620px)}.inline-archive-figure figcaption{overflow-wrap:anywhere}article section{scroll-margin-top:12px}</style><style>.research-sources li{font:14px/1.55 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}.catalogue-entry{border-bottom:1px solid #c8beab;padding:5px 0}.inline-archive-figure figcaption{overflow-wrap:anywhere}article .catalogue-entry{font-size:16px;line-height:1.55}</style><style>.asb-table-scroll{max-width:100%;overflow-x:auto} .asb-table-scroll table{min-width:620px} .asb-table-scroll:focus{outline:2px solid #b57f31} .company-story-section a{overflow-wrap:anywhere}</style><style id="nichibutsu-layout">
+.nic-identity{padding:10px 16px;margin:0 0 16px;border:1px solid #cfbf9d;background:#f8f0df;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.nic-identity img{display:block;max-width:min(100%,373px);height:auto;object-fit:contain}
+.nic-identity small{font:12px/1.4 Arial,sans-serif;max-width:290px;color:#655847}
+.nic-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin:16px 0 20px;min-width:0}
+.nic-figures.single{grid-template-columns:1fr}
+.nic-figures .nic-figure{width:100%;max-width:100%;min-width:0;margin:0!important;padding:9px}
+.nic-figure button{display:block;width:100%;border:0;background:transparent;padding:0;cursor:zoom-in}
+.nic-figure img{display:block;max-width:100%;height:auto;margin:0 auto;width:auto;max-height:580px;object-fit:contain}
+.nic-figures:not(.single) img{max-height:390px}
+.nic-figure figcaption{overflow-wrap:anywhere}
+.nic-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.nic-table-wrap table{min-width:640px;table-layout:auto}.nic-table-wrap th:first-child,.nic-table-wrap td:first-child{min-width:100px;width:100px;overflow-wrap:normal;word-break:normal}.nic-table-wrap th:nth-child(2){width:46%}
+.nic-related{border:1px solid #c8beab;background:#f5eee0;padding:10px 14px;margin:20px 0;font:14px/1.5 Arial,sans-serif}
+.nic-sources li{overflow-wrap:anywhere}
+@media(max-width:700px){.nic-figures{grid-template-columns:1fr}.nic-figure img{max-height:500px}.nic-table-wrap{overflow:visible}.nic-table-wrap table{min-width:0;display:block;margin:14px 0}.nic-table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nic-table-wrap tbody,.nic-table-wrap tr,.nic-table-wrap td{display:block;width:100%;min-width:0}.nic-table-wrap tr{margin:0 0 12px;border:1px solid #c8beab;background:#f5eee0}.nic-table-wrap td{border:0;padding:8px 12px;line-height:1.5;overflow-wrap:anywhere}.nic-table-wrap td:first-child{width:100%;min-width:0;font-weight:700;background:#ddd3c1;border-bottom:1px solid #c8beab}.nic-table-wrap td:nth-child(2)::before,.nic-table-wrap td:nth-child(3)::before{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:#76531e;margin-bottom:4px}.nic-table-wrap td:nth-child(2)::before{content:"Products and families"}.nic-table-wrap td:nth-child(3)::before{content:"Evidence and interpretation"}.nic-identity{padding:10px}.nic-identity small{max-width:100%}}
+</style><style>.table-scroll{overflow-x:auto;max-width:100%;margin:12px 0}.table-scroll table{min-width:510px}.company-identity .inline-archive-figure{max-width:430px;margin:8px auto}.company-identity .company-mark:after{display:none}.citation-run{white-space:normal}.citation-run a{white-space:nowrap}.company-snapshot{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:620px){.company-snapshot{grid-template-columns:repeat(2,minmax(0,1fr))}.snapshot-cell{padding:10px}.snapshot-value{font-size:16px}}</style></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="elcon.html" rel="prev" aria-label="Previous company: Elcon Industries">← Previous Company</a><a href="epos.html" rel="next" aria-label="Next company: Epos Corporation">Next Company →</a></nav><div class="crumb"><a href="index.html">Arcade Side B</a> › <a href="companies.html">Companies</a> › Electrocoin</div><section class="hero"><div class="eyebrow">Company history</div><h1>Electrocoin</h1><p class="deck">The British manufacturer and distributor behind Universal’s licensed games, Darius, Goliath and Xenon cabinets, Electrochoice MGX, Neo Geo and decades of arcade service.</p><div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 30, 2026 · Last updated: December 30, 2026</span></div></section><div class="rule"></div><div class="shell"><aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-snapshot">Technical snapshot</a><a href="#the-arcade-below-the-office">The arcade below the office</a><a href="#where-the-company-began">Where the company began</a><a href="#universal-and-the-cardiff-production-lines">Universal and the Cardiff production lines</a><a href="#the-universal-games-in-the-shops-and-arcades">The Universal games in the shops and arcades</a><a href="#a-game-that-did-not-come-from-japan">A game that did not come from Japan</a><a href="#the-end-of-a-particular-kind-of-boom">The end of a particular kind of boom</a><a href="#three-machines-nine-weeks">Three machines, nine weeks</a><a href="#taito-and-the-big-dedicated-cabinets">Taito and the big dedicated cabinets</a><a href="#a-sales-catalogue-you-could-have-furnished-an-entire-arcade-from">A sales catalogue you could have furnished an entire arcade from</a><a href="#the-cabinets-became-a-product-line-of-their-own">The cabinets became a product line of their own</a><a href="#larger-screens-seated-players-and-the-neo-geo">Larger screens, seated players and the Neo Geo</a><a href="#electrochoice-mgx-and-the-amiga-inside-the-cabinet">Electrochoice MGX and the Amiga inside the cabinet</a><a href="#the-service-business-and-the-changing-company-names">The service business and the changing company names</a><a href="#the-business-after-the-cabinet-boom">The business after the cabinet boom</a><a href="#sources">Sources and references</a></nav><div class="sidebar-note">London and Cardiff, United Kingdom · Licensed manufacture, conversion and arcade cabinet production, distribution and service. Archival images can be enlarged.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section id="technical-snapshot" class="overview-box"><h2>Technical snapshot</h2><div class="company-identity"><div class="company-mark"><div class="legal">Electrocoin Automatics Limited</div><div class="wordmark">Electrocoin<span>London · Cardiff · United Kingdom</span></div><figure class="inline-archive-figure nic-figure" data-image-id="00-period-logo.webp" id="figure-1"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 1"><img src="assets/electrocoin/00-period-logo.webp" width="266" height="255" loading="eager" decoding="async" alt="Electrocoin Automatics EA circular logo, isolated without redrawing from its original July 1991 Neo Geo cabinet flyer."></button><figcaption><strong>Company mark.</strong> Electrocoin Automatics EA circular logo, isolated without redrawing from its original July 1991 Neo Geo cabinet flyer. Credit: International Arcade Museum / Andy Welburn collection; original crop. <a class="asb-ref" href="#ref-44" aria-label="Source 44">[44]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3961" rel="noopener" target="_blank">Source</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Founded</span><span class="snapshot-value">1976</span><span class="snapshot-note">Registered April 27; founder recalled an earlier 1974 start</span></div><div class="snapshot-cell"><span class="snapshot-label">Founders</span><span class="snapshot-value">John Stergides &amp; John Collinson</span><span class="snapshot-note">Sales and operating experience; Welsh manufacturing</span></div><div class="snapshot-cell"><span class="snapshot-label">Production</span><span class="snapshot-value">80–100 per week</span><span class="snapshot-note">Reported 1981 Cardiff factory average; peaks of 150</span></div><div class="snapshot-cell"><span class="snapshot-label">Products</span><span class="snapshot-value">Universal, cabinets, MGX, Neo Geo</span><span class="snapshot-note">Manufacture, conversion, distribution and support</span></div></div></div><p>Electrocoin built and distributed games under license, developed its own amusement products and manufactured a large range of British cabinets. Its original Cardiff factory and London Casino test arcade are documented in 1980s trade reports. The continuing group is not the same legal entity as the later dissolved manufacturing subsidiary. <a class="asb-ref" href="#ref-2">[2]</a> <a class="asb-ref" href="#ref-3">[3]</a> <a class="asb-ref" href="#ref-53">[53]</a></p></section><section class="company-story-section" id="the-arcade-below-the-office"><h2>The arcade below the office</h2>
+<p class="master-paragraph" data-master-paragraph="0">In the early 1980s, a visitor to 81 Tottenham Court Road in London could look upstairs for the headquarters of Electrocoin Automatics and downstairs for a place to play the machines the company sold. The arcade was the Casino. John Stergides, Electrocoin&#x27;s managing director, had a particularly useful arrangement: the same man who had to decide whether to commit money to a new cabinet could also watch customers put their coins into one. A reporter from Coin Slot Location came to the Casino at lunchtime during the first generation of laserdisc games and found a busy arcade drawing a surprisingly wide assortment of people. The reporter was there to compare three costly machines at a time when their manufacturers were competing fiercely for space on the floor. <span class="citation-run">[<a class="asb-ref" href="#ref-1" aria-label="Source 1">1</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="1">The machines were Cinematronics&#x27; Dragon&#x27;s Lair and Atari&#x27;s Pole Position and Star Wars. None had been programmed by Electrocoin. That is an important distinction, because the company&#x27;s story is partly a history of what happened to games between the Japanese or American design studio and the British customer. The trade could involve importing a complete machine, making cabinets under license, fitting imported electronics to a locally assembled machine, distributing kits, and keeping a workshop supplied with parts for the games that were already on location. Electrocoin performed several of those jobs. The original company advertisements record an unusual mixture of recognizable foreign titles alongside machinery with unfamiliar British names.</p>
+<div class="nic-figures single"><figure class="inline-archive-figure nic-figure" data-image-id="01-casino-report.webp" id="figure-2"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 2"><img src="assets/electrocoin/01-casino-report.webp" width="1126" height="1550" loading="lazy" decoding="async" alt="Coin Slot Location, New Year 1984, p. 14: a contemporary account of the nine-week comparison at Electrocoin’s Casino test arcade. The pictured animators are Don Bluth and his colleagues, not Electrocoin employees."></button><figcaption><strong>Figure 2.</strong> Coin Slot Location, New Year 1984, p. 14: a contemporary account of the nine-week comparison at Electrocoin’s Casino test arcade. The pictured animators are Don Bluth and his colleagues, not Electrocoin employees. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-1" aria-label="Source 1">[1]</a> · <a href="https://archive.org/details/coin-slot-location-new-year-1984" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="2">Electrocoin is also still a commercial name, and Britain&#x27;s adult amusement machines occupy a large part of its more recent business. A collector looking only through the modern catalogue may therefore miss the firm&#x27;s older role in bringing the Universal video games to the United Kingdom and manufacturing cabinets for the country&#x27;s arcades. In the 1980s and 1990s its cabinets housed games from Taito, Capcom, Nintendo, SNK and other manufacturers. Some of its best-known models, such as the Goliath and Xenon, were products in their own right, irrespective of the particular game inside. The 1991 brochures are especially instructive: their photographs show the same practical British cabinet-building trade working on machines as different as a small upright for a pub, an elaborate six-game Neo Geo machine, and a two-seat cabinet with a 28-inch monitor.</p>
+<p class="master-paragraph" data-master-paragraph="3">There is more to the firm than those famous licences. Contemporary trade papers allow us to follow an obscure memory game built for Electrocoin by a small British electronics company, a short-lived promotion offering several arcade video games in one cabinet, and an Amiga-based system designed to change the way an operator bought and serviced games. All belong to the same company history, even if the identity of the programmers of its earliest games cannot always be recovered.</p>
+</section>
+<section class="company-story-section" id="where-the-company-began"><h2>Where the company began</h2>
+<p class="master-paragraph" data-master-paragraph="4">Electrocoin&#x27;s founders were John Stergides and John Collinson. The incorporation record of Electrocoin Automatics Limited gives April 27, 1976, as the legal beginning of that company. The business itself also uses 1976 in its present-day history and celebrated its fiftieth anniversary in 2026. There is a discrepancy worth keeping: in Tony Carter&#x27;s January 1981 Leisure Play interview, Stergides placed the beginning in 1974. Carter described the partners&#x27; business as having been formed almost six years earlier. The two accounts could reflect a period of trading or planning before incorporation, but no original document examined here establishes that explanation. The safest chronology begins with the verified 1976 incorporation and recognizes the earlier date as the founder&#x27;s recollection in a contemporary interview. <span class="citation-run">[<a class="asb-ref" href="#ref-2" aria-label="Source 2">2</a>, <a class="asb-ref" href="#ref-3" aria-label="Source 3">3</a>, <a class="asb-ref" href="#ref-4" aria-label="Source 4">4</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="5">The men did not come to the arcade trade in quite the same capacity. Stergides had worked with London Arcades and was familiar with the West End locations in which games earned their money. Collinson took charge of manufacturing in Cardiff. They began with a conversion business, according to Carter&#x27;s interview. A conversion could retain part of the value of a machine when its game was no longer the attraction it had been on installation. The cabinet, monitor and other usable components did not have to be discarded automatically with an obsolete program. Exactly which assemblies Electrocoin retained in each early job is not clear in the surviving account, but the distinction between an established operator&#x27;s cabinet and a new licensed game ran through the firm&#x27;s subsequent product range.</p>
+<p class="master-paragraph" data-master-paragraph="6">A later historian has found another promising side of those early activities. In Arcade Britannia, Alan Meades describes Collinson&#x27;s trip to the 1977 American amusement trade show and the company&#x27;s agreements with American suppliers. Meades identifies an advertised British version of Exidy&#x27;s Acrobat in March 1978 and a Meadows-derived Juggler product in October. This is a useful lead into the firm&#x27;s early American relationships, although the original advertisements have not yet been recovered for this history. It would be premature to treat the British machines as independently identified electronic games with verified production runs or known board revisions. <span class="citation-run">[<a class="asb-ref" href="#ref-5" aria-label="Source 5">5</a>]</span></p>
+<div class="nic-figures single"><figure class="inline-archive-figure nic-figure" data-image-id="02-minesweep.webp" id="figure-3"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 3"><img src="assets/electrocoin/02-minesweep.webp" width="327" height="422" loading="lazy" decoding="async" alt="Minesweep, a rare early cocktail cabinet associated with Electrocoin. Keith Smith places it around February 1977; the original clipping’s exact issue has not been identified."></button><figcaption><strong>Figure 3.</strong> Minesweep, a rare early cocktail cabinet associated with Electrocoin. Keith Smith places it around February 1977; the original clipping’s exact issue has not been identified. Credit: Keith Smith, period image reproduced in his Golden Age Arcade Historian research. <a class="asb-ref" href="#ref-6" aria-label="Source 6">[6]</a> · <a href="https://allincolorforaquarter.blogspot.com/2012/11/the-atari-50000-centipede-fiasco.html" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="7">An even earlier obscurity is Minesweep. Historian Keith Smith reproduced an image of a cocktail machine associated with Electrocoin in his research into the industry&#x27;s early games. He places it around February 1977. The photograph shows a wood-finished table machine with controls for the two player positions. This is better evidence for the exterior of an actual cabinet than a modern description extrapolated from its title, but its exact advertisement issue, sales figures, circuit board and rules remain unidentified. It is possible to preserve the appearance of that cabinet without pretending to have reconstructed the game. <span class="citation-run">[<a class="asb-ref" href="#ref-6" aria-label="Source 6">6</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="8">Carter&#x27;s 1981 interview names four early games the company regarded as its own: Break Free, Court Jester, Sharp Shooter and Cosmo Wars. Those names deserve to be recorded separately from the licensed Universal titles. They are contemporary evidence that Electrocoin was doing work under its own banner before the late-seventies manufacturing arrangement took shape. They do not, by themselves, identify an individual designer, a specific processor or a surviving program. The names are generic enough in several cases that a game with the same title in a modern database should not simply be assigned to the British company. An original advertisement bearing the firm&#x27;s name, or a documented board found in an original machine, would help settle the identities.</p>
+<p class="master-paragraph" data-master-paragraph="9">The primary source for the factory era remains the two-page Leisure Play interview. It is a much more useful document than a later list of famous games because Carter was writing while Electrocoin was actually making them. He described the work done in the factory, the relationship with the Japanese partner, the sales arrangements, and even the staff and workspace. His article takes us into the next stage of the business.</p>
+</section>
+<section class="company-story-section" id="universal-and-the-cardiff-production-lines"><h2>Universal and the Cardiff production lines</h2>
+<p class="master-paragraph" data-master-paragraph="10">The breakthrough was an agreement with Japan&#x27;s Universal in 1978. In 1981 the British firm was making Universal video machines under license in Cardiff. According to the management figures printed in Leisure Play, the factory contained roughly 20,000 square feet of space and had two production lines. Together they usually turned out between 80 and 100 video machines a week, with recent peaks of 150. Carter reported a combined workforce of 36 across the company&#x27;s two sites. These are management figures from the factory interview, not an independently audited set of weekly shipping returns. Multiplying the peak rate by the number of weeks in a year would be a poor way to calculate the total number of cabinets produced. <span class="citation-run">[<a class="asb-ref" href="#ref-2" aria-label="Source 2">2</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="11">The Cardiff site was identified in other advertisements as the Ace Industrial Estate on Ferry Road. A full-color Magical Spot advertisement in the autumn 1980 Coin Slot Location gave both that address and the London Tottenham Court Road headquarters. The two sites had distinct purposes. Cardiff was the production centre; London housed sales, administration and the test arcades.</p>
+<p class="master-paragraph" data-master-paragraph="12">Universal maintained its own British presence in the same Tottenham Court Road building. In Carter&#x27;s account the Japanese manufacturer&#x27;s engineers periodically inspected the licensed machines, and Electrocoin communicated with the supplier and made trips to Japan. The arrangement involved technical cooperation, not merely the use of an attractive brand on a cabinet. Inspection of locally manufactured machines gave the licensor some oversight of the product bearing its name. The Japanese and British companies remained separate entities; an Electrocoin cabinet with Universal&#x27;s name on the marquee is not evidence that Universal was a subsidiary of Electrocoin or that the British workshop wrote the original Japanese software.</p>
+<p class="master-paragraph" data-master-paragraph="13">The London electronics facilities were an important part of the story. Carter described a laboratory, equipment for tracing faults, test rigs and the ability to work on program changes. There was also a supply of spare parts and equipment for testing pinballs from Bally, Williams and Gottlieb. That last detail is a useful reminder of the sort of workshop an amusement company needed in the video-game boom. Video electronics were new to many operators, but mechanical pinballs and other equipment still needed attention. A trader selling a varied catalogue had to expect recurring service work on very different sorts of machines.</p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="03-founder-interview.webp" id="figure-4"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 4"><img src="assets/electrocoin/03-founder-interview.webp" width="1127" height="1550" loading="lazy" decoding="async" alt="Leisure Play, January 1981, p. 5: Tony Carter’s visit established Electrocoin’s licensed Universal production and company structure."></button><figcaption><strong>Figure 4.</strong> Leisure Play, January 1981, p. 5: Tony Carter’s visit established Electrocoin’s licensed Universal production and company structure. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-2" aria-label="Source 2">[2]</a> · <a href="https://archive.org/details/leisure-play-2-1" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="04-founder-interview-cont.webp" id="figure-5"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 5"><img src="assets/electrocoin/04-founder-interview-cont.webp" width="1280" height="532" loading="lazy" decoding="async" alt="Continuation of Carter’s January 1981 interview, p. 8, cropped to the relevant portion above a separate article."></button><figcaption><strong>Figure 5.</strong> Continuation of Carter’s January 1981 interview, p. 8, cropped to the relevant portion above a separate article. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-2" aria-label="Source 2">[2]</a> · <a href="https://archive.org/details/leisure-play-2-1" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="14">Carter listed eight games Electrocoin was manufacturing under its Universal relationship: Cosmic Monsters, Cosmic Invaders, Galaxy Wars, Cosmic Guerilla, Cosmic Alien, Cosmic Fighters (the article prints a variant spelling), No Man&#x27;s Land and Magical Spots. He also reported that the company imported completed machines and made games aimed mainly at European export markets. The article distinguishes a video-poker machine and a game in the invader tradition as its own offerings. There are suggestions of additional lines in the future, including Universal&#x27;s prize and pinball machines, but a proposed arrangement is not proof that a model entered regular production. <span class="citation-run">[<a class="asb-ref" href="#ref-2" aria-label="Source 2">2</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="15">A 1983 Play Meter directory entry still listed Electrocoin at 81 Tottenham Court Road. The entry included its two telephone lines, the company&#x27;s telex and both founder names, and listed it among represented brands in Ruffler and Deith&#x27;s own entry. <span class="citation-run">[<a class="asb-ref" href="#ref-60" aria-label="Source 60">60</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="16">The distribution network extended beyond the factory and its London showroom. Among the named trade outlets were C.T. Leisure, Ground Leisure, Chicago Automatics, Ruffler and Deith, Direct Machine Distributors and Coin Operated Amusements in Ireland. Customers could therefore encounter the same licensed game through another dealer. In reconstructing a British game&#x27;s provenance, a cabinet badge belonging to one of these firms may identify who supplied it rather than who drew its artwork, made the board or assembled the woodwork. The advertisements are especially valuable because they supply the actual names used at the time.</p>
+</section>
+<section class="company-story-section" id="the-universal-games-in-the-shops-and-arcades"><h2>The Universal games in the shops and arcades</h2>
+<p class="master-paragraph" data-master-paragraph="17">The January, February and June 1980 issues of the British Leisure Play trade journal provide a little tour of the company&#x27;s catalogue. In January there was Cosmic Guerilla. The original advertisement promoted the game as an attempt to adapt the world of Japanese cartooning to a video game and credited a collaboration with the company of cartoonist Shotaro Ishimori. It is an interesting piece of publicity because it connects this comparatively obscure arcade game with the Japanese cartoon industry. The wording does not say that Ishimori himself programmed the board. The control objective, in the advertisement, was to defend the laser weapons threatened by the creatures. The British supplier was identified as Electrocoin Automatics on Tottenham Court Road. <span class="citation-run">[<a class="asb-ref" href="#ref-7" aria-label="Source 7">7</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="18">Cosmic Alien was advertised the following month. The British advertisement depicts both an upright and a table version under Universal&#x27;s and Electrocoin&#x27;s names. The two physical formats helped operators cover different kinds of location. An upright could share an aisle with other full-size machines, while a table game allowed play around a low cabinet at a place where a tall upright might be awkward. The presence of both in a period supplier&#x27;s advertisement is evidence of the actual product range, and not an assumption drawn from what other companies sold in 1980. Both the February and later issues carried versions of the promotion. <span class="citation-run">[<a class="asb-ref" href="#ref-8" aria-label="Source 8">8</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="05-cosmic-guerilla.webp" id="figure-6"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 6"><img src="assets/electrocoin/05-cosmic-guerilla.webp" width="1126" height="1550" loading="lazy" decoding="async" alt="January 1980 Leisure Play: Cosmic Guerilla advertised to the British trade, with its Ishimori collaboration credited in the period copy."></button><figcaption><strong>Figure 6.</strong> January 1980 Leisure Play: Cosmic Guerilla advertised to the British trade, with its Ishimori collaboration credited in the period copy. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-7" aria-label="Source 7">[7]</a> · <a href="https://archive.org/download/leisure-play-1-1/page/n36.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="06-cosmic-alien.webp" id="figure-7"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 7"><img src="assets/electrocoin/06-cosmic-alien.webp" width="1096" height="1550" loading="lazy" decoding="async" alt="February 1980 Leisure Play: Cosmic Alien’s period upright and cocktail cabinet side by side on the original Electrocoin advertisement."></button><figcaption><strong>Figure 7.</strong> February 1980 Leisure Play: Cosmic Alien’s period upright and cocktail cabinet side by side on the original Electrocoin advertisement. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-8" aria-label="Source 8">[8]</a> · <a href="https://archive.org/download/leisure-play-1-2/page/n34.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="19">By June the attention had moved to No Man&#x27;s Land. It was notably unlike the space games that filled the trade pages in previous months. The player directed a tank across a field with bridges and enemy tanks. Crossing a bridge to penetrate the opposition and then destroying its vehicles could earn a doubled score under the original instructions. The advertisement also urged the use of diagonal movement to escape encirclement. Its actual gameplay lent itself to a visual demonstration; the instruction panel illustrated the manoeuvres rather than simply showing another outer-space scene. <span class="citation-run">[<a class="asb-ref" href="#ref-9" aria-label="Source 9">9</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="20">The game had a companion report in the same issue, printed on page 29 beside a photograph of the cocktail machine. Leisure Play described strong demand in the UK and reported the managing director&#x27;s satisfaction with the response, including interest from customers of different ages. This is evidence of a specific British sales effort and the reception claimed by the supplier. There are no audited cabinet sales or takings in the report, and the title&#x27;s presence in a cocktail cabinet should not be inflated into a precise estimate of how many were built. The unusual detail is that the paper was writing about the machine in the country where it was being sold, not simply carrying translated Japanese launch publicity. <span class="citation-run">[<a class="asb-ref" href="#ref-10" aria-label="Source 10">10</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="07-no-mans-land.webp" id="figure-8"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 8"><img src="assets/electrocoin/07-no-mans-land.webp" width="1126" height="1550" loading="lazy" decoding="async" alt="June 1980 Leisure Play: original No Man’s Land advertisement describes the tank game and the doubled score for successful bridge attacks."></button><figcaption><strong>Figure 8.</strong> June 1980 Leisure Play: original No Man’s Land advertisement describes the tank game and the doubled score for successful bridge attacks. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-9" aria-label="Source 9">[9]</a> · <a href="https://archive.org/download/leisure-play-1-6/page/n2.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="08-no-mans-land-cocktail.webp" id="figure-9"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 9"><img src="assets/electrocoin/08-no-mans-land-cocktail.webp" width="1280" height="994" loading="lazy" decoding="async" alt="June 1980 Leisure Play, p. 29: the actual No Man’s Land cocktail cabinet, from the report on its British reception."></button><figcaption><strong>Figure 9.</strong> June 1980 Leisure Play, p. 29: the actual No Man’s Land cocktail cabinet, from the report on its British reception. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-10" aria-label="Source 10">[10]</a> · <a href="https://archive.org/download/leisure-play-1-6/page/n24.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="21">A different sort of No Man&#x27;s Land advertisement appeared in September. Electrocoin contributed one of the machines as the first prize in a competition organized in aid of Great Ormond Street Hospital for Children. Leisure Play publicized the competition for the amusement trade; the entry fee was £1 and the magazine intended to carry forms in its subsequent winter issues. It is an unusually specific way to see the connection between the manufacturer, the trade publication and the operators reading it. There is no record in the recovered pages of the final amount raised or the winning location, so the announced donation should not be turned into an invented account of the competition&#x27;s outcome. <span class="citation-run">[<a class="asb-ref" href="#ref-11" aria-label="Source 11">11</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="22">July 1980&#x27;s Leisure Play carried another curious Universal machine: Harem Cat, a pinball game using a video monitor. Electrocoin was named as the London distributor. The contemporary note discussed the drop targets, the option of a three- or six-ball game and a lane that could return the player to play. It advertised Harem Cat as the world&#x27;s first such video-monitor pinball game, a claim that would need comparison with other electronic pinball products before it could be accepted as a technical priority. What can be established here is that this peculiar item was part of Electrocoin&#x27;s publicly advertised Universal range. Harem Cat does not appear in the eight-title licensed-production list Carter printed the following year, so distribution is the correct relationship to record until a British manufacturing document turns up. <span class="citation-run">[<a class="asb-ref" href="#ref-12" aria-label="Source 12">12</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="09-hospital-competition.webp" id="figure-10"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 10"><img src="assets/electrocoin/09-hospital-competition.webp" width="685" height="1550" loading="lazy" decoding="async" alt="September 1980 Leisure Play, p. 13: the industry’s Great Ormond Street Hospital competition, with a No Man’s Land machine donated as first prize."></button><figcaption><strong>Figure 10.</strong> September 1980 Leisure Play, p. 13: the industry’s Great Ormond Street Hospital competition, with a No Man’s Land machine donated as first prize. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-11" aria-label="Source 11">[11]</a> · <a href="https://archive.org/download/leisure-play-1-9/page/n14.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="10-harem-cat.webp" id="figure-11"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 11"><img src="assets/electrocoin/10-harem-cat.webp" width="944" height="1439" loading="lazy" decoding="async" alt="July 1980 Leisure Play, p. 24: Universal’s unusual Harem Cat pinball machine, advertised as distributed in Britain by Electrocoin."></button><figcaption><strong>Figure 11.</strong> July 1980 Leisure Play, p. 24: Universal’s unusual Harem Cat pinball machine, advertised as distributed in Britain by Electrocoin. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-12" aria-label="Source 12">[12]</a> · <a href="https://archive.org/download/leisure-play-1-7/page/n25.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="23">The August issue reported that No Man&#x27;s Land was available and that Cheeky Mouse was coming. On either side of this announcement we can see how the company&#x27;s range evolved: stock actually available to British dealers, a new title approaching, and another Universal promotion taking a substantial part of the autumn issue. The company&#x27;s function included keeping the trade informed of what could be ordered, not just delivering cabinets once a game had become famous elsewhere. <span class="citation-run">[<a class="asb-ref" href="#ref-13" aria-label="Source 13">13</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="11-cheeky-mouse.webp" id="figure-12"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 12"><img src="assets/electrocoin/11-cheeky-mouse.webp" width="1126" height="1550" loading="lazy" decoding="async" alt="August 1980 Leisure Play: No Man’s Land was available and Cheeky Mouse was announced as forthcoming."></button><figcaption><strong>Figure 12.</strong> August 1980 Leisure Play: No Man’s Land was available and Cheeky Mouse was announced as forthcoming. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-13" aria-label="Source 13">[13]</a> · <a href="https://archive.org/download/leisure-play-1-8/page/n36.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="12-magical-spot.webp" id="figure-13"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 13"><img src="assets/electrocoin/12-magical-spot.webp" width="1075" height="1550" loading="lazy" decoding="async" alt="Autumn 1980 Coin Slot Location: the color Magical Spot instruction advertisement identifies both the Cardiff factory and the London office."></button><figcaption><strong>Figure 13.</strong> Autumn 1980 Coin Slot Location: the color Magical Spot instruction advertisement identifies both the Cardiff factory and the London office. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-14" aria-label="Source 14">[14]</a> · <a href="https://archive.org/download/coin-slot-location-1980-autumn/page/n2.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="24">Magical Spot was the subject of the autumn Coin Slot Location advertisement. The original instructions give a slightly more involved game than its insect-like enemy graphics might suggest. The player shoots creatures as they descend out of a UFO. If they reach the ground they use holes, change form and progress toward the player&#x27;s position. Some enemies take two hits; when hit once they change color. At the lowest point in their progression they become cocoons. Seven accumulated cocoons can turn into a more dangerous wave of flying enemies. A player who wipes out the earlier creatures avoids that particular escalation. The two phases were illustrated on the advertisement, which also supplied the Cardiff factory address; a September Leisure Play advertisement pictured the cabinet and game screen. <span class="citation-run">[<a class="asb-ref" href="#ref-14" aria-label="Source 14">14</a>, <a class="asb-ref" href="#ref-63" aria-label="Source 63">63</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="25">The character and scoring references in these early British ads are more useful than later suppositions based on a game title. They indicate what operators were being told about a game before or during its distribution. They also give a visual record of how the licensed machines were presented. The titles, Universal logo and machine labels can differ from other versions. The surviving versions of the ads are not always in pristine condition, but the original typography, cabinet shapes and screen illustrations deserve to be preserved as they appeared, not enhanced into invented period artwork.</p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="13-magical-spot-art.webp" id="figure-14"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 14"><img src="assets/electrocoin/13-magical-spot-art.webp" width="1126" height="1550" loading="lazy" decoding="async" alt="September 1980 Leisure Play: alternate Magical Spot artwork, showing the creature and screen design."></button><figcaption><strong>Figure 14.</strong> September 1980 Leisure Play: alternate Magical Spot artwork, showing the creature and screen design. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-63" aria-label="Source 63">[63]</a> · <a href="https://archive.org/download/leisure-play-1-9/page/n34.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="14-space-panic.webp" id="figure-15"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 15"><img src="assets/electrocoin/14-space-panic.webp" width="1127" height="1550" loading="lazy" decoding="async" alt="March 1981 Leisure Play: original Space Panic instruction advertisement, with the oxygen system and enemy scoring ranges."></button><figcaption><strong>Figure 15.</strong> March 1981 Leisure Play: original Space Panic instruction advertisement, with the oxygen system and enemy scoring ranges. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-15" aria-label="Source 15">[15]</a> · <a href="https://archive.org/download/leisure-play-2-3_202212/page/n71.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="26">Universal&#x27;s Space Panic, demonstrated in Britain in early 1981, is another example. A human spaceman navigates a series of floors connected by ladders. He digs and fills holes to catch the creatures; dropping a creature down several floors is necessary to overcome its stronger forms. The British advertisement described a normal monster worth 100–800 points, a boss worth 300–1,200 and the Don worth 800–2,000. It also showed a second enemy being knocked down when a trapped one fell onto it. The oxygen indicator limited the time available, with a bonus for oxygen left at the end. A sufficiently successful player could enter a name. These are the original UK advertised rules and ranges, not claims derived from a play session of a later home port. <span class="citation-run">[<a class="asb-ref" href="#ref-15" aria-label="Source 15">15</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="27">The March 1981 Leisure Play report of the Blackpool exhibition pictured Stergides next to the Zero Hour and Space Panic machines. The latter was displayed in a different cabinet shape. A new, faster Zero Hour program was announced, and Devil Zone appeared at the show. Electrocoin was also presenting a particularly small cabinet: the report specified the two exterior measurements of 22 by 21 inches. It did not give a full three-axis envelope or a monitor size in the recovered passage. Even at this early date the company was treating the cabinet shape and the game program as separate problems, adapting its range for operators who needed something smaller than the largest video uprights. <span class="citation-run">[<a class="asb-ref" href="#ref-16" aria-label="Source 16">16</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="15-blackpool.webp" id="figure-16"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 16"><img src="assets/electrocoin/15-blackpool.webp" width="1280" height="976" loading="lazy" decoding="async" alt="Blackpool, early 1981: John Stergides with the Zero Hour and Space Panic machines in front of Electrocoin and Universal branding. Leisure Play, March 1981, p. 17."></button><figcaption><strong>Figure 16.</strong> Blackpool, early 1981: John Stergides with the Zero Hour and Space Panic machines in front of Electrocoin and Universal branding. Leisure Play, March 1981, p. 17. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-16" aria-label="Source 16">[16]</a> · <a href="https://archive.org/download/leisure-play-2-3_202212/page/n18.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="16-cosmic-avenger.webp" id="figure-17"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 17"><img src="assets/electrocoin/16-cosmic-avenger.webp" width="1126" height="1550" loading="lazy" decoding="async" alt="September 1981 Leisure Play, p. 1: Cosmic Avenger and the original UK distributor list."></button><figcaption><strong>Figure 17.</strong> September 1981 Leisure Play, p. 1: Cosmic Avenger and the original UK distributor list. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-17" aria-label="Source 17">[17]</a> · <a href="https://archive.org/download/leisure-play-2-9/page/n2.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="28">Cosmic Avenger, another Universal title, was advertised in September 1981 with instructions and a dealer list. The company described a spaceship with controllable movement and speed, separate fire and bomb buttons, different hazards on land and water, and a radar indication of approaching enemies. The objective was to survive the increasing interception and reach the enemy installation. Operators reading the ad could get the broad picture of the game before they encountered it on the exhibition floor. <span class="citation-run">[<a class="asb-ref" href="#ref-17" aria-label="Source 17">17</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="29">Some questions remain difficult: which program revisions went into the Cardiff-built machines, whether the exterior artwork was identical in every production run, and how many particular games were sold in each cabinet format. A Universal PCB seen in a British cabinet may answer some of those questions only if its provenance can be traced back to the machine&#x27;s original owner or operator.</p>
+</section>
+<section class="company-story-section" id="a-game-that-did-not-come-from-japan"><h2>A game that did not come from Japan</h2>
+<p class="master-paragraph" data-master-paragraph="30">One of the most intriguing finds in the March 1981 Leisure Play issue is a report on a machine called Alien Encounters. The people responsible were members of a small British firm, Silicon Fish Limited, in Towcester, Northamptonshire. The company was run by Derek Lemon and Martin Christie. Peter Barton, a computer engineer and design consultant, was involved, as was graphic designer Phillip Brimble. The machine was developed and built for Electrocoin. <span class="citation-run">[<a class="asb-ref" href="#ref-18" aria-label="Source 18">18</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="31">The game used sound and visual cues rather than conventional continuous screen combat. The trade article describes three skill levels and a sequence of signals to follow. When the player made a mistake a bomb sequence began, which could be interrupted if the player responded properly. Its difficulty could be changed on location. The form of the game and its electronic implementation are particularly interesting because the factory would have been able to offer something different from another licensed Japanese video board.</p>
+<div class="nic-figures single"><figure class="inline-archive-figure nic-figure" data-image-id="17-alien-encounters.webp" id="figure-18"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 18"><img src="assets/electrocoin/17-alien-encounters.webp" width="1280" height="911" loading="lazy" decoding="async" alt="Leisure Play, March 1981, p. 9: Silicon Fish and its Alien Encounters prototype, designed for Electrocoin. The report describes two prototypes sold for the Dublin showing."></button><figcaption><strong>Figure 18.</strong> Leisure Play, March 1981, p. 9: Silicon Fish and its Alien Encounters prototype, designed for Electrocoin. The report describes two prototypes sold for the Dublin showing. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-18" aria-label="Source 18">[18]</a> · <a href="https://archive.org/download/leisure-play-2-3_202212/page/n10.jpg" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="32">Two prototypes had been sold for an Irish coin-operated equipment showing in Dublin, according to the contemporary report. The game had also been tested in the West End. The article discussed the prospect of manufacture at Cardiff, a reasonably strong indication of where a successful machine would be made. It does not tell us whether a production order was subsequently placed, how many machines were assembled, or whether a unit survives. A description of a planned production model is not a production record. The confirmed prototype sales are a rare and useful piece of evidence, especially since this title is often difficult to distinguish from later machines bearing similar names.</p>
+<p class="master-paragraph" data-master-paragraph="33">The names in the article also clarify the relationship between the company that commissioned the game and its designers. In the licensed catalogue, Universal supplied the game and Electrocoin operated the production and sales arrangement. In Alien Encounters the electronics company Silicon Fish developed a machine specifically for Electrocoin, a different relationship again. There is no need to force both into one label such as “Electrocoin games.” The available evidence is precise enough to credit the British development team and Electrocoin&#x27;s commercial role separately.</p>
+</section>
+<section class="company-story-section" id="the-end-of-a-particular-kind-of-boom"><h2>The end of a particular kind of boom</h2>
+<p class="master-paragraph" data-master-paragraph="34">The early eighties were a difficult moment for the British coin-operated trade. David Snook, reporting from the London ATEI exhibition in the February 1986 Play Meter, recalled the series of industry disasters that had followed the collapse of the initial video-game boom in Britain in 1981. His description is a later contemporary assessment of the market, not a financial record of Electrocoin itself. For Electrocoin, there had already been indications in 1981 that the factory&#x27;s future would not be limited to a continuing run of Universal video machines. <span class="citation-run">[<a class="asb-ref" href="#ref-19" aria-label="Source 19">19</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="35">At the London Previews covered in the November 1981 Leisure Play, the company&#x27;s range included fruit machines and pool and home snooker equipment. Some of the tables, the report stated, were made at a factory in Bridgend. This establishes a further Welsh manufacturing location alongside the Cardiff operation described in January. Nigel Booth was identified as sales director and was pictured with the latest Cosmic Spider machine. A distinctive optional upper monitor or spectator display was also available, intended to help ease the problem of people crowding around a machine to watch the player.</p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="18-cosmic-spider.webp" id="figure-19"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 19"><img src="assets/electrocoin/18-cosmic-spider.webp" width="1097" height="1228" loading="lazy" decoding="async" alt="November 1981 Leisure Play, p. 17: Electrocoin sales director Nigel Booth pictured with Cosmic Spider at London Previews."></button><figcaption><strong>Figure 19.</strong> November 1981 Leisure Play, p. 17: Electrocoin sales director Nigel Booth pictured with Cosmic Spider at London Previews. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-20" aria-label="Source 20">[20]</a> · <a href="https://archive.org/details/leisure-play-2-11" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="19-ate-strike-a-nudge.webp" id="figure-20"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 20"><img src="assets/electrocoin/19-ate-strike-a-nudge.webp" width="1280" height="629" loading="lazy" decoding="async" alt="February 1982 Leisure Play, p. 13: John Stergides and Spyros Sparsis pictured with Strike a Nudge at ATE."></button><figcaption><strong>Figure 20.</strong> February 1982 Leisure Play, p. 13: John Stergides and Spyros Sparsis pictured with Strike a Nudge at ATE. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-21" aria-label="Source 21">[21]</a> · <a href="https://archive.org/details/leisure-play-3-2" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="36">The same Previews story records an appealing attempt to make a new video cabinet a more flexible investment. The Cosmic Avenger customer was offered the prospect of two further games within the next twelve months. The magazine described the result as effectively three games in one cabinet. This was an offer made in the trade, not a verified record of which two later titles were supplied to every buyer. Notice that the promotion predates the Electrochoice MGX brochure by several years. The commercial problem was recognizable: if the electronics could be changed without the operator having to buy another complete cabinet, the cabinet&#x27;s earning life might be extended. <span class="citation-run">[<a class="asb-ref" href="#ref-20" aria-label="Source 20">20</a>]</span></p>
+<div class="nic-figures single"><figure class="inline-archive-figure nic-figure" data-image-id="20-ate-team.webp" id="figure-21"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 21"><img src="assets/electrocoin/20-ate-team.webp" width="1280" height="1043" loading="lazy" decoding="async" alt="February 1982 Leisure Play, p. 18: Stergides and Nigel Booth with visitors at the Electrocoin display."></button><figcaption><strong>Figure 21.</strong> February 1982 Leisure Play, p. 18: Stergides and Nigel Booth with visitors at the Electrocoin display. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-21" aria-label="Source 21">[21]</a> · <a href="https://archive.org/details/leisure-play-3-2" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="37">The ATE photographs from February 1982 show a more varied business than a reader of the early Universal advertisements might expect. John Stergides and Spyros Sparsis were photographed with Strike a Nudge, an electronic prize-machine product, while another report pictured Stergides and Nigel Booth with visitors. The manufacture and sale of amusement-with-prize machines is an integral part of the company&#x27;s history, though it was a separate market from traditional arcade video games. Later evidence places the firm&#x27;s own manufacture of those products in 1981. The expansion into other types of equipment was real, even though the public financial material examined here does not establish its precise contribution to the company&#x27;s annual revenue. <span class="citation-run">[<a class="asb-ref" href="#ref-21" aria-label="Source 21">21</a>, <a class="asb-ref" href="#ref-22" aria-label="Source 22">22</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="38">David Snook&#x27;s 1986 article is worth returning to because the picture by then had changed again. He reported an unusually successful London show after several very difficult years, naming Electrocoin Automatics among the major distributors that reported record sales. Others named in the same paragraph included Deith Leisure, Joyland Distributing, Associated Leisure Sales and Taitel Holdings. The show occupied around 126,000 square feet of exhibition space. There were no comparative sales totals for Electrocoin in the report, but it documents the continued presence of the British firm in the video and amusement trade well after the period that a simple game-developer chronology might assign to it. <span class="citation-run">[<a class="asb-ref" href="#ref-19" aria-label="Source 19">19</a>]</span></p>
+</section>
+<section class="company-story-section" id="three-machines-nine-weeks"><h2>Three machines, nine weeks</h2>
+<p class="master-paragraph" data-master-paragraph="39">The Casino experiment appeared on pages 14 and 16 of the New Year 1984 Coin Slot Location. The reporter and Stergides were attempting to answer a question without revealing the arcade&#x27;s actual receipts: was the expensive new type of animation-based laserdisc game worth the floor space it occupied? Dragon&#x27;s Lair was chosen as the reference point for the comparison. It had already been earning money in the Casino long enough for the writer to examine nine weeks of activity. Its two competitors were games that used conventional arcade video electronics. They were also at different points in their commercial lives; Pole Position was the older of the pair, and Star Wars was still relatively new at the Casino. <span class="citation-run">[<a class="asb-ref" href="#ref-1" aria-label="Source 1">1</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="40">In the published article, the three machines&#x27; takings over those nine weeks were expressed as a percentage of the total taken by Dragon&#x27;s Lair. The laserdisc game was therefore 100 percent by definition. Pole Position took 57 percent of its total and Star Wars took 86 percent. Star Wars actually earned more than Dragon&#x27;s Lair in two individual weeks. The chart is an especially useful example of the kind of evidence an operator valued. In this case, a machine&#x27;s performance could be tracked beside that of other individual products over several weeks in an ordinary working arcade, not simply judged from the queue outside its exhibition booth.</p>
+<p class="master-paragraph" data-master-paragraph="41">The magazine then compared the prices of the machines. The approximate asking price of Dragon&#x27;s Lair was £4,000, against £2,300 for Pole Position and £1,800 for Star Wars. In American terms, using the January 1984 average exchange rate of 1.4076 dollars per pound, those amounts were approximately $5,630, $3,237 and $2,534 at the time. Adjusting those dollar amounts by the US consumer price index to November 2026 gives roughly $18,600, $10,700 and $8,400. Such figures are a way to put the cost in terms familiar to a present-day American collector. They are not estimates of what an imported original cabinet would now bring at an auction, or what a British family could buy with that money. <span class="citation-run">[<a class="asb-ref" href="#ref-23" aria-label="Source 23">23</a>, <a class="asb-ref" href="#ref-24" aria-label="Source 24">24</a>, <a class="asb-ref" href="#ref-25" aria-label="Source 25">25</a>]</span></p>
+<div class="nic-figures single"><figure class="inline-archive-figure nic-figure" data-image-id="21-casino-comparison.webp" id="figure-22"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 22"><img src="assets/electrocoin/21-casino-comparison.webp" width="1280" height="1200" loading="lazy" decoding="async" alt="Coin Slot Location, New Year 1984, p. 16: the original nine-week index chart and comparison of cabinet prices. Dragon’s Lair was unavailable for one week."></button><figcaption><strong>Figure 22.</strong> Coin Slot Location, New Year 1984, p. 16: the original nine-week index chart and comparison of cabinet prices. Dragon’s Lair was unavailable for one week. Credit: Original trade press, Internet Archive. <a class="asb-ref" href="#ref-1" aria-label="Source 1">[1]</a> · <a href="https://archive.org/details/coin-slot-location-new-year-1984" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="42">For all the excitement surrounding the laser game, Star Wars had achieved almost nine tenths of its total at 45 percent of the reported cabinet price. That is a striking comparison of the purchase cost and takings. The missing receipts, expenses, maintenance costs and other conditions prevent it from being a calculation of the actual profitability of either machine. Stergides also pointed out a specific problem with the figures: Dragon&#x27;s Lair had been out of commission for one of the weeks, while the other machines had remained on the floor.</p>
+<p class="master-paragraph" data-master-paragraph="43">He was more interested in the performance of the whole arcade. He told the magazine that he had seen no apparent decline in the earnings of the other video games as a result of customers playing Dragon&#x27;s Lair. The laser game, in his judgment, had produced extra income. He had also seen different customers coming into the arcade, notably more businessmen. If the new game had simply taken the same money away from another machine, it would have had a very different commercial value to his premises than a product that brought new customers through the door.</p>
+<p class="master-paragraph" data-master-paragraph="44">The context matters. Here was one particularly busy London test site operated by a manufacturer and distributor, not a disinterested sample of locations across Britain. We do not have daily receipts from multiple arcades to check the conclusion. Nevertheless, the trade writer had access to a comparative record from a real business. For the video-game historian, it is a welcome change from a sales brochure making an unsupported promise about how a machine would perform. It also gives some idea why the London test arcade mattered to the owners of Electrocoin.</p>
+</section>
+<section class="company-story-section" id="taito-and-the-big-dedicated-cabinets"><h2>Taito and the big dedicated cabinets</h2>
+<p class="master-paragraph" data-master-paragraph="45">The relationship with Taito became one of the most visually memorable parts of Electrocoin&#x27;s later video catalogue. In an interview published on a collector&#x27;s blog in August 2018, John Stergides recalled that Taito&#x27;s founder, Michael Kogan, had known his father. When the Japanese company closed its British division, he said, the headquarters in Japan selected Electrocoin to manufacture and distribute its products. The recollection establishes a plausible personal and corporate connection behind a number of the later British machines, although it does not date the original contract precisely or establish its complete legal terms. <span class="citation-run">[<a class="asb-ref" href="#ref-26" aria-label="Source 26">26</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="46">One product he remembered especially clearly was Darius. Taito designed its 1987 arcade game around three screens that presented one wide playing area. An ordinary existing cabinet with a single 20-inch monitor was not a satisfactory substitute for that presentation. Electrocoin had to supply a suitable large cabinet as well as the Japanese game electronics. Its own 1987 advertisement shows Darius as a distinct product, the three-screen display and imposing red-and-black form unusually prominent in an advertisement otherwise packed with several different machines. <span class="citation-run">[<a class="asb-ref" href="#ref-27" aria-label="Source 27">27</a>]</span></p>
+<div class="nic-figures single"><figure class="inline-archive-figure nic-figure" data-image-id="22-darius-street-fighter.webp" id="figure-23"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 23"><img src="assets/electrocoin/22-darius-street-fighter.webp" width="850" height="1098" loading="lazy" decoding="async" alt="1987 Electrocoin Sales advertisement: Darius, Street Fighter, PlayChoice-10, WEC Le Mans and a special £1,095 closeout on Rampage."></button><figcaption><strong>Figure 23.</strong> 1987 Electrocoin Sales advertisement: Darius, Street Fighter, PlayChoice-10, WEC Le Mans and a special £1,095 closeout on Rampage. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-27" aria-label="Source 27">[27]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3977" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="47">Stergides told the blogger that the company had built more than 100 Darius machines. According to his recollection, they were initially aimed at Europe and the Middle East, with some units also reaching the United States. He remembered a selling price of £6,000 and described the games&#x27; income as moderate. We have no individual invoice or independent shipping ledger to establish the exact number and destinations of those machines. At the average 1987 exchange rate of 1.6398 dollars per pound, the recalled £6,000 is roughly $9,839 in contemporary dollars, or about $29,100 at November 2026 US consumer prices. <span class="citation-run">[<a class="asb-ref" href="#ref-26" aria-label="Source 26">26</a>, <a class="asb-ref" href="#ref-28" aria-label="Source 28">28</a>, <a class="asb-ref" href="#ref-24" aria-label="Source 24">24</a>, <a class="asb-ref" href="#ref-25" aria-label="Source 25">25</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="48">A British factory delivering the Taito cabinet in Europe was a separate undertaking from the design and production of the game board in Japan. Consider its size, merely from the original ad: a standard lockable upright would have occupied much less space. The extra screens, the cabinet required to carry them, and the practical problem of transporting such a bulky item to an amusement location were part of the job. No complete original Electrocoin Darius factory drawing has been located, so the photograph should not be treated as a dimensioned plan.</p>
+<p class="master-paragraph" data-master-paragraph="49">The same British manufacturer&#x27;s catalogue eventually advertised another of Taito&#x27;s broad, triple-screen games, The Ninja Warriors. This is interesting in the context of the Darius recollection because it shows a relationship broad enough to involve more than conventional video uprights. A 1988 Electrocoin advertisement pictured the game together with Taito&#x27;s driving title Continental Circus. It is also important to distinguish which historical sources establish the different steps. The catalogue identifies the games that Electrocoin offered. Stergides&#x27; later statement specifically identifies local manufacture and approximate quantities for Darius, not every other Taito machine in the catalogue. <span class="citation-run">[<a class="asb-ref" href="#ref-29" aria-label="Source 29">29</a>]</span></p>
+</section>
+<section class="company-story-section" id="a-sales-catalogue-you-could-have-furnished-an-entire-arcade-from"><h2>A sales catalogue you could have furnished an entire arcade from</h2>
+<p class="master-paragraph" data-master-paragraph="50">Electrocoin&#x27;s Sales advertisements from 1987 and 1988 give a remarkably direct view of the variety of games advertised to a British operator. One original 1987 color sheet places Taito&#x27;s Darius beside Konami&#x27;s WEC Le Mans, Capcom&#x27;s Street Fighter, Nintendo&#x27;s PlayChoice-10 and the company&#x27;s other amusement products. The coin-operated Nintendo machine was promoted as a product for a single site, with two cabinet forms to choose between. WEC Le Mans was advertised in its upright version. Even where the Japanese game was familiar, the version of the machine mattered enough to be stated in the advertisement. <span class="citation-run">[<a class="asb-ref" href="#ref-27" aria-label="Source 27">27</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="51">The illustration of the original Street Fighter is particularly striking. Capcom&#x27;s game is shown in a wide, distinctly shaped dedicated cabinet rather than one of the later ordinary British uprights often associated with Street Fighter II. The original advertisement calls attention to the cabinet itself, making clear that the distributor was selling the physical attraction, not simply offering a board for every operator who happened to have one of the existing generic machines. The American-designed Rampage appeared on the same sheet, offered as a complete machine on a one-off closeout at £1,095. Using that year&#x27;s average currency conversion and annual CPI, the advertised price is the equivalent of about $5,300 in November 2026 American consumer purchasing power. This is the specific special price in the advertisement, not Rampage&#x27;s initial British launch price. <span class="citation-run">[<a class="asb-ref" href="#ref-27" aria-label="Source 27">27</a>, <a class="asb-ref" href="#ref-28" aria-label="Source 28">28</a>, <a class="asb-ref" href="#ref-24" aria-label="Source 24">24</a>, <a class="asb-ref" href="#ref-25" aria-label="Source 25">25</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="23-game-board-range.webp" id="figure-24"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 24"><img src="assets/electrocoin/23-game-board-range.webp" width="850" height="1130" loading="lazy" decoding="async" alt="1987 Electrocoin Sales advertisement: the supplier offered boards from several manufacturers alongside its dedicated machines."></button><figcaption><strong>Figure 24.</strong> 1987 Electrocoin Sales advertisement: the supplier offered boards from several manufacturers alongside its dedicated machines. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-30" aria-label="Source 30">[30]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3978" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="24-1988-nintendo-taito.webp" id="figure-25"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 25"><img src="assets/electrocoin/24-1988-nintendo-taito.webp" width="850" height="1142" loading="lazy" decoding="async" alt="1988 Electrocoin Sales: Nintendo’s PlayChoice-10, Taito’s Ninja Warriors and Continental Circus, Capcom’s Street Fighter and Bally pinball in a single sales sheet."></button><figcaption><strong>Figure 25.</strong> 1988 Electrocoin Sales: Nintendo’s PlayChoice-10, Taito’s Ninja Warriors and Continental Circus, Capcom’s Street Fighter and Bally pinball in a single sales sheet. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-29" aria-label="Source 29">[29]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/4019" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="52">Another 1987 sheet lists board-game offerings that include 1943, World Wars, Double Dragon, R-Type and Black Tiger. This is a useful bridge to the British conversion trade: an operator could also buy games on boards and fit them to suitable cabinets. The list mixes work from several companies; the presence of all of those titles in an Electrocoin sales advertisement does not make the firm their original developer. <span class="citation-run">[<a class="asb-ref" href="#ref-30" aria-label="Source 30">30</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="53">By 1988 the range included Bally&#x27;s pinball Lost World, Taito&#x27;s Ninja Warriors and Continental Circus, Nintendo&#x27;s PlayChoice-10 and games from Capcom and Konami. Yet it would be an oversimplification to regard Electrocoin only as a video cabinet supplier. Among the advertised amusement products were Diamond Derby and the company&#x27;s Bar-X line, which remained important to the company long after the video market changed again. The original sheets also picture the people behind the sales operation: Dave Adams, Nigel Booth, Gerry Bowyer, Don Holman and John Stergides. Several different machines share the same poster because they were all available to a buyer dealing with the same sales organization. <span class="citation-run">[<a class="asb-ref" href="#ref-29" aria-label="Source 29">29</a>, <a class="asb-ref" href="#ref-31" aria-label="Source 31">31</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="25-1988-sales-range.webp" id="figure-26"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 26"><img src="assets/electrocoin/25-1988-sales-range.webp" width="850" height="1142" loading="lazy" decoding="async" alt="1988 UK sales advertisement, with a wider mix of video games, cabinet designs and amusement equipment."></button><figcaption><strong>Figure 26.</strong> 1988 UK sales advertisement, with a wider mix of video games, cabinet designs and amusement equipment. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-31" aria-label="Source 31">[31]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3959" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="25a-sales-grid-logo.webp" id="figure-27"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 27"><img src="assets/electrocoin/25a-sales-grid-logo.webp" width="229" height="79" loading="lazy" decoding="async" alt="Electrocoin Sales grid wordmark, exact original crop from the 1988 Centi and Goliath brochure."></button><figcaption><strong>Figure 27.</strong> Electrocoin Sales grid wordmark, exact original crop from the 1988 Centi and Goliath brochure. Credit: International Arcade Museum / Andy Welburn collection; original crop. <a class="asb-ref" href="#ref-33" aria-label="Source 33">[33]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3968" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="54">The Strong National Museum of Play&#x27;s finding aid for its arcade flyer collection identifies another group of advertisements filed under Electrocoin Sales. They include Chopper I, Gang Hunter, Continental Circus, Ninja Warriors, Operation Wolf and Full Throttle. This independent collection record is worth knowing about, especially as some of these flyers are more difficult to find in good condition today. It is an inventory of the museum&#x27;s holdings, not an examination of each original physical flyer or proof of an exact sales date. <span class="citation-run">[<a class="asb-ref" href="#ref-32" aria-label="Source 32">32</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="55">The manufacturer&#x27;s representative at a busy convention and the service engineer who would later repair a machine had very different jobs. Against the background of the trade recovery described in Play Meter, the growing number of titles in Electrocoin&#x27;s advertisements suggests why a standardized range of cabinets and local parts service would have been attractive. For the independent operator with older machines to fill, a video board could be less expensive than a new complete game, and a uniform type of cabinet provided a useful starting point.</p>
+</section>
+<section class="company-story-section" id="the-cabinets-became-a-product-line-of-their-own"><h2>The cabinets became a product line of their own</h2>
+<p class="master-paragraph" data-master-paragraph="56">The Centi and Goliath appear together on an original 1988 Electrocoin Sales sheet. Both were uprights with removable control panels and easy front access. These were working cabinets whose practical details the company wanted an operator to understand, and the black-and-white specification layout places the explanation immediately beside a photograph of each cabinet. Both could accommodate 20- or 25-inch monitors. In the Centi, the company described a mechanism to rotate the smaller monitor between horizontal and vertical games. The cabinet door and drawer arrangement made the PCB, power unit and connector accessible from the front. The advertisement even took the trouble to explain how the control panel slid out. <span class="citation-run">[<a class="asb-ref" href="#ref-33" aria-label="Source 33">33</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="57">The Centi was advertised at 66 inches in height, 26 in width and 31.5 in depth, with the brochure also giving rounded metric dimensions of 165, 65 and 78 centimeters. The Goliath was 73 inches high, 26 wide and 32 deep; the printed metric figures were 182, 65 and 80 centimeters. The Goliath had an additional option of adjusting the screen to one of three viewing angles. A mechanical coin mechanism could provide a reserve for the electronic one. The manufacturer promoted the ability to change a game and reconfigure the cabinet without a lengthy series of mechanical adjustments.</p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="26-centi-goliath.webp" id="figure-28"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 28"><img src="assets/electrocoin/26-centi-goliath.webp" width="850" height="1142" loading="lazy" decoding="async" alt="1988 Centi and Goliath specification brochure shows two differently sized upright cabinet families, front access and adaptable monitors."></button><figcaption><strong>Figure 28.</strong> 1988 Centi and Goliath specification brochure shows two differently sized upright cabinet families, front access and adaptable monitors. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-33" aria-label="Source 33">[33]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3968" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="27-goliath.webp" id="figure-29"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 29"><img src="assets/electrocoin/27-goliath.webp" width="747" height="1550" loading="lazy" decoding="async" alt="July 1991 Goliath: rotating monitor, panel and front access drawer. Printed dimensions, not a woodworking plan."></button><figcaption><strong>Figure 29.</strong> July 1991 Goliath: rotating monitor, panel and front access drawer. Printed dimensions, not a woodworking plan. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-34" aria-label="Source 34">[34]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3988" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="58">In a July 1991 Goliath brochure Electrocoin described a machine that retained much of this layout. The front drawer gave access to the board and electrical components. The new sheet explicitly offered JAMMA and Unigame connections, optional 25-inch monitor and the possibility of changing the control panel to suit the game. It specified 73 inches high, 26 wide and 32.5 deep, with metric equivalents printed as 1,825, 660 and 812 millimeters. These are the dimensions exactly as advertised. They are not mathematical conversions of the inch figures and should not be silently substituted for one another in a cabinet project. <span class="citation-run">[<a class="asb-ref" href="#ref-34" aria-label="Source 34">34</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="28-bar-line.webp" id="figure-30"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 30"><img src="assets/electrocoin/28-bar-line.webp" width="739" height="1550" loading="lazy" decoding="async" alt="July 1991 Bar Line: a machine aimed at single-site and pub locations, with repositioned speakers and a high-level coin entry."></button><figcaption><strong>Figure 30.</strong> July 1991 Bar Line: a machine aimed at single-site and pub locations, with repositioned speakers and a high-level coin entry. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-35" aria-label="Source 35">[35]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3963" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="29-midi-driving.webp" id="figure-31"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 31"><img src="assets/electrocoin/29-midi-driving.webp" width="739" height="1550" loading="lazy" decoding="async" alt="July 1991 Midi Driving: a compact driving cabinet with steering wheel, gear lever and pedal."></button><figcaption><strong>Figure 31.</strong> July 1991 Midi Driving: a compact driving cabinet with steering wheel, gear lever and pedal. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-36" aria-label="Source 36">[36]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3992" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="59">The company also offered the Bar Line, a smaller machine intended in particular for sites where a large arcade might not be practical. Its July 1991 brochure shows a cabinet with speakers at ear height and a high coin inlet, arranged so that the sound and controls were better positioned for the standing player. The 20-inch monitor could be turned to accommodate different screen orientations; a 25-inch screen was optional. The brochure&#x27;s 67-inch height, 26-inch width and 32-inch depth (printed 1,700 by 660 by 820 millimeters) give an idea of its scale. Like the Goliath, it offered a removable control panel and convenient front access. <span class="citation-run">[<a class="asb-ref" href="#ref-35" aria-label="Source 35">35</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="60">The Midi Driving cabinet took a different approach. Its July 1991 sheet depicts a small upright with a wheel, gear lever and pedal unit rather than the control panel for a joystick game. At 63 inches high and just 21 inches wide, it was promoted as a driving machine that could fit into relatively restricted locations. Its 20-inch display and depth of 36.5 inches, with printed metric envelope 1,600 by 527 by 930 millimeters, distinguished it from the standard joystick cabinet. The difference illustrates why Electrocoin&#x27;s range could not be reduced to one stock upright with several sets of vinyl artwork. Different sorts of games required actual changes in the cabinet. <span class="citation-run">[<a class="asb-ref" href="#ref-36" aria-label="Source 36">36</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="30-midi.webp" id="figure-32"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 32"><img src="assets/electrocoin/30-midi.webp" width="739" height="1550" loading="lazy" decoding="async" alt="December 1991 Midi: a narrow 20-inch upright with JAMMA and Quatrain compatibility, pictured with Ninja Kids."></button><figcaption><strong>Figure 32.</strong> December 1991 Midi: a narrow 20-inch upright with JAMMA and Quatrain compatibility, pictured with Ninja Kids. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-37" aria-label="Source 37">[37]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3991" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="31-continental-midi.webp" id="figure-33"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 33"><img src="assets/electrocoin/31-continental-midi.webp" width="739" height="1550" loading="lazy" decoding="async" alt="1991 Continental Midi: a 20-inch single-site cabinet."></button><figcaption><strong>Figure 33.</strong> 1991 Continental Midi: a 20-inch single-site cabinet. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-38" aria-label="Source 38">[38]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3971" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="61">The December 1991 Midi was another narrow machine, listed at 68 by 21.25 by 30.5 inches, with a separate printed metric specification of 1,666 by 526 by 753 millimeters. The brochure depicts Ninja Kids on the screen and shows a narrow free-standing upright. Its 20-inch monitor and compatibility with JAMMA and the Quatrain system were specifically advertised. A Continental Midi brochure described a cabinet 66 inches high, 25 wide and 31 deep, with printed metric envelope 1,680 by 644 by 794 millimeters. In both cases the manufacturer&#x27;s priority was to give the operator a product suitable for a single site or a compact arcade. <span class="citation-run">[<a class="asb-ref" href="#ref-37" aria-label="Source 37">37</a>, <a class="asb-ref" href="#ref-38" aria-label="Source 38">38</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="32-xenon.webp" id="figure-34"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 34"><img src="assets/electrocoin/32-xenon.webp" width="739" height="1550" loading="lazy" decoding="async" alt="July 1991 Xenon: 25-inch upright with front drawer, speakers and castors."></button><figcaption><strong>Figure 34.</strong> July 1991 Xenon: 25-inch upright with front drawer, speakers and castors. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-39" aria-label="Source 39">[39]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/4017" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="33-spectrum.webp" id="figure-35"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 35"><img src="assets/electrocoin/33-spectrum.webp" width="739" height="1550" loading="lazy" decoding="async" alt="December 1991 Spectrum: 20- or 25-inch monitor, illustrated with Double Dragon. The printed inch and metric depth conflict."></button><figcaption><strong>Figure 35.</strong> December 1991 Spectrum: 20- or 25-inch monitor, illustrated with Double Dragon. The printed inch and metric depth conflict. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-40" aria-label="Source 40">[40]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/4005" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="62">A July 1991 Xenon sheet advertised a 25-inch upright, 75 inches high, 26 wide and 36 deep (printed 1,910, 660 and 910 millimeters). It had an accessible drawer, four castors and waist-level speakers. Its contemporary sibling, the Spectrum, could accept a rotating 20- or 25-inch monitor. The December 1991 brochure depicts Double Dragon on its screen and prints a depth of 30.5 inches beside a metric figure of 683 millimeters. That difference is too large to regard as usual rounding. It is a small warning for anyone who intends to reproduce a cabinet from a period flyer. A brochure gives an approximate exterior envelope useful for comparing machines or planning space. Exact side profiles, panel thicknesses, cutouts, monitor clearances and internal construction would still have to be measured from a surviving example. <span class="citation-run">[<a class="asb-ref" href="#ref-39" aria-label="Source 39">39</a>, <a class="asb-ref" href="#ref-40" aria-label="Source 40">40</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="63">The colored circles and stripes on the side of the pictured Goliath also help identify a physical British cabinet. The cabinet name was a product designation, separate from the artwork and title fitted at the customer&#x27;s request. A converted specimen may retain the same basic woodwork under later game art, and an original identification plate, coin-door layout, control-panel groove or internal drawer often has greater value in identifying the manufacturer than a screen showing a new game.</p>
+</section>
+<section class="company-story-section" id="larger-screens-seated-players-and-the-neo-geo"><h2>Larger screens, seated players and the Neo Geo</h2>
+<p class="master-paragraph" data-master-paragraph="64">Some of the surviving Electrocoin cabinet brochures are particularly interesting because they show physical arrangements much less commonly encountered than a one-player joystick upright. The Fortune 4 was advertised late in 1991 as a four-player cabinet that could take a 20- or 25-inch screen. A three-player control panel was also available. Its printed size is 69 inches high, 33.5 inches wide and 38 inches deep, or 1,725 by 837 by 950 millimeters in the independent metric specification. The example on the brochure shows Thunder Zone. Its wider control area was a real physical provision for games that could have several participants sharing a screen. <span class="citation-run">[<a class="asb-ref" href="#ref-41" aria-label="Source 41">41</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="65">Another brochure for the Duet shows two seats installed directly in front of a broad 28-inch monitor. The July 1991 advert gives the exterior height as 71 inches, width 34.5 and depth 63, with metric figures of 1,800, 900 and 1,600 millimeters. The unit could be used for a number of games, with the monitor&#x27;s orientation changeable. Street Fighter II is pictured. The cabinet gives a fascinating alternative to the familiar upright fighting game: two people could sit side by side, sharing a large screen. The catalogue also offered a Fibreglass Cockpit, with a 28-inch monitor and steering and pedal controls, to house driving games. It was a relatively compact seated shell, with printed H50in, W28in plus an 8in cashbox and D67in (respectively 1,250, 700 plus 200, and 1,675mm). Both cabinet forms are documented by the company&#x27;s photographs rather than reconstructed from their names. <span class="citation-run">[<a class="asb-ref" href="#ref-42" aria-label="Source 42">42</a>, <a class="asb-ref" href="#ref-43" aria-label="Source 43">43</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="34-fortune4.webp" id="figure-36"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 36"><img src="assets/electrocoin/34-fortune4.webp" width="747" height="1550" loading="lazy" decoding="async" alt="December 1991 Fortune 4, a wide cabinet suitable for four-player games, with optional three-player panel."></button><figcaption><strong>Figure 36.</strong> December 1991 Fortune 4, a wide cabinet suitable for four-player games, with optional three-player panel. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-41" aria-label="Source 41">[41]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3986" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="35-duet.webp" id="figure-37"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 37"><img src="assets/electrocoin/35-duet.webp" width="739" height="1550" loading="lazy" decoding="async" alt="July 1991 Duet: distinctive two-seat cabinet with 28-inch screen pictured with Street Fighter II."></button><figcaption><strong>Figure 37.</strong> July 1991 Duet: distinctive two-seat cabinet with 28-inch screen pictured with Street Fighter II. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-42" aria-label="Source 42">[42]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3976" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="66">There is another important product in the July 1991 line: the original SNK Neo Geo Arcade Model advertised as manufactured under license by Electrocoin Automatics. The pictured cabinet had a 25-inch monitor, a distinctive tall upper area with game-card displays, characteristic SNK branding and provision for as many as six games. The flyer emphasized the sixteen-bit system, stereo sound and the available game ROM capacity. The specific 64-megabyte figure is the manufacturer&#x27;s promotional specification and should not be taken to mean that every game cartridge had that capacity. <span class="citation-run">[<a class="asb-ref" href="#ref-44" aria-label="Source 44">44</a>]</span></p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="36-fibreglass.webp" id="figure-38"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 38"><img src="assets/electrocoin/36-fibreglass.webp" width="739" height="1550" loading="lazy" decoding="async" alt="1991 Fibreglass Cockpit: a compact 28-inch seated driving cabinet, with the separate cashbox width printed in the brochure."></button><figcaption><strong>Figure 38.</strong> 1991 Fibreglass Cockpit: a compact 28-inch seated driving cabinet, with the separate cashbox width printed in the brochure. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-43" aria-label="Source 43">[43]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3982" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="37-neogeo.webp" id="figure-39"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 39"><img src="assets/electrocoin/37-neogeo.webp" width="739" height="1550" loading="lazy" decoding="async" alt="July 1991 Neo Geo Arcade Model: this manufacturer brochure specifically identifies licensed production by Electrocoin Automatics. The printed depth units disagree."></button><figcaption><strong>Figure 39.</strong> July 1991 Neo Geo Arcade Model: this manufacturer brochure specifically identifies licensed production by Electrocoin Automatics. The printed depth units disagree. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-44" aria-label="Source 44">[44]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3961" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="67">The flyer prints the cabinet height as 73 inches (1,875mm), width 25.5 inches (646mm) and depth 39.75 inches (760mm). The last pair is especially contradictory: 39.75 inches is far deeper than 760mm. There is no basis for replacing the printed imperial number with an educated guess at what the author meant. Anyone planning a reproduction or trying to determine whether one would fit through a doorway should work from physical measurements. This is precisely the sort of problem that makes the original scans more useful than a modern table in which conflicting values are automatically converted and tidied up.</p>
+<p class="master-paragraph" data-master-paragraph="68">The licensed Neo Geo invites comparison with Electrocoin&#x27;s own multigame product. The SNK machine used a Japanese game platform specifically designed to let different game cartridges share an arcade system. Electrocoin&#x27;s contribution was the licensed British cabinet. In the Electrochoice system, by contrast, the company offered a platform based on commercially available computer technology and licensed arcade software. There is even evidence of the way an engineer could check whether each game was present and working.</p>
+</section>
+<section class="company-story-section" id="electrochoice-mgx-and-the-amiga-inside-the-cabinet"><h2>Electrochoice MGX and the Amiga inside the cabinet</h2>
+<p class="master-paragraph" data-master-paragraph="69">A full-color Electrochoice advertisement appears in the Amiga Resource archive under 1988 and in the International Arcade Museum flyer catalogue under 1990. The graphic itself is the same, undated advertisement, so it cannot independently establish two separate publication dates. The Electrochoice operator manual is an earlier technical anchor, with Arcadia system copyright dated 1987. Together the two documents give a clear picture of the real product: the MGX cabinets were branded Electrochoice, the system used Amiga technology, and the games operated through Arcadia&#x27;s game-control software. <span class="citation-run">[<a class="asb-ref" href="#ref-45" aria-label="Source 45">45</a>, <a class="asb-ref" href="#ref-46" aria-label="Source 46">46</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="70">The advertisement states that up to ten games could be installed in one machine. Each game was on a separate plug-in Megaboard with up to one megabyte of memory. The operating system adjusted to the installed selection, and the operator could order games and exchange them through the supply network. The proposed convenience was quite different from a traditional game swap involving a complete individual PCB and possible replacement of the cabinet display and controls.</p>
+<p class="master-paragraph" data-master-paragraph="71">The models were the Elite and Barline, both shown with a 20-inch monitor. The Elite was advertised at 64cm wide, 150cm high and 78cm deep, weighing 132kg. The Barline measured 64 by 170 by 82cm and weighed 135kg. The area around the monitor and controls identifies the cabinet as an Electrochoice MGX, instead of carrying the permanent name of one game such as Darius. An operator selecting several games in one machine could leave that identification in place.</p>
+<div class="nic-figures"><figure class="inline-archive-figure nic-figure" data-image-id="38-mgx.webp" id="figure-40"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 40"><img src="assets/electrocoin/38-mgx.webp" width="850" height="1186" loading="lazy" decoding="async" alt="Electrochoice MGX: original brochure depicting Elite and Barline cabinets and fifteen advertised choices (up to ten games installed at a time). Catalogued 1990 by IAM, same undated graphic catalogued 1988 by Amiga Resource."></button><figcaption><strong>Figure 40.</strong> Electrochoice MGX: original brochure depicting Elite and Barline cabinets and fifteen advertised choices (up to ten games installed at a time). Catalogued 1990 by IAM, same undated graphic catalogued 1988 by Amiga Resource. Credit: International Arcade Museum / Andy Welburn collection. <a class="asb-ref" href="#ref-45" aria-label="Source 45">[45]</a> · <a href="https://flyers.arcade-museum.com/videogames/show/3259" rel="noopener" target="_blank">Source</a></figcaption></figure><figure class="inline-archive-figure nic-figure" data-image-id="39-mgx-diagnostics.webp" id="figure-41"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 41"><img src="assets/electrocoin/39-mgx-diagnostics.webp" width="1102" height="1550" loading="lazy" decoding="async" alt="Electrochoice MGX manual, PDF p. 8: original game-ROM diagnostic documentation for individual Megaboards."></button><figcaption><strong>Figure 41.</strong> Electrochoice MGX manual, PDF p. 8: original game-ROM diagnostic documentation for individual Megaboards. Credit: Amiga Resource archive. <a class="asb-ref" href="#ref-46" aria-label="Source 46">[46]</a> · <a href="https://amiga.resource.cx/manual/ElectrochoiceMGX.pdf" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="72">The brochure offered fifteen game choices: Basket Ball, Golf, Sidewinder, Ninja Mission, Xenon, Darts, Table Hockey, Blastaball, 10 Pin Bowling, Road Wars, Space Ranger, Soccer, Zeta Force, Mr. Do Run &#x27;90 and X Soldier. That is a list of the advertised selection, not proof that every example of the cabinet shipped with all fifteen. Ten was the stated simultaneous capacity. The collection includes sports, fighting, shooting and other games in a single advertised catalogue; the operator did not have to depend on one particular sort of attraction.</p>
+<p class="master-paragraph" data-master-paragraph="73">The service manual is unusually revealing. It documents a system menu through which the operator could inspect individual game cards. The machine could indicate that an installed board had passed its tests, that no board was present, or that the game data had failed a checksum or header test. A machine with ten game slots might thus still show which slot had a problem instead of simply refusing to run with no explanation. The software also gave the operator access to difficulty, coinage, volume and individual game statistics without requiring the same sort of routine hardware switch adjustment as a conventional dedicated board. <span class="citation-run">[<a class="asb-ref" href="#ref-46" aria-label="Source 46">46</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="74">The surviving 26-page manual uses the Amiga A500 designation in its PCB wiring documentation, notably in the adapter and audio/coin circuit sections. Its named boards, audio connections and system software supply more convincing evidence of the technology inside the machine than a later description of a mysterious Amiga-based arcade platform. The system supported stereo sound and had a separate operator cabinet interface. It should not, however, be described as an ordinary unmodified A500 with a handful of disk games simply loaded onto it. The Megaboards, game-control software and additional cabinet interface are important parts of the product as documented.</p>
+<div class="nic-figures single"><figure class="inline-archive-figure nic-figure" data-image-id="40-mgx-audio.webp" id="figure-42"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 42"><img src="assets/electrocoin/40-mgx-audio.webp" width="1097" height="1550" loading="lazy" decoding="async" alt="Electrochoice MGX manual, PDF p. 22: A500 audio connection identified on the original audio/coin PCB documentation."></button><figcaption><strong>Figure 42.</strong> Electrochoice MGX manual, PDF p. 22: A500 audio connection identified on the original audio/coin PCB documentation. Credit: Amiga Resource archive. <a class="asb-ref" href="#ref-46" aria-label="Source 46">[46]</a> · <a href="https://amiga.resource.cx/manual/ElectrochoiceMGX.pdf" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="75">There was also a Quatrain system, identified by name on the Midi and Continental Midi cabinet brochures. Those brochures establish cabinet compatibility. The available evidence does not establish a complete catalogue of Quatrain games or all of its hardware revisions. It is better to leave that as a separate item in the British multigame and conversion story than to assign the MGX&#x27;s fifteen-title list to it without a supporting manual.</p>
+<p class="master-paragraph" data-master-paragraph="76">Electrocoin&#x27;s relationship to computer games was not restricted to the machinery at the arcade site. A former software manager named Kevin recalled development work at Electrocoin and DeGale in a personal account of the British Konix Multisystem project. His recollection identifies Luther DeGale as having previously worked with Konami and describes licensed game-conversion projects for home computers including the Commodore 64, Spectrum and Amiga, with properties from SNK, Universal and Taito. The possibility of work involving the Konix system appears in the account, but the interview does not establish the existence of a particular finished, commercial Konix game by the British studio. <span class="citation-run">[<a class="asb-ref" href="#ref-47" aria-label="Source 47">47</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="77">This is an area where the distinction between hardware, intellectual property and software development is particularly useful. The original Universal games, SNK&#x27;s Neo Geo platform, licensed home computer conversions, and Arcadia&#x27;s Amiga-based arcade system involved different technical work and different companies. Calling all of them Electrocoin software would obscure how each game actually reached its audience.</p>
+</section>
+<section class="company-story-section" id="the-service-business-and-the-changing-company-names"><h2>The service business and the changing company names</h2>
+<p class="master-paragraph" data-master-paragraph="78">One of the more modest but informative pieces of Electrocoin literature is the last page of the Jaleco Big Run manual. It is a letter signed by Jeff Langley, the general manager, announcing the company&#x27;s Cardiff AfterSales and Service operation and explaining its support for Electrocoin-built machines and distributed games. It names different staff members for the workshop and other functions. An operator who had bought a whole cabinet, or a board sold through a dealer, had a local source of service rather than depending on the original Japanese factory for every problem. <span class="citation-run">[<a class="asb-ref" href="#ref-48" aria-label="Source 48">48</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="79">Companies House provides a precise date for the establishment of Electrocoin After Sales and Service Ltd: May 16, 1989. Other names in the legal register make it possible to place the sales and manufacturing operations seen on the advertisements. Electrocoin Sales Ltd was incorporated June 11, 1981 as Lightning Leisure Ltd and acquired its Electrocoin Sales name on January 20, 1987. This fits the period in which the distinctive Electrocoin Sales wordmark starts appearing on the advertising examined here. A related business, London Electrocoin Ltd, was incorporated on January 18, 1983; Electrocoin Leisure (S. Wales) Ltd dates from April 21, 1981. They are distinct registered companies, even though the branding on their machines and advertising may be closely related. <span class="citation-run">[<a class="asb-ref" href="#ref-49" aria-label="Source 49">49</a>, <a class="asb-ref" href="#ref-50" aria-label="Source 50">50</a>, <a class="asb-ref" href="#ref-51" aria-label="Source 51">51</a>, <a class="asb-ref" href="#ref-52" aria-label="Source 52">52</a>]</span></p>
+<div class="nic-figures single"><figure class="inline-archive-figure nic-figure" data-image-id="41-after-sales.webp" id="figure-43"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 43"><img src="assets/electrocoin/41-after-sales.webp" width="1070" height="1500" loading="lazy" decoding="async" alt="Original Jaleco Big Run manual, p. 28: signed letter announcing Cardiff Electrocoin AfterSales and Service Ltd, naming the office and workshop contacts."></button><figcaption><strong>Figure 43.</strong> Original Jaleco Big Run manual, p. 28: signed letter announcing Cardiff Electrocoin AfterSales and Service Ltd, naming the office and workshop contacts. Credit: International Arcade Museum eLibrary. <a class="asb-ref" href="#ref-48" aria-label="Source 48">[48]</a> · <a href="https://www.arcade-museum.com/manuals-videogames/B/Big-Run.pdf#page=28" rel="noopener" target="_blank">Source</a></figcaption></figure></div>
+<p class="master-paragraph" data-master-paragraph="80">The records also identify a business eventually called Electrocoin M.F.G. Limited. It was incorporated February 7, 1989 as Cardiff Industrial Assemblies Limited, used the name Technos Developments between January 27, 1992 and October 21, 1997, and was dissolved June 7, 2016. That dissolution does not mean that the whole Electrocoin group stopped operating in 2016. The original Automatics company, the Sales company and the AfterSales operation appear separately on the public register, and the company continued to trade as Electrocoin. <span class="citation-run">[<a class="asb-ref" href="#ref-53" aria-label="Source 53">53</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="81">There is a later source that illuminates the company&#x27;s 1981 expansion beyond video games. In a 2004 High Court trademark dispute between Electrocoin and Coinworld, the judgment described Electrocoin&#x27;s manufacturing of video and modified imported amusement-with-prize machines before it began its own production of the latter in 1981. It also recorded the sale of the OXO amusement-machine product between 1981 and 1986 and cited a March 28, 1986 Coin Slot article giving a price of £3,000. The press report claimed sales of 25 per month, but the court expressly did not establish how many machines had been sold. At the March 1986 exchange rate, the price would have been about $4,402, or approximately $13,600 in November 2026 US consumer prices. <span class="citation-run">[<a class="asb-ref" href="#ref-22" aria-label="Source 22">22</a>, <a class="asb-ref" href="#ref-23" aria-label="Source 23">23</a>, <a class="asb-ref" href="#ref-24" aria-label="Source 24">24</a>, <a class="asb-ref" href="#ref-25" aria-label="Source 25">25</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="82">The case&#x27;s direct relevance to arcade history is the account of how the company diversified and how the game names and the symbols in its machines were used. The judge dismissed both the claims of infringement and the challenges to the relevant registrations&#x27; validity because neither had been established. It would be wrong to infer that the court invalidated the trademarks, or equally to treat this decision as a sweeping judgment about every competing machine or form of game. The original court record also documents the continued use of the Tottenham Court Road test arcade in the 1990s, making that location identifiable beyond the 1984 Coin Slot Location report.</p>
+</section>
+<section class="company-story-section" id="the-business-after-the-cabinet-boom"><h2>The business after the cabinet boom</h2>
+<p class="master-paragraph" data-master-paragraph="83">The company&#x27;s later public profile describes a May 1992 contract to build and distribute the four-player version of Konami&#x27;s X-Men. The four-player configuration is independently documented as a Konami product; the specific contract date and Electrocoin production figures have not been located in an original trade document, so they remain the firm&#x27;s reported history. The same profile describes the company distributing Data East pinball machines and producing amusement rides based on children&#x27;s characters such as Postman Pat. These activities are consistent with a company whose catalogue had crossed several different areas of amusement equipment since the early 1980s. <span class="citation-run">[<a class="asb-ref" href="#ref-54" aria-label="Source 54">54</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="84">The Konami relationship was renewed publicly in January 2009. An original Konami announcement reproduced by Arcade Heroes on January 22, and reported in the amusement trade press the following day, named Electrocoin Group as the principal distributor and after-sales representative for Konami&#x27;s coin-operated video products in Europe, Russia, the Middle East and Africa. The announcement identified forthcoming products including Guitar Hero Arcade, Dance Dance Revolution X and GTI Club Supermini Festa. Stergides said Electrocoin had last handled the Konami range approximately ten years earlier. That places the earlier relationship in context without proving that every commercial arrangement had ended at an exact date. <span class="citation-run">[<a class="asb-ref" href="#ref-55" aria-label="Source 55">55</a>, <a class="asb-ref" href="#ref-56" aria-label="Source 56">56</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="85">Arcade Belgium reported that the change took effect January 20 and replaced the arrangement with Avranches Automatic, which would remain a supplier without its previous exclusive position. The service manager at Electrocoin, Gary Scoble, explained in the original announcement that the company would support old as well as new Konami amusement machines. Thirty years after Electrocoin began manufacturing Universal&#x27;s licensed arcade games in Britain, it was still carrying out the same general task of supplying foreign arcade products and keeping machines running at the operator&#x27;s location. <span class="citation-run">[<a class="asb-ref" href="#ref-57" aria-label="Source 57">57</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="86">In May 2026, InterGame&#x27;s anniversary-era profile of co-founder John Stergides recorded his more than 55 years in the amusement industry and Electrocoin&#x27;s continuing connection with Konami, including the Dance Dance Revolution range. It described the annual Park Avenue Open Day, when members of the trade could visit the company&#x27;s premises and see products presented together by the suppliers. In January 2026 the company reported that the ICE Landmark Award had been presented to Stergides in recognition of his long career and the approaching fiftieth anniversary of Electrocoin. The company history it tells today places considerable emphasis on its prize-machine products, which continue alongside the supply of amusement equipment. <span class="citation-run">[<a class="asb-ref" href="#ref-4" aria-label="Source 4">4</a>, <a class="asb-ref" href="#ref-58" aria-label="Source 58">58</a>, <a class="asb-ref" href="#ref-59" aria-label="Source 59">59</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="87">A May 2024 company-reprinted InterGame interview described the longstanding relationship with American pinball manufacturers, particularly Stern, and the recent demand from both family entertainment centers and individual home buyers. This earlier account also connects Electrocoin&#x27;s sales with the work of American suppliers rather than claiming all the products as British designs. A March 2026 trade interview described its Middle Eastern partnership with ASI and recalled attendance at an early Dubai industry exhibition. These are dated accounts of the ongoing sales relationships, not proof of the exact number or destination of any old Darius cabinets. <span class="citation-run">[<a class="asb-ref" href="#ref-61" aria-label="Source 61">61</a>, <a class="asb-ref" href="#ref-62" aria-label="Source 62">62</a>]</span></p>
+<p class="master-paragraph" data-master-paragraph="88">The evidence for the 1970s, by contrast, is still incomplete. A more detailed list of the firm&#x27;s first conversion kits, original Welsh production drawings, distributor and factory ledgers, and thoroughly documented survivors of the earliest games would deepen this account considerably. The contemporary trade reports are invaluable because they supply actual dates and the names of people and businesses. They also leave many of the questions a collector might want answered. For example, the four early names Carter preserved are worth pursuing without assigning an unidentified board to any one of them simply because a similar game name appears in an emulator.</p>
+<p class="master-paragraph" data-master-paragraph="89">For a collector of a Goliath, an Electrocoin Cosmic game, a British-built Darius, or an original licensed Neo Geo cabinet, the manufacturer&#x27;s name is part of what makes the machine historically interesting. The company put its name on products of very different origins. An original label on the cabinet, an invoice, a dated advertisement, and the form of the drawer, controls and monitor can all help identify the physical object rather than simply the title that happens to be on the screen today. Electrocoin&#x27;s own photographs give us a starting point for preserving those machines. Much of the next chapter will depend on the cabinets that collectors can still measure, photograph and identify.</p>
+</section><section id="sources"><h2>Sources and references</h2><p>Original British trade publications, operator manuals, flyers, public corporate records, interview accounts and preservation research. Source links identify the surrounding evidence; current snapshots and uncertain dates are marked in the narrative.</p><ol class="source-list"><li id="ref-1" value="1"><a href="https://archive.org/details/coin-slot-location-new-year-1984" target="_blank" rel="noopener">Coin Slot Location, New Year 1984, pp. 14, 16</a></li><li id="ref-2" value="2"><a href="https://archive.org/details/leisure-play-2-1" target="_blank" rel="noopener">Tony Carter, Leisure Play, January 1981, pp. 5, 8, Electrocoin company interview</a></li><li id="ref-3" value="3"><a href="https://find-and-update.company-information.service.gov.uk/company/01256046" target="_blank" rel="noopener">Companies House, Electrocoin Automatics Ltd, company no. 01256046</a></li><li id="ref-4" value="4"><a href="https://www.electrocoin.com/blogs/news/industry-stalwarts-john-stergides-co-founder-of-electrocoin" target="_blank" rel="noopener">Electrocoin, Industry Stalwarts: John Stergides, InterGame, May 2026, vol. 32 issue 5 p. 49</a></li><li id="ref-5" value="5"><a href="https://unglueit-files.s3.amazonaws.com/ebf/9b296840c4804664b82c3a50921d7e49.pdf#page=151" target="_blank" rel="noopener">Alan Meades, Arcade Britannia, MIT Press 2022, p. 137 (PDF p. 151; indexed scholarly text, original ads not recovered)</a></li><li id="ref-6" value="6"><a href="https://allincolorforaquarter.blogspot.com/2012/11/the-atari-50000-centipede-fiasco.html" target="_blank" rel="noopener">Keith Smith, The Atari $50,000 Centipede Fiasco, November 2012, Minesweep cabinet evidence</a></li><li id="ref-7" value="7"><a href="https://archive.org/download/leisure-play-1-1/page/n36.jpg" target="_blank" rel="noopener">Leisure Play, January 1980, original Cosmic Guerilla advertisement, archive leaf 36</a></li><li id="ref-8" value="8"><a href="https://archive.org/download/leisure-play-1-2/page/n34.jpg" target="_blank" rel="noopener">Leisure Play, February 1980, original Cosmic Alien advertisement, archive leaf 34</a></li><li id="ref-9" value="9"><a href="https://archive.org/download/leisure-play-1-6/page/n2.jpg" target="_blank" rel="noopener">Leisure Play, June 1980, original No Man&#x27;s Land advertisement, archive leaf 2</a></li><li id="ref-10" value="10"><a href="https://archive.org/download/leisure-play-1-6/page/n24.jpg" target="_blank" rel="noopener">Leisure Play, June 1980, Universal tank video report, printed p. 29</a></li><li id="ref-11" value="11"><a href="https://archive.org/download/leisure-play-1-9/page/n14.jpg" target="_blank" rel="noopener">Leisure Play, September 1980, charity competition, printed p. 13</a></li><li id="ref-12" value="12"><a href="https://archive.org/download/leisure-play-1-7/page/n25.jpg" target="_blank" rel="noopener">Leisure Play, July 1980, Harem Cat item, printed p. 24</a></li><li id="ref-13" value="13"><a href="https://archive.org/download/leisure-play-1-8/page/n36.jpg" target="_blank" rel="noopener">Leisure Play, August 1980, Universal advertisement, archive leaf 36</a></li><li id="ref-14" value="14"><a href="https://archive.org/download/coin-slot-location-1980-autumn/page/n2.jpg" target="_blank" rel="noopener">Coin Slot Location, Autumn 1980, Magical Spot advertisement, archive leaf 2</a></li><li id="ref-15" value="15"><a href="https://archive.org/download/leisure-play-2-3_202212/page/n71.jpg" target="_blank" rel="noopener">Leisure Play, March 1981, Space Panic advertisement, archive leaf 71</a></li><li id="ref-16" value="16"><a href="https://archive.org/download/leisure-play-2-3_202212/page/n18.jpg" target="_blank" rel="noopener">Leisure Play, March 1981, Blackpool exhibition report, printed p. 17</a></li><li id="ref-17" value="17"><a href="https://archive.org/download/leisure-play-2-9/page/n2.jpg" target="_blank" rel="noopener">Leisure Play, September 1981, Cosmic Avenger original instructions, printed p. 1</a></li><li id="ref-18" value="18"><a href="https://archive.org/download/leisure-play-2-3_202212/page/n10.jpg" target="_blank" rel="noopener">Leisure Play, March 1981, Silicon Fish and Electrocoin Alien Encounters, printed p. 9</a></li><li id="ref-19" value="19"><a href="https://archive.org/download/play-meter-volume-12-number-2-february-1986-600dpi/page/n27.jpg" target="_blank" rel="noopener">David Snook, Corks pop at ATEI, Play Meter, February 1986, p. 32</a></li><li id="ref-20" value="20"><a href="https://archive.org/details/leisure-play-2-11" target="_blank" rel="noopener">Leisure Play, November 1981, London Previews, printed p. 19 and original photo leaf18</a></li><li id="ref-21" value="21"><a href="https://archive.org/details/leisure-play-3-2" target="_blank" rel="noopener">Leisure Play, February 1982, Birmingham ATE photographs, pp. 13, 18</a></li><li id="ref-22" value="22"><a href="https://caselaw.nationalarchives.gov.uk/ewhc/ch/2004/1498" target="_blank" rel="noopener">Electrocoin Automatics Ltd v Coinworld Ltd &amp; Ors, 2004 EWHC 1498 (Ch), June 29 2004, paras. 31, 52, 115, 142</a></li><li id="ref-23" value="23"><a href="https://fred.stlouisfed.org/data/EXUSUK" target="_blank" rel="noopener">Federal Reserve, U.S. dollars per pound sterling monthly EXUSUK data</a></li><li id="ref-24" value="24"><a href="https://fred.stlouisfed.org/data/cpiaucns" target="_blank" rel="noopener">BLS/FRED CPI-U all items monthly, CPIAUCNS</a></li><li id="ref-25" value="25"><a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm" target="_blank" rel="noopener">BLS Consumer Price Index November 2026 table 1, December 10, 2026 release</a></li><li id="ref-26" value="26"><a href="https://planetharriers.blogspot.com/2018/08/darius-pcb-pick-up-from-weymouth-raid.html" target="_blank" rel="noopener">Planet Harriers, Darius PCB – Pick Up from the Weymouth Raid, August 2018; John Stergides firsthand comments</a></li><li id="ref-27" value="27"><a href="https://flyers.arcade-museum.com/videogames/show/3977" target="_blank" rel="noopener">Electrocoin Sales, 1987 original advertisement, Darius / WEC Le Mans / Street Fighter / PlayChoice-10 / Rampage, IAM Andy Welburn collection</a></li><li id="ref-28" value="28"><a href="https://fred.stlouisfed.org/data/AEXUSUK" target="_blank" rel="noopener">Federal Reserve, U.S. dollars per pound sterling annual AEXUSUK data</a></li><li id="ref-29" value="29"><a href="https://flyers.arcade-museum.com/videogames/show/4019" target="_blank" rel="noopener">Electrocoin Sales, 1988 original advertisement, PlayChoice-10 / Street Fighter / Ninja Warriors / Continental Circus, IAM Andy Welburn collection</a></li><li id="ref-30" value="30"><a href="https://flyers.arcade-museum.com/videogames/show/3978" target="_blank" rel="noopener">Electrocoin Sales, 1987 original advertisement, World Wars / Double Dragon / R-Type / Black Tiger, IAM Andy Welburn collection</a></li><li id="ref-31" value="31"><a href="https://flyers.arcade-museum.com/videogames/show/3959" target="_blank" rel="noopener">Electrocoin Sales, 1988 original advertisement, Xenophobe / Street Fighter, IAM Andy Welburn collection</a></li><li id="ref-32" value="32"><a href="https://www.museumofplay.org/app/uploads/2021/09/Guide-to-the-Arcade-flier-collection_Library-and-Archives_031119.pdf" target="_blank" rel="noopener">The Strong Museum, Guide to the Arcade Flier Collection, folder 3 Electrocoin Sales</a></li><li id="ref-33" value="33"><a href="https://flyers.arcade-museum.com/videogames/show/3968" target="_blank" rel="noopener">Electrocoin Centi/Goliath cabinet specification sheet 1988, IAM Andy Welburn collection</a></li><li id="ref-34" value="34"><a href="https://flyers.arcade-museum.com/videogames/show/3988" target="_blank" rel="noopener">Electrocoin Goliath cabinet flyer July 1991, IAM Andy Welburn collection</a></li><li id="ref-35" value="35"><a href="https://flyers.arcade-museum.com/videogames/show/3963" target="_blank" rel="noopener">Electrocoin Bar Line cabinet flyer July 1991, IAM Andy Welburn collection</a></li><li id="ref-36" value="36"><a href="https://flyers.arcade-museum.com/videogames/show/3992" target="_blank" rel="noopener">Electrocoin Midi Driving cabinet flyer July 1991, IAM Andy Welburn collection</a></li><li id="ref-37" value="37"><a href="https://flyers.arcade-museum.com/videogames/show/3991" target="_blank" rel="noopener">Electrocoin Midi cabinet flyer December 1991, IAM Andy Welburn collection</a></li><li id="ref-38" value="38"><a href="https://flyers.arcade-museum.com/videogames/show/3971" target="_blank" rel="noopener">Electrocoin Continental Midi cabinet flyer 1991, IAM Andy Welburn collection</a></li><li id="ref-39" value="39"><a href="https://flyers.arcade-museum.com/videogames/show/4017" target="_blank" rel="noopener">Electrocoin Xenon cabinet flyer July 1991, IAM Andy Welburn collection</a></li><li id="ref-40" value="40"><a href="https://flyers.arcade-museum.com/videogames/show/4005" target="_blank" rel="noopener">Electrocoin Spectrum cabinet flyer December 1991, IAM Andy Welburn collection</a></li><li id="ref-41" value="41"><a href="https://flyers.arcade-museum.com/videogames/show/3986" target="_blank" rel="noopener">Electrocoin Fortune 4 cabinet flyer December 1991, IAM Andy Welburn collection</a></li><li id="ref-42" value="42"><a href="https://flyers.arcade-museum.com/videogames/show/3976" target="_blank" rel="noopener">Electrocoin Duet cabinet flyer July 1991, IAM Andy Welburn collection</a></li><li id="ref-43" value="43"><a href="https://flyers.arcade-museum.com/videogames/show/3982" target="_blank" rel="noopener">Electrocoin Fibreglass Cockpit cabinet flyer 1991, IAM Andy Welburn collection</a></li><li id="ref-44" value="44"><a href="https://flyers.arcade-museum.com/videogames/show/3961" target="_blank" rel="noopener">Electrocoin SNK Neo Geo Arcade Model brochure July 1991, IAM Andy Welburn collection</a></li><li id="ref-45" value="45"><a href="https://flyers.arcade-museum.com/videogames/show/3259" target="_blank" rel="noopener">Electrochoice MGX original manufacturer flyer, catalogued 1990 by IAM, also archived as 1988 by Amiga Resource</a></li><li id="ref-46" value="46"><a href="https://amiga.resource.cx/manual/ElectrochoiceMGX.pdf" target="_blank" rel="noopener">Electrochoice MGX operator manual, original Arcadia system copyright 1987</a></li><li id="ref-47" value="47"><a href="https://www.konixmultisystem.co.uk/index.php?id=kevins_memories" target="_blank" rel="noopener">Kevin&#x27;s memories, Konix Multisystem archive, firsthand former Electrocoin/DeGale software worker account</a></li><li id="ref-48" value="48"><a href="https://www.arcade-museum.com/manuals-videogames/B/Big-Run.pdf#page=28" target="_blank" rel="noopener">Jaleco Big Run manual, p. 28, Jeff Langley Electrocoin AfterSales letter</a></li><li id="ref-49" value="49"><a href="https://find-and-update.company-information.service.gov.uk/company/02384885" target="_blank" rel="noopener">Companies House, Electrocoin After Sales and Service Ltd 02384885</a></li><li id="ref-50" value="50"><a href="https://find-and-update.company-information.service.gov.uk/company/01567398" target="_blank" rel="noopener">Companies House, Electrocoin Sales Ltd 01567398</a></li><li id="ref-51" value="51"><a href="https://find-and-update.company-information.service.gov.uk/company/01692213" target="_blank" rel="noopener">Companies House, London Electrocoin Ltd 01692213</a></li><li id="ref-52" value="52"><a href="https://find-and-update.company-information.service.gov.uk/company/01557059" target="_blank" rel="noopener">Companies House, Electrocoin Leisure (S. Wales) Ltd 01557059</a></li><li id="ref-53" value="53"><a href="https://find-and-update.company-information.service.gov.uk/company/02344576" target="_blank" rel="noopener">Companies House, Electrocoin M.F.G. Ltd 02344576</a></li><li id="ref-54" value="54"><a href="https://www.findtheneedle.co.uk/companies/electrocoin-sales-ltd" target="_blank" rel="noopener">Electrocoin Sales Ltd company profile, Findtheneedle, retrospective company account</a></li><li id="ref-55" value="55"><a href="https://arcadeheroes.com/2009/01/22/konami-europe-embraces-electrocoin-for-distribution/" target="_blank" rel="noopener">Konami original January 2009 master-distributor announcement reproduced by Arcade Heroes, January 22, 2009</a></li><li id="ref-56" value="56"><a href="https://www.amusementsandattractions.com/amusements/news/konami-and-electrocoin-join-forces" target="_blank" rel="noopener">Helen Fletcher, Konami and Electrocoin join forces, Amusements and Attractions, January 23, 2009</a></li><li id="ref-57" value="57"><a href="https://www.arcadebelgium.be/ab.php?d=2009-02-03&amp;l=en&amp;p=news&amp;r=new" target="_blank" rel="noopener">Arcade Belgium, Electrocoin becomes Konami&#x27;s new European master distributor, February 3, 2009</a></li><li id="ref-58" value="58"><a href="https://www.electrocoin.com/blogs/news/john-stergides-snr-honoured-with-ice-landmark-award-in-barcelona-ice-2026" target="_blank" rel="noopener">Electrocoin, John Stergides Snr honoured with ICE Landmark Award in Barcelona, January 27, 2026</a></li><li id="ref-59" value="59"><a href="https://www.electrocoin.com/pages/about-us" target="_blank" rel="noopener">Electrocoin, About Us, company history and contemporary catalogue context</a></li><li id="ref-60" value="60"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1983-03-01/PlayMeter-1983-03-01-176.pdf" target="_blank" rel="noopener">Play Meter, March 1, 1983, printed p. 180, business directory</a></li><li id="ref-61" value="61"><a href="https://www.electrocoin.com/blogs/news/a-man-of-experience" target="_blank" rel="noopener">Electrocoin, A Man of Experience, InterGame interview reprint May 17, 2024</a></li><li id="ref-62" value="62"><a href="https://www.electrocoin.com/blogs/news/electrocoin-has-seen-the-middle-eastern-market-change-plenty-over-its-four-decades-in-the-region" target="_blank" rel="noopener">Electrocoin, Middle Eastern market interview, March 3, 2026</a></li><li id="ref-63" value="63"><a href="https://archive.org/download/leisure-play-1-9/page/n34.jpg" target="_blank" rel="noopener">Leisure Play, September 1980, Magical Spot original advertisement, archive leaf 34</a></li></ol></section><aside class="nic-related" style="border:1px solid #c8beab;padding:12px;margin-top:16px"><strong>Related histories:</strong> <a href="cosmic-guerilla.html">Cosmic Guerilla</a> · <a href="no-mans-land.html">No Man’s Land</a> · <a href="data-east.html">Data East</a> · <a href="jaleco.html">Jaleco</a>.</aside></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Electrocoin · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 30, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
