@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Ryoto Electric | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="Kobe’s obscure arcade manufacturer, a 1979 Attack UFO table, its unusual video hardware and the evidence behind the date.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/ryoto-electric.html">
+<meta property="og:title" content="Ryoto Electric | Arcade Side B">
+<meta property="og:description" content="Kobe’s obscure arcade manufacturer, a 1979 Attack UFO table, its unusual video hardware and the evidence behind the date.">
+<meta property="og:url" content="https://arcadesideb.com/ryoto-electric.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ryoto Electric", "description": "Kobe’s obscure arcade manufacturer, a 1979 Attack UFO table, its unusual video hardware and the evidence behind the date.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": "https://arcadesideb.com/ryoto-electric.html", "image": ["https://arcadesideb.com/assets/ryoto-electric/ryoto-electric-period-company-name.webp"]}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>@media(max-width:620px){.cabinet-dimensions table,.cabinet-dimensions tbody,.cabinet-dimensions tr,.cabinet-dimensions td{display:block;width:100%;min-width:0}.cabinet-dimensions thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cabinet-dimensions tr{margin:0 0 12px;border:1px solid #c8beab;background:#f8f2e7}.cabinet-dimensions td{display:grid;grid-template-columns:minmax(100px,40%) minmax(0,1fr);gap:8px;border:0;border-bottom:1px solid #ddd3c1;overflow-wrap:normal}.cabinet-dimensions td:last-child{border-bottom:0}.cabinet-dimensions td::before{content:attr(data-label);font-weight:700;color:#745322}.cabinet-dimensions td:first-child{font-weight:700}}</style><style>.company-mark #figure-1{max-width:360px;margin:16px auto 0;text-align:center}.company-mark #figure-1 .image-enlarge img{width:360px!important;max-width:100%;height:auto!important}@media(max-width:620px){.company-mark #figure-1{max-width:250px}.company-mark #figure-1 .image-enlarge img{width:250px!important}}</style><style>article .catalogue table,article .cabinet-dimensions table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.9em;margin:1em 0}article .catalogue td,article .catalogue th,article .cabinet-dimensions td,article .cabinet-dimensions th{border:1px solid #c8beab;padding:9px;vertical-align:top;overflow-wrap:anywhere}article .catalogue th,article .cabinet-dimensions th{background:#e0d5bb;text-align:left}article .catalogue .citation-run{white-space:normal}.company-story-section{margin:22px 0}.citation-run{font-size:.9em}.citation-run a{color:#745322}.source-list{padding-left:24px}.source-list li{margin-bottom:8px;overflow-wrap:anywhere}@media(max-width:620px){.catalogue table,.catalogue tbody,.catalogue tr,.catalogue td,.cabinet-dimensions table,.cabinet-dimensions tbody,.cabinet-dimensions tr,.cabinet-dimensions td{display:block!important;width:100%;min-width:0;box-sizing:border-box}.catalogue thead,.cabinet-dimensions thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.catalogue tr,.cabinet-dimensions tr{margin:0 0 12px;border:1px solid #c8beab;background:#f8f2e7}.catalogue td,.cabinet-dimensions td{display:grid!important;grid-template-columns:minmax(90px,38%) minmax(0,1fr);gap:8px;border:0!important;border-bottom:1px solid #ddd3c1!important}.catalogue td:last-child,.cabinet-dimensions td:last-child{border-bottom:0!important}.catalogue td::before,.cabinet-dimensions td::before{content:attr(data-label);font-weight:700;color:#745322}.catalogue .catalogue-value,.cabinet-dimensions .catalogue-value{overflow-wrap:anywhere;min-width:0;max-width:100%}}</style><meta property="og:image" content="https://arcadesideb.com/assets/ryoto-electric/ryoto-electric-period-company-name.webp"></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="rock-ola.html" rel="prev" aria-label="Previous company: Rock-Ola">← Previous Company</a><a href="sanritsu-denki.html" rel="next" aria-label="Next company: Sanritsu Denki">Next Company →</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a> › Ryoto Electric</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Ryoto Electric</h1>
+<p class="deck">Kobe’s obscure arcade manufacturer, a 1979 Attack UFO table, its unusual video hardware and the evidence behind the date.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: December 31, 2026 · Last updated: December 31, 2026</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-snapshot">Company profile</a><a href="#a-machine-older-than-its-database-entry">A machine older than its database entry</a><a href="#the-company-at-a-kobe-address">The company at a Kobe address</a><a href="#the-spring-of-1979">The spring of 1979</a><a href="#manufacturing-permission-and-electrical-approval">Manufacturing permission and electrical approval</a><a href="#the-price-of-a-new-table-game">The price of a new table game</a><a href="#an-original-lease-guide-survives">An original lease guide survives</a><a href="#the-cabinet-and-surviving-physical-evidence">The cabinet and surviving physical evidence</a><a href="#playing-attack-ufo">Playing Attack UFO</a><a href="#a-small-board-and-an-unusual-video-circuit">A small board and an unusual video circuit</a><a href="#the-vic-before-the-home-computer">The VIC before the home computer</a><a href="#rediscovering-the-game-in-emulation">Rediscovering the game in emulation</a><a href="#the-effort-to-understand-surviving-boards">The effort to understand surviving boards</a><a href="#the-other-attack-ufo-and-the-neighboring-machines">The other Attack UFO and the neighboring machines</a><a href="#what-became-of-ryoto-electric">What became of Ryoto Electric?</a><a href="#the-record-that-remains">The record that remains</a><a href="#catalogue">Documented title and equipment catalog</a><a href="#cabinet-specifications">Documented cabinet reference and unresolved dimensions</a><a href="#sources">Sources and references</a></nav><div class="sidebar-note">Dated Japanese trade records · original lease-guide artwork · type-approval rows · hardware preservation. Archival images can be enlarged.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Ryoto Electric company profile" class="company-identity company-profile-standard" id="technical-snapshot"><div class="company-mark"><div class="legal">菱藤電機株式会社 · Ryoto Electric Co.</div><div class="wordmark">Ryoto Electric<span>Kobe, Hyogo Prefecture, Japan</span></div><figure id="figure-1" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-period-company-name.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 1"><img src="assets/ryoto-electric/ryoto-electric-period-company-name.webp" alt="Original printed Japanese company name, 菱藤電機㈱, from the June 15, 1979 Attack UFO product entry. This is a period identification heading, not a reconstructed corporate logo." width="720" height="185" loading="eager" decoding="async"></button><figcaption><strong>Period company identification.</strong> Original printed Japanese company name, 菱藤電機㈱, from the June 15, 1979 Attack UFO product entry. This is a period identification heading, not a reconstructed corporate logo. · <a href="https://onitama.tv/gamemachine/pdf/19790615p.pdf#page=8" target="_blank" rel="noopener">© Amusement Press, Game Machine, no. 121, June 15, 1979, p.15, identity crop.</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">By April 1979</span><span class="snapshot-note">Electrical-appliance type approval 95-1723 is dated April 20, 1979; founding and first-sale day unknown.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">2000 name trace; uncertain</span><span class="snapshot-note">Same-name corporation in a January 2000 corporate EDI code directory; continuous operation not verified.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">1 verified video game</span><span class="snapshot-note">Attack UFO documented June 15, 1979; Taito’s 1974 title and Gifu Tokki Galaxy Force are separate.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Arcade equipment manufacturer</span><span class="snapshot-note">Period Kobe address and president verified; original software author, exact manufacturing arrangements and corporate fate unresolved.</span></div></div></section><div class="public-note">Original Japanese trade notices, regulatory type-approval entries, period lease-guide excerpts and preservation research. Historical identification and modern collector links are distinguished; exact dimensions and corporate continuity remain unresolved.</div><section id="a-machine-older-than-its-database-entry" class="company-story-section"><h2>A machine older than its database entry</h2><p class="master-paragraph" data-master-paragraph="0">A photograph in the June 15, 1979 issue of the Japanese trade newspaper Game Machine shows a compact black table cabinet. An inset photograph of its monitor displays a score table, the title ATTACK UFO, and the words RYOTO ELECTRIC CO. Above the cabinet photograph is something more useful to a company historian than the game's name: the manufacturer's Japanese corporate name, the name of its president, a telephone number and an address in Kobe. The machine's advertised list price was ¥595,000. Printed underneath the photograph is its electrical appliance type approval number, 95-1723. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>]</span></p><p class="master-paragraph" data-master-paragraph="1">Attack UFO is normally placed in 1980 in modern arcade databases and in the MAME driver that has made the game accessible to a new generation of players. The contemporary photograph and product entry establish that the game was already being presented to Japanese amusement operators in June 1979. There is an earlier record, too. Two lists of electrical appliance approvals published in 1983 identify the date attached to Ryoto Electric's 95-1723 number as April 20, 1979. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>]</span></p><p class="master-paragraph" data-master-paragraph="2">That is a significant chronological distinction. A machine could be submitted for electrical approval before the first customer received one, and a trade newspaper could report a product before it was available everywhere. Neither date can be treated as the day on which the first coin was inserted. But together they establish a 1979 approved and documented product. The year given in later software documentation cannot be its earliest known appearance. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><p class="master-paragraph" data-master-paragraph="3">Ryoto's machine belongs to the extraordinarily competitive Japanese market that appeared in the wake of Taito's Space Invaders. It used a compact, microprocessor-based circuit board and a color video system unusual for an arcade game of the period. A surviving promotional booklet reveals that it was also presented as an income-generating investment for people who might have little previous involvement in the amusement business. Those three threads—the industrial product, the commercial proposition, and the game circuitry—are the most securely documented parts of Ryoto Electric's surviving history. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></p><p class="master-paragraph" data-master-paragraph="4">The company has left little readily accessible corporate history. Its founding date, prior product lines, number of employees and the eventual fate of its arcade business remain unknown. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>, <a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>]</span></p><figure id="figure-2" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-price-single-board.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 2"><img src="assets/ryoto-electric/ryoto-electric-1979-price-single-board.webp" alt="The price and specification detail lists a ¥595,000 retail price and describes the unit as a single microcomputer-board game whose content differed from ordinary Invader games." width="600" height="499" loading="lazy" decoding="async"></button><figcaption><strong>Figure 2.</strong> The price and specification detail lists a ¥595,000 retail price and describes the unit as a single microcomputer-board game whose content differed from ordinary Invader games. · <a href="https://onitama.tv/gamemachine/pdf/19790615p.pdf#page=8" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.121, June 15, 1979, p.15, specification excerpt.</a></figcaption></figure></section><section id="the-company-at-a-kobe-address" class="company-story-section"><h2>The company at a Kobe address</h2><p class="master-paragraph" data-master-paragraph="5">The original newspaper identifies the firm as 菱藤電機株式会社, abbreviated in print as 菱藤電機㈱. The name on the game's score screen is the English RYOTO ELECTRIC CO. These two identifying details are present together in the same period product listing. The Japanese spelling is important: similar-sounding electrical manufacturers can turn up in a search for romanized names, but they need not have anything to do with the company that made Attack UFO. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>]</span></p><p class="master-paragraph" data-master-paragraph="6">In June 1979, Game Machine gave Ryoto's address as 神戸市葺合区小野柄通7-1-18, in Onoedori, in what was then Kobe's Fukiai Ward, Hyogo Prefecture. The telephone number was printed as 078(221)3351 and the president as 藤重弘久. An independently documented reading of the president's given name has not been found, so the original characters are retained here rather than supplying a guess. Japan Post gives the local street reading as Onoedori; today it is in Chuo Ward. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-34" class="asb-ref" aria-label="Source 34">34</a>]</span></p><p class="master-paragraph" data-master-paragraph="7">Kobe's municipal history explains the change in the ward name. Fukiai and Ikuta were amalgamated on December 1, 1980 to form Chuo Ward. The same street number in the new district points to a surprisingly well-documented property. An indexed catalogue record from Kobe University's Earthquake Library identifies Onoedori 7-1-18 as the site of the Sannomiya Building North Wing, opposite the city's major railway station. The catalogue describes a photograph of the old building taken in the first months of 1995 and identifies the adjoining commercial properties. Direct access to the image could not be confirmed. <span class="citation-run">[<a href="#ref-33" class="asb-ref" aria-label="Source 33">33</a>, <a href="#ref-35" class="asb-ref" aria-label="Source 35">35</a>]</span></p><p class="master-paragraph" data-master-paragraph="8">The owner, Morimoto Warehouse, dates construction of its original ten-story office building to 1965. Its company history describes this as the start of its substantial office-leasing operation. It was therefore already standing when Game Machine printed Ryoto's address in 1979. The address match suggests that Ryoto's listed business contact was in the Sannomiya office-building complex, rather than demonstrating the location of a production factory. A floor number, lease record or tenant directory from the actual year has not been recovered. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-35" class="asb-ref" aria-label="Source 35">35</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>]</span></p><p class="master-paragraph" data-master-paragraph="9">The original building suffered catastrophic damage in the 1995 Hanshin-Awaji earthquake and was removed. A 2013 announcement from the Development Bank of Japan documents arrangements for financing a replacement on the same site. A January 2017 article in the Japan Elevator Association's journal gives the replacement's exact address and its completion date of November 30, 2015. A modern photograph of the building at that address consequently cannot show the premises that existed when Ryoto was selling its table. The university's earlier photograph is a much more useful historical reference, although it is not evidence that records of Ryoto survived or were destroyed there. <span class="citation-run">[<a href="#ref-35" class="asb-ref" aria-label="Source 35">35</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>, <a href="#ref-38" class="asb-ref" aria-label="Source 38">38</a>]</span></p><p class="master-paragraph" data-master-paragraph="10">The report does not describe the address as a factory, nor does it give the location of a separate assembly plant. It is a contemporary business contact from a directory aimed at operators and distributors. The record places the supplier in Kobe without establishing how much of its equipment was built at that address. It would be quite possible for an electrical firm to have organized board fabrication, cabinet assembly and equipment distribution at different locations, but no particular arrangement has been proved in Ryoto's case. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>]</span></p><p class="master-paragraph" data-master-paragraph="11">There is no recovered employee account that explains the decision to enter the arcade market or identifies the engineers behind the one-board product. The use of the word Electric in the company name is consistent with the nature of the hardware, but is not evidence of earlier manufacturing operations. Nor does the shared use of one character of the Mitsubishi name prove a relationship with that electrical group. Corporate ownership and subcontracting are separate questions from the name printed on a machine. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><p class="master-paragraph" data-master-paragraph="12">Two later administrative publications offer useful, limited corroboration. In a January 2000 standard electronic data interchange company-code directory preserved by JIPDEC, there is an exact-name Japanese corporation under code 118535. A 2015 Japan Pension Service historical establishment-name list for Hyogo independently includes the same name and associated phonetic spelling. Neither document identifies the 1979 president or the arcade cabinet, and neither can establish that a business of the same name remained continuously in operation from 1979. They are leads for a future corporate-record search, not substitutes for a registration history. <span class="citation-run">[<a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>, <a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>]</span></p><figure id="figure-3" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-kobe-company-details.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 3"><img src="assets/ryoto-electric/ryoto-electric-1979-kobe-company-details.webp" alt="Ryoto Electric’s printed Kobe business address, telephone and name of the president. The address is a business contact, not a verified factory location." width="666" height="520" loading="lazy" decoding="async"></button><figcaption><strong>Figure 3.</strong> Ryoto Electric’s printed Kobe business address, telephone and name of the president. The address is a business contact, not a verified factory location. · <a href="https://onitama.tv/gamemachine/pdf/19790615p.pdf#page=8" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.121, June 15, 1979, p.15, contact-detail crop.</a></figcaption></figure></section><section id="the-spring-of-1979" class="company-story-section"><h2>The spring of 1979</h2><p class="master-paragraph" data-master-paragraph="13">To understand Ryoto's place in the trade, it helps to read its little product photograph as the final installment of a much larger survey. Game Machine began its catalogue of Invader machines on April 15, 1979. The original heading of the first feature identifies machines produced with manufacturing authorization; the introduction promises a later treatment of other products. It is a particularly direct view of the market as it existed at the time, before the numerous machines had been sorted into tidy modern genre lists. <span class="citation-run">[<a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>]</span></p><p class="master-paragraph" data-master-paragraph="14">Taito appeared with several versions of its own Space Invaders. The trade paper photographed the standing cabinet, the table model, Space Invaders M and a color table, TT Space Invaders CL. The same survey included machines from Sammy, Logitec, Shin Nihon Kikaku, Jatre and IPM. The machines were catalogued as finished articles of amusement equipment, with contact details, type approval numbers, prices and descriptions of differences in play and construction. <span class="citation-run">[<a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>]</span></p><p class="master-paragraph" data-master-paragraph="15">Game Machine's May 15 issue introduced the survey of models outside that manufacturing-authorization group. Sega occupied an entire page of the spread, while Shoei, Data East and Hoei appeared on the opposite page. The introduction explained that the market was changing quickly and that the newspaper was trying to document the range of available Invader-type equipment at its publication date. A July buyer could have faced a somewhat different selection from a May buyer. <span class="citation-run">[<a href="#ref-5" class="asb-ref" aria-label="Source 5">5</a>]</span></p><p class="master-paragraph" data-master-paragraph="16">The second installment, June 1, expanded the comparison to Nintendo, Nihon Bussan, World Vending, Universal, Omori and other suppliers. It placed visibly similar tables side by side while explaining the differences in their programs, screens or options. This was how a trade publication attempted to make a complicated purchasing market intelligible. It is also why the survey is so valuable to modern research: the author used the company's name over each group of products, rather than treating every title as an isolated game. <span class="citation-run">[<a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>]</span></p><p class="master-paragraph" data-master-paragraph="17">The June 15 installment consisted of another group of manufacturers and suppliers. Ryoto had a single column on page 15, alongside Gifu Tokki's two Galaxy Force models. The photo, price, descriptive text and the little attract-screen image all belong to Ryoto's Attack UFO. There is no second Ryoto machine identified in the column. Its entries were part of a survey that had already dealt with numerous larger and better-known manufacturers. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>]</span></p><p class="master-paragraph" data-master-paragraph="18">The context makes the scale of Ryoto's activity easier to understand. There was a market large enough to attract small regional companies as well as nationally prominent amusement specialists. A manufacturer with one table game might be competing against rivals selling several variants of a similar concept, each available with a different cabinet, monitor or selling arrangement. At a moment of intense demand, the ability to assemble and supply a working machine was commercially meaningful, independently of how long the company's name survived in the trade. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>, <a href="#ref-5" class="asb-ref" aria-label="Source 5">5</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>]</span></p><figure id="figure-4" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-licensed-survey-heading.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 4"><img src="assets/ryoto-electric/ryoto-electric-1979-licensed-survey-heading.webp" alt="Game Machine’s April 15 survey distinguishes the manufacturing-licensed Invader category. The introductory panel identifies plans to cover the other machines in later issues." width="1250" height="227" loading="lazy" decoding="async"></button><figcaption><strong>Figure 4.</strong> Game Machine’s April 15 survey distinguishes the manufacturing-licensed Invader category. The introductory panel identifies plans to cover the other machines in later issues. · <a href="https://onitama.tv/gamemachine/pdf/19790415p.pdf#page=4" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.117, April 15, 1979, p.6, survey-heading excerpt.</a></figcaption></figure><figure id="figure-5" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-nonlicensed-heading.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 5"><img src="assets/ryoto-electric/ryoto-electric-1979-nonlicensed-heading.webp" alt="The first non-manufacturing-license installment, May 15, 1979, with Sega’s examples. The newspaper’s category is not a court finding against Ryoto." width="1240" height="335" loading="lazy" decoding="async"></button><figcaption><strong>Figure 5.</strong> The first non-manufacturing-license installment, May 15, 1979, with Sega’s examples. The newspaper’s category is not a court finding against Ryoto. · <a href="https://onitama.tv/gamemachine/pdf/19790515p.pdf#page=7" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.119, May 15, 1979, p.12, survey-heading excerpt.</a></figcaption></figure><figure id="figure-6" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-other-cocktails.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 6"><img src="assets/ryoto-electric/ryoto-electric-1979-other-cocktails.webp" alt="In the June 1 installment, Nintendo and Nihon Bussan’s color and monochrome table machines appear next to one another. These are period competitor comparisons, not Ryoto products." width="1150" height="1041" loading="lazy" decoding="async"></button><figcaption><strong>Figure 6.</strong> In the June 1 installment, Nintendo and Nihon Bussan’s color and monochrome table machines appear next to one another. These are period competitor comparisons, not Ryoto products. · <a href="https://onitama.tv/gamemachine/pdf/19790601p.pdf#page=6" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.120, June 1, 1979, p.10, selected catalogue columns.</a></figcaption></figure></section><section id="manufacturing-permission-and-electrical-approval" class="company-story-section"><h2>Manufacturing permission and electrical approval</h2><p class="master-paragraph" data-master-paragraph="19">An important distinction runs through the 1979 reports. Game Machine divided the listings according to the manufacturing authorization of Taito's game. Ryoto's Attack UFO appears in the third part of the non-manufacturing-authorization survey. That is the period publication's own categorization. It should not be confused with a conclusion that a court determined Ryoto had copied protected code or infringed a patent. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>, <a href="#ref-5" class="asb-ref" aria-label="Source 5">5</a>]</span></p><p class="master-paragraph" data-master-paragraph="20">The April 15 issue also reported Taito's attempt to secure a provisional injunction to stop the manufacture and sale of certain Invader products, naming World and several businesses. That news appeared on the front page while the equipment survey appeared inside. The legal dispute was a real concern for the industry, but there is no evidence in that report that Ryoto Electric was one of the defendants. The generic designation of a product in a directory cannot be turned into a specific legal finding about its manufacturer. <span class="citation-run">[<a href="#ref-7" class="asb-ref" aria-label="Source 7">7</a>]</span></p><p class="master-paragraph" data-master-paragraph="21">The number under Ryoto's photograph was something different again. In the 1983 issue of Game Machine dated October 15, an entire page lists currently valid electrical appliance type approvals for video game machines between September 1978 and August 1983. The newspaper explains that its information is based on the official gazette and the materials of the Japanese electrical appliance testing laboratory. The numbers concern the electrical classification and approval of the equipment. <span class="citation-run">[<a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>]</span></p><p class="master-paragraph" data-master-paragraph="22">Against number 95-1723, the 1983 list gives the date 54.4.20 and the applicant 菱藤電機㈱, followed by the prefecture Hyogo. The first two numerals represent Showa 54, equivalent to 1979. A separate January 1/15, 1983 compilation lists the same applicant and date in its electronic-applied amusement-equipment category. The earlier list also describes its coverage as a five-year period of permissions and renewals through December 1982. <span class="citation-run">[<a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>]</span></p><p class="master-paragraph" data-master-paragraph="23">These two records use the same approval number as the June 1979 photograph. There is no need to infer the connection from a similar name alone. It's the unique number repeated across the original sources that connects the company, the dated equipment approval and the individual game documented in the trade press. No approval certificate itself has been recovered, but the published compilations are unusually specific about the record behind the number. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>]</span></p><p class="master-paragraph" data-master-paragraph="24">Electrical approval tells us that the design had been presented in an official regulatory process. It does not tell us whether the software was licensed from Taito, whether the manufacturer had a national distribution contract, how many machines had been made or when operators started collecting revenue. The distinction matters particularly for Attack UFO, since the visual resemblance to Invaders gameplay is obvious while its electronics were notably different. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><p class="master-paragraph" data-master-paragraph="25">No more specific first-sale announcement has been found. The exact release or first operation date remains open. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>]</span></p><figure id="figure-7" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1983-approval-list-heading.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 7"><img src="assets/ryoto-electric/ryoto-electric-1983-approval-list-heading.webp" alt="The October 1983 compilation describes the still-current electrical-appliance type approval numbers for video games, covering September 1978 through August 1983." width="1280" height="333" loading="lazy" decoding="async"></button><figcaption><strong>Figure 7.</strong> The October 1983 compilation describes the still-current electrical-appliance type approval numbers for video games, covering September 1978 through August 1983. · <a href="https://onitama.tv/gamemachine/pdf/19831015p.pdf#page=17" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.222, October 15, 1983, p.33, heading and explanatory note.</a></figcaption></figure><figure id="figure-8" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-april-approval-row.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 8"><img src="assets/ryoto-electric/ryoto-electric-1979-april-approval-row.webp" alt="Electrical-appliance approval 95-1723 is listed for Ryoto Electric of Hyogo, dated Showa 54.4.20 (April 20, 1979). Editorial highlight identifies the exact row; this is not a game release date." width="950" height="342" loading="lazy" decoding="async"></button><figcaption><strong>Figure 8.</strong> Electrical-appliance approval 95-1723 is listed for Ryoto Electric of Hyogo, dated Showa 54.4.20 (April 20, 1979). Editorial highlight identifies the exact row; this is not a game release date. · <a href="https://onitama.tv/gamemachine/pdf/19831015p.pdf#page=17" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.222, October 15, 1983, p.33, exact row in context.</a></figcaption></figure><figure id="figure-9" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1983-approval-corroboration.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 9"><img src="assets/ryoto-electric/ryoto-electric-1983-approval-corroboration.webp" alt="A separate January 1983 compilation records the same 95-1723 number and April 20, 1979 date in its electronic amusement equipment section. The exact row is editorially highlighted." width="1000" height="351" loading="lazy" decoding="async"></button><figcaption><strong>Figure 9.</strong> A separate January 1983 compilation records the same 95-1723 number and April 20, 1979 date in its electronic amusement equipment section. The exact row is editorially highlighted. · <a href="https://onitama.tv/gamemachine/pdf/19830101p.pdf#page=17" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.204, January 1/15, 1983, p.32, exact row in context.</a></figcaption></figure></section><section id="the-price-of-a-new-table-game" class="company-story-section"><h2>The price of a new table game</h2><p class="master-paragraph" data-master-paragraph="26">At ¥595,000, Attack UFO was not a particularly cheap substitute for the most famous game in the survey. The April 15 survey priced Taito's standard TT Space Invaders table at ¥460,000, its conventional upright at ¥590,000, Space Invaders M at ¥640,000 and TT Space Invaders CL at ¥580,000. Ryoto's advertised table was close to the price of Taito's color table and slightly above the regular upright. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>]</span></p><p class="master-paragraph" data-master-paragraph="27">The June 1 installment supplied other points of comparison. Nintendo's Space Fever table was listed at ¥460,000 and its color version at ¥600,000. The two Nihon Bussan Moon Base tables were priced at ¥530,000 and ¥680,000, while World's Invader Wars and World Invader were quoted at ¥480,000 and ¥460,000. Universal's Cosmic Monster table and several versions of its sequel occupied different price levels, with a black-and-white Cosmic Monster II table priced at ¥400,000 and its color option at ¥550,000. Ryoto therefore occupied a fairly substantial price bracket rather than undercutting every machine on the market. <span class="citation-run">[<a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>]</span></p><p class="master-paragraph" data-master-paragraph="28">The distinctions were not just the games' names or the shape of the player's cannon. A color monitor, different electronics, additional selectable games, variations in cabinet build or service support could help explain why competing machines did not all have the same list price. Game Machine's descriptions frequently discussed several such differences on the same page. The newspaper did not provide a price breakdown for Ryoto's components, though, so it cannot tell us the company's margin on a machine. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>, <a href="#ref-5" class="asb-ref" aria-label="Source 5">5</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>]</span></p><p class="master-paragraph" data-master-paragraph="29">For an approximate American perspective, the Federal Reserve's annual 1979 exchange-rate series gives an average of 219.0168 yen to one dollar. The quoted ¥595,000 is equivalent to about $2,717 at that annual average. Adjusting that amount by the U.S. consumer price index, from the 1979 annual average of 72.6 to the November 2026 figure of 336.040, gives about $12,575 in November 2026 U.S. purchasing power. This is a historical comparison, not the current collector's value of a rare cocktail machine and not a record of an American sale or import. <span class="citation-run">[<a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>, <a href="#ref-31" class="asb-ref" aria-label="Source 31">31</a>, <a href="#ref-32" class="asb-ref" aria-label="Source 32">32</a>]</span></p><p class="master-paragraph" data-master-paragraph="30">By September 1, 1979, Game Machine was already considering what would happen after the market's initial surge. In its fourth installment on the lessons of the boom, it devoted separate articles to the manufacturers' experience, increasing competition between operators, and the owners of locations where equipment could be placed. The editorial called attention to the ease with which relatively inexperienced businesses had entered the market when the game was popular, and to the importance of improving operations and planning for the longer term. That discussion appeared less than three months after the publication of Ryoto's table. It places the sales booklet's enticing promise of a second income in a market whose trade press was already warning readers to think beyond the boom itself. <span class="citation-run">[<a href="#ref-39" class="asb-ref" aria-label="Source 39">39</a>]</span></p><p class="master-paragraph" data-master-paragraph="31">The list price also cannot directly establish an operator's earnings. A machine's income depended on where it was installed, how often patrons played it and what portion of the receipts went to the location or owner. Parts, service and periods when it was out of operation affected the amount actually earned. The business offer visible on a surviving Attack UFO sales booklet makes this distinction particularly pertinent. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><figure id="figure-10" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-taito-price-comparison.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 10"><img src="assets/ryoto-electric/ryoto-electric-1979-taito-price-comparison.webp" alt="Taito’s own model comparison includes the standard ¥460,000 TT table, ¥640,000 M upright and ¥590,000 upright. These contemporary list prices help place Ryoto’s ¥595,000 table in the market." width="1100" height="1137" loading="lazy" decoding="async"></button><figcaption><strong>Figure 10.</strong> Taito’s own model comparison includes the standard ¥460,000 TT table, ¥640,000 M upright and ¥590,000 upright. These contemporary list prices help place Ryoto’s ¥595,000 table in the market. · <a href="https://onitama.tv/gamemachine/pdf/19790415p.pdf#page=4" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.117, April 15, 1979, p.6, selected Taito columns.</a></figcaption></figure><figure id="figure-11" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-lessons-of-boom.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 11"><img src="assets/ryoto-electric/ryoto-electric-1979-lessons-of-boom.webp" alt="The September 1 editorial heading on the lessons of the Invader boom, alongside discussion of the appeal of the game and the changing commercial marketplace." width="600" height="850" loading="lazy" decoding="async"></button><figcaption><strong>Figure 11.</strong> The September 1 editorial heading on the lessons of the Invader boom, alongside discussion of the appeal of the game and the changing commercial marketplace. · <a href="https://onitama.tv/gamemachine/pdf/19790901p.pdf#page=10" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.126, September 1, 1979, p.18, limited heading excerpt.</a></figcaption></figure></section><section id="an-original-lease-guide-survives" class="company-story-section"><h2>An original lease guide survives</h2><p class="master-paragraph" data-master-paragraph="32">A rare piece of Attack UFO promotional material surfaced in a Japanese auction archive in September 2018. The catalogue-only listing (item q234489696) described an Invader-style television table game, referred to Ryoto Electric and another company, and recorded a closing price of ¥31,500 after thirteen bids on September 16, 2018. The original auction page is no longer available, but the archive still carries the seller's photograph of the booklet's front cover. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><p class="master-paragraph" data-master-paragraph="33">The cover is attractively designed in blue, green and red. Stars surround a large, slanted picture of the game display, a stylized Attack UFO title sits at the upper right, and an illustration of the globe takes up much of the lower left. At the lower right is a color photograph of a table cabinet, with a woodgrain finish under its glass top and metal supports extending out from the body. Compared with the small black-and-white image in Game Machine, it provides a particularly useful impression of the machine's styling. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><p class="master-paragraph" data-master-paragraph="34">The image of the game on the front shows a horizontal arrangement of alien rows above four protective barriers and the player's position at the bottom. As promotional artwork, it is useful evidence for how the product was being sold, but the particular colors on this illustration should not be treated as a precise record of the electronics' palette. The period newspaper's screen photograph and the modern surviving cabinet photograph are useful comparisons. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>]</span></p><p class="master-paragraph" data-master-paragraph="35">It is the lettering near the bottom of the page that changes the interpretation of the catalogue. The Japanese text presents the product as an opportunity for at-home or supplementary work in a new era and describes the booklet as a guide to high-income leasing. The name printed at the foot is ユーホー東京株式会社, rather than Ryoto Electric. The advertising therefore appears to have been aimed at prospective owners of equipment or participants in a leasing business, not simply someone choosing a game for a large existing arcade. <span class="citation-run">[<a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><p class="master-paragraph" data-master-paragraph="36">The precise legal connection between the two names is uncertain. Yūhō Tokyo could have been a distributor, a leasing business or another kind of commercial intermediary associated with marketing the table. The cover establishes that it promoted a machine identified by the earlier Ryoto report, but a wholesale agreement, a financing contract and the company's complete corporate address have not been recovered. The inside pages of the booklet would be especially useful for resolving those questions. The seller's description of the item is not a substitute for the missing pages. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><p class="master-paragraph" data-master-paragraph="37">That marketing approach was well suited to the design of the product. A table cabinet could stand in a restaurant, café or other establishment without requiring the proprietor to install a conspicuous large upright. A location owner might have space for a game even if running an arcade was not the main business. The booklet does not provide evidence that a particular purchaser realized the advertised returns. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><figure id="figure-12" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-original-attack-ufo-title.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 12"><img src="assets/ryoto-electric/ryoto-electric-original-attack-ufo-title.webp" alt="Authentic Attack UFO title artwork and full-color promotional wording from the undated period lease-guide cover recovered via the September 2018 auction archive." width="561" height="170" loading="lazy" decoding="async"></button><figcaption><strong>Figure 12.</strong> Authentic Attack UFO title artwork and full-color promotional wording from the undated period lease-guide cover recovered via the September 2018 auction archive. · <a href="https://kougaction.xii.jp/img/20180916/q234489696.jpg" target="_blank" rel="noopener">Yuho Tokyo period lease guide, undated; original cover photograph archived by kougaction.xii.jp, item q234489696 (2018); title-detail excerpt.</a></figcaption></figure><figure id="figure-13" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-original-lease-guide-slogan.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 13"><img src="assets/ryoto-electric/ryoto-electric-original-lease-guide-slogan.webp" alt="The period sales guide advertises a new kind of home or supplementary business and presents the offer as a high-income lease guide. It documents the commercial pitch, not actual profits." width="301" height="88" loading="lazy" decoding="async"></button><figcaption><strong>Figure 13.</strong> The period sales guide advertises a new kind of home or supplementary business and presents the offer as a high-income lease guide. It documents the commercial pitch, not actual profits. · <a href="https://kougaction.xii.jp/img/20180916/q234489696.jpg" target="_blank" rel="noopener">Yuho Tokyo period lease guide, archived auction item q234489696, 2018; limited original printed marketing text.</a></figcaption></figure><figure id="figure-14" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-original-lease-guide-cabinet.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 14"><img src="assets/ryoto-electric/ryoto-electric-original-lease-guide-cabinet.webp" alt="The original guide’s color photograph of the woodgrain table cabinet with splayed supports, and the printed publisher name, Yuho Tokyo. The interior pages and precise contractual relationship have not been recovered." width="518" height="324" loading="lazy" decoding="async"></button><figcaption><strong>Figure 14.</strong> The original guide’s color photograph of the woodgrain table cabinet with splayed supports, and the printed publisher name, Yuho Tokyo. The interior pages and precise contractual relationship have not been recovered. · <a href="https://kougaction.xii.jp/img/20180916/q234489696.jpg" target="_blank" rel="noopener">Yuho Tokyo period lease guide; cover photograph archived by kougaction.xii.jp, item q234489696, September 16, 2018; limited original artwork excerpt.</a></figcaption></figure></section><section id="the-cabinet-and-surviving-physical-evidence" class="company-story-section"><h2>The cabinet and surviving physical evidence</h2><p class="master-paragraph" data-master-paragraph="38">The official 1979 photograph shows a low rectangular table rather than an upright. The screen sits within the tabletop; control and other hardware are incorporated into the body below it. The cabinet has splayed metal legs or supports that leave the center beneath the machine open. The same basic cabinet form is visible in the booklet's much clearer color photograph. The available views are useful for recognizing the equipment even when no readable manufacturer label is present. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><p class="master-paragraph" data-master-paragraph="39">A related machine reappeared in December 2025 on a Japanese auction site. An arcade collecting forum posted the listing as an example of an available full cabinet. The archived seller photograph shows the machine with its screen illuminated, two blue instruction cards under the glass, controls at the edges of the top and a coin-insertion label. The title identity on the instruction cards matches the family of the period lease-guide artwork, which makes this a much stronger visual record than a generic photograph of a Japanese Invader table. <span class="citation-run">[<a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>]</span></p><p class="master-paragraph" data-master-paragraph="40">The seller described the cabinet as working, including sound. The photo establishes that its screen was displaying the game at the moment photographed. It cannot establish an independent service test, a complete inventory of its parts or the original condition of each part. It is valuable because the cabinet is recognizable as the same product rather than because it represents a reliably restored specimen. <span class="citation-run">[<a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>]</span></p><p class="master-paragraph" data-master-paragraph="41">Although a table photograph can help a cabinet builder understand its general shape, no factory woodworking plans, measured survivor drawings or dimensions have been located for Ryoto's model. The manufacturer's monitor size and original equipment weight also remain unverified. A modern description of a surviving table or a shipping estimate would not automatically provide either of those factory specifications. No measurements have therefore been interpolated from the photographed proportions. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>]</span></p><p class="master-paragraph" data-master-paragraph="42">The original product approval number offers a practical clue for a collector who encounters a similar cabinet. If a surviving machine carries an original electrical identification plate, a transcription or photograph of that plate might establish an independent relation to the product entry. A photograph of the manufacturer label together with the whole set of control panels, cabinet internals and visible serial identifiers would be much more informative than a generic picture of the game running. The historical number to compare is 95-1723, rather than the approval number of a different table beside it in the newspaper. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>]</span></p><figure id="figure-15" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-cabinet-detail.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 15"><img src="assets/ryoto-electric/ryoto-electric-1979-cabinet-detail.webp" alt="Close period cabinet photograph of Attack UFO, a low table cabinet rather than an upright. The form is recognizable, but factory measurements have not been located." width="589" height="750" loading="lazy" decoding="async"></button><figcaption><strong>Figure 15.</strong> Close period cabinet photograph of Attack UFO, a low table cabinet rather than an upright. The form is recognizable, but factory measurements have not been located. · <a href="https://onitama.tv/gamemachine/pdf/19790615p.pdf#page=8" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.121, June 15, 1979, p.15, cabinet detail.</a></figcaption></figure></section><section id="playing-attack-ufo" class="company-story-section"><h2>Playing Attack UFO</h2><p class="master-paragraph" data-master-paragraph="43">The attract display photographed in Game Machine and the later emulator screens preserve much of the game's basic instruction set. At the top of the display are spaces for player one's score, the highest score and player two's score. The Japanese prompt asks for a coin. One player requires one coin; the two-player selection requires two. The company name occupies a separate line near the bottom of the attract screen. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>]</span></p><p class="master-paragraph" data-master-paragraph="44">The scoring display gives the title ATTACKUFO and depicts three ordinary invader types and a saucer. In the preserved emulator display, the yellow invader is worth thirty points, the blue invader twenty and the red invader ten. Opposite the saucer is a question mark and the Japanese おたのしみ, which roughly conveys a surprise or something to look forward to. The exact saucer scoring rule is not supplied by the screen and should not be guessed from Space Invaders. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>]</span></p><p class="master-paragraph" data-master-paragraph="45">The ordinary enemy formation appears as eleven columns and five rows. Color is used to distinguish the top row from the pair of middle rows and the pair at the bottom. Four barriers lie between the player's lower firing position and the formation. The character graphics are composed against a dark field with a bright horizontal line at the base. It is a recognizable fixed-screen alien shooter; the original promotional display says just as much without using Taito's title as the game's own name. <span class="citation-run">[<a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>]</span></p><p class="master-paragraph" data-master-paragraph="46">The control configuration defined in MAME supports a left-right joystick and one action button for each player. It also supports a coin input and separate start buttons for one and two players. The opposed controls of the cocktail form make alternating play appropriate to the table format. The current driver has configurations for three, four, five or six lives and for a bonus life at either 1,000 or 1,500 points, with three lives and 1,000 points as the defaults in that configuration. These are settings in the preservation model, not a substitute for an original printed operator's switch chart. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>]</span></p><p class="master-paragraph" data-master-paragraph="47">As in other games in the same family, protecting the firing position, choosing a gap through the shelters, watching the enemy formation's movement and prioritizing the most valuable targets are useful fundamentals. The advantage of a barrier is temporary; it can separate the player from an attacking formation but also limits where shots can pass. The attract table gives a clear reason to value the top row more than the bottom one. Beyond that, the exact patterns of advancing rounds and the saucer's scoring algorithm should be investigated from reliable game footage or authentic instructions rather than imported wholesale from another Invader game. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>]</span></p><p class="master-paragraph" data-master-paragraph="48">The retrospective screenshots show a color presentation, but the specific colors of a particular emulator version do not establish that the surviving machine's monitor had precisely that same appearance. This caution is unusually relevant here because the video chip itself is at the center of the machine's preservation history. The period evidence is nevertheless clear that the product was presented as a full-color machine. The color sales booklet makes that a prominent part of its pitch. <span class="citation-run">[<a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>]</span></p><figure id="figure-16" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-attract-screen.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 16"><img src="assets/ryoto-electric/ryoto-electric-1979-attract-screen.webp" alt="The actual 1979 printed attract-screen photograph contains the ATTACKUFO title, 30/20/10-point scoring legend, question-mark saucer and RYOTO ELECTRIC CO. credit. This is historical printed evidence, not a modern screenshot." width="493" height="650" loading="lazy" decoding="async"></button><figcaption><strong>Figure 16.</strong> The actual 1979 printed attract-screen photograph contains the ATTACKUFO title, 30/20/10-point scoring legend, question-mark saucer and RYOTO ELECTRIC CO. credit. This is historical printed evidence, not a modern screenshot. · <a href="https://onitama.tv/gamemachine/pdf/19790615p.pdf#page=8" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.121, June 15, 1979, p.15, period display photograph.</a></figcaption></figure></section><section id="a-small-board-and-an-unusual-video-circuit" class="company-story-section"><h2>A small board and an unusual video circuit</h2><p class="master-paragraph" data-master-paragraph="49">The June 1979 trade-paper text describes the machine as using a one-board microcomputer design and says its content differs substantially from ordinary Invader games. It is the most concise contemporary technical statement so far recovered about the product. For a machine of this size, the ability to combine a processor, video and sound system and the memory and auxiliary logic on a single printed circuit board was noteworthy. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>]</span></p><p class="master-paragraph" data-master-paragraph="50">A photograph reproduced during a 2017 hardware discussion depicts the compact green board. Eight numbered integrated circuits in two groups, five smaller memory packages and three larger forty-pin packages are conspicuous. There are edge and plug connectors, a small switch bank and an oscillator fitted among the components. The photograph's provenance is less secure than the original product report, but its overall component layout agrees with observations recorded in an early version of the MAME driver. <span class="citation-run">[<a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></p><p class="master-paragraph" data-master-paragraph="51">That older driver describes the main processor as a 6502, gives a crystal frequency of 14.318 MHz, and identifies five 2114-style memory devices near the larger packages. The two other forty-pin devices were more difficult to identify. The source includes tentative questions about a CIA 6526-style I/O device and a derivative of the MOS 6560 video chip. The question marks are meaningful; the observations do not purport to be a complete factory schematic. <span class="citation-run">[<a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><p class="master-paragraph" data-master-paragraph="52">Later emulation models the principal I/O chip as a 6821 peripheral interface adapter. In a conventional 6502 system, an interface chip of this kind offers a means of communicating with switches, controls and other external devices. The software's current implementation maps the game's coin and control inputs to ports on the simulated adapter. Its developer still flags verification of the actual I/O chip as an unresolved point. It is reasonable to describe the modeled functions, with that important qualification about the actual silicon fitted to an original cabinet. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><p class="master-paragraph" data-master-paragraph="53">The game program is represented in the emulator's source as eight separate one-kilobyte images, totaling eight kilobytes. The program and memory-mapped hardware occupy a sixteen-kilobyte address range. Screen and tile information are handled through memory read by the video controller. That arrangement explains why a board intended for a relatively limited type of game did not necessarily need the same extensive separate circuits used by other video hardware. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></p><p class="master-paragraph" data-master-paragraph="54">The current MAME clock definitions model the processor and controller at about 1.022727 MHz, derived from a 14.318181 MHz oscillator divided by fourteen. Its configured active display covers a rectangle of 23 by 22 eight-pixel units before rotation, resulting in a portrait display of 176 by 184 pixels in the emulator. The orientation is implemented as a 270-degree rotation of the underlying hardware display. These values are precise descriptions of the present emulation configuration. No independently measured oscilloscope timing or factory specification sheet for a working Ryoto board has been recovered. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-17" class="asb-ref" aria-label="Source 17">17</a>]</span></p><p class="master-paragraph" data-master-paragraph="55">The choice of a 6502 and a character-oriented video controller also makes the prospect of directly reusing the Taito hardware design much less plausible than the obvious resemblance of the games' themes might suggest. Ryoto's hardware was built around a distinctive graphics approach. Its executable and exact intellectual-property history are separate questions; the evidence supports an independent hardware implementation without establishing every aspect of the program's authorship. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p></section><section id="the-vic-before-the-home-computer" class="company-story-section"><h2>The VIC before the home computer</h2><p class="master-paragraph" data-master-paragraph="56">Original technical literature from Commodore's MOS Technology semiconductor division presents the 6560 and 6561 Video Interface Chip as devices intended for several kinds of color display. Arcade and home games were specifically among the advertised applications, along with low-cost terminals and other electronic display systems. The chip combined programmable character graphics, generation of a color television signal and various sound functions. Its relatives later became familiar to users of Commodore's VIC-20 computer. <span class="citation-run">[<a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="57">The datasheet explains a system that can use ordinary eight-bit ROM and four-bit RAM and address up to sixteen kilobytes. Graphics are generated from programmable character patterns; color is held separately from the character information. The part can generate sixteen colors, and its sound circuitry includes independent tone generators and a noise source. There are also analog input and other features that hardware designers could use in different applications. <span class="citation-run">[<a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="58">This was appealing for equipment designers because integrating those capabilities reduced the number of separate components needed to produce a game screen and sound. A contemporary article in the July 1982 issue of COMPUTE! discusses the chip as an economical way of adding color display and audio to a microprocessor system. It provides useful period context for the attraction of this architecture to a manufacturer, but it describes the standard chip and example applications, not the actual Ryoto board. <span class="citation-run">[<a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></p><p class="master-paragraph" data-master-paragraph="59">The MOS literature differentiates the NTSC-oriented 6560 from the PAL-oriented 6561. Its pin descriptions include separate color and sync/luminance signals. These are not the same thing as the individually supplied red, green and blue video channels familiar to people converting later arcade boards. The distinction became an issue many decades later when a repairer attempted to diagnose a surviving Attack UFO board. <span class="citation-run">[<a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>]</span></p><p class="master-paragraph" data-master-paragraph="60">Modern MAME defines a special device for Attack UFO in addition to its ordinary MOS 6560 and 6561 devices. The normal video-chip model can select different character-display modes. The Attack UFO-specific path uses a single-bit character pattern against a background, with all four color-data bits available for the foreground instead of using one of the bits as the ordinary multicolor-mode selector. The software also accounts for differences in the way the game positions and displays the character field. <span class="citation-run">[<a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-17" class="asb-ref" aria-label="Source 17">17</a>]</span></p><p class="master-paragraph" data-master-paragraph="61">That is a useful way of stating the current evidence: the game behaves sufficiently differently from a conventional VIC implementation that the emulator models it separately. The name and precise revision of the silicon originally fitted to the boards remains uncertain. It may be related to an early or modified version of the product family; neither a readable factory component list nor a verified examination of the particular silicon die has been located for this machine. <span class="citation-run">[<a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>]</span></p><p class="master-paragraph" data-master-paragraph="62">Attack UFO is thus an unusually early documented arcade application of a VIC-like color-display architecture. The 1979 type approval and product listing are especially interesting in light of the chip family's subsequent association with home computing. They do not establish that Ryoto commissioned the chip's design, that Commodore manufactured the arcade board, or that this was the first commercial use of the technology anywhere. Those stronger claims would require another class of evidence. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></p><figure id="figure-17" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-mos-vic-original-datasheet.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 17"><img src="assets/ryoto-electric/ryoto-electric-mos-vic-original-datasheet.webp" alt="Portion of original MOS Technology/Commodore 6560/6561 data sheet: character graphics, color and audio architecture with the standard pin configuration. This describes the standard chip family, not a verified Ryoto factory schematic." width="1045" height="850" loading="lazy" decoding="async"></button><figcaption><strong>Figure 17.</strong> Portion of original MOS Technology/Commodore 6560/6561 data sheet: character graphics, color and audio architecture with the standard pin configuration. This describes the standard chip family, not a verified Ryoto factory schematic. · <a href="https://archive.6502.org/datasheets/mos_6560_6561_vic.pdf" target="_blank" rel="noopener">MOS Technology / Commodore, 6560/6561 video interface chip, original technical datasheet p.1, limited technical excerpt.</a></figcaption></figure></section><section id="rediscovering-the-game-in-emulation" class="company-story-section"><h2>Rediscovering the game in emulation</h2><p class="master-paragraph" data-master-paragraph="63">On August 14, 2005, MAME's 0.99u2 release included Attack Ufo among newly supported games. A contemporary development report published the following day describes the game's graphics, colors and sound being emulated using previous work on the VIC family. It identifies important differences in the internal structure of the chip used in the arcade machine. The development record is an unusual window into how such hardware becomes recognizable again long after the original producer has vanished from the trade press. <span class="citation-run">[<a href="#ref-18" class="asb-ref" aria-label="Source 18">18</a>, <a href="#ref-19" class="asb-ref" aria-label="Source 19">19</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>]</span></p><p class="master-paragraph" data-master-paragraph="64">Tomasz Slanina is credited as the author of the driver. In the historical source preserved under an earlier GitHub revision, the heading describes the machine as from 1980 followed by a question mark. The uncertainty is more revealing than the standardized date in modern listings. It indicates that even the preservation documentation was not originally presenting the year as a fully resolved archival fact. <span class="citation-run">[<a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><p class="master-paragraph" data-master-paragraph="65">The modern driver retains the 1980 year without the question mark in the machine definition. Other databases have repeated this familiar date, in many cases because the entry describes the machine supported by MAME. This consistency explains why a collector who searches for Attack UFO commonly encounters 1980, but it does not give the date greater authority than an original source printed in 1979. The contemporary approved product precedes that conventional year. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><p class="master-paragraph" data-master-paragraph="66">The preservation model also retains a question about the speed of the game. When dealing with a small board whose display chip and some other functions are not fully identified, correct clock rates and timing are particularly important. A game may be playable and still not match perfectly the responsiveness or visuals that players remember from the original machine. This is a case in which the emulator's own notes are more helpful than a blanket assertion about accuracy. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>]</span></p><p class="master-paragraph" data-master-paragraph="67">The software documentation now provides a basis for comparing program behavior, photographs and new physical discoveries. The dated approval and trade newspaper contribute the commercial history that emulation alone could not supply. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-18" class="asb-ref" aria-label="Source 18">18</a>]</span></p></section><section id="the-effort-to-understand-surviving-boards" class="company-story-section"><h2>The effort to understand surviving boards</h2><p class="master-paragraph" data-master-paragraph="68">In December 2017, the VIC-20 community's Denial forum became the site of an extended investigation into the hardware. Lance Ewing started a discussion after encountering references to a VIC-style chip having been used on an arcade board. The compact board photograph and the comments in the older MAME driver gave participants several useful starting points, though they were working at first from the relatively small images of the circuit board rather than a working original specimen. <span class="citation-run">[<a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></p><p class="master-paragraph" data-master-paragraph="69">The exchange illustrates the care required in relating a photo to a circuit description. The eight identifiable numbered packages could be compared with the program's eight image declarations, while the position of five smaller memory chips appeared consistent with the layout preserved in the source comments. Some of the large integrated circuits, however, had no readily legible identification marks in the available image. Participants debated the possible video and I/O chips and the differences between the arcade machine and the later production VIC controller. <span class="citation-run">[<a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></p><p class="master-paragraph" data-master-paragraph="70">Another contributor tried running the arcade program on a VIC-20. Although both systems use 6502-family processors and related video hardware, their memory arrangements and system software were different. The reported experiments found that the game's screen-memory placement overlapped locations used by the home computer's operating routines; making the game work involved further workarounds. A working control demonstration did not amount to evidence that the game had originally been written for the home computer. <span class="citation-run">[<a href="#ref-25" class="asb-ref" aria-label="Source 25">25</a>]</span></p><p class="master-paragraph" data-master-paragraph="71">By December 10 Ewing reported that a custom emulator was working. His experiments explored the arcade application's special display behavior, including its use of the normal chip's configuration bits in a different fashion. The contributors' work was primarily aimed at understanding what was so distinctive about that chip and board, rather than establishing a complete history of the Kobe manufacturer. <span class="citation-run">[<a href="#ref-26" class="asb-ref" aria-label="Source 26">26</a>]</span></p><p class="master-paragraph" data-master-paragraph="72">A more recent physical investigation was reported in the UKVAC arcade collecting forum, beginning in April 2024. A repairer working on a customer's board described unusually compact construction, eight older EPROMs and sanded identification marks on the main circuits. The investigation included trying to establish which of the boards' video outputs corresponded to luminance and color. This is first-person repair evidence of a surviving unit, although no original factory manual was available to the repairer. <span class="citation-run">[<a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>]</span></p><p class="master-paragraph" data-master-paragraph="73">The later discussion continued in 2025. The repairer explained that despite tracing the circuit and testing possible replacement components, the unit had not been successfully returned to operation and was sent back. A failure of the VIC-like component was suspected, but not conclusively established. His findings and the earlier computer-emulation work converged on the problem of how to reproduce a device whose characteristics are not exactly those of the later standard production part. <span class="citation-run">[<a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-26" class="asb-ref" aria-label="Source 26">26</a>, <a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>]</span></p><p class="master-paragraph" data-master-paragraph="74">That account is a reminder that preserving the machine requires more than preserving executable images. A photographed, identified, tested board and a properly measured component or manufacturer schematic would help settle technical questions that remain open even after years of software work. The case also helps explain the practical value of the December 2025 cabinet photograph, which shows a separately encountered table with the screen operating. It is evidence that complete examples have survived, not a guarantee that replacement parts or service documentation exist. <span class="citation-run">[<a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>]</span></p></section><section id="the-other-attack-ufo-and-the-neighboring-machines" class="company-story-section"><h2>The other Attack UFO and the neighboring machines</h2><p class="master-paragraph" data-master-paragraph="75">One of the least obvious pitfalls in searching for Ryoto is the existence of a different arcade game with the same English title. An English-language Japanese industry supplement dated November 29, 1982 gives Taito's video-game chronology. August 1974 is the entry for Taito's Attack UFO, situated between Basketball TV from April 1974 and Speed Race from November 1974. That chronology was published within the industry, by people compiling the manufacturer's products only a few years after those games had been made. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></p><p class="master-paragraph" data-master-paragraph="76">The Taito entry is not a reference to the Ryoto cocktail table. Its placement in the manufacturer's chronology predates the Invader boom, and the year independently demonstrates why a search by title alone can retrieve photographs or product descriptions of a different piece of equipment. Both products can legitimately be called Attack UFO without either identifying one as the other. Ryoto's 1979 column is unambiguous about its own company's name and the machine to which it belongs. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></p><p class="master-paragraph" data-master-paragraph="77">The same English supplement contains evidence relevant to a second confusion. Its Sun Electronics entry identifies Gifu Tokki as an earlier subcontractor that became a manufacturer; under that organization it lists Galaxy Force and Galaxy Force CL in April 1979. This corroborates what can be seen in the original June 1979 survey, where the two columns for Galaxy Force sit beneath the heading for Gifu Tokki. The Ryoto heading belongs solely to the Attack UFO column immediately adjacent to them. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></p><p class="master-paragraph" data-master-paragraph="78">A table automatically read from the original newspaper can misinterpret the boundary and place the black-and-white Galaxy Force under Ryoto. Inspection of the actual page makes the layout clear. The two Galaxy Force machines share the adjacent company's heading and approval number. Ryoto's separate telephone number and president are located over its own machine. The second independent industry chronology supports the visual reading. This is why Galaxy Force has not been admitted to Ryoto's arcade catalogue. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></p><p class="master-paragraph" data-master-paragraph="79">The documentary identity of this company is particularly dependent on details of that kind. A corporate historian who follows an erroneous title association might build out a catalogue that appears more extensive than it was or search the wrong manufacturer's technical documentation for a schematic. A reader who encounters a 1974 title or a later 1980 listing can now compare each against the actual 1979 evidence rather than relying solely on similarity of wording. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>]</span></p><figure id="figure-18" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1982-taito-title-distinction.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 18"><img src="assets/ryoto-electric/ryoto-electric-1982-taito-title-distinction.webp" alt="The 1982 English-language Taito product chronology lists the separate Attack UFO in August 1974. The highlighted date/title prevent confusion with Ryoto’s later cocktail." width="665" height="590" loading="lazy" decoding="async"></button><figcaption><strong>Figure 18.</strong> The 1982 English-language Taito product chronology lists the separate Attack UFO in August 1974. The highlighted date/title prevent confusion with Ryoto’s later cocktail. · <a href="https://onitama.tv/gamemachine/pdf/19821129m.pdf#page=11" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.201, November29 1982, English supplement p.20, Taito chronology excerpt.</a></figcaption></figure><figure id="figure-19" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1979-gifu-ryoto-columns.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 19"><img src="assets/ryoto-electric/ryoto-electric-1979-gifu-ryoto-columns.webp" alt="The actual 1979 column boundaries: both Galaxy Force variants are beneath Gifu Tokki, with Ryoto Electric heading only the separate Attack UFO column. Automated text extraction obscures this distinction." width="1081" height="1250" loading="lazy" decoding="async"></button><figcaption><strong>Figure 19.</strong> The actual 1979 column boundaries: both Galaxy Force variants are beneath Gifu Tokki, with Ryoto Electric heading only the separate Attack UFO column. Automated text extraction obscures this distinction. · <a href="https://onitama.tv/gamemachine/pdf/19790615p.pdf#page=8" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.121, June15 1979, p.15, three-column comparison.</a></figcaption></figure><figure id="figure-20" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-1982-gifu-sun-confirmation.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 20"><img src="assets/ryoto-electric/ryoto-electric-1982-gifu-sun-confirmation.webp" alt="The 1982 English supplement’s Sun Electronics/Gifu Tokki entry independently identifies Galaxy Force and Galaxy Force CL. Neither is a verified Ryoto Electric title." width="778" height="1022" loading="lazy" decoding="async"></button><figcaption><strong>Figure 20.</strong> The 1982 English supplement’s Sun Electronics/Gifu Tokki entry independently identifies Galaxy Force and Galaxy Force CL. Neither is a verified Ryoto Electric title. · <a href="https://onitama.tv/gamemachine/pdf/19821129m.pdf#page=11" target="_blank" rel="noopener">© Amusement Press, Game Machine, no.201, November29 1982, English supplement p.20, Sun Electronics chronology crop.</a></figcaption></figure></section><section id="what-became-of-ryoto-electric" class="company-story-section"><h2>What became of Ryoto Electric?</h2><p class="master-paragraph" data-master-paragraph="80">An English-language Japanese manufacturer list published in Game Machine on April 15, 1980 records companies including Nintendo, Irem, Nihon Bussan, Namco, Omori, Sega, Taito, Gifu Tokki and several others. Ryoto does not appear in that list. Because the listing is a selection rather than an authenticated exhaustive corporate register, the absence cannot establish when Ryoto ceased producing games, whether it had already left the industry or whether it continued doing unreported work. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>]</span></p><p class="master-paragraph" data-master-paragraph="81">The January and October 1983 electrical appliance approval compilations still include its 1979 number among the dated approvals falling within the respective surveys' coverage. Those references therefore tell us about the continuing documentary status of the product approval over the period surveyed, not present-day manufacture of the machine, the survival of the company as a going concern or a new 1983 release. No independently verified 1983 Ryoto release has been identified. <span class="citation-run">[<a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>]</span></p><p class="master-paragraph" data-master-paragraph="82">The January 2000 directory is a useful extension of the trail precisely because it is unrelated to video-game catalogues. It is a standard-company-code book prepared for electronic commercial data interchange. In its alphabetical index and again in the numerical list, the characters 菱藤電機株式会社 appear next to code 118535. The name is an exact textual match with the 1979 firm. It could be evidence of the same corporation remaining in business in an altogether different field or of a historical code continuing to appear in the directory, but the listing supplies no address or corporate registration chain that would resolve the issue. <span class="citation-run">[<a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>]</span></p><p class="master-paragraph" data-master-paragraph="83">The Hyogo establishment-name document dated January 15, 2015 confirms the phonetic rendering associated with the corporate name, including リヨウトウデンキ. Its purpose is not to catalogue the arcade industry, and its introduction specifically explains that appearance in the list does not establish involvement of the named establishment in any incident. Although a name match in the correct region is historically useful, the document should not be used to infer current operation, legal continuity or anything about the company's conduct. <span class="citation-run">[<a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>]</span></p><p class="master-paragraph" data-master-paragraph="84">There is no authenticated evidence of a founding year or closure date, a takeover by another manufacturer, an arcade engineering department's staff list, or a formal relationship with a later game-development company. One arcade video game has been independently identified under its name; that is not evidence the company made nothing else. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>, <a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>]</span></p><figure id="figure-21" class="inline-archive-figure nic-figure" data-image-id="ryoto-electric-2000-same-name-company-code.webp"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 21"><img src="assets/ryoto-electric/ryoto-electric-2000-same-name-company-code.webp" alt="Exact-name corporation 菱藤電機株式会社 appears under code 118535 in the January 2000 EDI code book. Highlighted row is corroborative name evidence only, not proof of continuous corporate operation." width="950" height="351" loading="lazy" decoding="async"></button><figcaption><strong>Figure 21.</strong> Exact-name corporation 菱藤電機株式会社 appears under code 118535 in the January 2000 EDI code book. Highlighted row is corroborative name evidence only, not proof of continuous corporate operation. · <a href="https://www.jipdec.or.jp/archives/publications/J0000553.pdf#page=81" target="_blank" rel="noopener">JIPDEC, January 2000 EDI Standard Company Code Book, p.128 / PDF142, numeric index excerpt.</a></figcaption></figure></section><section id="the-record-that-remains" class="company-story-section"><h2>The record that remains</h2><p class="master-paragraph" data-master-paragraph="85">For the moment, the reliably authenticated arcade catalogue consists of Attack UFO. The company's existence as a Japanese manufacturer associated with that cabinet is clear from the contemporaneous survey. The April 1979 approval number and June 1979 product photographs can be linked through the printed identifiers; the address and president are known; the booklets and cabinet evidence add information about how the product looked and how it was marketed. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><p class="master-paragraph" data-master-paragraph="86">The one genuinely identified machine also offers an excellent example of how an apparently familiar game concept could be assembled around a radically different type of video circuit. Its unusual hardware has been of interest to emulator authors, Commodore enthusiasts and arcade repairers, and the differences from the later standard VIC are still being investigated. An original circuit diagram, readable part markings or a fully documented survivor would clarify the issues left in the modern technical records. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>]</span></p><p class="master-paragraph" data-master-paragraph="87">For anyone in a position to examine the surviving promotional booklet, its interior pages are an especially promising lead. They might give more details on the lease plan and equipment specification, the company's relationship to Yuho Tokyo, an installation procedure, or a contact address not visible on the cover. A cabinet's original documentation and an electrical ID plate bearing the same number as the period survey would be useful independent evidence. The unresolved questions should be treated as research opportunities, not completed through conjecture. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><p class="master-paragraph" data-master-paragraph="88">The first thing the modern record needs, however, is a correction to its chronology. Ryoto Electric's Attack UFO was an approved electrical amusement machine in April 1979 and had appeared in a contemporary catalogue of available Invader-type games by June of that year. The precise commercial release date may remain unknown, but the company and its machine need no longer be assigned solely to 1980. Ryoto's name was already printed on the screen and beside the photographed cabinet in 1979. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>]</span></p><div id="catalogue" class="catalogue"><h3>Documented title and equipment catalog</h3><table><thead><tr><th scope="col">Title</th><th scope="col">Year / date</th><th scope="col">Category</th><th scope="col">Evidence status</th></tr></thead><tbody><tr><td data-label="Title"><span class="catalogue-value">Attack UFO</span></td><td data-label="Year / date"><span class="catalogue-value">1979 electrical approval April 20; trade-survey June 15</span></td><td data-label="Category"><span class="catalogue-value">Original colour fixed shooter, cocktail table</span></td><td data-label="Evidence status"><span class="catalogue-value">One verified game in Ryoto's column. Approval 95-1723; 1980 conventional emulation metadata, exact launch day unknown. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>]</span></span></td></tr><tr><td data-label="Title"><span class="catalogue-value">Attack UFO lease guide</span></td><td data-label="Year / date"><span class="catalogue-value">Undated period cover; actual sale archive Sep 16 2018</span></td><td data-label="Category"><span class="catalogue-value">Marketing document</span></td><td data-label="Evidence status"><span class="catalogue-value">Published by ユーホー東京株式会社; original company relationship and contract terms uncertain. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></span></td></tr><tr><td data-label="Title"><span class="catalogue-value">Attack UFO (Taito comparator)</span></td><td data-label="Year / date"><span class="catalogue-value">August 1974</span></td><td data-label="Category"><span class="catalogue-value">Separate Taito video game</span></td><td data-label="Evidence status"><span class="catalogue-value">Contemporary 1982 Taito catalogue chronology, not Ryoto's game. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></span></td></tr><tr><td data-label="Title"><span class="catalogue-value">Galaxy Force and Galaxy Force CL (comparator)</span></td><td data-label="Year / date"><span class="catalogue-value">April 1979</span></td><td data-label="Category"><span class="catalogue-value">Gifu Tokki/Sun Electronics video games</span></td><td data-label="Evidence status"><span class="catalogue-value">1979 #121 original both under Gifu Tokki; 1982 English supplement credits Sun Electronics/Gifu Tokki. Not a Ryoto title. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></span></td></tr></tbody></table></div><div id="cabinet-specifications" class="cabinet-dimensions"><h3>Documented cabinet reference and unresolved dimensions</h3><table><thead><tr><th scope="col">Model</th><th scope="col">Height</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Display / construction</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td data-label="Model"><span class="catalogue-value">Attack UFO cocktail table</span></td><td data-label="Height"><span class="catalogue-value">Not found</span></td><td data-label="Width"><span class="catalogue-value">Not found</span></td><td data-label="Depth"><span class="catalogue-value">Not found</span></td><td data-label="Display / construction"><span class="catalogue-value">Colour CRT below tabletop; low table, opposed control areas, four splayed support legs; verified period photograph and art.</span></td><td data-label="Evidence"><span class="catalogue-value">1979 original photograph approval 95-1723, ¥595,000 list; undated period color lease-guide cover; surviving cabinet seller photo modern; dimensions and original factory weight unresolved. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>]</span></span></td></tr></tbody></table></div></section><section id="sources"><h2>Sources and references</h2><p class="source-note">Original Japanese trade reports, appliance-approval lists, period lease-guide excerpts, corporate and technical sources. Modern collector photographs are linked as artifact evidence, not reproduced here. The company name treatment is authentic period print, not a reconstructed corporate logo. Historical images are credited; no unrestricted reproduction or merchandise rights are asserted.</p><ol class="source-list research-sources"><li id="ref-1" value="1"><a href="https://onitama.tv/gamemachine/pdf/19790615p.pdf#page=8" target="_blank" rel="noopener">Game Machine #121, June 15, 1979, printed pp.14–15 / PDF p.8; original Ryoto name, Kobe address, president, Attack UFO machine and screen photo, price and type approval.</a></li><li id="ref-2" value="2"><a href="https://onitama.tv/gamemachine/pdf/19831015p.pdf#page=17" target="_blank" rel="noopener">Game Machine #222, October 15, 1983, p.33 / PDF p.17; electrical-appliance type approval list with Ryoto Electric 95-1723 and date April 20, 1979.</a></li><li id="ref-3" value="3"><a href="https://onitama.tv/gamemachine/pdf/19830101p.pdf#page=17" target="_blank" rel="noopener">Game Machine #204, January 1/15, 1983, p.32 / PDF p.17; electrical appliance authorization 95-1723 and date.</a></li><li id="ref-4" value="4"><a href="https://onitama.tv/gamemachine/pdf/19790415p.pdf#page=4" target="_blank" rel="noopener">Game Machine #117, April 15, 1979, pp.6–7 / PDF p.4; original Taito manufacturing-licensed Invader machine survey.</a></li><li id="ref-5" value="5"><a href="https://onitama.tv/gamemachine/pdf/19790515p.pdf#page=7" target="_blank" rel="noopener">Game Machine #119, May 15, 1979, pp.12–13 / PDF p.7; original non-manufacturing-license survey, part one.</a></li><li id="ref-6" value="6"><a href="https://onitama.tv/gamemachine/pdf/19790601p.pdf#page=6" target="_blank" rel="noopener">Game Machine #120, June 1, 1979, pp.10–11 / PDF p.6; original non-manufacturing-license survey, part two.</a></li><li id="ref-7" value="7"><a href="https://onitama.tv/gamemachine/pdf/19790415p.pdf#page=1" target="_blank" rel="noopener">Game Machine #117, April 15, 1979, p.1 / PDF p.1; Taito's reported provisional injunction against World and several firms; Ryoto not independently identified as defendant.</a></li><li id="ref-8" value="8"><a href="https://onitama.tv/gamemachine/pdf/19800415p.pdf#page=10" target="_blank" rel="noopener">Game Machine #140, April 15, 1980, p.18 / PDF p.10; English manufacturer list not listing Ryoto, not conclusive evidence of closure.</a></li><li id="ref-9" value="9"><a href="https://onitama.tv/gamemachine/pdf/19821129m.pdf#page=11" target="_blank" rel="noopener">Game Machine #201, November 29, 1982, English supplement p.20 / PDF p.11; separate Taito Attack UFO dated 8/74, Gifu Tokki/Sun Electronics Galaxy Force variants.</a></li><li id="ref-10" value="10"><a href="https://kougaction.xii.jp/items/show/27/2018-09/" target="_blank" rel="noopener">Archived September 2018 auction index, item q234489696; Attack UFO period lease guide cover, sale price and bids.</a></li><li id="ref-11" value="11"><a href="https://kougaction.xii.jp/img/20180916/q234489696.jpg" target="_blank" rel="noopener">Actual colorful period lease guide front cover published by ユーホー東京株式会社, preserved in 2018 auction photographs; direct image, undated cover.</a></li><li id="ref-12" value="12"><a href="https://www.jipdec.or.jp/archives/publications/J0000553.pdf#page=81" target="_blank" rel="noopener">JIPDEC, January 2000 EDI Standard Company Code Book, printed p.71 / PDF p.81 and printed p.128 / PDF p.142; same-name company code 118535, no corroborating address.</a></li><li id="ref-13" value="13"><a href="https://www.nenkin.go.jp/service/nenkinkiroku/torikumi/mitougou/hyogo.files/JigyousyoIchiran_4240_201209.pdf#page=13" target="_blank" rel="noopener">Japan Pension Service, January 15, 2015 Hyogo historical establishment-name list, p.13; name reading only and express disclaimer; cannot prove business continuity.</a></li><li id="ref-14" value="14"><a href="https://github.com/mamedev/mame/blob/master/src/mame/misc/attckufo.cpp" target="_blank" rel="noopener">MAME current official source for attckufo (Tomasz Slanina); hardware model, inputs, year, unresolved I/O and timing notes.</a></li><li id="ref-15" value="15"><a href="https://github.com/mamedev/mame/blob/7c19aac60e12d6f5ea301bdb34d7826a01e0b06f/src/mame/drivers/attckufo.cpp" target="_blank" rel="noopener">MAME historical official source pinned 7c19aac60e12d6f5ea301bdb34d7826a01e0b06f; uncertain 1980(?) date, initial PCB observations and tentative CIA chip identification.</a></li><li id="ref-16" value="16"><a href="https://github.com/mamedev/mame/blob/master/src/devices/sound/mos6560.cpp" target="_blank" rel="noopener">MAME current official MOS656x source and model of Attack UFO-specific VIC behavior.</a></li><li id="ref-17" value="17"><a href="https://github.com/mamedev/mame/blob/master/src/devices/sound/mos6560.h" target="_blank" rel="noopener">MAME official MOS656x header, clock, timing constants.</a></li><li id="ref-18" value="18"><a href="https://wiki.mamedev.org/index.php?title=MAME_0.99u2" target="_blank" rel="noopener">MAME Developer Wiki official release history, 0.99u2 August 14, 2005; Attack Ufo added.</a></li><li id="ref-19" value="19"><a href="https://www.mamedev.org/?p=31" target="_blank" rel="noopener">MAME developer contemporary release announcement of August 14, 2005, version 0.99u2.</a></li><li id="ref-20" value="20"><a href="https://www.emu-france.com/news/10360-arcade-mame-wip/" target="_blank" rel="noopener">Emu-France, August 15, 2005, contemporary MAME development update crediting VIC-like architecture and video/sound work.</a></li><li id="ref-21" value="21"><a href="https://archive.6502.org/datasheets/mos_6560_6561_vic.pdf" target="_blank" rel="noopener">Original Commodore/MOS Technology 6560/6561 Video Interface Chip datasheet; original commercial chip functions and marketing applications, not an Attack UFO schematic.</a></li><li id="ref-22" value="22"><a href="https://sparklogic.ru/docs/pdfs/commodore-component-data-catalog-1981.pdf#page=85" target="_blank" rel="noopener">Commodore Component Data Catalog 1981, original 6560/6561 chapter; standard video chip architecture.</a></li><li id="ref-23" value="23"><a href="https://www.atarimagazines.com/compute/issue26/186_1_HOW_TO_USE_THE_6560_VIDEO_INTERFACE_CHIP.php" target="_blank" rel="noopener">COMPUTE! issue 26, July 1982, "How to Use the 6560 Video Interface Chip"; historical contemporary engineering article.</a></li><li id="ref-24" value="24"><a href="https://www.sleepingelephant.com/~sleeping/ipw-web/bulletin/bb/viewtopic.php?t=8775" target="_blank" rel="noopener">Denial VIC-20 forum, initial December 2017 thread, first-person research by Lance Ewing and contributors; archived PCB photograph and historic source link.</a></li><li id="ref-25" value="25"><a href="https://sleepingelephant.com/ipw-web/bulletin/bb/viewtopic.php?start=15&amp;t=8775" target="_blank" rel="noopener">Denial forum second page, December 2017 VIC-20 experimental port discussion and memory layout obstacle.</a></li><li id="ref-26" value="26"><a href="https://sleepingelephant.com/ipw-web/bulletin/bb/viewtopic.php?start=30&amp;t=8775" target="_blank" rel="noopener">Denial forum third page, December 2017 emulator and VIC variant discussion; firsthand preservation experiments.</a></li><li id="ref-27" value="27"><a href="https://www.ukvac.com/forum/threads/craziest-pcb-ever-from-1980-need-help.83304/" target="_blank" rel="noopener">UKVAC forum, April 2024–December 2025, first-person repair attempt and reported surviving cocktail auction; not factory record.</a></li><li id="ref-28" value="28"><a href="https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0112/user/36e81d458c9fe1aa725547fa8fcaed2ff9ad6cac980ad40bd2d82186e4f2895d/i-img1080x1080-17647520603117vulsxh21721.jpg" target="_blank" rel="noopener">Archived 2025 Yahoo seller photograph referenced by UKVAC, surviving Attack UFO cocktail cabinet, modern photograph link-only.</a></li><li id="ref-29" value="29"><a href="https://hang-about.sakura.ne.jp/invaders_3.htm" target="_blank" rel="noopener">Hang-about Japanese retrospective, Attack UFO screenshots and subjective modern pacing observations; images direct at00.jpg, at01.jpg, at02.jpg.</a></li><li id="ref-30" value="30"><a href="https://fred.stlouisfed.org/data/AEXJPUS" target="_blank" rel="noopener">Federal Reserve Board via FRED, annual USD/JPY spot exchange rates, 1979 average.</a></li><li id="ref-31" value="31"><a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202312.pdf#page=4" target="_blank" rel="noopener">BLS historical CPI-U annual averages, 1979 annual value.</a></li><li id="ref-32" value="32"><a href="https://www.bls.gov/news.release/archives/cpi_12102026.htm" target="_blank" rel="noopener">BLS official November 2026 CPI release, latest observed price index; conversion basis.</a></li><li id="ref-33" value="33"><a href="https://www.city.kobe.lg.jp/d49614/kuyakusho/chuoku/shoukai/rekisi/rekishi_top.html" target="_blank" rel="noopener">Kobe City Chuo Ward historical account; Fukiai and Ikuta merged December 1, 1980.</a></li><li id="ref-34" value="34"><a href="https://www.post.japanpost.jp/cgi-zip/zipcode.php?zip=651-00" target="_blank" rel="noopener">Japan Post official postal directory; modern pronunciation of 小野柄通 is オノエドオリ.</a></li><li id="ref-35" value="35"><a href="https://da.lib.kobe-u.ac.jp/da/eqb/0100051982/" target="_blank" rel="noopener">Kobe University Earthquake Library, January–March 1995 indexed catalogue metadata of dated Sannomiya Building North Wing damage photograph, exact 7-1-18 street address; direct access unavailable; reuse requires prior permission; link only.</a></li><li id="ref-36" value="36"><a href="https://job.mynavi.jp/27/pc/search/corp50439/outline.html?site_preference=pc" target="_blank" rel="noopener">Morimoto Warehouse corporate recruitment profile and chronology, 1965 original Sannomiya Building North Wing construction; former building destroyed and removed after earthquake.</a></li><li id="ref-37" value="37"><a href="https://www.dbj.jp/news/20130927_0000013565.html" target="_blank" rel="noopener">Development Bank of Japan, Sept. 27 2013, official financing notice for reconstruction of original Sannomiya Building North Wing site damaged in 1995 earthquake.</a></li><li id="ref-38" value="38"><a href="https://www.n-elekyo.or.jp/about/elevatorjournal/pdf/Journal13_03.pdf#page=1" target="_blank" rel="noopener">Japan Elevator Association, January 2017 original Elevator Journal p.1, replacement building exact address and construction completed Nov. 30 2015.</a></li><li id="ref-39" value="39"><a href="https://onitama.tv/gamemachine/pdf/19790901p.pdf#page=10" target="_blank" rel="noopener">Game Machine #126, September 1, 1979, pp.18–19 / PDF p.10; original editorial on the boom, manufacturers and operators, location owners and longer-term business prospects; actual scan visually reviewed.</a></li></ol></section><aside class="nic-related">Related histories: <a href="sun-electronics.html">Gifu Tokki / Sun Electronics comparator</a> · <a href="omori.html">Omori Electric</a></aside></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Ryoto Electric · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated December 31, 2026 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
