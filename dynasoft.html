@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Dynasoft: Big Bucks, Big Top and the business of giving old machines a second life | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="A Missouri maker turned old Pac-Man machines into quiz games, then brought programmable electronics and retrofit kits to the prize crane.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/dynasoft.html">
+<meta property="og:title" content="Dynasoft: Big Bucks, Big Top and the business of giving old machines a second life | Arcade Side B">
+<meta property="og:description" content="A Missouri maker turned old Pac-Man machines into quiz games, then brought programmable electronics and retrofit kits to the prize crane.">
+<meta property="og:url" content="https://arcadesideb.com/dynasoft.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Dynasoft: Big Bucks, Big Top and the business of giving old machines a second life", "description": "A Missouri maker turned old Pac-Man machines into quiz games, then brought programmable electronics and retrofit kits to the prize crane.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": "https://arcadesideb.com/dynasoft.html", "image": ["https://arcadesideb.com/assets/dynasoft/logo.png"]}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-mark #figure-1{max-width:290px;margin:16px auto 0;text-align:center}.company-mark #figure-1 .image-enlarge img{width:250px!important;max-width:100%;height:auto!important}@media(max-width:620px){.company-mark #figure-1{max-width:220px}.company-mark #figure-1 .image-enlarge img{width:205px!important}}</style><style>article .catalogue table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88em;margin:1em 0}article .catalogue td,article .catalogue th{border:1px solid #c8beab;padding:9px;vertical-align:top;overflow-wrap:anywhere}article .catalogue th{background:#e0d5bb;text-align:left}.company-story-section{margin:22px 0}.citation-run{font-size:.9em;white-space:normal}.citation-run a{color:#745322}.source-list{padding-left:24px}.source-list li{margin-bottom:8px;overflow-wrap:anywhere}@media(max-width:620px){.catalogue table,.catalogue tbody,.catalogue tr,.catalogue td{display:block!important;width:100%;min-width:0;box-sizing:border-box}.catalogue thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.catalogue tr{margin:0 0 12px;border:1px solid #c8beab;background:#f8f2e7}.catalogue td{display:grid!important;grid-template-columns:minmax(90px,38%) minmax(0,1fr);gap:8px;border:0!important;border-bottom:1px solid #ddd3c1!important}.catalogue td:last-child{border-bottom:0!important}.catalogue td::before{content:attr(data-label);font-weight:700;color:#745322}.catalogue .catalogue-value{overflow-wrap:anywhere;min-width:0;max-width:100%}}</style><style>@media(max-width:620px){.hero h1{font-size:clamp(28px,8.4vw,36px);line-height:1.08}}</style><meta property="og:image" content="https://arcadesideb.com/assets/dynasoft/logo.png"></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="dooyong-industrial.html" rel="prev" aria-label="Previous company: Dooyong Industrial">← Previous Company</a><a href="elcon.html" rel="next" aria-label="Next company: Elcon Industries">Next Company →</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a> › Dynasoft</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Dynasoft: Big Bucks, Big Top and the business of giving old machines a second life</h1>
+<p class="deck">A Missouri maker turned old Pac-Man machines into quiz games, then brought programmable electronics and retrofit kits to the prize crane.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: January 1, 2027 · Last updated: January 1, 2027</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-snapshot">Company profile</a><a href="#missouri-1986">Missouri, 1986</a><a href="#a-machine-worth-saving">A machine worth saving</a><a href="#a-game-with-two-commercial-identities">A game with two commercial identities</a><a href="#big-bucks-at-the-joystick">Big Bucks at the joystick</a><a href="#the-engineering-inside-the-converted-cabinet">The engineering inside the converted cabinet</a><a href="#an-operator-s-view-of-the-crane-boom">An operator's view of the crane boom</a><a href="#four-ways-to-run-a-prize-crane">Four ways to run a prize crane</a><a href="#converting-a-real-mechanism">Converting a real mechanism</a><a href="#the-move-to-ozark-and-a-countertop-crane">The move to Ozark and a countertop crane</a><a href="#a-product-that-outlived-the-name">A product that outlived the name</a><a href="#preservation-and-the-products-we-can-count">Preservation and the products we can count</a><a href="#company-and-product-attribution">Company and product attribution</a><a href="#catalogue">Role-aware title and product catalogue</a><a href="#open-historical-questions">Open historical questions</a><a href="#sources">Sources and references</a></nav><div class="sidebar-note">Original conversion flyer · company booth · Big Top crane · later trade records. Illustrations can be enlarged.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Dynasoft company profile" class="company-identity company-profile-standard" id="technical-snapshot"><div class="company-mark"><div class="legal">Dynasoft Inc.</div><div class="wordmark">Dynasoft<span>Joplin and Ozark, Missouri, USA</span></div><figure id="figure-1" class="inline-archive-figure nic-figure" data-image-id="logo.png"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 1"><img src="assets/dynasoft/logo.png" alt="Dynasoft name as printed on the original 1986 Big Bucks sales flyer. A historical wordmark excerpt, not an independently authenticated corporate emblem." width="430" height="79" loading="eager" decoding="async"></button><figcaption><strong>Historic printed company name.</strong> Dynasoft name as printed on the original 1986 Big Bucks sales flyer. A historical wordmark excerpt, not an independently authenticated corporate emblem. · <a href="https://flyers.arcade-museum.com/videogames/show/1214" target="_blank" rel="noopener">Dynasoft, Big Bucks Trivia Quest, two-sided 1986 sales flyer</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">Documented by early 1986</span><span class="snapshot-note">Earlier founding estimate c. 1982 unverified; first dated game records in 1986.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">1987–88 transition</span><span class="snapshot-note">Expanded to Ozark Nov 1987; 1988 trade records market Big Top through Omni Products. Legal relationship unresolved.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">1 confirmed video title; 3 other offerings</span><span class="snapshot-note">Big Bucks Trivia Quest, Big Top upright, Big Top retrofit kit, Little Top countertop announcement.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Video and crane conversion developer; manufacturer</span><span class="snapshot-note">Peter Filiberti engineered both major products; Coindata licensed Big Bucks, Omni later marketed Big Top.</span></div></div></section><div class="public-note">Original sales literature, trade-show photographs and the manager’s interview establish the Missouri firm’s video and crane products. The Omni product lineage is distinguished from any unproven corporate merger.</div><section id="missouri-1986" class="company-story-section"><h2>Missouri, 1986</h2><p class="master-paragraph" data-master-paragraph="0">The green Big Bucks Trivia Quest sales flyer shows a cabinet that looks as if it might have been standing in an arcade for several years before someone painted a dollar bill across its marquee. Dynasoft wanted to make a cabinet that had already paid for itself interesting again. For $399 at suggested retail, a shop could buy a conversion with game electronics, front and side artwork, control-panel graphics and even the plastic molding around the cabinet edges. An old Pac-Man or Ms. Pac-Man was the intended host. The result was a television-quiz-show game operated with the familiar four-way joystick. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>]</span></p><figure id="figure-2" class="inline-archive-figure nic-figure" data-image-id="big-bucks-front.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 2"><img src="assets/dynasoft/big-bucks-front.jpg" alt="Original 1986 sales flyer showing cabinet, eight game screens and $399 suggested retail for the conversion kit." width="850" height="1104" loading="lazy" decoding="async"></button><figcaption><strong>Figure 2.</strong> Original 1986 sales flyer showing cabinet, eight game screens and $399 suggested retail for the conversion kit. · <a href="https://flyers.arcade-museum.com/videogames/show/1214" target="_blank" rel="noopener">Dynasoft, Big Bucks Trivia Quest, two-sided 1986 sales flyer</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="1">The same Missouri firm soon appeared in a different corner of the amusement trade, surrounded by plush animals, cranes and prize dispensers. Its red Big Top cabinet used a microprocessor to control the mechanism above the prizes. A countertop model named Little Top was announced the following year. A separate conversion kit promised to bring many of the improvements to older cranes without replacing their complete cabinets. In both markets, Dynasoft sold operators a way of obtaining new service from existing investments. Only one conventional videogame has been securely identified from the firm. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-42" class="asb-ref" aria-label="Source 42">42</a>]</span></p><p class="master-paragraph" data-master-paragraph="2">Dynasoft Inc. is securely identifiable in the surviving record as a Missouri-based amusement-equipment company. In 1986, its address was 3218 McConnell Street, Joplin, Missouri 64801. The first fully attributable commercial records recovered here are for Big Bucks in early 1986, followed by Big Top in the autumn. A circa-1982 starting date sometimes appears in lists, but no incorporation certificate or contemporary advertisement establishes that year. Nor does an operator's earlier career establish the age of the business itself. This distinction is particularly important because unrelated computer-software companies used similar names in the same decade. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-43" class="asb-ref" aria-label="Source 43">43</a>]</span></p><p class="master-paragraph" data-master-paragraph="3">There is unusually good evidence about the people behind the machines, despite the lack of a conventional corporate history. A January 1987 trade interview names Mark Reynolds as Dynasoft's general manager and describes the development of the crane. Engineer Peter Filiberti, in his later professional résumé, identifies both Big Bucks and Big Top as projects he developed for Dynasoft in 1986. A color photograph from a 1987 convention identifies four people at its exhibit: Caren Shantz, Sandra Cantrell, Bill Shantz and Phil Wiley. Their job titles and the ownership structure are not stated. The company is therefore visible at several distinct levels: through its products, the person whose design work made them possible, the manager who described their business objectives and the people presenting them to prospective buyers. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>]</span></p><p class="master-paragraph" data-master-paragraph="4">Through early 1987, the firm occupied the Joplin address printed on the 1986 game flyer. Later advertisements give a second Joplin address. In November 1987 the trade press announced a much larger facility in Ozark, Missouri. By July 1988 a company called Omni Products, using a different telephone number in the same local area, was advertising Big Top cranes and conversion kits. The evidence establishes a continuation of the named crane product, but not the legal form of the transition. Following the products and the addresses is more productive than treating a corporate dissolution date as known when it is not. <span class="citation-run">[<a href="#ref-17" class="asb-ref" aria-label="Source 17">17</a>, <a href="#ref-18" class="asb-ref" aria-label="Source 18">18</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-25" class="asb-ref" aria-label="Source 25">25</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>]</span></p></section><section id="a-machine-worth-saving" class="company-story-section"><h2>A machine worth saving</h2><p class="master-paragraph" data-master-paragraph="5">Conversion kits were familiar in 1986. Big Bucks used one for an unusual kind of game. The original Pac-Man family was designed around movement through a maze, with limited text, instantly recognizable characters and a control panel optimized for four directions. A question-and-answer game could use the same lever while asking the player to do something very different. A dollar-signed game screen could occupy the original vertical monitor; the four directions could correspond to four possible answers. Very little of the physical environment needed to change for the player's experience to become unfamiliar. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="6">A conversion also made sense in the kinds of establishments where a dedicated new release was a substantial purchase. Cabinets cost money to transport, store and maintain. The coin-door assembly, display, speaker, power wiring and cabinet represented years of accumulated mechanical usefulness. When the entertainment inside a box stopped attracting enough play, those parts did not instantly become worthless. An inexpensive kit offered route operators an intermediate option between leaving the old game in place and purchasing an entirely new cabinet. Dynasoft's flyer addresses precisely this dilemma: the old platform becomes the basis of a new amusement, with the substantial cabinet investment already made. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>]</span></p><p class="master-paragraph" data-master-paragraph="7">The March 1986 trade buying guide gives a view of the market that explains the attractiveness of the proposal. Its illustrated pages place the Big Bucks cabinet alongside licensed games, conversion kits and complete uprights from Bally Sente, Cinematronics, Cardinal and other makers. Other pages distinguish Coindata's imported software licenses from local conversions created for existing boards. Manufacturers and distributors did not all have the same role in supplying these machines. In the same publication a title could be sold by one firm, licensed from another, manufactured in a different form or fitted into an operator's own cabinet. The catalogue was a snapshot of products available for the route business, not a list of original programmers. <span class="citation-run">[<a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>]</span></p><p class="master-paragraph" data-master-paragraph="8">Dynasoft aimed to avoid some of the most expensive and intimidating aspects of a conversion. Its flyer claimed the new electronics plugged into the host platform without soldering, that no monitor rotation was necessary, and that there was no drilling of the control panel. A fifteen-minute electronics installation was the company's sales claim. It is not a measured installation time for every existing cabinet: worn sockets, altered wiring and physical condition would affect an actual conversion. Nevertheless the promised short installation is integral to the product's economics, because time spent taking a machine out of service and rebuilding it was an additional cost not shown on a kit price tag. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>]</span></p><p class="master-paragraph" data-master-paragraph="9">The company provided more than a logic board. The front and reverse of the flyer refer to plexiglass artwork, decals, control-panel overlay, five-piece graphics and replacement T-molding. A route owner did not have to leave a machine looking like Pac-Man with a different game inside it. A new title over the monitor and new decorative panels would tell a customer at a glance that the old contents were gone. The cabinet photograph shows a light-sided upright with a dark front and bright bursts of color on its marquee and side graphics. The styling is deliberately louder than a text-only quiz might suggest. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>]</span></p><figure id="figure-3" class="inline-archive-figure nic-figure" data-image-id="big-bucks-back.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 3"><img src="assets/dynasoft/big-bucks-back.jpg" alt="Reverse of the original flyer, documenting installation, compatibility, kit contents and the Joplin manufacturer." width="850" height="1104" loading="lazy" decoding="async"></button><figcaption><strong>Figure 3.</strong> Reverse of the original flyer, documenting installation, compatibility, kit contents and the Joplin manufacturer. · <a href="https://flyers.arcade-museum.com/videogames/show/1214" target="_blank" rel="noopener">Dynasoft, Big Bucks Trivia Quest, two-sided 1986 sales flyer</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="10">The kit was advertised for upright and cocktail Pac-Man and Ms. Pac-Man cabinets, but the reverse says other cabinets could be used if the required Pac-Man motherboard was present. That is a carefully defined compatibility claim rather than an assertion of a universal system. The existing board was not incidental to how the new title functioned. Dynasoft's add-on electronics took advantage of that particular host, so simply putting the conversion in an arbitrary vertical cabinet would not by itself make it work. The original logic architecture and accessible four-direction controls remained part of the design. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="11">At suggested retail the $399 kit represented a substantial transaction, even in the mid-eighties. Using the annual 1986 US CPI-U value of 109.6 and the November 2026 value of 336.040 gives an approximate current-dollar equivalent of $1,223. That comparison is just a purchasing-power conversion, not a present-day asking price for a surviving kit. It also does not include the cost of the original cabinet, transport, repairs or site commissions. The economic proposition rested on the fact that many intended customers already owned the largest physical part of the game. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-39" class="asb-ref" aria-label="Source 39">39</a>, <a href="#ref-40" class="asb-ref" aria-label="Source 40">40</a>]</span></p></section><section id="a-game-with-two-commercial-identities" class="company-story-section"><h2>A game with two commercial identities</h2><p class="master-paragraph" data-master-paragraph="12">The earliest contemporary illustrated guide located for Big Bucks does not credit the title simply to Dynasoft. Play Meter's March 15, 1986 issue prints a photograph of the conversion under the name Coindata, Inc. A small footnote identifies the game as a conversion of Pac-Man and Ms. Pac-Man licensed from Dynasoft. The relationship is clear enough to explain why the game can appear in several histories under different headings. Coindata brought the product to market in a licensed role; Dynasoft was the source identified by the contemporary guide. A database that counts the names on that page as independent original game authors would create two artificial games where there was only one. <span class="citation-run">[<a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>]</span></p><figure id="figure-4" class="inline-archive-figure nic-figure" data-image-id="coindata-license.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 4"><img src="assets/dynasoft/coindata-license.jpg" alt="March 15, 1986 Play Meter p. 39 shows Big Bucks under Coindata, with the footnote specifying a license from Dynasoft." width="1208" height="1500" loading="lazy" decoding="async"></button><figcaption><strong>Figure 4.</strong> March 15, 1986 Play Meter p. 39 shows Big Bucks under Coindata, with the footnote specifying a license from Dynasoft. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-039.pdf" target="_blank" rel="noopener">Play Meter, March 15, 1986, p. 39</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="13">Masumi Akagi's reference catalogue similarly lists a January 1986 entry for Big Buck Trivia Quest under Coindata. That is useful corroboration for the early appearance of the game, although the later retrospective listing cannot replace a dated January advertisement or shipment invoice. The original March buying guide is the earliest located direct printed evidence showing the cabinet and the license attribution. <span class="citation-run">[<a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-5" class="asb-ref" aria-label="Source 5">5</a>]</span></p><p class="master-paragraph" data-master-paragraph="14">Coindata was a business in its own right. A November 1985 report on the amusement trade show identified the Nashville company with a group of conversion kits, including Farmers Rebellion, Bogey Manor, High Voltage, Ninja Kun and Mirax City. In the March 1986 buyer's guide, several of its products are explicitly credited to Japanese makers: Technos for Bogey Manor, Sun Electronics for Farmers Rebellion, Alpha Denshi for High Voltage and UPL for Ninja Kun. The manufacturer's directory gives a Nashville address, 803 Vilage Hills Drive as printed. None of those relationships establishes a link from the Japanese designs to Dynasoft. They show instead how a separate company supplied a range of titles obtained under license. <span class="citation-run">[<a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>, <a href="#ref-38" class="asb-ref" aria-label="Source 38">38</a>]</span></p><figure id="figure-5" class="inline-archive-figure nic-figure" data-image-id="coindata-licenses.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 5"><img src="assets/dynasoft/coindata-licenses.jpg" alt="The same guide p. 51 describes distinct licenses for Coindata’s other games. None of those titles is credited to Dynasoft." width="1380" height="1731" loading="lazy" decoding="async"></button><figcaption><strong>Figure 5.</strong> The same guide p. 51 describes distinct licenses for Coindata’s other games. None of those titles is credited to Dynasoft. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-051.pdf" target="_blank" rel="noopener">Play Meter, March 15, 1986, p. 51</a></figcaption></figure><figure id="figure-6" class="inline-archive-figure nic-figure" data-image-id="coindata-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 6"><img src="assets/dynasoft/coindata-directory.jpg" alt="Original printed p. 70 manufacturer listing groups Coindata separately at a Nashville, Tennessee address." width="1380" height="1696" loading="lazy" decoding="async"></button><figcaption><strong>Figure 6.</strong> Original printed p. 70 manufacturer listing groups Coindata separately at a Nashville, Tennessee address. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-072.pdf" target="_blank" rel="noopener">Play Meter, March 15, 1986, printed p. 70 (archive PDF 072)</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="15">The November 1985 list does not mention Big Bucks. A show report is not a complete pre-release inventory. By the March 1986 illustrated guide the link to Dynasoft is expressly identified, and by July a separate product report presents Big Bucks directly as a DynaSoft introduction. These two records fit a conversion marketed through more than one commercial channel. They do not disclose the arrangement's territory, exclusivity, payment terms or duration. <span class="citation-run">[<a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>, <a href="#ref-38" class="asb-ref" aria-label="Source 38">38</a>]</span></p><p class="master-paragraph" data-master-paragraph="16">On July 15, 1986, Play Meter printed a separate new-product feature giving the game's title, intended cabinet conversions, one-to-four-player format, question supply and Joplin contact details. It confirmed the same installation claims and physical kit pieces advertised in the flyer. The annual index printed in December points to page 90, but inspection of the original July issue places the article on page 91. Page 90 discusses other products. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>, <a href="#ref-7" class="asb-ref" aria-label="Source 7">7</a>]</span></p><figure id="figure-7" class="inline-archive-figure nic-figure" data-image-id="big-bucks-1986-review.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 7"><img src="assets/dynasoft/big-bucks-1986-review.jpg" alt="July 15, 1986 Play Meter printed p. 91: direct Big Bucks product notice, correctly distinguished from p. 90." width="1145" height="1500" loading="lazy" decoding="async"></button><figcaption><strong>Figure 7.</strong> July 15, 1986 Play Meter printed p. 91: direct Big Bucks product notice, correctly distinguished from p. 90. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-07-15/PlayMeter-1986-07-15-091.pdf" target="_blank" rel="noopener">Play Meter, July 15, 1986, p. 91</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="17">As late as April 1987, one more original photograph appears in the trade magazine's spring buyer's guide. This time Big Bucks sits in the illustrated conversions and systems section under Dynasoft's own name. It stands on a page with products from Cinematronics, Data East, Exidy, Coin-It and Coin Machine Distributors. The photograph is particularly valuable because it is not just a repeated date in a modern catalogue. It shows that the conversion was still presented to prospective trade customers in the following year. It does not show how many units had sold, how many operators renewed their interest or whether the same product remained in manufacture after that issue. <span class="citation-run">[<a href="#ref-18" class="asb-ref" aria-label="Source 18">18</a>, <a href="#ref-19" class="asb-ref" aria-label="Source 19">19</a>]</span></p><figure id="figure-8" class="inline-archive-figure nic-figure" data-image-id="big-bucks-1987-catalogue.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 8"><img src="assets/dynasoft/big-bucks-1987-catalogue.jpg" alt="April 1987 Play Meter p. 103 identifies the conversion under Dynasoft’s own name, over a year after the licensed Coindata listing." width="1338" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 8.</strong> April 1987 Play Meter p. 103 identifies the conversion under Dynasoft’s own name, over a year after the licensed Coindata listing. · <a href="https://archive.org/download/play-meter-volume-13-number-4-april-1987/page/103/mode/1up" target="_blank" rel="noopener">Play Meter, April 1987, p. 103</a></figcaption></figure></section><section id="big-bucks-at-the-joystick" class="company-story-section"><h2>Big Bucks at the joystick</h2><p class="master-paragraph" data-master-paragraph="18">Unlike many quiz games, Big Bucks was designed to turn accumulated knowledge into a score expressed as imagined money. The title screen makes this unmistakable: a moving-display aesthetic inspired by lights surrounding a stage, bright dollar signs, red and green lettering and the words Trivia Quest. On the flyer, question and exclamation marks frame an oversized green banknote. Participants are invited to act as contestants rather than to follow the paths or enemies of an adventure game. The familiar Pac-Man cabinet is transformed into a compact television stage. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><figure id="figure-9" class="inline-archive-figure nic-figure" data-image-id="title-screen.png"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 9"><img src="assets/dynasoft/title-screen.png" alt="Preserved Big Bucks title image with colorful dollar-sign border and copyright 1986 Dynasoft Inc.; static community screenshot." width="672" height="864" loading="lazy" decoding="async"></button><figcaption><strong>Figure 9.</strong> Preserved Big Bucks title image with colorful dollar-sign border and copyright 1986 Dynasoft Inc.; static community screenshot. · <a href="https://gamesdb.launchbox-app.com/games/images/35162-big-bucks-trivia-quest" target="_blank" rel="noopener">LaunchBox community static images, Big Bucks Trivia Quest</a></figcaption></figure><figure id="figure-10" class="inline-archive-figure nic-figure" data-image-id="marquee-community.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 10"><img src="assets/dynasoft/marquee-community.jpg" alt="Community marquee artwork image, showing green banknote, red question/exclamation marks and 1985 copyright text. Physical original provenance has not been certified." width="1380" height="506" loading="lazy" decoding="async"></button><figcaption><strong>Figure 10.</strong> Community marquee artwork image, showing green banknote, red question/exclamation marks and 1985 copyright text. Physical original provenance has not been certified. · <a href="https://gamesdb.launchbox-app.com/games/images/35162-big-bucks-trivia-quest" target="_blank" rel="noopener">LaunchBox community static images, Big Bucks Trivia Quest</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="19">The original flyer advertises one to four players. Modern catalogues sometimes reduce this to two, reflecting two sets of physical controls or an emulator's input listing. The period literature is quite explicit about up to four participants. In practical terms, the game used an alternating contestant structure rather than four people operating four separate joysticks at once. The surviving selection screen identifies a player and offers several alternatives, while the official preservation driver models the upright four-way input and a separate cocktail input. Nothing in the cabinet photograph suggests that four simultaneous stations were required. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-42" class="asb-ref" aria-label="Source 42">42</a>]</span></p><p class="master-paragraph" data-master-paragraph="20">After selecting a game, players choose among six broad subject groups, with a second category menu for the alternatives not displayed on the first screen. The category names survive on the Bank Busters high-score screen: Sports, Hodgepodge, Entertainment, World Records, Adult Affairs and The Inquisition. Each category defines an independent bank of questions and records. A customer who knows sports trivia well may choose Sports while someone else selects Entertainment, and the high-score table gives each area its own benchmark. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><figure id="figure-11" class="inline-archive-figure nic-figure" data-image-id="category-menu.png"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 11"><img src="assets/dynasoft/category-menu.png" alt="Preserved category menu offers Sports, Hodgepodge, Entertainment or the alternative category menu; static community screenshot." width="672" height="864" loading="lazy" decoding="async"></button><figcaption><strong>Figure 11.</strong> Preserved category menu offers Sports, Hodgepodge, Entertainment or the alternative category menu; static community screenshot. · <a href="https://gamesdb.launchbox-app.com/games/images/35162-big-bucks-trivia-quest" target="_blank" rel="noopener">LaunchBox community static images, Big Bucks Trivia Quest</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="21">The labels reveal the range of audiences for which the game was designed. Sports and Entertainment offered recognizable material. World Records invited facts about extraordinary achievements. Hodgepodge was the collection for questions that did not fall neatly into one narrow subject. Adult Affairs had an operator-selectable disable option in the preserved input configuration, making it possible to omit that category in locations where it was considered inappropriate. The Inquisition is a distinct title on the score table. Without a complete original question manual, it would be misleading to invent precise category boundaries, but the menus themselves establish a varied questionnaire rather than a single theme. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><p class="master-paragraph" data-master-paragraph="22">The game did not simply award points for answering isolated questions. An illustrated sequence on the sales flyer shows a colored grid surrounded by squares, followed by a virtual bet and a multiple-choice problem. The player is required to choose where to risk the accumulated score. The surviving screen image shows separate fields for the current player's bucks and the bet, a question at the top, and four possible answers inside a bordered answer area. Another number counts down the remaining seconds. That combination gives the game a different rhythm from a conventional multiple-choice test: deciding how much to risk and answering quickly are separate decisions. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><figure id="figure-12" class="inline-archive-figure nic-figure" data-image-id="question-screen.png"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 12"><img src="assets/dynasoft/question-screen.png" alt="Preserved game view with contestant’s virtual money and bet, a timed question and four answer choices." width="672" height="864" loading="lazy" decoding="async"></button><figcaption><strong>Figure 12.</strong> Preserved game view with contestant’s virtual money and bet, a timed question and four answer choices. · <a href="https://gamesdb.launchbox-app.com/games/images/35162-big-bucks-trivia-quest" target="_blank" rel="noopener">LaunchBox community static images, Big Bucks Trivia Quest</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="23">The joystick is especially well suited to the four-way answer scheme. The instruction panel in the flyer shows directional arrows and explains that selections are made by moving the joystick in the indicated direction. This used equipment an operator already understood and avoided asking players to learn a new control layout. It also meant that a conversion did not have to add four specialized answer buttons to a cabinet designed for Pac-Man. Four alternatives could be displayed on the screen and associated with the existing four-direction input. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>]</span></p><p class="master-paragraph" data-master-paragraph="24">In the screenshots reproduced on the original sheet there is a correct-answer message and a prize-money increment, followed by further play. A losing sequence displays a message that the player's money has been depleted. A preserved game-over image similarly records a zero balance. The point total can fall as well as rise. A player can be knowledgeable but make a poor decision about risk, or have an opportunity to make up ground by choosing a question correctly. The virtual dollars are an arcade score convention. None of the actual advertising or emulator metadata establishes a cash payout or a regulated gambling machine. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><figure id="figure-13" class="inline-archive-figure nic-figure" data-image-id="game-over.png"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 13"><img src="assets/dynasoft/game-over.png" alt="Preserved game-over screen identifies a zero virtual-dollar balance; no real-money payout implied." width="672" height="864" loading="lazy" decoding="async"></button><figcaption><strong>Figure 13.</strong> Preserved game-over screen identifies a zero virtual-dollar balance; no real-money payout implied. · <a href="https://gamesdb.launchbox-app.com/games/images/35162-big-bucks-trivia-quest" target="_blank" rel="noopener">LaunchBox community static images, Big Bucks Trivia Quest</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="25">The timing options in the official MAME driver bring considerable precision to the surviving documentation. A switch permits a fifteen-second betting window together with ten seconds for an answer, or a longer twenty-second betting window and fifteen seconds for the answer. Another option allows further play after a player busts. The operator can enable or suppress display of the correct answer, choose whether to play attract-mode sounds, and set the coinage to one coin per credit or two coins per credit. The option for upright or cocktail installation is present as well. These are the modeled operator settings, not necessarily every production revision. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="26">The separate clocks limit the time spent making the two decisions. The optional reveal of the correct answer also lets an operator choose how instructive the game is for someone who returns to the same category. A question the contestant gets wrong can be useful knowledge on a later visit. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="27">Bank Busters, the game's record board, is effectively a collection of six separate leaderboard competitions. The surviving screen shows two scores in each subject area, identified by short initials and virtual dollar totals. The Sports examples are $210,000 and $201,405, while the World Records examples are $195,600 and $171,845. These are displayed records, not verified competition results. The different category tables create a reason for a player to try more than one part of the game rather than to see the same leaderboard on every visit. <span class="citation-run">[<a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><figure id="figure-14" class="inline-archive-figure nic-figure" data-image-id="bank-busters.png"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 14"><img src="assets/dynasoft/bank-busters.png" alt="The preserved Bank Busters leaderboard lists independent high scores in six categories. The dollar amounts are in-game score entries." width="672" height="864" loading="lazy" decoding="async"></button><figcaption><strong>Figure 14.</strong> The preserved Bank Busters leaderboard lists independent high scores in six categories. The dollar amounts are in-game score entries. · <a href="https://gamesdb.launchbox-app.com/games/images/35162-big-bucks-trivia-quest" target="_blank" rel="noopener">LaunchBox community static images, Big Bucks Trivia Quest</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="28">Dynasoft advertised more than 10,000 questions. That is a claim made on the original flyer and repeated in the July trade coverage, not a complete published enumeration of the question bank. A large question supply is particularly valuable because memorization rapidly diminishes the attraction of a trivia machine with few questions. A player repeatedly seeing the same facts can learn the answers without developing much knowledge of the subject. The promise of thousands of questions was therefore part of an operator's case for repeat visits, a much more important measure than a single well-received first game. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>]</span></p><p class="master-paragraph" data-master-paragraph="29">The game was sold using the language of game shows, including recognition, competition, prizes and themes familiar to viewers. The specific screen presentation is relatively restrained compared with the elaborate cartoon animation of a maze game: readable red and yellow messages, a cyan question header, four compact white choices, colored dollar-sign borders and little need for a complicated moving landscape. Its drama depends on the next question and the contestant's exposed score. It was a use of digital video in which legibility and a large data library were more central to the experience than the amount of art shown on any one screen. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p></section><section id="the-engineering-inside-the-converted-cabinet" class="company-story-section"><h2>The engineering inside the converted cabinet</h2><p class="master-paragraph" data-master-paragraph="30">Peter Filiberti's résumé is a rare direct lead into the game's construction. Under 1986 he describes original development of extra hardware and software for the old Pac-Man board on behalf of Dynasoft. He identifies the processor as a Z80 and recalls a 64K assembly-language program. His account also describes a one-megabyte ROM data area and about 2.5 megabytes of information stored with proprietary compression. The programmer was solving the problem of fitting a comparatively large body of information into the technology already installed in a machine designed for a different purpose. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>]</span></p><p class="master-paragraph" data-master-paragraph="31">The recovered hardware record complicates those figures. The current open-source preservation model defines a main processor region of 64 KiB, with actual program data occupying a 16 KiB segment and an 8 KiB segment. The question data area represented by the recovered set contains twelve 32 KiB images, or 384 KiB in total. It is not the one-megabyte physical area described in the résumé. Address space, physically populated memory and remembered capacity are not interchangeable. The sources do not establish whether the remembered arrangement was a design-stage maximum, a different revision, a distinction between bytes and bits, or simply a rounded recollection years after the work. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="32">A photograph of an original auxiliary board published by a collector in 2002 is useful here. The board bears a 1986 Dynasoft Inc. component-side marking. Sixteen positions are visible in its lower memory area, with twelve numbered chips in place and four positions unpopulated. That physical arrangement fits the twelve populated question images in the current preservation model. The photograph is available through the collector's original reference page; it is not reproduced here because of the page's express restriction on re-use. The evidence gives a tangible picture of outlying capacity on a board that the software has not filled. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>]</span></p><p class="master-paragraph" data-master-paragraph="33">The preserved driver maps the question memory separately from the ordinary program addresses. A value written to a bank-select register selects a segment, and a read over the processor's input-output address space retrieves a byte from that segment. This system extends the amount of accessible data well beyond what could be read as one contiguous program in the Z80's ordinary 16-bit address map. It is the hardware counterpart to the decision to make a quiz with a very large store of questions while retaining an older host platform. The game could keep the core presentation and input handling in the usual processor space and access the much larger body of text as necessary. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="34">The current model derives the Z80 clock from an 18.432 MHz crystal divided by six, giving 3.072 MHz, and the Namco waveform sound generator from a further division by 32, giving 96 kHz. For video, the active 288 by 224 pixel area is displayed rotated 90 degrees as 224 by 288. The modeled pixel clock is 6.144 MHz, with a total scan size of 384 by 264 and a refresh rate of about 60.606 Hz. These numbers are consistent with the Pac-Man platform being retained rather than replaced with a new high-resolution computer. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="35">The visible display requires considerably less colored animation than a typical maze or shooting game, but that does not mean the software was trivial. Categories, multiple participants, player initials, the virtual wagering structure, scoring and records, input timers, alternative operator settings and the question bank all require state and control logic. The familiar game interface that supports them is evidence of how far an old hardware design could be stretched by changing what the program was asked to do. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="36">The flyer also made a striking promise about the future: the hardware could be updated for new games. Rather than presenting the new circuitry as disposable, Dynasoft invited customers to consider it an investment in a reusable conversion platform. It is not known whether any additional games were released for that platform. The single known videogame name Big Bucks, the surviving board and the trade documents do not prove a later library of Dynasoft titles. The claim is meaningful as an offered commercial possibility, not as evidence of an unrecovered game catalogue. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-42" class="asb-ref" aria-label="Source 42">42</a>]</span></p><p class="master-paragraph" data-master-paragraph="37">Some online entries attribute Big Bucks to Dynamix, a different videogame company, or conflate Dynasoft's name with other software businesses. Filiberti's account is unusually specific: he identifies the original special add-on hardware and software as work for Dynasoft, the very name on the title and board inscriptions. Neither the first-person account nor the contemporary licensing guide identifies Dynamix as a separate developer. It is much more useful to retain the named engineer, the Missouri publisher and the Coindata license role than to substitute an unsupported corporate credit. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>]</span></p></section><section id="an-operator-s-view-of-the-crane-boom" class="company-story-section"><h2>An operator's view of the crane boom</h2><p class="master-paragraph" data-master-paragraph="38">In the autumn of 1985, Dynasoft's attention was turning to equipment that did not need a video screen at all. The crane machine had existed in mechanical or electromechanical forms for decades, but a new generation of skill merchandisers was attracting interest across the American coin-operated industry. The 1986 AMOA trade report says that following the previous year's small representation, numerous companies exhibited crane and rotary prize machines. Some firms carried both types. Dynasoft was identified among the businesses specializing in crane rather than rotary merchandisers. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>]</span></p><p class="master-paragraph" data-master-paragraph="39">Mark Reynolds remembered that the company first took a serious look at cranes at the 1985 AMOA exposition. According to his January 1987 interview, from November 1985 through May 1986 Dynasoft acquired machines from several makers and combined the experiences of operators with its own engineering work. Rather than simply putting a motor, a joystick and a claw in a cabinet, it investigated existing designs and tried to identify the problems that affected route service. The manager had been an operator for about eight years by the interview, giving him a personal perspective on machinery that had to earn money after it left the showroom. That does not establish eight years of Dynasoft corporate existence. <span class="citation-run">[<a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>]</span></p><figure id="figure-15" class="inline-archive-figure nic-figure" data-image-id="reynolds-interview.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 15"><img src="assets/dynasoft/reynolds-interview.jpg" alt="Original January 1987 p. 25 interview with Dynasoft general manager Mark Reynolds, describing research and development." width="1129" height="1500" loading="lazy" decoding="async"></button><figcaption><strong>Figure 15.</strong> Original January 1987 p. 25 interview with Dynasoft general manager Mark Reynolds, describing research and development. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1987-01/PlayMeter-1987-01-025.pdf" target="_blank" rel="noopener">Play Meter, January 1987, p. 25</a></figcaption></figure><figure id="figure-16" class="inline-archive-figure nic-figure" data-image-id="winter-crane-guide.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 16"><img src="assets/dynasoft/winter-crane-guide.jpg" alt="January 1987 winter buyer’s guide, p. 68, includes Dynasoft among crane manufacturers, with Joplin contact." width="1362" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 16.</strong> January 1987 winter buyer’s guide, p. 68, includes Dynasoft among crane manufacturers, with Joplin contact. · <a href="https://archive.org/download/play-meter-volume-13-number-1-january-1987/page/68/mode/1up" target="_blank" rel="noopener">Play Meter, January 1987, p. 68</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="40">The researchers selected what Reynolds considered to be a reliable Belgian crane mechanism, redesigned its gears and worked to improve the mechanical system. The major emphasis, he said, was on the circuitry. The particulars of the mechanism did not just involve the strength of the claw. A crane moved in more than one direction, had to lower and lift a load, had to deliver the prize to an accessible opening and had to know when to end the player's turn. The electronics controlling these movements had to work with the assembled mechanical components and with the particular mode of play the operator selected. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="41">Peter Filiberti described the second of his 1986 Dynasoft assignments as original hardware and software development for Big Top. He recalls using an Intel 8748 microcontroller with a two-kilobyte assembly-language program. While this may sound significantly smaller than the amount of code required for his video game conversion, it is appropriate to the differing purpose of the controller. Big Top did not have to store a database containing thousands of human-readable questions, generate a video scene or present several contestants' scores. It needed to respond to inputs and counters and run a repeatable sequence of movements and timed states. Its logic and the mechanism were inseparable parts of the product. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>]</span></p><p class="master-paragraph" data-master-paragraph="42">The white, red and yellow cabinet in the engineer's linked portfolio photograph looks as if it was designed to imitate a traveling circus attraction. Its casing is bright red; the glass-fronted prize chamber contains soft toys, the clown and balloons next to it underline the visual theme, and a light above the marquee gives the machine an attention-getting presence even among other tall arcade equipment. The title Big Top appears across the top of the machine in decorated lettering. The original picture is far more informative than a later database description that might classify the product merely as a crane. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></p><figure id="figure-17" class="inline-archive-figure nic-figure" data-image-id="big-top-cabinet.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 17"><img src="assets/dynasoft/big-top-cabinet.jpg" alt="Peter Filiberti’s portfolio photograph of the red Big Top upright, circus graphics, plush display and overhead light. Date not stated." width="800" height="1164" loading="lazy" decoding="async"></button><figcaption><strong>Figure 17.</strong> Peter Filiberti’s portfolio photograph of the red Big Top upright, circus graphics, plush display and overhead light. Date not stated. · <a href="https://www.btstream.com/pietro/btop.jpg" target="_blank" rel="noopener">Peter Filiberti, Big Top crane cabinet photograph</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="43">Play Meter's November 1986 show review confirmed that Big Top had been introduced as a single upright machine. A separate photograph in the same article shows visitors gathering at the Dynasoft exhibit to examine it. It is direct visual testimony that this wasn't just a prototype rendered for an advertisement or a product recalled years later. The machine stood in the industry exhibition halls where operators made comparisons between the many available cranes. The red cabinet photograph from Filiberti's portfolio and the original exhibition photograph offer complementary evidence of the product's public presentation. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><figure id="figure-18" class="inline-archive-figure nic-figure" data-image-id="big-top-debut.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 18"><img src="assets/dynasoft/big-top-debut.jpg" alt="Play Meter November 1986 printed p. 30: AMOA coverage introduces Big Top and identifies several crane manufacturers." width="1133" height="1500" loading="lazy" decoding="async"></button><figcaption><strong>Figure 18.</strong> Play Meter November 1986 printed p. 30: AMOA coverage introduces Big Top and identifies several crane manufacturers. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-11/PlayMeter-1986-11-028.pdf" target="_blank" rel="noopener">Play Meter, November 1986, printed p. 30</a></figcaption></figure><figure id="figure-19" class="inline-archive-figure nic-figure" data-image-id="big-top-exhibit.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 19"><img src="assets/dynasoft/big-top-exhibit.jpg" alt="Original 1986 exhibition photograph printed p. 33, attendees examining Dynasoft’s Big Top crane." width="1357" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 19.</strong> Original 1986 exhibition photograph printed p. 33, attendees examining Dynasoft’s Big Top crane. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-11/PlayMeter-1986-11-031.pdf" target="_blank" rel="noopener">Play Meter, November 1986, printed p. 33</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="44">The prize chamber was deeper than usual, making room for larger quantities and varieties of merchandise. Two coin mechanisms and a prize counter were included. Four different play modes could be selected by the operator through software, and there was an optional coupon dispenser. An optional acrylic case could be fitted above the machine to display larger rewards. A player could accumulate tickets or coupons from smaller prizes toward the larger rewards. That was an alternative to requiring every attractive item to fit in the claw's immediate lifting range. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>]</span></p><p class="master-paragraph" data-master-paragraph="45">The more appealing the visible prize assortment, the more likely a passerby was to investigate the controls. A good display also created the impression that there was enough of interest inside the chamber to warrant another turn. Reynolds was explicit about the importance of putting desirable prizes within the experience rather than supplying only inexpensive items that an operator did not mind losing. He believed larger prizes could attract attention and that opportunities to trade or collect coupons added a reason to continue playing. These were the general manager's commercial observations, not a measured comparison of revenue. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>]</span></p><p class="master-paragraph" data-master-paragraph="46">The interview offers a useful contrast with the marketing of a video conversion. In Big Bucks, dozens or thousands of different encounters were stored in digital memory, invisible until a question appeared on the CRT. In Big Top, the content was laid out physically behind glass. An operator could change the plush assortment, raise its perceived value, or rearrange what was visible without asking the engineer to write another program. The control software mattered because it needed to accommodate changing real-world merchandise rather than generate new virtual material. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></p></section><section id="four-ways-to-run-a-prize-crane" class="company-story-section"><h2>Four ways to run a prize crane</h2><p class="master-paragraph" data-master-paragraph="47">Dynasoft did not publish the complete four-mode software table in the advertisements located here. Both the November 1986 show report and the May 1987 product feature identify four selectable play settings, while the more detailed summer ad promises joystick or button operation and DIP-switch configurations. There is enough information to establish that Big Top was intended to be configured differently for operator preferences, but not enough to reproduce a factory setting chart. It would be misleading to invent exact numbered modes or claim that any specific game was rigged to win or lose at a certain rate. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></p><p class="master-paragraph" data-master-paragraph="48">The mechanism allowed a visitor to operate a joystick or buttons, depending on the selected arrangement. The timed play could be set by the operator. The front display used bright red LEDs to present time and remaining credits. The specification also describes configurable sound, claw strength and speed. Taken together, these features show a controller designed to adapt to the physical machine, the location and its intended audience. A child needed to be able to reach the joystick, which is specifically mentioned in the advertising. The machine was not designed for only the taller adult customer. <span class="citation-run">[<a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="49">The summer advertisement emphasizes solid-state design and the absence of mechanical relays that could wear out. The distinction is worth treating precisely. Big Top was still physically moving a carriage, claw, gears and prize; it was hardly a machine without mechanical parts. A microprocessor-driven circuit could control the action without using a bank of relay contacts as the traditional decision-making mechanism. The company presented this as an improvement in reliability, not elimination of every potential failure. Its experience buying older machines and talking with operators helps explain why the phrase about reliability appears so prominently in the product's advertising. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="50">The May 1987 new-product article goes further by identifying a problem-detection function on the LED display and intelligent diagnostics in the circuitry. This is one of the most consequential statements in the commercial literature. A machine that fails during an operating route has to be restored before it can earn money again. An error indication gives the operator or service technician a starting point for identifying the malfunction instead of assuming that the entire machine has failed. The source does not enumerate the error codes or diagnostic procedure, and no original service manual has been recovered to confirm them individually. It does establish diagnostics as a marketing and design priority. <span class="citation-run">[<a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></p><p class="master-paragraph" data-master-paragraph="51">The prize and coin counters served an entirely different diagnostic function. Coin count and prize count could be compared with the number of paid plays, revenue and cost to replenish the assortment. Even when a route had several machines at different venues, a meter could help an operator understand whether the machine was serving its intended purpose. These meters did not magically resolve every question about price, difficulty or staff accounting, but they gave the owner observable information from which to make decisions. The fact that both counters appear as standard features of the crane and the retrofit kit is powerful evidence of Dynasoft's operator-focused approach. <span class="citation-run">[<a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></p><p class="master-paragraph" data-master-paragraph="52">The company's sound feature was another selling point. The May article reports three installed tunes and a speaking function. Reynolds mentions an announcement when a player obtains a prize. The game could attract attention audibly, mark a successful turn and make the result understandable to nearby spectators. The photograph also shows the tall top-light area. Together they make it easier to see the product as a small public attraction rather than as a silent glass container. The original sound recordings and voice library have not been located and are not reconstructed here. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></p><p class="master-paragraph" data-master-paragraph="53">The construction details described in the product literature are also relatively specific. The May feature identifies tempered plate glass for the front and Lexan for the sides. The summer ad refers to the tempered-glass frontage and the Belgian-derived custom cradle. The important boundary here is that material construction may be known even when there is no dimensioned shop drawing. A photograph can show the proportions of the casing, location of the coin door, the viewing panels and the height of the controls relative to the prize field. It cannot provide an exact cabinet width, depth or full assembled height without a reliable scale or a manufacturer specification. Exact dimensions of Dynasoft's Big Top remain unknown. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="54">Reynolds described the prize collection as something an operator needed to learn rather than an automatic recipe for profit. The optional elevated case and coupons add an intermediate stage to the familiar crane interaction. A person may see a prize too large for the claw, collect smaller items or coupons, and ultimately trade for the larger object. The opportunity for long-term participation thus did not have to depend entirely on changing the difficulty of grasping a particular item. The company was proposing a repeatable attraction in a cabinet that could offer more interest after the initial novelty had faded. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>]</span></p><p class="master-paragraph" data-master-paragraph="55">The company's approach is documented at a moment when other companies were pursuing similar commercial opportunities. The original 1986 AMOA review identifies standalone cranes and versions configured for multiple players, sometimes from the same manufacturer. Other exhibitors offered prize metering, bill validators, adjustable grasp mechanisms, attract audio, ticket redemption or additional protection against intrusion. Dynasoft was part of a competitive market in which many of these ideas were circulating. Its own distinction was the particular combination of improvements, the software-designed circuitry, the rebuild of the cradle and gears, and its emphasis on servicing machines already on a route. The existence of shared features does not mean one firm invented all of them. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p></section><section id="converting-a-real-mechanism" class="company-story-section"><h2>Converting a real mechanism</h2><p class="master-paragraph" data-master-paragraph="56">At the trade exhibition reported in May 1987, Dynasoft introduced a separate crane conversion kit. Play Meter's color photograph shows the company representatives at their exhibit, with the adjacent report describing the cradle and claw mechanisms, printed circuit board and sound board that came with the new package. The July advertisement invites an operator to retrofit a standard old crane with a different control system or to use the parts to construct a new working machine. <span class="citation-run">[<a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></p><figure id="figure-20" class="inline-archive-figure nic-figure" data-image-id="company-booth.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 20"><img src="assets/dynasoft/company-booth.jpg" alt="May 1987 Play Meter p. 37, original color exhibition photograph: Caren Shantz, Sandra Cantrell, Bill Shantz and Phil Wiley, left to right as captioned." width="1356" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 20.</strong> May 1987 Play Meter p. 37, original color exhibition photograph: Caren Shantz, Sandra Cantrell, Bill Shantz and Phil Wiley, left to right as captioned. · <a href="https://archive.org/download/play-meter-volume-13-number-5-may-1987/page/37/mode/1up" target="_blank" rel="noopener">Play Meter, May 1987, p. 37</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="57">Like Big Bucks, this kit reused the existing cabinet. In the video conversion, the host was an old Pac-Man motherboard and reusable cabinet hardware. In the crane conversion, the host was a suitable empty or older prize cabinet. The new mechanism and controller supplied the essential functionality rather than being permanently tied to Dynasoft's red upright case. A replacement kit could make an existing box operate like a joystick model or bring a worn or less capable mechanism back to the floor. Its compatibility claim was for most standard cabinets rather than every possible crane ever produced. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></p><p class="master-paragraph" data-master-paragraph="58">The parts list in the advertisement includes a cradle and claw assembly, a printed circuit board, a separate sound board, a digital time-and-credit display, complete harnesses, coin and plush counters, a switching power supply and transformer. The power supply is specified with +5, −5 and +12 volt outputs. A dollar-bill acceptor and ticket or gumball dispenser appear in the optional-equipment list. These are original sales specifications rather than a full set of wiring instructions. The documents do not show pin assignments or guarantee interchangeability with later replacement boards. <span class="citation-run">[<a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></p><p class="master-paragraph" data-master-paragraph="59">The June and July advertisements refer to the solid-state design and programmable self-diagnostics offered in the dedicated Big Top. They make the same case for controllable play time, sound, gripping force and movement speed, alongside the front-panel timing display. Advertising them in the retrofit package meant those features were not solely reserved for a purchase of the company's largest product. Dynasoft even offered replacement parts separately and advertised a three-month warranty. That was another way to reassure a route operator that the sale would not be the end of the manufacturer's relationship with the machine. <span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></p><figure id="figure-21" class="inline-archive-figure nic-figure" data-image-id="big-top-ad.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 21"><img src="assets/dynasoft/big-top-ad.jpg" alt="June 1987 full yellow Big Top advertisement, p. 87, lists the upright and complete retrofit kit, available parts, controls and three-month warranty." width="1356" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 21.</strong> June 1987 full yellow Big Top advertisement, p. 87, lists the upright and complete retrofit kit, available parts, controls and three-month warranty. · <a href="https://archive.org/download/play-meter-volume-13-number-6-june-1987/page/87/mode/1up" target="_blank" rel="noopener">Play Meter, June 1987, p. 87</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="60">May's product photograph is particularly helpful for distinguishing the conversion kit from the upright. The article shows the complete machine and a separate arrangement of the hardware that brings the mechanism and controller into an existing crane. Because their different roles are visible together in a contemporary trade source, the evidence supports two commercial offerings without treating them as two wholly independent game designs. The conversion is a package of equipment used to implement a configurable style of play. Big Top is the dedicated cabinet and its associated control system. <span class="citation-run">[<a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></p><figure id="figure-22" class="inline-archive-figure nic-figure" data-image-id="big-top-kit-photo.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 22"><img src="assets/dynasoft/big-top-kit-photo.jpg" alt="Original May 1987 p. 95 product feature shows the Big Top upright and separate conversion mechanism, plus operator-adjustable functions." width="1363" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 22.</strong> Original May 1987 p. 95 product feature shows the Big Top upright and separate conversion mechanism, plus operator-adjustable functions. · <a href="https://archive.org/download/play-meter-volume-13-number-5-may-1987/page/95/mode/1up" target="_blank" rel="noopener">Play Meter, May 1987, p. 95</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="61">The original May 1987 report records the names of the four Dynasoft exhibitors next to its product introduction. Their presence indicates a company actively promoting and demonstrating its equipment, and reminds us that these sales were made in the physical context of trade meetings, not simply from an anonymous factory address. The source does not identify which person engineered, assembled or owned the company. Assigning each a title beyond the printed photograph would erase the very uncertainty the surviving evidence makes visible. <span class="citation-run">[<a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>]</span></p><p class="master-paragraph" data-master-paragraph="62">The June advertisement has a different Joplin street address from the 1986 Big Bucks flyer: 1919 East 20th Street, with the same telephone number. In the May report the McConnell address was still given. These dates document two addresses used in a short time, rather than proving that every department was relocated on one specific day. The repeated July advertisement shows that the new street address was not a one-off in a single issue. Within months, a much larger expansion was announced. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></p></section><section id="the-move-to-ozark-and-a-countertop-crane" class="company-story-section"><h2>The move to Ozark and a countertop crane</h2><p class="master-paragraph" data-master-paragraph="63">The November 1987 news item is one of the strongest direct indicators of the company's wider business. Play Meter reported that Dynasoft was enlarging its offices and manufacturing facilities from 10,000 to 25,000 square feet. That is a reported 150 percent increase in floor area, or a new footprint two and a half times the old one. It is not a measured increase in output or a precise count of employees. The news item gave the new contact address as Route 6, Box 227, Ozark, Missouri 65721, with telephone 417-485-2800. Compared with the earlier Joplin address and phone, this provides an unusually useful chronological marker. <span class="citation-run">[<a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></p><figure id="figure-23" class="inline-archive-figure nic-figure" data-image-id="ozark-expansion.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 23"><img src="assets/dynasoft/ozark-expansion.jpg" alt="November 1987 p. 62, original report of the expanded 25,000-square-foot facility and planned Little Top countertop crane." width="1125" height="1500" loading="lazy" decoding="async"></button><figcaption><strong>Figure 23.</strong> November 1987 p. 62, original report of the expanded 25,000-square-foot facility and planned Little Top countertop crane. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1987-11/PlayMeter-1987-11-062.pdf" target="_blank" rel="noopener">Play Meter, November 1987, p. 62</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="64">The same report described Little Top, a countertop version of the crane, scheduled for introduction at the AMOA exposition with an optional chrome stand. This is a separate product format. A tabletop unit would be a way of offering the prize-machine attraction to sites that lacked the floor area for a tall upright or preferred to install a small attraction near a service counter. Its optional dedicated stand would widen its possible placements. This was not simply a smaller drawing of the existing red Big Top, but a commercially differentiated version announced in the original trade press. <span class="citation-run">[<a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></p><p class="master-paragraph" data-master-paragraph="65">There is no securely identified factory photograph or service manual of Little Top in the available material. The announcement is good evidence of the intended product and its accessory but not enough to establish exact dimensions, retail price, shipment date or how many were produced. No new product details are inferred from unrelated countertop cranes pictured in contemporary trade catalogues. Their presence establishes that countertop units were an established market category; it does not establish the shape or controls of Dynasoft's model. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></p><p class="master-paragraph" data-master-paragraph="66">The independent January 1988 manufacturer directory shows how slowly paper records could reflect a move. Under Dynasoft it gives Mark Reynolds as contact and identifies the product line simply as cranes. The telephone number is the new Ozark number, but the address remains the old 3218 McConnell Street in Joplin. The discrepancy is not reason to reject the entire record. It may show that contact details had been partially updated or that more than one address remained useful. The earlier explicit expansion notice is the better evidence for the new facility. Both records belong in the chronology. <span class="citation-run">[<a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-25" class="asb-ref" aria-label="Source 25">25</a>]</span></p><figure id="figure-24" class="inline-archive-figure nic-figure" data-image-id="1988-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 24"><img src="assets/dynasoft/1988-directory.jpg" alt="January 1988 directory printed p. 73 lists Dynasoft and Mark Reynolds; the older Joplin address and newer Ozark phone appear together." width="1359" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 24.</strong> January 1988 directory printed p. 73 lists Dynasoft and Mark Reynolds; the older Joplin address and newer Ozark phone appear together. · <a href="https://archive.org/download/play-meter-volume-14-number-1-january-1988/page/73/mode/1up" target="_blank" rel="noopener">Play Meter, January 1988, p. 73</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="67">The same directory identifies Mountain Vegas among the distributors representing Dynasoft. Another regional listing carries Dynasoft alongside a different list of companies, and the January 1989 directory continues to identify the brand in Mountain Vegas's roster. Distribution listings are a particularly slippery type of evidence about the end of a business. They can indicate available equipment, support for stock bought in an earlier year or an ongoing relationship with a manufacturer. A listed company might remain in a directory after a factory ceased making new machines. Nevertheless these records help establish that Dynasoft's name was familiar beyond its home town rather than being limited to a single Missouri sales address. <span class="citation-run">[<a href="#ref-26" class="asb-ref" aria-label="Source 26">26</a>, <a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>, <a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>]</span></p><figure id="figure-25" class="inline-archive-figure nic-figure" data-image-id="mountain-vegas-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 25"><img src="assets/dynasoft/mountain-vegas-directory.jpg" alt="January 1988 distributor directory p. 109 lists Mountain Vegas as one of the channels representing Dynasoft." width="1359" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 25.</strong> January 1988 distributor directory p. 109 lists Mountain Vegas as one of the channels representing Dynasoft. · <a href="https://archive.org/download/play-meter-volume-14-number-1-january-1988/page/109/mode/1up" target="_blank" rel="noopener">Play Meter, January 1988, p. 109</a></figcaption></figure></section><section id="a-product-that-outlived-the-name" class="company-story-section"><h2>A product that outlived the name</h2><p class="master-paragraph" data-master-paragraph="68">A July 1988 classified advertisement presents Big Top cranes under Omni Products. The name of the crane, its joystick, dual coin mechanism, solid-state circuitry, time-and-credit LED display, sixteen credit settings and eight timing settings are all explicitly described in the ad. It advertises a crane for $1,650 while supplies last and a conversion kit with similar features priced from $790. The number advertised for Omni is 417-485-7505, the same local exchange as Dynasoft's newly announced Ozark number but a different subscriber number. <span class="citation-run">[<a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>]</span></p><figure id="figure-26" class="inline-archive-figure nic-figure" data-image-id="omni-big-top-price.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 26"><img src="assets/dynasoft/omni-big-top-price.jpg" alt="July 1988 Play Meter p. 105, left-column Omni Products listing: Big Top cranes $1,650, kits from $790. Adjacent Great Stuff Sales is separate." width="1342" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 26.</strong> July 1988 Play Meter p. 105, left-column Omni Products listing: Big Top cranes $1,650, kits from $790. Adjacent Great Stuff Sales is separate. · <a href="https://archive.org/download/play-meter-volume-14-number-6-july-1988/page/n104/mode/1up" target="_blank" rel="noopener">Play Meter, July 1988, p. 105</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="69">In 1988 dollars, using the annual CPI-U of 118.3, the advertised $1,650 was approximately $4,687 in November 2026 purchasing power; $790 is about $2,244. These are prices advertised by Omni, not 1986 Dynasoft factory prices, and the classified offer may have concerned limited inventory. They should not be used to value a present-day surviving Big Top machine. The promotion makes its own commercial distinction: a new or complete crane represents a much larger expenditure than the retrofit package. <span class="citation-run">[<a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-39" class="asb-ref" aria-label="Source 39">39</a>, <a href="#ref-40" class="asb-ref" aria-label="Source 40">40</a>]</span></p><p class="master-paragraph" data-master-paragraph="70">The September 1988 buyer's guide independently identifies Big Top Crane as supplied by Omni Products. The photograph shows an upright crane in the illustrated merchandiser catalogue, the features consistent with the July classified ad. The fact that a reseller once advertised a named product might indicate nothing more than clearance stock. The buyer's guide places the product under the Omni name as a contemporary offering. In April 1989 a Toy House reader survey also includes Omni Products and Big Top in a long list of prize cranes available for consideration. The affiliation is no longer an isolated advertisement. <span class="citation-run">[<a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>, <a href="#ref-31" class="asb-ref" aria-label="Source 31">31</a>]</span></p><figure id="figure-27" class="inline-archive-figure nic-figure" data-image-id="omni-big-top-photo.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 27"><img src="assets/dynasoft/omni-big-top-photo.jpg" alt="September 1988 p. 103 shows and identifies the Big Top Crane from Omni Products in the fall buying guide." width="1353" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 27.</strong> September 1988 p. 103 shows and identifies the Big Top Crane from Omni Products in the fall buying guide. · <a href="https://archive.org/download/play-meter-volume-14-number-9-september-1988/page/103/mode/1up" target="_blank" rel="noopener">Play Meter, September 1988, p. 103</a></figcaption></figure><figure id="figure-28" class="inline-archive-figure nic-figure" data-image-id="omni-survey.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 28"><img src="assets/dynasoft/omni-survey.jpg" alt="Original April 1989 Toy House reader survey includes Omni Products’ Big Top among several contemporary prize cranes." width="1344" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 28.</strong> Original April 1989 Toy House reader survey includes Omni Products’ Big Top among several contemporary prize cranes. · <a href="https://archive.org/download/play-meter-volume-15-number-4-april-1989/page/n70/mode/1up" target="_blank" rel="noopener">Play Meter, April 1989, magazine scan leaf 70</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="71">These three records establish that the Big Top name and the crane-conversion proposal continued in the market after the latest clear Dynasoft expansion record. They do not establish who bought whom. A related firm could have acquired inventory, licenses, parts, manufacturing rights, or the underlying business. A product transfer need not involve a corporate merger. The missing state registration history remains significant for this reason. It would be unjustified to turn a shared town, a similar phone prefix and a product name into an exact corporate acquisition date. <span class="citation-run">[<a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>, <a href="#ref-31" class="asb-ref" aria-label="Source 31">31</a>, <a href="#ref-43" class="asb-ref" aria-label="Source 43">43</a>]</span></p><p class="master-paragraph" data-master-paragraph="72">What can be traced beyond 1989 is Omni's manufacture or supply of related conversion equipment. A July 1992 advertisement offers a replacement mechanism, a crane kit, joystick or button mode and an LED display, together with counters, wiring harnesses, power supply and transformer. It uses the same telephone number seen on the 1988 Big Top advertisement. The second business was still offering ways to upgrade an older crane rather than requiring the purchaser to discard every part of it. <span class="citation-run">[<a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-32" class="asb-ref" aria-label="Source 32">32</a>]</span></p><figure id="figure-29" class="inline-archive-figure nic-figure" data-image-id="omni-1992-ad.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 29"><img src="assets/dynasoft/omni-1992-ad.jpg" alt="July 1992 p. 152, Omni Products advertisement for prize-crane mechanisms and retrofits, distinct from Dynasoft’s original machine." width="1361" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 29.</strong> July 1992 p. 152, Omni Products advertisement for prize-crane mechanisms and retrofits, distinct from Dynasoft’s original machine. · <a href="https://archive.org/download/play-meter-volume-18-number-8-july-1992-600DPI/page/n151/mode/1up" target="_blank" rel="noopener">Play Meter, July 1992, p. 152</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="73">Advertisements in December 1993 and January 1994 identify a regular crane mechanism and complete conversion kit, with a controller able to choose joystick or two-button operation. They advertise several game types, four ticket-dispenser options, up to 26 credit settings, seven play-time settings and an error display. The descriptions include physical parts such as nylon gears, bronze bushings and chromed shafts. They also offer individual replacements such as coils, crane claws, belt and the illuminated buttons. This is evidence of an evolving commercial line of retrofit parts. It does not retrospectively assign the later switch configurations or component measurements to the original Dynasoft Big Top. <span class="citation-run">[<a href="#ref-33" class="asb-ref" aria-label="Source 33">33</a>, <a href="#ref-34" class="asb-ref" aria-label="Source 34">34</a>]</span></p><figure id="figure-30" class="inline-archive-figure nic-figure" data-image-id="omni-1994-ad.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 30"><img src="assets/dynasoft/omni-1994-ad.jpg" alt="January 1994 p. 150 offers individual replacement mechanisms, components and conversion kits; specifications apply to Omni products, not original Big Top cabinet dimensions." width="1350" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 30.</strong> January 1994 p. 150 offers individual replacement mechanisms, components and conversion kits; specifications apply to Omni products, not original Big Top cabinet dimensions. · <a href="https://archive.org/download/play-meter-volume-20-number-1-january-1994/page/150/mode/1up" target="_blank" rel="noopener">Play Meter, January 1994, p. 150</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="74">By May 1994 the ad includes a dedicated candy crane conversion variant. A buyer could choose equipment designed around small items and an optional play-until-win feature. The candy conversion is plainly different from the original Big Top plush-oriented marketing, even though both arose from the opportunity to adapt existing cabinets. The new telephone number, 417-581-7505, appears on the later ad. The 1995 industry directory then names Omni Products at 340 Commercial Drive in Ozark, Missouri, identifies Larry Barnett as contact and lists crane kits as its product line. <span class="citation-run">[<a href="#ref-35" class="asb-ref" aria-label="Source 35">35</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>]</span></p><figure id="figure-31" class="inline-archive-figure nic-figure" data-image-id="omni-candy-conversion.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 31"><img src="assets/dynasoft/omni-candy-conversion.jpg" alt="May 1994 p. 220 advertises Omni’s separate candy crane conversion and new telephone number." width="1380" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 31.</strong> May 1994 p. 220 advertises Omni’s separate candy crane conversion and new telephone number. · <a href="https://archive.org/download/play-meter-volume-20-number-6-may-1994/page/220/mode/1up" target="_blank" rel="noopener">Play Meter, May 1994, p. 220</a></figcaption></figure><figure id="figure-32" class="inline-archive-figure nic-figure" data-image-id="omni-directory-1995.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 32"><img src="assets/dynasoft/omni-directory-1995.jpg" alt="1995 directory p. 202 lists Omni Products, Ozark, Missouri, contact Larry Barnett; crane kits." width="1376" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 32.</strong> 1995 directory p. 202 lists Omni Products, Ozark, Missouri, contact Larry Barnett; crane kits. · <a href="https://archive.org/download/play-meter-volume-21-number-2-1995-directory/page/202/mode/1up" target="_blank" rel="noopener">Play Meter, 1995 directory, p. 202</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="75">The adjacent directory ad in 1995 repeats the offer of different replacement kits for watches, candy, jumbo or standard prize machines. The regular crane kit is advertised at $675.95, with a candy conversion at $795. The separate supply descriptions and error-code display illustrate how a decade after Reynolds and Filiberti's crane project, the concept of rebuilding a prize machine continued to have commercial value. These are original Omni documents; they are not a catalogue of new Dynasoft designs in 1995. The documented connection is a product-line path rather than proof that the earlier corporation still existed. <span class="citation-run">[<a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>, <a href="#ref-39" class="asb-ref" aria-label="Source 39">39</a>, <a href="#ref-40" class="asb-ref" aria-label="Source 40">40</a>]</span></p><figure id="figure-33" class="inline-archive-figure nic-figure" data-image-id="omni-1995-ad.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 33"><img src="assets/dynasoft/omni-1995-ad.jpg" alt="1995 directory p. 203 shows Omni’s regular and candy conversion kits, replacement-part drawings and prices." width="1377" height="1800" loading="lazy" decoding="async"></button><figcaption><strong>Figure 33.</strong> 1995 directory p. 203 shows Omni’s regular and candy conversion kits, replacement-part drawings and prices. · <a href="https://archive.org/download/play-meter-volume-21-number-2-1995-directory/page/203/mode/1up" target="_blank" rel="noopener">Play Meter, 1995 directory, p. 203</a></figcaption></figure></section><section id="preservation-and-the-products-we-can-count" class="company-story-section"><h2>Preservation and the products we can count</h2><p class="master-paragraph" data-master-paragraph="76">For collectors the two sides of Dynasoft have survived in very different ways. The video conversion is represented by original art, a physical add-on-board photograph, the programming author's retrospective and the machine-readable hardware model. Big Bucks was listed among the new playable or promoted games in the MAME 0.74u1 release of September 23, 2003. The modern driver records the manufacturer as Dynasoft Inc., the release year as 1986 and the short title Big Bucks. This has made the machine visible to people who have never encountered an original converted cabinet. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>, <a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>]</span></p><p class="master-paragraph" data-master-paragraph="77">The public lists do not necessarily convey how much physical work the original conversion involved. A dedicated preservation image of the software cannot show the new plexiglass, side decals or molding packaged with the original kit. The full flyer is valuable because it shows how the game was sold as a material product, with the cabinet and its appearance as much a part of what Dynasoft offered as the instructions and ROM data. The arcade preservation catalogue's record of one Dynasoft videogame is consistent with the available evidence, not a measurement of its wider amusement output. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-42" class="asb-ref" aria-label="Source 42">42</a>]</span></p><p class="master-paragraph" data-master-paragraph="78">Big Top's survival is in part a mechanical and physical-preservation problem. The cabinet was manufactured to be loaded with real objects and therefore is larger, heavier and dependent on its particular mechanism. A collector in 2011 reported having obtained a crane carrying the Dynasoft Big Top name and a 1986 marking, but encountered difficulties with the controller and sought documentation. That report is useful evidence for later survival, not an independent inspection or authentication of every component in that machine. The company engineer's cabinet picture, the contemporary convention image and the detailed product report prove that this machine was real in 1986–87 independently of the later repair inquiry. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-41" class="asb-ref" aria-label="Source 41">41</a>]</span></p><p class="master-paragraph" data-master-paragraph="79">A question-and-answer conversion can be remembered by the title displayed in software, while a crane might be remembered by its marquee, model name, control board, cabinet, distributor or the company that later supplied a replacement kit. One surviving crane may even contain a controller supplied by a different business from the original one. Counting every label as a separate game, or assigning all of a successor's parts to the original maker, would exaggerate the firm's known catalogue. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>, <a href="#ref-41" class="asb-ref" aria-label="Source 41">41</a>]</span></p></section><section id="company-and-product-attribution" class="company-story-section"><h2>Company and product attribution</h2><p class="master-paragraph" data-master-paragraph="80">The directly attributable Dynasoft catalogue is anchored by one conventional video title, Big Bucks Trivia Quest. Beyond that, contemporary evidence establishes the Big Top prize crane, its separately sold crane conversion package, and the announced Little Top countertop model. The package and related dedicated machine share engineering and marketing but are separate commercial offerings. Little Top is a documented announcement, not a verified original specimen with known production quantity. Omni Products' Big Top and later conversion offerings belong in a separate related lineage, not in the count of original Dynasoft games. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>, <a href="#ref-31" class="asb-ref" aria-label="Source 31">31</a>, <a href="#ref-32" class="asb-ref" aria-label="Source 32">32</a>, <a href="#ref-33" class="asb-ref" aria-label="Source 33">33</a>, <a href="#ref-34" class="asb-ref" aria-label="Source 34">34</a>, <a href="#ref-35" class="asb-ref" aria-label="Source 35">35</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>]</span></p><p class="master-paragraph" data-master-paragraph="81">The source record does not establish the formal incorporation date, the names of all the directors or the legal disposition of Dynasoft after the 1987–88 product transition. It does identify a principal manager, an engineer responsible for the original hardware and software of both major products, four named people at an exhibition, two Joplin addresses and a much expanded facility at Ozark. No production numbers are supported for any of the four directly attributable offerings. An honest narrow catalogue is more useful than an expanded list built on uncertain company names. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-25" class="asb-ref" aria-label="Source 25">25</a>, <a href="#ref-43" class="asb-ref" aria-label="Source 43">43</a>, <a href="#ref-44" class="asb-ref" aria-label="Source 44">44</a>]</span></p><div id="catalogue" class="catalogue"><h3>Role-aware title and product catalogue</h3><table><thead><tr><th scope="col">Title or product</th><th scope="col">Date / evidence period</th><th scope="col">Category</th><th scope="col">Role / original attribution</th><th scope="col">Confidence and unresolved</th><th scope="col">Sources</th></tr></thead><tbody><tr><td data-label="Title or product"><span class="catalogue-value">Big Bucks Trivia Quest / Big Bucks</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1986 (early 1986 evidence)</span></td><td data-label="Category"><span class="catalogue-value">Video trivia conversion</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Dynasoft; original conversion development attributed by Peter Filiberti to his work for Dynasoft; Coindata licensed</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Original flyer, licensed buying-guide photograph, hardware source and emulated title; no independently verified production quantity</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-5" class="asb-ref" aria-label="Source 5">5</a>, <a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>, <a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-19" class="asb-ref" aria-label="Source 19">19</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Big Top</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1986</span></td><td data-label="Category"><span class="catalogue-value">Single upright crane</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Dynasoft; Peter Filiberti hardware/software</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Original AMOA report, interview, photo, manufacturer ad. Exact cabinet dimensions not recovered</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Big Top crane conversion kit</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1987</span></td><td data-label="Category"><span class="catalogue-value">Retrofit for other crane cabinets</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Dynasoft retrofit components</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">and software; not counted as a separate original video title</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Little Top</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1987</span></td><td data-label="Category"><span class="catalogue-value">Countertop crane</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Dynasoft announced at 1987 AMOA with optional chrome stand</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Announcement secure; actual specimen, retail price and shipment count not verified</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Big Top Crane and retrofit (Omni Products)</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1988–89</span></td><td data-label="Category"><span class="catalogue-value">Related product-line continuation</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Omni Products marketed Big Top and conversion kit in Ozark</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Original ad and illustrated catalogue; corporate transfer relationship unproven</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>, <a href="#ref-31" class="asb-ref" aria-label="Source 31">31</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Omni crane conversion and replacement components</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1992–95</span></td><td data-label="Category"><span class="catalogue-value">Related successor-market context</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Omni Products advertised kits, replacement mechanisms, later candy crane conversions</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Separate manufacturer/supplier name and original ads; not assigned as new Dynasoft titles</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-32" class="asb-ref" aria-label="Source 32">32</a>, <a href="#ref-33" class="asb-ref" aria-label="Source 33">33</a>, <a href="#ref-34" class="asb-ref" aria-label="Source 34">34</a>, <a href="#ref-35" class="asb-ref" aria-label="Source 35">35</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Other Coindata video conversions</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1985–86</span></td><td data-label="Category"><span class="catalogue-value">Distribution context</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Separate licenses from Technos, Sun, Alpha Denshi and UPL among others</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Excluded from Dynasoft product count</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>, <a href="#ref-38" class="asb-ref" aria-label="Source 38">38</a>]</span></span></td></tr></tbody></table></div></section><section id="open-historical-questions" class="company-story-section"><h2>Open historical questions</h2><p class="master-paragraph" data-master-paragraph="82">The best records to resolve the corporate chronology would be an original Missouri filing with the incorporation date and officers, together with any subsequent amendment, trade-name registration, dissolution instrument or equipment-transfer agreement naming Omni. The state secretary of state's office is the appropriate record custodian; independent trade sources provide the location and approximate chronology necessary to distinguish the Missouri business from similarly named companies. The official name search was inaccessible during this review, so no corporate date is presented as verified. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-43" class="asb-ref" aria-label="Source 43">43</a>]</span></p><p class="master-paragraph" data-master-paragraph="83">The video game also presents several precise preservation questions. Was the recovered 384 KiB question board the only factory revision? Did the provision for sixteen visible sockets have a planned but unshipped expansion, or was another revision associated with the larger amount of data recalled by Filiberti? Were updated question packs ever licensed or released? An original operator manual, production board serial labels or unused conversion material could help settle these issues. The current hardware-model record and physical board photograph establish a practical baseline without needing to guess what a second revision contained. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>]</span></p><p class="master-paragraph" data-master-paragraph="84">For Big Top and Little Top, a factory sales brochure specifying cabinet dimensions, an original installation manual and component drawings would clarify the physical variants and their service relationships. The dedicated upright's photographs establish its appearance, and the conversion advertisements identify components that could be fitted to other machines. A later Omni rail spacing is not an original Dynasoft cabinet measurement. Identifying a surviving unmodified Little Top with its original nameplate and stand would be particularly valuable because the November 1987 report is precise about the planned product but does not show its actual appearance. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>, <a href="#ref-33" class="asb-ref" aria-label="Source 33">33</a>, <a href="#ref-34" class="asb-ref" aria-label="Source 34">34</a>, <a href="#ref-35" class="asb-ref" aria-label="Source 35">35</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>]</span></p><p class="master-paragraph" data-master-paragraph="85">Dynasoft's significance is ultimately visible in those surviving individual pieces of evidence: an inexpensive conversion flyer for a used maze cabinet, a question board with four empty memory positions, visitors at a crane exhibit, a manager describing the practical stresses of operating amusement machines, and a later classified advertisement that still used the Big Top name. They record a small company finding two distinct markets for the same underlying insight. A cabinet already standing in a business had worth, even if its contents no longer gave the operator what he needed. Dynasoft tried to restore that worth using new circuitry, thoughtful product presentation and equipment that could be adapted rather than simply replaced. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>]</span></p></section><section id="sources"><h2>Sources and references</h2><p class="source-note">Historical illustrations include attributed advertisements, trade coverage, the developer’s cabinet photograph and preserved gameplay screens. The printed Dynasoft name is cropped from the original flyer; the community marquee image is not independently physically authenticated. No unrestricted reproduction rights are asserted.</p><ol class="source-list research-sources"><li id="ref-1" value="1"><a href="https://flyers.arcade-museum.com/videogames/show/1214" target="_blank" rel="noopener">Dynasoft, Big Bucks Trivia Quest, two-sided 1986 sales flyer</a> — Original US sales literature, both sides; suggested retail, cabinet conversions, product art</li><li id="ref-2" value="2"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-039.pdf" target="_blank" rel="noopener">Play Meter, March 15, 1986, p. 39</a> — Original illustrated buying guide, Coindata license</li><li id="ref-3" value="3"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-051.pdf" target="_blank" rel="noopener">Play Meter, March 15, 1986, p. 51</a> — Original guide differentiating Coindata's other license sources</li><li id="ref-4" value="4"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-03-15/PlayMeter-1986-03-15-072.pdf" target="_blank" rel="noopener">Play Meter, March 15, 1986, printed p. 70 (archive PDF 072)</a> — Original manufacturer index, Coindata Nashville</li><li id="ref-5" value="5"><a href="https://www.worldcat.org/search?q=Akagi+Arcade+TV+Game+List" target="_blank" rel="noopener">Masumi Akagi, Arcade TV Game List 1971–2005, 2006</a> — Private reference copy consulted, PDF pp. 115 and 148; January 1986 Coindata listing</li><li id="ref-6" value="6"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-07-15/PlayMeter-1986-07-15-091.pdf" target="_blank" rel="noopener">Play Meter, July 15, 1986, p. 91</a> — Original contemporary product introduction; archived annual index refers to p. 90</li><li id="ref-7" value="7"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-12/PlayMeter-1986-12-055.pdf" target="_blank" rel="noopener">Play Meter, December 1986, p. 55</a> — Original annual index; pagination inconsistency resolved from actual scans</li><li id="ref-8" value="8"><a href="https://www.btstream.com/pietro/resume.html" target="_blank" rel="noopener">Peter Filiberti, professional résumé</a> — First-person developer account of both 1986 projects; technical recollection</li><li id="ref-9" value="9"><a href="https://www.btstream.com/pietro/btop.jpg" target="_blank" rel="noopener">Peter Filiberti, Big Top crane cabinet photograph</a> — Photograph linked from original developer's portfolio, date not specified</li><li id="ref-10" value="10"><a href="https://github.com/mamedev/mame/blob/master/src/mame/pacman/pacman.cpp" target="_blank" rel="noopener">MAME project, pacman.cpp</a> — Open-source preservation metadata and technical hardware model; no game software supplied</li><li id="ref-11" value="11"><a href="https://gamesdb.launchbox-app.com/games/images/35162-big-bucks-trivia-quest" target="_blank" rel="noopener">LaunchBox community static images, Big Bucks Trivia Quest</a> — Community preserved game screens and attributed marquee image; physical provenance of marquee not certified</li><li id="ref-12" value="12"><a href="https://arcarc.xmission.com/Web%20Archives/Users.Erols.Com-mowerman%20(Aug-24-2003)/pacfile.htm" target="_blank" rel="noopener">Mowerman, Pac Man Info, September 14, 2002</a> — Collector board photo and custom auxiliary board description; link only, no rehosting because stated restrictions</li><li id="ref-13" value="13"><a href="https://wiki.mamedev.org/index.php?title=MAME_0.74u1" target="_blank" rel="noopener">MAMEDEV Wiki, MAME 0.74u1</a> — Official preservation release notes: September 23, 2003</li><li id="ref-14" value="14"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-11/PlayMeter-1986-11-028.pdf" target="_blank" rel="noopener">Play Meter, November 1986, printed p. 30</a> — Original AMOA review, Big Top launch and industry context</li><li id="ref-15" value="15"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-11/PlayMeter-1986-11-031.pdf" target="_blank" rel="noopener">Play Meter, November 1986, printed p. 33</a> — Original expo photograph</li><li id="ref-16" value="16"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1987-01/PlayMeter-1987-01-025.pdf" target="_blank" rel="noopener">Play Meter, January 1987, p. 25</a> — Original Mark Reynolds first-person interview</li><li id="ref-17" value="17"><a href="https://archive.org/download/play-meter-volume-13-number-1-january-1987/page/68/mode/1up" target="_blank" rel="noopener">Play Meter, January 1987, p. 68</a> — Original winter buyer's guide crane manufacturers</li><li id="ref-18" value="18"><a href="https://archive.org/download/play-meter-volume-13-number-4-april-1987/page/79/mode/1up" target="_blank" rel="noopener">Play Meter, April 1987, p. 79</a> — Original spring buyer's guide manufacturer address</li><li id="ref-19" value="19"><a href="https://archive.org/download/play-meter-volume-13-number-4-april-1987/page/103/mode/1up" target="_blank" rel="noopener">Play Meter, April 1987, p. 103</a> — Original illustrated conversions listing for Big Bucks</li><li id="ref-20" value="20"><a href="https://archive.org/download/play-meter-volume-13-number-5-may-1987/page/37/mode/1up" target="_blank" rel="noopener">Play Meter, May 1987, p. 37</a> — Original convention photograph, names of Dynasoft booth staff, conversion introduction</li><li id="ref-21" value="21"><a href="https://archive.org/download/play-meter-volume-13-number-5-may-1987/page/95/mode/1up" target="_blank" rel="noopener">Play Meter, May 1987, p. 95</a> — Original product feature, cabinet and conversion kit photographs</li><li id="ref-22" value="22"><a href="https://archive.org/download/play-meter-volume-13-number-6-june-1987/page/87/mode/1up" target="_blank" rel="noopener">Play Meter, June 1987, p. 87</a> — Original full ad, technical specifications and address</li><li id="ref-23" value="23"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1987-07/PlayMeter-1987-07-107.pdf" target="_blank" rel="noopener">Play Meter, July 1987, p. 107</a> — Original repeated Dynasoft advertisement, independently dated</li><li id="ref-24" value="24"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1987-11/PlayMeter-1987-11-062.pdf" target="_blank" rel="noopener">Play Meter, November 1987, p. 62</a> — Original announcement of expansion and Little Top countertop</li><li id="ref-25" value="25"><a href="https://archive.org/download/play-meter-volume-14-number-1-january-1988/page/73/mode/1up" target="_blank" rel="noopener">Play Meter, January 1988, p. 73</a> — Original distributor/manufacturer directory, Mark Reynolds, cranes</li><li id="ref-26" value="26"><a href="https://archive.org/download/play-meter-volume-14-number-1-january-1988/page/109/mode/1up" target="_blank" rel="noopener">Play Meter, January 1988, p. 109</a> — Original Mountain Vegas sales listing including Dynasoft</li><li id="ref-27" value="27"><a href="https://archive.org/download/play-meter-volume-14-number-1-january-1988/page/112/mode/1up" target="_blank" rel="noopener">Play Meter, January 1988, p. 112</a> — Original second distributor entry including Dynasoft</li><li id="ref-28" value="28"><a href="https://archive.org/download/play-meter-volume-14-number-12-january-1989/page/100/mode/1up" target="_blank" rel="noopener">Play Meter, January 1989 directory, p. 100</a> — Original Mountain Vegas listing, name may continue after company change</li><li id="ref-29" value="29"><a href="https://archive.org/download/play-meter-volume-14-number-6-july-1988/page/n104/mode/1up" target="_blank" rel="noopener">Play Meter, July 1988, p. 105</a> — Original Omni Products advertisement for Big Top and retrofit</li><li id="ref-30" value="30"><a href="https://archive.org/download/play-meter-volume-14-number-9-september-1988/page/103/mode/1up" target="_blank" rel="noopener">Play Meter, September 1988, p. 103</a> — Original illustrated guide explicitly credits Big Top to Omni Products</li><li id="ref-31" value="31"><a href="https://archive.org/download/play-meter-volume-15-number-4-april-1989/page/n70/mode/1up" target="_blank" rel="noopener">Play Meter, April 1989, magazine scan leaf 70</a> — Original Toy House survey naming Omni Big Top among available crane options</li><li id="ref-32" value="32"><a href="https://archive.org/download/play-meter-volume-18-number-8-july-1992-600DPI/page/n151/mode/1up" target="_blank" rel="noopener">Play Meter, July 1992, p. 152</a> — Original Omni crane retrofit ad</li><li id="ref-33" value="33"><a href="https://archive.org/download/play-meter-volume-19-number-13-december-1993/page/172/mode/1up" target="_blank" rel="noopener">Play Meter, December 1993, p. 172</a> — Original Omni crane components ad</li><li id="ref-34" value="34"><a href="https://archive.org/download/play-meter-volume-20-number-1-january-1994/page/150/mode/1up" target="_blank" rel="noopener">Play Meter, January 1994, p. 150</a> — Original dated Omni components and mechanism ad</li><li id="ref-35" value="35"><a href="https://archive.org/download/play-meter-volume-20-number-6-may-1994/page/220/mode/1up" target="_blank" rel="noopener">Play Meter, May 1994, p. 220</a> — Original candy crane conversion offering</li><li id="ref-36" value="36"><a href="https://archive.org/download/play-meter-volume-21-number-2-1995-directory/page/202/mode/1up" target="_blank" rel="noopener">Play Meter, 1995 directory, p. 202</a> — Original Omni Ozark entry and named contact</li><li id="ref-37" value="37"><a href="https://archive.org/download/play-meter-volume-21-number-2-1995-directory/page/203/mode/1up" target="_blank" rel="noopener">Play Meter, 1995 directory, p. 203</a> — Original 1995 Omni conversion ad, not a Dynasoft cabinet specification</li><li id="ref-38" value="38"><a href="https://archive.org/download/play-meter-volume-11-number-21-november-15th-1985/page/30/mode/1up" target="_blank" rel="noopener">Play Meter, November 15, 1985, p. 30</a> — Original contemporary Coindata expo context</li><li id="ref-39" value="39"><a href="https://www.bls.gov/cpi/tables/supplemental-files/historical-cpi-u-202111.pdf" target="_blank" rel="noopener">BLS historical CPI-U tables</a> — Official annual historical consumer price index</li><li id="ref-40" value="40"><a href="https://www.bls.gov/news.release/archives/cpi_12102026.pdf" target="_blank" rel="noopener">BLS CPI November 2026 release</a> — Official latest comparator, unadjusted CPI-U 336.040</li><li id="ref-41" value="41"><a href="https://forums.arcade-museum.com/threads/big-top-claw-machine-by-dynasoft.188837/" target="_blank" rel="noopener">Museum of the Game forum, Big Top claw machine, June 2011</a> — Collector-reported surviving machine, not independent inspection</li><li id="ref-42" value="42"><a href="https://www.arcade-museum.com/Videogame/big-bucks-trivia" target="_blank" rel="noopener">Museum of the Game, Big Bucks Trivia</a> — Modern catalog lists one videogame; does not cover entire business</li><li id="ref-43" value="43"><a href="https://www.sos.mo.gov/business/corporations/generalInfo" target="_blank" rel="noopener">Missouri Secretary of State, General Services &amp; Filings</a> — Official registry authority; exact entity search inaccessible during review</li><li id="ref-44" value="44"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1987-12/PlayMeter-1987-12-112.pdf" target="_blank" rel="noopener">Play Meter, December 1987, p. 112</a> — Original annual index confirms January article and May kit coverage</li></ol></section><aside class="nic-related">Related histories: <a href="epos.html">Epos Corporation</a> · <a href="bally-sente.html">Bally Sente</a> · <a href="status-games.html">Status Games</a> · <a href="bogey-manor.html">Bogey Manor</a> · <a href="dooyong-industrial.html">Dooyong</a> · <a href="elcon.html">Elcon</a></aside></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Dynasoft · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated January 1, 2027 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
