@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>Plankomat: Atari, Löwen and the Johannesburg coin-operated trade | Arcade Side B</title>
+<style>
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{border-collapse:collapse;width:100%;font-size:15px}.table-scroll th,.table-scroll td{padding:10px;border:1px solid #d9d0c2;vertical-align:top;text-align:left}.table-scroll th{background:#eee6d8}.table-scroll tbody tr:nth-child(even){background:#f8f3e9}
+</style>
+<style>
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+</style><style id="ao-company-profile-consistency">
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+</style><meta name="description" content="A Johannesburg distributor documented in Atari and Löwen’s international networks from 1977 to 1983, with a later transition into cashless vending and digital payment systems.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://arcadesideb.com/plankomat.html">
+<meta property="og:title" content="Plankomat: Atari, Löwen and the Johannesburg coin-operated trade | Arcade Side B">
+<meta property="og:description" content="A Johannesburg distributor documented in Atari and Löwen’s international networks from 1977 to 1983, with a later transition into cashless vending and digital payment systems.">
+<meta property="og:url" content="https://arcadesideb.com/plankomat.html">
+
+<style id="asb-return-navigation-style">
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Plankomat: Atari, Löwen and the Johannesburg coin-operated trade", "description": "A Johannesburg distributor documented in Atari and Löwen’s international networks from 1977 to 1983, with a later transition into cashless vending and digital payment systems.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": "https://arcadesideb.com/plankomat.html", "image": ["https://arcadesideb.com/assets/plankomat/plankomat-current-logo.png"]}</script>
+<script defer src="/assets/asb-analytics.js"></script>
+<style id="asb-elcon-house-style">
+
+:root{
+  --bg:#090d12;--paper:#eee7d8;--paper2:#f5efe3;--ink:#232b30;--muted:#667075;
+  --line:#c8beab;--darkline:#303b45;--gold:#c28a32;--gold2:#d8b36b;
+  --green:#557b63;--cyan:#6f99aa;--max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 82% 10%,rgba(111,153,170,.09),transparent 28%),
+  linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),#090d12;
+  background-size:auto,100% 4px,auto;color:#dce2e5;font-family:Georgia,"Times New Roman",serif;
+}
+a{color:#a96f21}
+.mast{border-bottom:4px solid var(--gold);background:linear-gradient(135deg,#0a0f14,#13202a)}
+.mast-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:17px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand{font-size:26px;font-weight:700;color:#f0ece4}
+.motto{font:700 10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca8af;text-align:right}
+.crumb,.hero,.rule,.shell{width:min(calc(100% - 32px),var(--max));margin-left:auto;margin-right:auto}
+.crumb{padding-top:18px;color:#93a0a8;font:700 11px Arial,sans-serif}
+.crumb a{color:#d4ad67;text-decoration:none}
+.hero{padding:30px 0 26px}
+.eyebrow{color:var(--gold2);font:800 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{margin:7px 0 10px;font-size:clamp(44px,7vw,78px);line-height:.95;color:#f0ece4}
+.deck{max-width:930px;color:#b9c4ca;font-size:20px;line-height:1.5;margin:0}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:17px;color:#9aa6ad;font:700 11px Arial,sans-serif}
+.badge{padding:6px 9px;border:1px solid currentColor;border-radius:999px;text-transform:uppercase}
+.living{color:#78a6b8}
+.rule{height:1px;background:#29343e}
+.shell{display:grid;grid-template-columns:275px minmax(0,1fr);gap:22px;padding:26px 0 50px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.toc{border:1px solid #34404b;background:#111820;max-height:82vh;overflow:auto}
+.toc-title{padding:13px 15px;color:#d8dfe2;font:800 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.toc a{display:block;border-top:1px solid #29343e;padding:9px 13px;color:#aebbc2;text-decoration:none;font:13px/1.35 Arial,sans-serif}
+.toc a:hover{color:#f0c57e}
+.sidebar-note{margin-top:12px;border:1px solid #34404b;background:#111820;padding:13px;color:#94a0a7;font:13px/1.45 Arial,sans-serif}
+article{background:var(--paper);color:var(--ink);border:1px solid #b9ae9a;box-shadow:0 18px 42px rgba(0,0,0,.25);padding:26px 34px 40px;min-width:0}
+.backhome{display:inline-block;margin-bottom:18px;padding:8px 10px;border:1px solid #9e927e;color:#745322;text-decoration:none;font:800 10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.company-identity{margin:0 0 28px;border:1px solid #b8ad98;background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf;overflow:hidden}
+.company-mark{padding:24px 26px 20px;border-bottom:1px solid var(--line);position:relative}
+.company-mark:after{content:"COMPANY PROFILE";position:absolute;right:22px;top:18px;color:#8c8272;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.legal{color:#746b5f;font:700 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.wordmark{font-size:clamp(34px,5vw,58px);line-height:.95;color:#122331}
+.wordmark span{display:block;margin-top:7px;color:#8a6429;font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.company-snapshot{display:grid;grid-template-columns:repeat(4,1fr)}
+.snapshot-cell{padding:17px 18px;border-right:1px solid var(--line)}
+.snapshot-cell:last-child{border-right:0}
+.snapshot-label{display:block;color:#786f63;font:700 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.snapshot-value{display:block;color:#1c2d37;font-size:19px;line-height:1.2}
+.snapshot-note{display:block;margin-top:5px;color:#6e726f;font:11px/1.35 Arial,sans-serif}
+.overview-box{padding:18px 20px;background:#f8f2e7;border:1px solid #d2c5af;margin:0 0 26px}
+.overview-box h2{margin-top:0!important}
+article h2{margin:38px 0 13px;color:#172a35;font-size:31px;border-bottom:2px solid #b57f31;padding-bottom:7px}
+article h2:first-of-type{margin-top:0}
+article h3{margin:27px 0 9px;color:#2b3a41;font-size:24px}
+article p{font-size:18px;line-height:1.7;margin:14px 0}
+article li{font-size:17px;line-height:1.6;margin:6px 0}
+article blockquote{margin:18px 0;padding:10px 17px;border-left:4px solid var(--gold);background:#f7f0e3;color:#465156}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font:14px/1.45 Arial,sans-serif}
+article th,article td{border:1px solid #c8beab;padding:8px 9px;vertical-align:top}
+article th{background:#ddd3c1;color:#24323a;text-align:left}
+article code{font-size:.88em}
+.src-tag{display:inline-block;color:#76531e;font:700 10px Arial,sans-serif;white-space:nowrap}
+.public-note{margin:0 0 25px;padding:15px 17px;border-left:5px solid var(--green);background:#e7efe8;color:#33433a;font:15px/1.5 Arial,sans-serif}
+.footer{border-top:1px solid #29343e;background:#07090c}
+.footer-inner{width:min(calc(100% - 32px),var(--max));margin:auto;padding:21px 0 27px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;color:#7f8b92;font:12px Arial,sans-serif}
+.footer-inner strong{color:#d9dfe2;font-family:Georgia,serif;font-size:15px}
+.site-counter{text-align:right;font:800 9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#748089}
+.site-counter img{display:block;margin:5px 0 0 auto;border:1px solid #303944}
+@media(max-width:920px){
+ .shell{grid-template-columns:1fr} .sidebar{position:static} .toc{max-height:none}
+ .company-snapshot{grid-template-columns:1fr 1fr}
+ .snapshot-cell:nth-child(2){border-right:0}
+ .snapshot-cell{border-bottom:1px solid var(--line)}
+ .snapshot-cell:nth-child(3),.snapshot-cell:nth-child(4){border-bottom:0}
+}
+@media(max-width:600px){
+ .mast-inner{align-items:flex-start;flex-direction:column} .motto{text-align:left}
+ .company-snapshot{grid-template-columns:1fr} .snapshot-cell{border-right:0;border-bottom:1px solid var(--line)!important}
+ .snapshot-cell:last-child{border-bottom:0!important}
+ article{padding:20px 16px 28px} article p{font-size:17px} article h2{font-size:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column} .site-counter{text-align:left} .site-counter img{margin-left:0}
+}
+
+.elcon-visuals{
+  margin:28px 0 34px;
+}
+.elcon-visuals h2{
+  margin-top:0;
+}
+.flyer-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.rights-hold{
+  margin:24px 0;
+  padding:15px 17px;
+  border:1px dashed #b69d72;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+.rights-hold strong{
+  color:#65471e;
+}
+@media(max-width:700px){
+  .flyer-pair{grid-template-columns:1fr}
+}
+
+
+/* ELCON PUBLICATION VISUALS */
+.visual-section{
+  margin:20px 0 32px;
+}
+.visual-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin:18px 0 24px;
+  align-items:start;
+}
+.visual-grid.brochure{
+  grid-template-columns:1fr 1fr;
+}
+.archive-figure{
+  margin:0;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+}
+.archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.5 Arial,Helvetica,sans-serif;
+}
+.visual-note{
+  margin:18px 0;
+  padding:14px 16px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+@media(max-width:760px){
+  .visual-grid,.visual-grid.brochure{grid-template-columns:1fr}
+}
+
+
+/* CONTEXTUAL ARCHIVAL FIGURES */
+.inline-archive-figure{
+  margin:22px auto 27px;
+  max-width:780px;
+  padding:10px;
+  border:1px solid #b8ad98;
+  background:#f8f3e8;
+  box-shadow:0 8px 18px rgba(64,52,34,.08);
+}
+.inline-archive-figure.narrow{max-width:560px}
+.inline-archive-figure img{
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #c8beab;
+  background:#e9dfce;
+}
+.inline-archive-figure figcaption{
+  padding:9px 4px 2px;
+  color:#5e6668;
+  font:12px/1.55 Arial,Helvetica,sans-serif;
+}
+.inline-archive-figure figcaption strong{color:#334047}
+.derivative-note{
+  display:inline-block;
+  margin-left:5px;
+  padding:2px 5px;
+  border:1px solid #b89a66;
+  color:#76531e;
+  font:700 8px Arial,Helvetica,sans-serif;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.context-note{
+  margin:18px 0 22px;
+  padding:13px 15px;
+  border-left:4px solid #b57f31;
+  background:#f7efe1;
+  color:#5b554c;
+  font:13px/1.55 Arial,Helvetica,sans-serif;
+}
+
+
+
+/* Reader-facing source and table containment */
+article a, .source-list a, .footnotes a { overflow-wrap:anywhere; }
+.research-questions{display:grid;gap:12px;margin:18px 0 24px}.research-question{padding:16px 18px;border:1px solid rgba(181,127,49,.35);background:rgba(181,127,49,.055)}.research-question h4{margin:0 0 7px;color:#2b3a41;font-size:20px}.research-question p{margin:0 0 10px;font-size:16px}.question-action{display:inline-block;color:#76531e;text-decoration:none;font:700 11px Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}.question-action:hover,.question-action:focus-visible{text-decoration:underline}
+.table-scroll {max-width:100%;overflow-x:auto;}
+.table-scroll:focus-visible {outline:2px solid #d7b56d;outline-offset:3px;}
+
+
+/* Exact shared company-profile presentation: Elcon is the house pattern. */
+.company-identity.company-profile-standard{
+  margin:0 0 28px!important;
+  padding:0!important;
+  border:1px solid #b8ad98!important;
+  border-radius:0!important;
+  background:linear-gradient(135deg,rgba(194,138,50,.08),transparent 48%),#f3eddf!important;
+  color:#20272c!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:16px!important;
+  line-height:normal!important;
+}
+.company-profile-standard .company-mark{
+  display:block!important;
+  position:relative!important;
+  padding:24px 26px 20px!important;
+  border:0!important;
+  border-bottom:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .company-mark:after{
+  content:"COMPANY PROFILE"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  display:block!important;
+  margin:0!important;
+  color:#8c8272!important;
+  font:700 9px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .legal{
+  display:block!important;
+  margin:0 0 7px!important;
+  padding:0!important;
+  color:#746b5f!important;
+  font:700 10px/11px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.13em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .wordmark{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#122331!important;
+  font:400 clamp(34px,5vw,58px)/.95 Georgia,"Times New Roman",serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+.company-profile-standard .wordmark span{
+  display:block!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  color:#8a6429!important;
+  font:700 13px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .company-snapshot{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell{
+  display:block!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:17px 18px!important;
+  border:0!important;
+  border-right:1px solid #c8beab!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#232b30!important;
+  font:400 16px/normal Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+.company-profile-standard .snapshot-label{
+  display:block!important;
+  margin:0 0 5px!important;
+  padding:0!important;
+  color:#786f63!important;
+  font:700 9px/10px Arial,Helvetica,sans-serif!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+.company-profile-standard .snapshot-value{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#1c2d37!important;
+  font:400 19px/22.8px Georgia,"Times New Roman",serif!important;
+}
+.company-profile-standard .snapshot-note{
+  display:block!important;
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:#6e726f!important;
+  font:400 11px/14.85px Arial,Helvetica,sans-serif!important;
+}
+.hero .meta{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:15px 0 0!important;
+  padding:0!important;
+}
+.hero .meta .badge,
+.hero .meta .updated{
+  display:inline-block!important;
+  position:static!important;
+  margin:0!important;
+  inset:auto!important;
+}
+.hero .meta .badge{
+  padding:6px 9px!important;
+  border:1px solid #78a6b8!important;
+  border-radius:999px!important;
+  background:transparent!important;
+  color:#9fc7d6!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:uppercase!important;
+}
+.hero .meta .updated{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#9aa6ad!important;
+  font:700 11px/normal Arial,Helvetica,sans-serif!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
+@media(max-width:920px){
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr 1fr!important}
+  .company-profile-standard .snapshot-cell{border-right:1px solid #c8beab!important;border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:nth-child(2){border-right:0!important}
+  .company-profile-standard .snapshot-cell:nth-child(3),
+  .company-profile-standard .snapshot-cell:nth-child(4){border-bottom:0!important}
+  .company-profile-standard .snapshot-cell:last-child{border-right:0!important}
+}
+@media(max-width:600px){
+  .company-profile-standard .company-mark{
+    display:flex!important;
+    flex-direction:column!important;
+    padding:20px 18px 17px!important;
+  }
+  .company-profile-standard .company-mark:after{
+    position:static!important;
+    order:-1!important;
+    display:block!important;
+    margin:0 0 9px!important;
+  }
+  .company-profile-standard .wordmark{font-size:34px!important;overflow-wrap:anywhere!important}
+  .company-profile-standard .company-snapshot{grid-template-columns:1fr!important}
+  .company-profile-standard .snapshot-cell{
+    border-right:0!important;
+    border-bottom:1px solid #c8beab!important;
+  }
+  .company-profile-standard .snapshot-cell:nth-child(3){border-bottom:1px solid #c8beab!important}
+  .company-profile-standard .snapshot-cell:last-child{border-bottom:0!important}
+}
+
+
+.asb-return-navigation{width:min(calc(100% - 32px),1180px);margin:16px auto;display:flex;gap:10px;flex-wrap:wrap;font:700 13px/1.4 Arial,Helvetica,sans-serif}
+.asb-return-navigation a{display:inline-block;padding:10px 14px;border:1px solid #9c7c45;border-radius:4px;background:#17222c;color:#f0c77b;text-decoration:none}
+.asb-return-navigation a:hover{background:#263744;color:#fff}.asb-return-navigation a:focus-visible{outline:3px solid #f0c77b;outline-offset:3px}
+.hero .meta .research-status{display:inline!important;border:0!important;border-radius:0!important;padding:0!important;background:none!important;color:#b9c4ca!important;font:700 12px/1.5 Arial,Helvetica,sans-serif!important;text-transform:none!important;cursor:default!important}
+
+
+/* Explicit donor typography prevents legacy page shorthands leaking into the masthead. */
+.mast .brand{font:700 26px/normal Georgia,"Times New Roman",serif;letter-spacing:normal;text-transform:none}
+.mast .brand a{color:#f0ece4;text-decoration:none;letter-spacing:normal;text-transform:none}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:normal;text-transform:none}
+
+.article img{max-width:100%;height:auto}
+.mast .motto{display:block}
+</style>
+<script defer src="assets/asb-counts.js"></script>
+<link rel="stylesheet" href="site-search.css?v=nav-3">
+<style>
+article{min-width:0}.table-scroll{overflow:auto}.table-scroll table{min-width:650px}.inline-archive-figure{margin:1.5em auto;max-width:min(100%,620px);text-align:center}.image-enlarge{border:0;padding:0;background:none;display:block;max-width:100%;cursor:zoom-in;margin:auto}.image-enlarge img{height:auto;max-width:100%;display:block;margin:auto}.image-enlarge:focus-visible{outline:3px solid #94651a}.source-group{margin-top:-.5rem;color:#5f6262}.figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:0.75rem;align-items:start}.figure-grid figure{min-width:0}
+#photo-dialog{background:#111820;color:#fff;border:1px solid #a9894e;padding:12px;max-width:95vw;width:max-content;max-height:96vh}#photo-dialog::backdrop{background:#000c}#photo-dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;margin:auto}#photo-dialog button{display:block;margin:0 0 8px auto;padding:8px 12px;cursor:pointer}#photo-dialog p{font:14px/1.4 Arial,sans-serif;max-width:80vw}#toc-toggle{display:none}@media(max-width:920px){#toc-toggle{display:block;width:100%;padding:13px;text-align:left;color:#f0c77b;background:#16222c;border:1px solid #936e39;cursor:pointer}.toc[hidden]{display:none}.sidebar-note{display:none}}
+</style><style>.company-mark #figure-1{max-width:290px;margin:16px auto 0;text-align:center}.company-mark #figure-1 .image-enlarge img{width:250px!important;max-width:100%;height:auto!important}@media(max-width:620px){.company-mark #figure-1{max-width:220px}.company-mark #figure-1 .image-enlarge img{width:205px!important}}</style><style>article .catalogue table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.88em;margin:1em 0}article .catalogue td,article .catalogue th{border:1px solid #c8beab;padding:9px;vertical-align:top;overflow-wrap:anywhere}article .catalogue th{background:#e0d5bb;text-align:left}.company-story-section{margin:22px 0}.citation-run{font-size:.9em;white-space:normal}.citation-run a{color:#745322}.source-list{padding-left:24px}.source-list li{margin-bottom:8px;overflow-wrap:anywhere}@media(max-width:620px){.catalogue table,.catalogue tbody,.catalogue tr,.catalogue td{display:block!important;width:100%;min-width:0;box-sizing:border-box}.catalogue thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.catalogue tr{margin:0 0 12px;border:1px solid #c8beab;background:#f8f2e7}.catalogue td{display:grid!important;grid-template-columns:minmax(90px,38%) minmax(0,1fr);gap:8px;border:0!important;border-bottom:1px solid #ddd3c1!important}.catalogue td:last-child{border-bottom:0!important}.catalogue td::before{content:attr(data-label);font-weight:700;color:#745322}.catalogue .catalogue-value{overflow-wrap:anywhere;min-width:0;max-width:100%}}</style><style>@media(max-width:620px){.hero h1{font-size:clamp(28px,8.4vw,36px);line-height:1.08}}</style><meta property="og:image" content="https://arcadesideb.com/assets/plankomat/plankomat-current-logo.png"></head>
+<body>
+
+<div class="asb-global-search" aria-label="Arcade Side B site navigation and search">
+  <div class="asb-global-inner">
+    <a class="asb-global-brand" href="index.html">Arcade Side B</a>
+    <nav class="asb-global-links" aria-label="Archive indexes">
+      <a href="companies.html">Companies</a><a href="games.html">Games</a><a href="people.html">People</a>
+    </nav>
+    
+    <form class="asb-global-form" action="search.html" method="get" role="search">
+      <label class="asb-sr-only" for="asb-global-search-input">Search Arcade Side B</label>
+      <input id="asb-global-search-input" name="q" type="search" placeholder="Search Arcade Side B…" autocomplete="off"><button type="submit">Search</button>
+    </form>
+  </div>
+</div><header class="mast">
+<div class="mast-inner">
+<div class="brand"><a href="https://arcadesideb.com/" style="color:inherit;text-decoration:none" target="_parent">Arcade Side B</a></div>
+<div class="motto">Preserve what others overlooked. Follow the evidence. Keep the record open.</div>
+</div>
+</header><nav class="asb-return-navigation" aria-label="Return navigation"><a href="index.html">← Back to Arcade Side B</a><a href="companies.html">← Back to Companies</a><a href="pacific-novelty.html" rel="prev" aria-label="Previous company: Pacific Novelty">← Previous Company</a><a href="project-support-engineering.html" rel="next" aria-label="Next company: Project Support Engineering">Next Company →</a></nav>
+<div class="crumb"><a href="https://arcadesideb.com/" target="_parent">Arcade Side B</a>  ›  <a href="companies.html">Companies</a> › Plankomat</div>
+<section class="hero">
+<div class="eyebrow">Company history</div>
+<h1>Plankomat: Atari, Löwen and the Johannesburg coin-operated trade</h1>
+<p class="deck">A Johannesburg distributor documented in Atari and Löwen’s international networks from 1977 to 1983, with a later transition into cashless vending and digital payment systems.</p>
+<div class="meta"><span class="research-status">Research status: open to new evidence</span> <span class="updated">First published: January 1, 2027 · Last updated: January 1, 2027</span></div>
+</section>
+<div class="rule"></div><div class="shell">
+<aside class="sidebar"><button id="toc-toggle" type="button" aria-expanded="false" aria-controls="contents">On this page · contents</button><nav id="contents" aria-label="Article contents" class="toc"><div class="toc-title">On this page</div><a href="#technical-snapshot">Company profile</a><a href="#the-arcade-distributor-at-36-auret-street">The arcade distributor at 36 Auret Street</a><a href="#establishing-the-business-and-its-identity">Establishing the business and its identity</a><a href="#atari-in-south-africa-before-plankomat">Atari in South Africa before Plankomat</a><a href="#the-five-surviving-atari-records-1977-1982">The five surviving Atari records, 1977–1982</a><a href="#a-second-network-seven-consecutive-years-with-l-wen">A second network: seven consecutive years with Löwen</a><a href="#atari-and-nsm-were-connected-in-the-coin-operated-music-trade">Atari and NSM were connected in the coin-operated music trade</a><a href="#what-an-operator-in-johannesburg-could-actually-be-buying">What an operator in Johannesburg could actually be buying</a><a href="#the-johannesburg-arcade-landscape">The Johannesburg arcade landscape</a><a href="#the-last-contemporary-plankomat-arcade-listing-recovered">The last contemporary Plankomat arcade listing recovered</a><a href="#the-payment-and-access-systems-alongside-arcade-games">The payment and access systems alongside arcade games</a><a href="#after-the-arcade-era-records">After the arcade-era records</a><a href="#a-johannesburg-company-that-moved-into-digital-transactions">A Johannesburg company that moved into digital transactions</a><a href="#company-and-product-attribution">Company and product attribution</a><a href="#catalogue">Role-aware title and product catalogue</a><a href="#the-missing-pieces">The missing pieces</a><a href="#sources">Sources and references</a></nav><div class="sidebar-note">Original Atari advertisements and distributor sheets · seven consecutive Löwen representative directories · 1986 Play Meter directory. Illustrations can be enlarged.</div></aside><article><a class="backhome" href="companies.html">← Back to Companies</a><section aria-label="Plankomat company profile" class="company-identity company-profile-standard" id="technical-snapshot"><div class="company-mark"><div class="legal">Plankomat (Pty) Ltd · Plankomat Africa</div><div class="wordmark">Plankomat<span>Johannesburg, South Africa</span></div><figure id="figure-1" class="inline-archive-figure nic-figure" data-image-id="plankomat-current-logo.png"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 1"><img src="assets/plankomat/plankomat-current-logo.png" alt="Current Plankomat Africa wordmark beside a globe highlighting Africa; reproduced from the modern official website for identification, not presented as an arcade-era logo." width="1500" height="1000" loading="eager" decoding="async"></button><figcaption><strong>Current corporate logo.</strong> Current Plankomat Africa wordmark beside a globe highlighting Africa; reproduced from the modern official website for identification, not presented as an arcade-era logo. · <a href="https://www.plankomat.co.za/en/assets/images/plankomat-crm-logo-180x60.png" target="_blank" rel="noopener">Plankomat SA official current logo, exact source</a></figcaption></figure></div><div class="company-snapshot"><div class="snapshot-cell"><span class="snapshot-label">Start</span><span class="snapshot-value">1967</span><span class="snapshot-note">Registration number 1967/006838/07 corroborated; 1958 origin claim remains unverified.</span></div><div class="snapshot-cell"><span class="snapshot-label">Later activity</span><span class="snapshot-value">Active in 2026</span><span class="snapshot-note">Modern print management and payment-enabled self-service; exact arcade departure date unknown.</span></div><div class="snapshot-cell"><span class="snapshot-label">Arcade Output</span><span class="snapshot-value">13 period records; no proprietary title verified</span><span class="snapshot-note">Five Atari distributor records, seven Löwen annual listings, and one 1986 trade directory. No named Plankomat-origin game or cabinet has been authenticated.</span></div><div class="snapshot-cell"><span class="snapshot-label">Company Role</span><span class="snapshot-value">Distributor, equipment sales and service</span><span class="snapshot-note">Atari and Löwen representative; video games, vending and amusements, GiroVend and Schulte-Schlagbaum in 1986.</span></div></div></section><div class="public-note">Original Atari distributor documents and seven consecutive Löwen directories establish commercial representation, not proprietary game development. The 1986 Play Meter entry names the sales and service managers.</div><section id="the-arcade-distributor-at-36-auret-street" class="company-story-section"><h2>The arcade distributor at 36 Auret Street</h2><p class="master-paragraph" data-master-paragraph="0">There is a small address in an Atari advertisement from the summer of 1977 that deserves a place in the history of arcade games. It belongs not to the company that made the game on the other side of the world, but to a South African business whose job was to help get coin-operated equipment into the hands of local operators. The address is 36 Auret Street, in the Jeppe area of Johannesburg. The company is Plankomat (Pty) Limited. Another South African company, Space Age TV Games, appears directly below it. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>]</span></p><figure id="figure-2" class="inline-archive-figure nic-figure" data-image-id="atari-1977-distributors.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 2"><img src="assets/plankomat/atari-1977-distributors.jpg" alt="Atari’s 1977 worldwide distributor advertisement, Cash Box 2 July, Part III. The South Africa column names Plankomat at 36 Auret Street and Space Age TV Games of Edenvale." width="1460" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 2.</strong> Atari’s 1977 worldwide distributor advertisement, Cash Box 2 July, Part III. The South Africa column names Plankomat at 36 Auret Street and Space Age TV Games of Edenvale. · <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1977/CB-1977-07-02-Anniversary.pdf#page=227" target="_blank" rel="noopener">Cash Box, 2 July 1977, Part III p.13, Atari distributor advertisement</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="1">The discovery becomes more interesting three pages later. In that same anniversary issue of Cash Box, Plankomat appears again, this time in the international representative directory of the West German concern Löwen-Automaten. Its entry gives a Jeppestown street address and a Johannesburg post-office box. It is not a second Atari listing. It is evidence that the same South African business belonged to a music-machine and amusement-equipment supply network as well as the international video-game distribution trade. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></p><figure id="figure-3" class="inline-archive-figure nic-figure" data-image-id="lowen-1977-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 3"><img src="assets/plankomat/lowen-1977-directory.jpg" alt="Cash Box 2 July 1977, Part III p.16. In the separate Löwen-Automaten representative list, the South African entry identifies Plankomat and its Johannesburg post-office box. The AMICO advertisement below is unrelated." width="1451" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 3.</strong> Cash Box 2 July 1977, Part III p.16. In the separate Löwen-Automaten representative list, the South African entry identifies Plankomat and its Johannesburg post-office box. The AMICO advertisement below is unrelated. · <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1977/CB-1977-07-02-Anniversary.pdf#page=230" target="_blank" rel="noopener">Cash Box, 2 July 1977, Part III p.16, Löwen representatives</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="2">This was no isolated coincidence. Plankomat's name recurs under the Löwen heading in seven consecutive annual Cash Box directories, from 1977 through 1983. Atari also listed it in five distinct advertisements or company directories between July 1977 and May 1982. A 1986 Play Meter directory completes the picture with a different kind of evidence: the firm's managing director, sales manager and service manager, its telephone and telex, and the broad range of equipment it represented. Among the products were video games and vending and amusement machines, but also a cashless purchasing system and a German maker of locks and admission-control equipment. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>, <a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-17" class="asb-ref" aria-label="Source 17">17</a>, <a href="#ref-18" class="asb-ref" aria-label="Source 18">18</a>, <a href="#ref-19" class="asb-ref" aria-label="Source 19">19</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="3">Nearly four decades after that final trade-paper entry, the Plankomat name is still in commercial use in Johannesburg. The business now concentrates on print management, payment-enabled kiosks, document management and digital workflows. There is a genuine thread connecting the two businesses: the practical distribution and support of equipment and systems that carry out a transaction, usually without somebody standing beside the machine to collect a payment. It is possible to trace that thread without inventing a lost arcade game or assuming that the same family members, corporate structures and products remained in place throughout the intervening years. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>]</span></p></section><section id="establishing-the-business-and-its-identity" class="company-story-section"><h2>Establishing the business and its identity</h2><p class="master-paragraph" data-master-paragraph="4">Plankomat's modern company profile gives 1967 as its founding year. A public supplier record maintained by ProcureActiv lists the legal name Plankomat (Pty) Ltd and gives the South African registration number 1967/006838/07. Kompass reports the same registration number for Plankomat SA (Pty) Ltd. These are two useful independent points of access to the registered identity, although the original incorporation certificate has not been recovered. The company's own modern description says it has operated for more than five decades. On present evidence, 1967 is the strongest defensible registration-era date. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-3" class="asb-ref" aria-label="Source 3">3</a>, <a href="#ref-4" class="asb-ref" aria-label="Source 4">4</a>]</span></p><p class="master-paragraph" data-master-paragraph="5">There is one competing claim that should be recorded rather than quietly corrected away. A commercial Cylex entry, under the current Johannesburg address, gives 1958 as the establishment date. The entry associates the company with electronic payment solutions, which plainly belong to a much later period of its activity. It offers no contemporary establishment notice, founder's name or registration detail to substantiate the earlier year. A predecessor business might account for the difference, or the date might simply be mistaken. We cannot distinguish those possibilities on the evidence available. <span class="citation-run">[<a href="#ref-5" class="asb-ref" aria-label="Source 5">5</a>]</span></p><p class="master-paragraph" data-master-paragraph="6">None of the surviving publications consulted identifies the first owner or the first machine sold by Plankomat. The surname in the business name is significant in that several managers or principals named Plank are attested at different times, but that is not a family history. The 1986 international directory names K.E. Plank as managing director, while modern business records associate Peter Plank and Marina Caroline Plank with the company in different capacities. The modern corporate website identifies Samantha (Els) Buitendag as its general manager. It would be an error to promote a later director to founder merely because the names are similar. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-39" class="asb-ref" aria-label="Source 39">39</a>, <a href="#ref-40" class="asb-ref" aria-label="Source 40">40</a>]</span></p><p class="master-paragraph" data-master-paragraph="7">For an arcade historian, therefore, the distinction between the founding-era registration and the first surviving coin-operated equipment record is essential. The former points to 1967; the latter, at present, is from 1977. That leaves a decade of business history for which no verified contemporary catalogue or specific product invoice has been recovered. The company's later range of imported equipment suggests an amusement and vending business, but the surviving record does not permit a year-by-year reconstruction of its first ten years.</p></section><section id="atari-in-south-africa-before-plankomat" class="company-story-section"><h2>Atari in South Africa before Plankomat</h2><p class="master-paragraph" data-master-paragraph="8">The earliest Atari distributor advertisements provide a concrete comparison with the company's later presence in the network. The 5 July 1975 anniversary edition of Cash Box, published while Atari and Kee Games were being marketed together, included a large international advertisement with a stylized face and globe. Its South African section named Bizzell Brothers of Durban, Prestige Electronics and Serv-o-matic of Johannesburg, and Space Age TV Games of the Transvaal. Space Age carried the advertisement's asterisk for a listed manufacturing or assembly relationship. Plankomat did not appear in that particular list. <span class="citation-run">[<a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>]</span></p><figure id="figure-4" class="inline-archive-figure nic-figure" data-image-id="atari-1975-network.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 4"><img src="assets/plankomat/atari-1975-network.jpg" alt="Atari and Kee Games advertised a worldwide network in Cash Box 5 July 1975. The lower-right South Africa entries list four other concerns; the contemporary asterisk marks Space Age TV Games for manufacturing or assembly." width="1485" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 4.</strong> Atari and Kee Games advertised a worldwide network in Cash Box 5 July 1975. The lower-right South Africa entries list four other concerns; the contemporary asterisk marks Space Age TV Games for manufacturing or assembly. · <a href="https://retrocdn.net/images/3/3c/CashBox_US_1975-07-05.pdf#page=239" target="_blank" rel="noopener">Cash Box, 5 July 1975, Part III, p.13, Atari/Kee worldwide network</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="9">A subsequent worldwide Atari advertisement on 3 July 1976 listed three South African concerns: Space Age TV Games (Pty) Ltd, Presite Electronics (Pty) Ltd and Serv-o-matic. The Johannesburg electronics company is printed differently from the 1975 name, and a matching address or registration has not been established to resolve whether it was the same firm. Space Age and Serv-o-matic recur. Plankomat still does not appear in that advertisement. <span class="citation-run">[<a href="#ref-7" class="asb-ref" aria-label="Source 7">7</a>]</span></p><figure id="figure-5" class="inline-archive-figure nic-figure" data-image-id="atari-1976-network.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 5"><img src="assets/plankomat/atari-1976-network.jpg" alt="Atari People advertisement, Cash Box 3 July 1976, Part III p.19. Space Age, Presite Electronics and Serv-o-matic appear under South Africa; Plankomat does not appear on this page." width="1403" height="1950" loading="lazy" decoding="async"></button><figcaption><strong>Figure 5.</strong> Atari People advertisement, Cash Box 3 July 1976, Part III p.19. Space Age, Presite Electronics and Serv-o-matic appear under South Africa; Plankomat does not appear on this page. · <a href="https://retrocdn.net/images/3/31/CashBox_US_1976-07-03.pdf#page=249" target="_blank" rel="noopener">Cash Box, 3 July 1976, Part III, p.19, Atari worldwide network</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="10">Both advertisements describe a worldwide network rather than the complete population of companies handling arcade machines in each territory. Their omissions are not proof that an unlisted firm was inactive, and neither provides a contract start or end date. They do establish that Atari had already organized South African representation by 1975, before the first recovered advertisement naming Plankomat. <span class="citation-run">[<a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>, <a href="#ref-7" class="asb-ref" aria-label="Source 7">7</a>, <a href="#ref-41" class="asb-ref" aria-label="Source 41">41</a>]</span></p><p class="master-paragraph" data-master-paragraph="11">The 1975 advertisement's references to games such as Tank and Gran Trak, and the 1976 advertisement's illustrations and references to newer electronic attractions, explain the kind of equipment Atari offered its worldwide dealer network. That is a manufacturer's product range, not a local sales ledger. A list of every game featured in these two advertisements would tell us little about Plankomat, which is absent from both. Nor should Space Age's manufacturing designation be assigned to Plankomat. The asterisk belongs to Space Age. <span class="citation-run">[<a href="#ref-6" class="asb-ref" aria-label="Source 6">6</a>, <a href="#ref-7" class="asb-ref" aria-label="Source 7">7</a>]</span></p><p class="master-paragraph" data-master-paragraph="12">The change is visible in July 1977. Atari's annual distributor advertisement now identifies Plankomat as one of two South African entries. The other is Space Age TV Games, with a post-office box in Edenvale. The spatial proximity of two firms in the same country's row is particularly useful, since it documents a market in which more than one distributor was listed; it does not show either firm owning the other. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>]</span></p><p class="master-paragraph" data-master-paragraph="13">Atari's international trade was extensive. The same 1977 advertisement connects its coin-operated games to Taito do Brasil in São Paulo, Jorge Mochkovsky in Argentina, distributors in Canada, Japan, Germany and Australia, and firms elsewhere in Latin America and Europe. Plankomat's Johannesburg address appeared among companies that connected manufacturers to operators across these different territories. An operator reading the advertisement could find a local contact. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>]</span></p></section><section id="the-five-surviving-atari-records-1977-1982" class="company-story-section"><h2>The five surviving Atari records, 1977–1982</h2><p class="master-paragraph" data-master-paragraph="14">The 2 July 1977 Atari entry gives the street name and number in slightly irregular typography, with the number repeated. The JPEG and original PDF also illustrate a small archival problem: automatic text recognition of the company name sometimes produces Plankomet. Examining the original lettering makes clear that it is Plankomat. The street address, the subsequent directory listing in the same issue, and the recurrence of the exact name across later documents identify the company. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></p><p class="master-paragraph" data-master-paragraph="15">On 1 July 1978 Atari published a detailed advertisement presenting its machines and its worldwide sales and service arrangements. The distributors were numbered. Plankomat was number 94, and the address was again 36 Auret Street, Johannesburg. Unlike the 1977 advertisement, the South Africa section contained a single listed firm. It is a particularly useful original illustration because the section is unambiguous: the company is named, the territory is identified, and the advertiser is Atari itself. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><figure id="figure-6" class="inline-archive-figure nic-figure" data-image-id="atari-1978-distributors.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 6"><img src="assets/plankomat/atari-1978-distributors.jpg" alt="Atari’s numbered 1978 dealer advertisement, Cash Box 1 July, Part III p.5. The South African firm is number 94; the game cabinets depicted are Atari promotional illustrations, not proven Plankomat installations." width="954" height="1331" loading="lazy" decoding="async"></button><figcaption><strong>Figure 6.</strong> Atari’s numbered 1978 dealer advertisement, Cash Box 1 July, Part III p.5. The South African firm is number 94; the game cabinets depicted are Atari promotional illustrations, not proven Plankomat installations. · <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1978/CB-1978-07-01-36th.pdf#page=225" target="_blank" rel="noopener">Cash Box, 1 July 1978, Part III p.5, Atari distributor advertisement</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="16">An exclusive distribution arrangement is sometimes assumed when a manufacturer's advertisement contains only one country representative. This page does not say that Plankomat had an exclusive South African contract. There are other explanations for a difference between two years' directories, including changes in a manufacturer's dealer network or the selection of names supplied for the advertisement. The conservative conclusion is that Plankomat was the only South African entry printed in that particular 1978 list.</p><p class="master-paragraph" data-master-paragraph="17">The broader 1978 advertisement is also a window into the role that Atari wanted a distributor to play. The company advertised its range of coin-operated video and pinball games, its customer-support arrangements and service information, and a continuing effort to promote installations at different kinds of venues. The network was intended to serve established amusement operators and customers in adjacent businesses such as bowling, restaurants and vending. It was not just a list of retail shops. When a public game needed replacement components or an operator wanted a newer attraction, the distributor was a logical first contact. The advertisement does not establish the exact parts inventory or service policies of the Johannesburg office. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>]</span></p><p class="master-paragraph" data-master-paragraph="18">Almost three years later, Atari ran its next recovered South African listing in a July 1981 anniversary advertisement headed GET THE WINNERS! The name Plankomat recurs at 36 Auret Street. Lewlesal (Pty) Ltd appears immediately above it, at 6 Mewett Street in Ophirton, Johannesburg. Both companies were part of the international sales network advertised by Atari. Lewlesal's appearance makes especially clear why the 1978 solitary listing cannot be read as permanent exclusivity. <span class="citation-run">[<a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><figure id="figure-7" class="inline-archive-figure nic-figure" data-image-id="atari-1981-ad.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 7"><img src="assets/plankomat/atari-1981-ad.jpg" alt="Atari’s Get the Winners advertisement in the 4 July 1981 directory. Lewlesal and Plankomat are listed together under South Africa; the accompanying text promotes technical support and equipment supply." width="1506" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 7.</strong> Atari’s Get the Winners advertisement in the 4 July 1981 directory. Lewlesal and Plankomat are listed together under South Africa; the accompanying text promotes technical support and equipment supply. · <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1981/CB-1981-Directory.pdf#page=131" target="_blank" rel="noopener">Cash Box, 4 July 1981, Atari GET THE WINNERS distributor advertisement</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="19">The 1981 advertisement promises current games, technical support and useful information about the market. The promise was Atari's sales pitch, not a service log from Plankomat. It presented the distributor as the operator's contact for new products and support. <span class="citation-run">[<a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><p class="master-paragraph" data-master-paragraph="20">Atari's original October 1981 distributor directory supplies a further independent record, this time on a blue two-sided company sheet rather than a magazine advertisement. The date imprint at the bottom is 10-81. The South Africa column lists Lewlesal and Plankomat in the same order, complete with telephone numbers. Plankomat's number is 618-2053. The street address is unchanged. The American manufacturer's own corporate contacts on the sheet are at 1215 Borregas Avenue in Sunnyvale, California, and Atari East at 12 A World's Fair Drive in Somerset, New Jersey. <span class="citation-run">[<a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>]</span></p><figure id="figure-8" class="inline-archive-figure nic-figure" data-image-id="atari-1981-sheet.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 8"><img src="assets/plankomat/atari-1981-sheet.jpg" alt="October 1981 original Atari distributor sheet, second side. The blue paper and 10-81 imprint distinguish this from the 1982 directory. The South African entry lists the two companies and their telephone numbers. Editorial highlight identifies the Plankomat entry." width="1594" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 8.</strong> October 1981 original Atari distributor sheet, second side. The blue paper and 10-81 imprint distinguish this from the 1982 directory. The South African entry lists the two companies and their telephone numbers. Editorial highlight identifies the Plankomat entry. · <a href="https://www.atarimania.com/documents/atari-distributors-1981.pdf#page=2" target="_blank" rel="noopener">Atari, October 1981 distributor directory, original two-sided sheet</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="21">The company issued another original directory in May 1982. The surviving yellow sheet gives four South African representatives: Austrojoy (Pty) Ltd on Booysens Road in Selby, F.B.O. Import &amp; Export in Caithness Street, Ophirton, Lewlesal at its Mewett Street address, and Plankomat still at Auret Street. The same telephone number appears for Plankomat. Atari's own coin-operated games division is now identified with its Milpitas, California, address. <span class="citation-run">[<a href="#ref-17" class="asb-ref" aria-label="Source 17">17</a>]</span></p><figure id="figure-9" class="inline-archive-figure nic-figure" data-image-id="atari-1982-sheet.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 9"><img src="assets/plankomat/atari-1982-sheet.jpg" alt="Original May 1982 yellow Atari distributor sheet, second side. Four South African businesses now appear: Austrojoy, F.B.O., Lewlesal and Plankomat. Atari’s coin-operated games division and the date imprint identify the document. Editorial highlight identifies the Plankomat entry." width="1586" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 9.</strong> Original May 1982 yellow Atari distributor sheet, second side. Four South African businesses now appear: Austrojoy, F.B.O., Lewlesal and Plankomat. Atari’s coin-operated games division and the date imprint identify the document. Editorial highlight identifies the Plankomat entry. · <a href="https://www.atarimania.com/documents/atari-distributors-1982.pdf#page=2" target="_blank" rel="noopener">Atari, May 1982 distributor directory, original two-sided sheet</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="22">The five records collectively bracket Plankomat's documented Atari association over nearly five years. The repeated address and telephone details are stronger evidence for a continuing commercial connection than a single retrospective recollection. The changes in the other South African names also show a distributor network that was not fixed: two names in 1977, one printed in 1978, two in the 1981 advertisement and October sheet, and four in May 1982.</p><p class="master-paragraph" data-master-paragraph="23">These successive lists leave unanswered several questions that would matter to a collector. They do not reveal if a particular South African upright was shipped complete from the United States or Ireland, packed as a kit, converted from another game, or assembled elsewhere from genuine components. They do not tell us which boards went through the Auret Street office. They do allow us to identify Plankomat as a legitimate commercial intermediary in the original Atari coin-operated game business, rather than assigning it a different, undocumented role.</p></section><section id="a-second-network-seven-consecutive-years-with-l-wen" class="company-story-section"><h2>A second network: seven consecutive years with Löwen</h2><p class="master-paragraph" data-master-paragraph="24">The Löwen entries deserve to be read separately, because they represent an equipment-manufacturer relationship beyond Atari. The first of the surviving annual listings occurs in the same 1977 Cash Box issue as the Atari advertisement. On the foreign manufacturer representatives page, the German supplier's heading identifies Löwen-Automaten GmbH &amp; Co. KG, in Bingen am Rhein. Corporate contacts include Ulrich Schulze, Herbert Nack, Peer von Oertzen, Rupert Mosinger and the United States representative Bert B. Davidson. Further down, the distribution entries name representatives in countries including Japan, Australia, Brazil, Venezuela and South Africa. Plankomat is the South African entry. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>]</span></p><p class="master-paragraph" data-master-paragraph="25">Why is this German firm's name significant? Löwen's company history dates its foundations to an amusement-machine distribution business established in Braunschweig in 1949. In 1952 the associated manufacturing concern NSM Apparatebau was formed; production included electromechanical amusement equipment. Factory expansion led to the move to Bingen in 1956. Music machines became an important part of the company's business. The representative directories in Cash Box identify an international sales system through which the company's equipment could reach operators well outside Germany. <span class="citation-run">[<a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></p><p class="master-paragraph" data-master-paragraph="26">The next annual directory, in the 1 July 1978 Cash Box, repeats the South African entry alongside the German manufacturer's Bingen details. It uses 36 Auret Street, Jeppestown 2094, and post-office box 33609, Johannesburg. <span class="citation-run">[<a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>]</span></p><figure id="figure-10" class="inline-archive-figure nic-figure" data-image-id="lowen-1978-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 10"><img src="assets/plankomat/lowen-1978-directory.jpg" alt="Cash Box 1 July 1978, Part III p.16. Löwen’s worldwide representatives include Plankomat, immediately beneath the supplier heading and in the second column. The adjacent advertisements are not its product catalogue." width="1458" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 10.</strong> Cash Box 1 July 1978, Part III p.16. Löwen’s worldwide representatives include Plankomat, immediately beneath the supplier heading and in the second column. The adjacent advertisements are not its product catalogue. · <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1978/CB-1978-07-01-36th.pdf#page=234" target="_blank" rel="noopener">Cash Box, 1 July 1978, Part III p.16, Löwen representatives</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="27">The 7 July 1979 directory is particularly easy to misread if it is viewed only as plain extracted text. The company's name appears at the bottom of one column and its address continues at the top of the next. Viewed as a complete original page, the association with Löwen is clear. The street, postal district and box number repeat. The adjacent promotions for a coin-machine technician training school in Las Vegas and a United States distributor are unrelated to the Johannesburg business. <span class="citation-run">[<a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>]</span></p><figure id="figure-11" class="inline-archive-figure nic-figure" data-image-id="lowen-1979-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 11"><img src="assets/plankomat/lowen-1979-directory.jpg" alt="Cash Box 7 July 1979, Part III p.18. Plankomat is at the foot of the first column; the street and box address continue at the top of the next column. The source completes seven consecutive annual Löwen entries." width="1473" height="2005" loading="lazy" decoding="async"></button><figcaption><strong>Figure 11.</strong> Cash Box 7 July 1979, Part III p.18. Plankomat is at the foot of the first column; the street and box address continue at the top of the next column. The source completes seven consecutive annual Löwen entries. · <a href="https://retrocdn.net/images/f/f6/CashBox_US_1979-07-07.pdf#page=230" target="_blank" rel="noopener">Cash Box, 7 July 1979, Part III p.18, Löwen representatives</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="28">Cash Box's next annual directory, dated 5 July 1980, again places Plankomat in Löwen's overseas network. The large Taito advertisement below the listing advertises video and electromechanical games worldwide, while Taito also appears under Japan in the upper directory. These two features make the page a useful illustration of the mixture of the Japanese, German and American coin-operated equipment businesses at the time. They do not demonstrate that Plankomat was a Taito distributor. The specific company relationship on the page is with Löwen. <span class="citation-run">[<a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>]</span></p><figure id="figure-12" class="inline-archive-figure nic-figure" data-image-id="lowen-1980-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 12"><img src="assets/plankomat/lowen-1980-directory.jpg" alt="Cash Box 5 July 1980, Part III p.12. The Löwen representative list occupies the upper part of the page, above a separate Taito advertisement. The South African address is again 36 Auret Street." width="1467" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 12.</strong> Cash Box 5 July 1980, Part III p.12. The Löwen representative list occupies the upper part of the page, above a separate Taito advertisement. The South African address is again 36 Auret Street. · <a href="https://retrocdn.net/images/b/b8/CashBox_US_1980-07-05.pdf#page=194" target="_blank" rel="noopener">Cash Box, 5 July 1980, Part III p.12, Löwen representatives</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="29">The July 1981 directory repeats the same Johannesburg listing. It is preserved in two scans, one in the dedicated Cash Box directory compilation and another in a scan associated with the June 27 issue. The printed footer on the latter establishes that the relevant directory page is dated July 4. Both reproduce the same underlying page; they are not two separate confirmations. The 1981 Atari advertisement on the following page is a distinct source because it names Atari's own distributors. <span class="citation-run">[<a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>]</span></p><figure id="figure-13" class="inline-archive-figure nic-figure" data-image-id="lowen-1981-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 13"><img src="assets/plankomat/lowen-1981-directory.jpg" alt="Cash Box 4 July 1981, Part III p.16, cleaner of the two surviving scans. Löwen’s South African listing remains Plankomat; this page is distinct from the next page’s Atari advertisement." width="1474" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 13.</strong> Cash Box 4 July 1981, Part III p.16, cleaner of the two surviving scans. Löwen’s South African listing remains Plankomat; this page is distinct from the next page’s Atari advertisement. · <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1981/CB-1981-Directory.pdf#page=130" target="_blank" rel="noopener">Cash Box, 4 July 1981, Part III p.16, Löwen representatives</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="30">In the July 1982 directory, the layout is again important. The large heading for U.S. phonograph manufacturers spans the right side of the page, while the German Löwen material continues on the left, with its South African representative among other international contacts. Plankomat's name is within the Löwen block. The presence of Wurlitzer and its representatives elsewhere on the page must not be transformed into an additional Plankomat authorization. <span class="citation-run">[<a href="#ref-18" class="asb-ref" aria-label="Source 18">18</a>]</span></p><figure id="figure-14" class="inline-archive-figure nic-figure" data-image-id="lowen-1982-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 14"><img src="assets/plankomat/lowen-1982-directory.jpg" alt="Cash Box 3 July 1982. The Plankomat entry appears in the continuing Löwen block at left, not in the unrelated Wurlitzer section under the U.S. manufacturer heading." width="1468" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 14.</strong> Cash Box 3 July 1982. The Plankomat entry appears in the continuing Löwen block at left, not in the unrelated Wurlitzer section under the U.S. manufacturer heading. · <a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1982/CB-1982-07-03.pdf#page=104" target="_blank" rel="noopener">Cash Box, 3 July 1982, continued Löwen representative list</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="31">Finally, the 2 July 1983 anniversary issue of Cash Box repeats the same Plankomat entry in the Löwen listing, above a separately labeled directory of United States phonograph representatives. The German supplier's management and representatives change over the years, but the recorded South African address is stable. <span class="citation-run">[<a href="#ref-19" class="asb-ref" aria-label="Source 19">19</a>]</span></p><figure id="figure-15" class="inline-archive-figure nic-figure" data-image-id="lowen-1983-directory.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 15"><img src="assets/plankomat/lowen-1983-directory.jpg" alt="Cash Box 2 July 1983, Part III p.12. The foreign manufacturers section above the separately headed U.S. phonograph section identifies Plankomat as Löwen’s South African representative for a seventh successive directory year." width="1523" height="2050" loading="lazy" decoding="async"></button><figcaption><strong>Figure 15.</strong> Cash Box 2 July 1983, Part III p.12. The foreign manufacturers section above the separately headed U.S. phonograph section identifies Plankomat as Löwen’s South African representative for a seventh successive directory year. · <a href="https://retrocdn.net/images/a/ab/CashBox_US_1983-07-02.pdf#page=102" target="_blank" rel="noopener">Cash Box, 2 July 1983, Part III p.12, Löwen representatives</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="32">Taken together, these seven dated source pages provide an uninterrupted series of annual directory appearances from 1977 to 1983. They do not demonstrate an uninterrupted volume of transactions; directories can carry older information forward. They are good evidence that the business was repeatedly represented as the South African point of contact in that supplier's international system over an extended period. That is a more precise claim than declaring that Plankomat sold every Löwen or NSM model made in those seven years.</p></section><section id="atari-and-nsm-were-connected-in-the-coin-operated-music-trade" class="company-story-section"><h2>Atari and NSM were connected in the coin-operated music trade</h2><p class="master-paragraph" data-master-paragraph="33">There is a particularly revealing reason why being named by both Atari and Löwen makes sense. The two manufacturers were also involved with one another in another territory. In the January 1978 issue of Play Meter, an original report describes Atari becoming exclusive U.S. distributor for Löwen-Automaten's NSM phonograph line. The equipment was to be brought into America and marketed through regional distributors. Atari's marketing vice president, Gene Lipkin, was considering both the existing NSM dealers and Atari's dealer network as possible outlets. Shipments were to arrive through New Jersey and Chicago, with the new eastern sales office in Piscataway, New Jersey, serving as the main depot and domestic shipping point. The duration of the agreement was not specified. <span class="citation-run">[<a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>]</span></p><figure id="figure-16" class="inline-archive-figure nic-figure" data-image-id="atari-nsm-1978-agreement.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 16"><img src="assets/plankomat/atari-nsm-1978-agreement.jpg" alt="Play Meter January 1978, p.33, reports Atari’s agreement to distribute Löwen’s NSM music machines in the United States. This documents overlapping suppliers, not South African exclusivity. The neighboring Space Battle advertisement is unrelated." width="1200" height="1571" loading="lazy" decoding="async"></button><figcaption><strong>Figure 16.</strong> Play Meter January 1978, p.33, reports Atari’s agreement to distribute Löwen’s NSM music machines in the United States. This documents overlapping suppliers, not South African exclusivity. The neighboring Space Battle advertisement is unrelated. · <a href="https://archive.org/download/play-meter-volume-4-number-1-january-1978/page/33/mode/1up" target="_blank" rel="noopener">Play Meter, January 1978, p.33, Atari phonograph agreement</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="34">The arrangement explains how a large video-game manufacturer could also become involved in the supply of coin-operated music machines. Operators might have been dealing with the same distributor for machines which were mechanically and electronically quite different. A jukebox had its own selection mechanism, record changer, amplification, speaker components and service requirements. A video arcade machine generated a display electronically and needed a different set of boards, controls and adjustments. Yet both were revenue-producing machines installed at public locations, and both needed transport, parts, service and payment mechanisms.</p><p class="master-paragraph" data-master-paragraph="35">Atari's arrangement was explicitly for the United States. There is no evidence that this particular agreement altered Plankomat's South African status, or that Plankomat was a subsidiary of Atari or Löwen. Indeed, the two different 1977 directory entries existed before the American agreement reported in early 1978. Their connection instead gives some insight into why firms with a background in music, vending and other coin-operated equipment were well placed to distribute video games when that business was growing.</p><p class="master-paragraph" data-master-paragraph="36">An NSM model name recovered from an American advertising or technical document is not automatically part of the South African Plankomat catalogue. An NSM jukebox found today in Johannesburg might carry useful local import information, but the connection would need to be demonstrated with a surviving label, receipt, service decal or other independent evidence. It is the representative relationship, rather than an unverified model list, that can presently be attributed to Plankomat. <span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>]</span></p></section><section id="what-an-operator-in-johannesburg-could-actually-be-buying" class="company-story-section"><h2>What an operator in Johannesburg could actually be buying</h2><p class="master-paragraph" data-master-paragraph="37">The central role of a distributor is often nearly invisible in retrospective accounts of arcade games. The development studio may be identified by the copyright on a screen, the manufacturer by a badge on the cabinet, and the game by its marquee. The distributor's contribution may have left nothing more durable than a trade-paper listing, a service sticker or an invoice kept at a business that has long since closed.</p><p class="master-paragraph" data-master-paragraph="38">Plankomat's advertisements and directories put it firmly in the intermediate position. It was presented to operators as a representative for the companies supplying equipment, rather than being identified as the author of a game. This was a different role from a company that designed a cabinet and installed imported boards itself, or an operator whose business depended on the revenue from machines placed in its own venues. In practice, the coin-machine trade contained firms that undertook more than one of these functions. The surviving Plankomat evidence is not sufficiently specific to establish what proportion of its equipment was imported complete, modified, repaired, installed, leased or resold.</p><p class="master-paragraph" data-master-paragraph="39">The hardware itself explains some of the work involved. The operator buying a video machine needed a cabinet that protected the electronics from regular handling, a suitable display and a power supply, controls which could withstand frequent play, a way to collect payment, and access to a technician when the game stopped working. Atari's advertisement stressing service and parts assistance was directed to that commercial reality. A distributor with an actual service department could be valuable even when the underlying game was wholly designed abroad. <span class="citation-run">[<a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="40">A local label can therefore have historical value without establishing that a company was the manufacturer of a machine. If a future collector finds an original coin-door sticker or cabinet service plate bearing Plankomat's name, it could substantiate a particular placement in South Africa. Matching the number 618-2053 or the Auret Street address would provide a way to compare the object with the dated original directories. A replacement PCB found in the same cabinet would need to be assessed separately: a machine could be altered several times during its commercial life.</p><p class="master-paragraph" data-master-paragraph="41">No original Plankomat arcade machine, PCB marking or period game flyer naming a specific software title has been authenticated. No proprietary cabinet measurements can therefore be offered. The illustrations in this history show actual advertisements or directories that establish the business relationships, not images of supposedly Plankomat-built cabinets. This distinction is important in a catalogue whose aim is to preserve the record for future collectors and restorers.</p></section><section id="the-johannesburg-arcade-landscape" class="company-story-section"><h2>The Johannesburg arcade landscape</h2><p class="master-paragraph" data-master-paragraph="42">A Johannesburg street address in the late 1970s does not, on its own, tell us where an amusement machine was installed or who played it. Another kind of period evidence helps place the company's business in its urban setting. An ambitious young South African artist, William Kentridge, made drawings of a games arcade at the Carlton Centre in Johannesburg. These became an early series of prints, usually described by the title Carlton Centre Games Arcade, begun in 1977. His gallery and the publisher of a later book about the series identify the Carlton Centre arcade as the source of the observations. A signed and dated 1978 print from this series was offered at a South African auction in 2023. <span class="citation-run">[<a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>, <a href="#ref-31" class="asb-ref" aria-label="Source 31">31</a>]</span></p><p class="master-paragraph" data-master-paragraph="43">The pictures are observations of people and machines, rather than a commercial equipment catalogue. The titles and dates establish that a games arcade was an identifiable subject in Johannesburg at the very time when the city was home to Plankomat and other distributors in the Atari network. There is no evidence linking the machines pictured by Kentridge to Plankomat. His artwork is best understood as a window into the setting in which the local trade took place, not a technical record of the provenance of particular games.</p><p class="master-paragraph" data-master-paragraph="44">Later South African accounts of arcade play also describe establishments quite unlike the specialized American arcade imagined in much popular culture. A 2020 University of the Witwatersrand dissertation by Andrea Hayes, discussing arcade spaces, recalls machines in cafés and shops and refers to twenty-cent play, as well as more modern social gaming spaces. Hayes discusses the constraints of apartheid and the way international sanctions and differences in technology access affected the games people encountered. Such retrospective recollections are uneven by place and period. The 1977–78 Carlton Centre artworks demonstrate that the history cannot be reduced to a single description of what constituted an arcade in every South African community. <span class="citation-run">[<a href="#ref-28" class="asb-ref" aria-label="Source 28">28</a>, <a href="#ref-29" class="asb-ref" aria-label="Source 29">29</a>, <a href="#ref-30" class="asb-ref" aria-label="Source 30">30</a>, <a href="#ref-31" class="asb-ref" aria-label="Source 31">31</a>]</span></p><p class="master-paragraph" data-master-paragraph="45">The actual distributor listings have a separate importance in this context. They show that a United States coin-operated game manufacturer continued to name Johannesburg representatives in public at intervals through May 1982. That evidence does not prove how shipments were handled under particular restrictions or which South Africans had access to imported games. It does establish a commercial channel whose history deserves more attention than the modern presence of generic, unlabeled multigame cabinets might suggest.</p></section><section id="the-last-contemporary-plankomat-arcade-listing-recovered" class="company-story-section"><h2>The last contemporary Plankomat arcade listing recovered</h2><p class="master-paragraph" data-master-paragraph="46">The April 1, 1986 issue of Play Meter contains the most informative single company directory entry found in this research. It groups European, African and other companies under a foreign manufacturer and distributor heading. In the African subsection are two Johannesburg firms, Lewlesal and Plankomat, both with names familiar from Atari's earlier directories. <span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><figure id="figure-17" class="inline-archive-figure nic-figure" data-image-id="play-meter-1986.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 17"><img src="assets/plankomat/play-meter-1986.jpg" alt="Original Play Meter foreign company directory, April 1 1986, printed p.104. Plankomat’s entry lists its three managers, Johannesburg contacts, video games, vending and amusement equipment, GiroVend and Schulte-Schlagbaum. Editorial highlight identifies the Plankomat entry." width="1138" height="1516" loading="lazy" decoding="async"></button><figcaption><strong>Figure 17.</strong> Original Play Meter foreign company directory, April 1 1986, printed p.104. Plankomat’s entry lists its three managers, Johannesburg contacts, video games, vending and amusement equipment, GiroVend and Schulte-Schlagbaum. Editorial highlight identifies the Plankomat entry. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-04-01/PlayMeter-1986-04-01-104.pdf" target="_blank" rel="noopener">Play Meter, 1 April 1986, p.104, Foreign Manufacturers and Distributors</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="47">At 36 Auret Street, Plankomat is identified by the same post-office box, 33609, but the postal district printed is Jeppestown 2043 rather than the 2094 used in the older Cash Box directories. Its telephone line still ends in 618-2053. The entry gives telex 48-8395. A telex address was particularly useful to an international equipment dealer before routine electronic mail; it offered a standardized means of exchanging orders, commercial correspondence and technical information with overseas contacts.</p><p class="master-paragraph" data-master-paragraph="48">The publication distinguishes three positions within Plankomat: K.E. Plank as managing director, M. Crothall as sales manager and M. Solomon as service manager. This is unusually useful organizational evidence. It establishes named responsibility for sales and technical support within the business, even though no individual employee interviews or photographs from that era have yet surfaced.</p><p class="master-paragraph" data-master-paragraph="49">The categories they represented are equally important. The directory names video games, vending equipment and amusement equipment. It then identifies the cashless purchasing system Girovend and the German company Schulte-Schlagbaum. The trade listing's scan permits the first name to be read as Girovend; the OCR occasionally renders its initial letter incorrectly. These last two names show a broader technology business than a video-game dealer specializing only in changing games and spare circuit boards. <span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></p><p class="master-paragraph" data-master-paragraph="50">The nearby Lewlesal entry is more explicit in attributing manufacturing and distribution of video amusement machines to that other company. Plankomat's entry merely identifies the products or categories it represented. The fact that one Johannesburg company was described as a manufacturer does not confer the same description on the other. The wording of the two original entries ought to be kept separate.</p><p class="master-paragraph" data-master-paragraph="51">This also provides the strongest publicly documented indication of how Plankomat's business developed after the initial popularity of video games. In 1986 a cashless purchasing system appears alongside coin-operated amusement categories, within the same directory. A company that once supplied mechanical or electronic equipment for individual paid uses could also become involved in systems that recorded purchasing credits or facilitated access to a paid service. The entry does not tell us the relative value of these lines or how many installations it had undertaken.</p></section><section id="the-payment-and-access-systems-alongside-arcade-games" class="company-story-section"><h2>The payment and access systems alongside arcade games</h2><p class="master-paragraph" data-master-paragraph="52">The GiroVend name has a technical and historical significance of its own. The German company GiroWeb traces its beginnings to the development of GiroVend, a cashless payment system marketed by the predecessor business Hess SB-Automatenbau. The system was used in institutional catering and collective meal service. GiroWeb's retrospective describes how that business led to the creation of ASM in 1995 by Werner Hess, Hans-Jürgen Walter and Gernot Mornhinweg, and how the cashless-system business was subsequently transferred to ASM and later GiroWeb for continued development. <span class="citation-run">[<a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></p><p class="master-paragraph" data-master-paragraph="53">Cashless catering and vending required a different kind of support from the original coin-in-slot machine. Rather than receiving a separate coin each time somebody purchased something, a payment system could identify a user or purchase credit and reconcile transactions collectively. The useful engineering capability was not limited to the machine's physical cabinet or its coin selector: it also involved the system that authorized, counted and recorded the transaction. The 1986 directory establishes Plankomat's representation of Girovend, not the particular reader, token, card, vending apparatus or software revision supplied to a South African customer.</p><p class="master-paragraph" data-master-paragraph="54">Schulte-Schlagbaum's own corporate history offers another example of how apparently different paid services could use closely related mechanisms. The company originated in the lock trade, eventually developing coin-deposit locks under the SAFE-O-MAT name. Those products made it possible for a customer to reserve storage space with a deposited coin rather than depend on an attendant. The company entered the business of pool admission cash machines, which according to its historical account had an installation at the 1972 Munich Olympic complex, and subsequently moved into hotel locking products. <span class="citation-run">[<a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></p><p class="master-paragraph" data-master-paragraph="55">It makes sense for an amusement and vending equipment distributor to be represented alongside such names. A customer who paid to play a game and another who deposited a coin to use a locker performed different transactions, but the operator of each product had similar interests in controlling access, handling payments, preventing misuse and keeping the device in service. The industrial capability carried forward from an amusement-machine trade could be directed toward facilities which had little to do with games.</p><p class="master-paragraph" data-master-paragraph="56">The original 1986 entry establishes the relationships with both named systems or suppliers. It does not detail the sites where they were employed. The history of the German manufacturers describes their products in their own markets; it is not evidence that each was imported into South Africa by Plankomat. No specific locally installed vending, locker or payment system has been linked to a dated Plankomat invoice or technical manual.</p></section><section id="after-the-arcade-era-records" class="company-story-section"><h2>After the arcade-era records</h2><p class="master-paragraph" data-master-paragraph="57">The published arcade trade-paper trail grows thinner after 1986. Subsequent original Play Meter directories in January 1989 and January 1991 continue to list Lewlesal in Johannesburg, this time at 21 End Street in Lakeview. The names of G. Kuper, T. Correia and A. Kolobai recur. The 1991 entry also gives the telegraphic address Coinslot. In 1993 a later directory gives 3 End Street for Lewlesal. <span class="citation-run">[<a href="#ref-25" class="asb-ref" aria-label="Source 25">25</a>, <a href="#ref-26" class="asb-ref" aria-label="Source 26">26</a>, <a href="#ref-27" class="asb-ref" aria-label="Source 27">27</a>]</span></p><figure id="figure-18" class="inline-archive-figure nic-figure" data-image-id="lewlesal-1989.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 18"><img src="assets/plankomat/lewlesal-1989.jpg" alt="Play Meter January 1989, p.75. Lewlesal appears at 21 End Street under foreign manufacturers. It is a comparator, not evidence that Plankomat had closed or no longer handled games." width="1109" height="1441" loading="lazy" decoding="async"></button><figcaption><strong>Figure 18.</strong> Play Meter January 1989, p.75. Lewlesal appears at 21 End Street under foreign manufacturers. It is a comparator, not evidence that Plankomat had closed or no longer handled games. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1989-01/PlayMeter-1989-01-075.pdf" target="_blank" rel="noopener">Play Meter, January 1989, p.75, foreign manufacturers (Lewlesal comparator)</a></figcaption></figure><figure id="figure-19" class="inline-archive-figure nic-figure" data-image-id="lewlesal-1991.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 19"><img src="assets/plankomat/lewlesal-1991.jpg" alt="Play Meter January 1991, p.226. Lewlesal retains its Lakeview address and named staff; the entry adds the telegraphic name Coinslot. It establishes continuity for the other company." width="1061" height="1409" loading="lazy" decoding="async"></button><figcaption><strong>Figure 19.</strong> Play Meter January 1991, p.226. Lewlesal retains its Lakeview address and named staff; the entry adds the telegraphic name Coinslot. It establishes continuity for the other company. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1991-01-01/PlayMeter-1991-01-01-226.pdf" target="_blank" rel="noopener">Play Meter, January 1991, p.226, Lewlesal</a></figcaption></figure><figure id="figure-20" class="inline-archive-figure nic-figure" data-image-id="lewlesal-1993.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 20"><img src="assets/plankomat/lewlesal-1993.jpg" alt="Play Meter January 1993, p.287. The foreign directory lists Lewlesal in Lakeview at 3 End Street. Plankomat is not named on this page; the listing does not prove a date of exit." width="1069" height="1404" loading="lazy" decoding="async"></button><figcaption><strong>Figure 20.</strong> Play Meter January 1993, p.287. The foreign directory lists Lewlesal in Lakeview at 3 End Street. Plankomat is not named on this page; the listing does not prove a date of exit. · <a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1993-01-01/PlayMeter-1993-01-01-287.pdf" target="_blank" rel="noopener">Play Meter, January 1993, p.287, Lewlesal</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="58">These are evidence that one of Plankomat's documented competitors remained visible in the international industry directories. They are not a reliable basis for a date when Plankomat stopped handling arcade equipment. In the 1989 and 1991 records the relevant category is foreign manufacturers, not necessarily the same mixed manufacturers and distributors category in which Plankomat had appeared in 1986. The whole local trade cannot be reconstructed from the presence or absence of one name in those listings.</p><p class="master-paragraph" data-master-paragraph="59">Other official documents show the later survival of the Plankomat name outside the amusement trade. A 2012 South African Government Gazette entry names the Plankomat Finance Corporation Pension and Life Assurance Fund. A March 2013 gazette lists Plankomat (Pty) Ltd as a participating employer in the Mutual Interests Provident Fund, and a later entry in August 2013 independently identifies Plankomat Finance Corporation (Pty) Ltd in a different employer fund. <span class="citation-run">[<a href="#ref-32" class="asb-ref" aria-label="Source 32">32</a>, <a href="#ref-33" class="asb-ref" aria-label="Source 33">33</a>, <a href="#ref-34" class="asb-ref" aria-label="Source 34">34</a>]</span></p><figure id="figure-21" class="inline-archive-figure nic-figure" data-image-id="gazette-2013-plankomat.jpg"><button type="button" class="image-enlarge" aria-label="Enlarge archival image 21"><img src="assets/plankomat/gazette-2013-plankomat.jpg" alt="South African Government Gazette 36238, 12 March 2013, printed p.28, records Plankomat (Pty) Ltd as a participating employer in the Mutual Interests Provident Fund. The notice concerns the pension scheme and is not proof of insolvency." width="1157" height="1638" loading="lazy" decoding="async"></button><figcaption><strong>Figure 21.</strong> South African Government Gazette 36238, 12 March 2013, printed p.28, records Plankomat (Pty) Ltd as a participating employer in the Mutual Interests Provident Fund. The notice concerns the pension scheme and is not proof of insolvency. · <a href="https://www.gov.za/sites/default/files/gcis_document/201409/36238bn32.pdf#page=26" target="_blank" rel="noopener">South African Government Gazette 36238, 12 Mar 2013, p.28</a></figcaption></figure><p class="master-paragraph" data-master-paragraph="60">The notices concern inactive pension funds or participating employers in their respective schemes. They do not mean that Plankomat, the equipment business, necessarily became insolvent or stopped trading. They also do not resolve the precise legal relationship between the entity carrying the Finance Corporation name and the company shown in Atari advertisements. The subsequent modern business presence confirms that at least the operating Plankomat name continued in use.</p><p class="master-paragraph" data-master-paragraph="61">A modern online directory lists a business called Plankomat Namco (Pty) Ltd at the Northcliff-area address. Another directory associates the name with point-of-sale software. Given the significance of Namco in the Japanese video-game industry, the combined name might appear to be a clue to another game distribution agreement. It is not presently supported by any contemporary arcade trade source or corporate relationship document. The 1981 Atari list names Sega Enterprises and Taito in Japan, while the 1982 directory also names Namco. Those Japanese listings are independent of the South African entry for Plankomat. They do not substantiate a relationship between the businesses. <span class="citation-run">[<a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-17" class="asb-ref" aria-label="Source 17">17</a>, <a href="#ref-42" class="asb-ref" aria-label="Source 42">42</a>]</span></p></section><section id="a-johannesburg-company-that-moved-into-digital-transactions" class="company-story-section"><h2>A Johannesburg company that moved into digital transactions</h2><p class="master-paragraph" data-master-paragraph="62">Today's Plankomat Africa is based at 218 Beyers Naude Drive in Northcliff, Johannesburg. The company describes its own premises as housing operational, manufacturing and administrative functions. Its public profile indicates a business serving Sub-Saharan Africa through partners in the print, payment, document management and office-automation markets. The name on the modern website uses a blue rectangular wordmark beside a stylized globe highlighting Africa. This is a current identity, not an authenticated reproduction of the company's 1970s logo. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-35" class="asb-ref" aria-label="Source 35">35</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-43" class="asb-ref" aria-label="Source 43">43</a>]</span></p><p class="master-paragraph" data-master-paragraph="63">A major current equipment and software line is PaperCut, a platform for controlling and monitoring printing. Plankomat's partner network helps customers identify who is using a print device, assign accounting rules, securely release printing and monitor consumption across an organization. The company's other named technology offerings include Princity, a printer-fleet management platform, and document management and workflow methods under products such as DOCMgt or OpenBee. <span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-45" class="asb-ref" aria-label="Source 45">45</a>]</span></p><p class="master-paragraph" data-master-paragraph="64">Paid self-service remains a particularly telling part of its offering. The company's modern CMPrint and PrinterKiosk descriptions concern unattended printing, copying and scanning services. A user can submit a document to a device, choose a service and pay for it, while the equipment and accounting system complete the transaction. In function this has little in common with the hardware inside a 1978 Atari cabinet, but in business terms it is recognizable: a customer receives a paid service at a specific machine, an operator administers the equipment, and the equipment or software must remain available for use. <span class="citation-run">[<a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>]</span></p><p class="master-paragraph" data-master-paragraph="65">PaperCut's own current partner-integrations directory supplies independent technical evidence of a named Plankomat product. It credits Plankomat SA as developer of MultiPAY Plus, a payment gateway for PaperCut users in Africa. The directory describes prepayment via credit and debit cards and local digital wallets where supported, with banking transactions facilitated by DPO Africa. It identifies universities, colleges, schools and self-service facilities as suitable contexts for the product. This is a direct software-development attribution for a modern payment integration, quite different from the unsubstantiated notion that Plankomat wrote an arcade video game in the 1970s. <span class="citation-run">[<a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>]</span></p><p class="master-paragraph" data-master-paragraph="66">Modern partner activity confirms a working commercial relationship beyond the company's own promotional material. A June 2026 announcement issued by Datacentrix and carried by ITWeb describes an award through Plankomat's PaperCut Grows campaign. Datacentrix was using print management technologies including secure release and monitoring, and the campaign involved contributing trees to an ecological renewal initiative. The statement is a partner's account rather than an independent review of environmental outcomes, but it corroborates Plankomat's role in modern managed print services. <span class="citation-run">[<a href="#ref-38" class="asb-ref" aria-label="Source 38">38</a>]</span></p><p class="master-paragraph" data-master-paragraph="67">The company's currently published warranty terms distinguish equipment sold by Plankomat from components whose warranties belong to the original manufacturers. They describe repair or replacement through its own workshop or authorized dealer. That modern description cannot be retroactively applied as the contractual policy of the 1977 arcade business, yet it does show the continuing importance of service and support to a firm whose original trade-paper entry named a particular service manager. <span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-44" class="asb-ref" aria-label="Source 44">44</a>]</span></p><p class="master-paragraph" data-master-paragraph="68">For the historian following the business beyond the era of television games, that is the most defensible connection. Plankomat did not need to remain in the exact same equipment line to carry its knowledge of supply, transaction management and support forward. The 1986 directory is an especially valuable marker between the earlier foreign game and music machine connections and the later business specializing in electronic transactions. There remain many years between the two for which a detailed product or management record has not been reconstructed.</p></section><section id="company-and-product-attribution" class="company-story-section"><h2>Company and product attribution</h2><p class="master-paragraph" data-master-paragraph="69">The surviving original advertisements and supplier directories allow us to place Plankomat's arcade and music-machine activities within the larger international trade. They do not furnish a conventional game catalogue. The table below deliberately records equipment categories and supplier relationships rather than inventing title associations. Atari and Löwen are directly documented partners; Girovend and Schulte-Schlagbaum are directly named in 1986. The modern products belong to a later period, and only the independently named payment integration can be credited specifically as Plankomat-developed software. <span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>, <a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-17" class="asb-ref" aria-label="Source 17">17</a>, <a href="#ref-18" class="asb-ref" aria-label="Source 18">18</a>, <a href="#ref-19" class="asb-ref" aria-label="Source 19">19</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>, <a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>]</span></p><p class="master-paragraph" data-master-paragraph="70">An actual Plankomat invoice, an original local machine service label, a sales catalogue or an employee's documented recollection identifying a specific game would change that catalogue substantially. For now, there is no authenticated game title that can be entered as proprietary Plankomat software, nor an individual machine whose cabinet dimensions can be credited to the Johannesburg business.</p><div id="catalogue" class="catalogue"><h3>Role-aware title and product catalogue</h3><table><thead><tr><th scope="col">Title or product</th><th scope="col">Date / evidence period</th><th scope="col">Category</th><th scope="col">Role / original attribution</th><th scope="col">Confidence and unresolved</th><th scope="col">Sources</th></tr></thead><tbody><tr><td data-label="Title or product"><span class="catalogue-value">Atari coin-operated games and pinball lines</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1977–1982</span></td><td data-label="Category"><span class="catalogue-value">Video games and amusements</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Named South African Atari distributor on advertisements and internal sheets</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified five records; no individual local title, quantity, contract or board ID proven</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-8" class="asb-ref" aria-label="Source 8">8</a>, <a href="#ref-10" class="asb-ref" aria-label="Source 10">10</a>, <a href="#ref-15" class="asb-ref" aria-label="Source 15">15</a>, <a href="#ref-16" class="asb-ref" aria-label="Source 16">16</a>, <a href="#ref-17" class="asb-ref" aria-label="Source 17">17</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Löwen-Automaten / NSM-related phonograph trade</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1977–1983</span></td><td data-label="Category"><span class="catalogue-value">Coin-operated music equipment</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Named South African representative under German company heading in seven consecutive annual directories</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified supplier relationship; no local NSM model or serial number verified</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-9" class="asb-ref" aria-label="Source 9">9</a>, <a href="#ref-11" class="asb-ref" aria-label="Source 11">11</a>, <a href="#ref-12" class="asb-ref" aria-label="Source 12">12</a>, <a href="#ref-13" class="asb-ref" aria-label="Source 13">13</a>, <a href="#ref-14" class="asb-ref" aria-label="Source 14">14</a>, <a href="#ref-18" class="asb-ref" aria-label="Source 18">18</a>, <a href="#ref-19" class="asb-ref" aria-label="Source 19">19</a>, <a href="#ref-20" class="asb-ref" aria-label="Source 20">20</a>, <a href="#ref-21" class="asb-ref" aria-label="Source 21">21</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Video games</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1986</span></td><td data-label="Category"><span class="catalogue-value">Equipment category</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Listed by Play Meter as represented category</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified category; no evidence of internally developed arcade software</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Vending equipment</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1986</span></td><td data-label="Category"><span class="catalogue-value">Equipment category</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Listed among represented lines</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified category, types/models/contracts unrecorded</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Amusement equipment</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1986</span></td><td data-label="Category"><span class="catalogue-value">Equipment category</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Listed among represented lines</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified category; no model identification</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">GiroVend</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1986</span></td><td data-label="Category"><span class="catalogue-value">Cashless purchasing</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Named system supplier; GiroVend developed by Hess SB-Automatenbau</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified trade listing and supplier history; exact local hardware and sites unconfirmed</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-23" class="asb-ref" aria-label="Source 23">23</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Schulte-Schlagbaum</span></td><td data-label="Date / evidence period"><span class="catalogue-value">1986</span></td><td data-label="Category"><span class="catalogue-value">Coin-operated access/locking</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Named manufacturer; German supplier had coin-deposit locks and access machines</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified supplier name; no particular products or local sites confirmed</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-22" class="asb-ref" aria-label="Source 22">22</a>, <a href="#ref-24" class="asb-ref" aria-label="Source 24">24</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">InteliPOS / Cartadis</span></td><td data-label="Date / evidence period"><span class="catalogue-value">Modern directory, undated</span></td><td data-label="Category"><span class="catalogue-value">Payment and office solutions</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Modern public company description and profile name these products</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified modern claims; introduction dates unknown</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-2" class="asb-ref" aria-label="Source 2">2</a>, <a href="#ref-5" class="asb-ref" aria-label="Source 5">5</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">PaperCut</span></td><td data-label="Date / evidence period"><span class="catalogue-value">Modern, verified 2026</span></td><td data-label="Category"><span class="catalogue-value">Print management</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Partner and certified reseller network</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified current partner activity; not a historic arcade line</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>, <a href="#ref-38" class="asb-ref" aria-label="Source 38">38</a>, <a href="#ref-45" class="asb-ref" aria-label="Source 45">45</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">Princity</span></td><td data-label="Date / evidence period"><span class="catalogue-value">Modern, 2026 portfolio</span></td><td data-label="Category"><span class="catalogue-value">Printer fleet management</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Represented technology for multi-brand meter and consumable tracking</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified company offering; deployment history not established</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">MultiPAY Plus</span></td><td data-label="Date / evidence period"><span class="catalogue-value">Modern, 2026–27 public listing</span></td><td data-label="Category"><span class="catalogue-value">Payment integration</span></td><td data-label="Role / original attribution"><span class="catalogue-value">PaperCut identifies Plankomat SA as developer of payment gateway for Africa</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified current developer attribution; not historical coin-op game software</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-37" class="asb-ref" aria-label="Source 37">37</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">CMPrint / PrinterKiosk</span></td><td data-label="Date / evidence period"><span class="catalogue-value">Modern product offering</span></td><td data-label="Category"><span class="catalogue-value">Paid self-service document processing</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Plankomat company product pages describe kiosks and prepaid printing</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified modern offering; no exact installation dates asserted</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>]</span></span></td></tr><tr><td data-label="Title or product"><span class="catalogue-value">DocMgt / OpenBee</span></td><td data-label="Date / evidence period"><span class="catalogue-value">Modern portfolio</span></td><td data-label="Category"><span class="catalogue-value">Document management</span></td><td data-label="Role / original attribution"><span class="catalogue-value">Named workflow/document technology offering</span></td><td data-label="Confidence and unresolved"><span class="catalogue-value">Verified company statement; independent development not implied</span></td><td data-label="Sources"><span class="catalogue-value"><span class="citation-run">[<a href="#ref-1" class="asb-ref" aria-label="Source 1">1</a>, <a href="#ref-36" class="asb-ref" aria-label="Source 36">36</a>]</span></span></td></tr></tbody></table></div></section><section id="the-missing-pieces" class="company-story-section"><h2>The missing pieces</h2><p class="master-paragraph" data-master-paragraph="71">A dated local operator's receipt, maintenance record or machine dealer label could tie the Auret Street address to a particular game or jukebox. The company's own historical sales and service papers could potentially resolve the relationship between its Atari and Löwen product lines. A contemporary incorporation certificate or earlier newspaper advertisement might clarify the difference between the 1967 registration indication and the unverified 1958 establishment claim.</p><p class="master-paragraph" data-master-paragraph="72">The seven annual Löwen records, five Atari records and 1986 equipment directory supply a much clearer account than an isolated encyclopedia entry. They give us the business name, original and later address details, documented overseas trade connections and identifiable staff positions. It remains an unusually distributor-centered story. The people running the business were making international machines available to customers rather than necessarily putting their own name on the screen.</p><p class="master-paragraph" data-master-paragraph="73">The firm in Atari's 1977 advertisement still operates in Johannesburg under the Plankomat name. Its business moved from the world of coin-operated games, jukeboxes and vending toward electronic payments and document processing. The Auret Street directories and the 1986 equipment listing preserve the arcade-era history of that transition.</p></section><section id="sources"><h2>Sources and references</h2><p class="source-note">Historical illustrations are credited trade-directory evidence and original manufacturer advertisements. The modern company logo is identified as such. Contemporary and retrospective references are distinguished; no artwork by William Kentridge is reproduced, and no merchandise or unrestricted reproduction rights are asserted.</p><ol class="source-list research-sources"><li id="ref-1" value="1"><a href="https://www.plankomat.co.za/en/about-us/" target="_blank" rel="noopener">Plankomat Africa, official company history and current operations</a> — Actual official HTML; retrospective and current business description</li><li id="ref-2" value="2"><a href="https://za.linkedin.com/company/plankomat-sa" target="_blank" rel="noopener">Plankomat Africa, current company profile</a> — Company-authored profile indexed; founded 1967</li><li id="ref-3" value="3"><a href="https://cloud.procureactiv.co.za/procurement/suppliers/view/plankomat-s-a" target="_blank" rel="noopener">ProcureActiv, Plankomat (Pty) Ltd supplier registration</a> — Actual public HTML; registration number 1967/006838/07; not original incorporation certificate</li><li id="ref-4" value="4"><a href="https://xk.kompass.com/c/plankomat-sa-pty-ltd/zan130493/" target="_blank" rel="noopener">Kompass, Plankomat SA company directory</a> — Indexed public directory independently reports registration number; raw page 403</li><li id="ref-5" value="5"><a href="https://www.cylex.net.za/company/plankomat-sa-pty-ltd-17508134.html" target="_blank" rel="noopener">Cylex, Plankomat SA directory entry</a> — Indexed directory gives unverified 1958 establishment claim and electronic-payment focus</li><li id="ref-6" value="6"><a href="https://retrocdn.net/images/3/3c/CashBox_US_1975-07-05.pdf#page=239" target="_blank" rel="noopener">Cash Box, 5 July 1975, Part III, p.13, Atari/Kee worldwide network</a> — Actual original advertisement, comparator; no Plankomat listed</li><li id="ref-7" value="7"><a href="https://retrocdn.net/images/3/31/CashBox_US_1976-07-03.pdf#page=249" target="_blank" rel="noopener">Cash Box, 3 July 1976, Part III, p.19, Atari worldwide network</a> — Actual original ad, comparator; no Plankomat listed</li><li id="ref-8" value="8"><a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1977/CB-1977-07-02-Anniversary.pdf#page=227" target="_blank" rel="noopener">Cash Box, 2 July 1977, Part III p.13, Atari distributor advertisement</a> — Actual primary original ad names Plankomat and Space Age TV Games</li><li id="ref-9" value="9"><a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1977/CB-1977-07-02-Anniversary.pdf#page=230" target="_blank" rel="noopener">Cash Box, 2 July 1977, Part III p.16, Löwen representatives</a> — Actual original German manufacturer representative listing</li><li id="ref-10" value="10"><a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1978/CB-1978-07-01-36th.pdf#page=225" target="_blank" rel="noopener">Cash Box, 1 July 1978, Part III p.5, Atari distributor advertisement</a> — Actual original Atari ad names Plankomat #94; no contractual exclusivity claim</li><li id="ref-11" value="11"><a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/70s/1978/CB-1978-07-01-36th.pdf#page=234" target="_blank" rel="noopener">Cash Box, 1 July 1978, Part III p.16, Löwen representatives</a> — Actual original manufacturer directory</li><li id="ref-12" value="12"><a href="https://retrocdn.net/images/f/f6/CashBox_US_1979-07-07.pdf#page=230" target="_blank" rel="noopener">Cash Box, 7 July 1979, Part III p.18, Löwen representatives</a> — Actual original manufacturer directory, Plankomat entry spans columns</li><li id="ref-13" value="13"><a href="https://retrocdn.net/images/b/b8/CashBox_US_1980-07-05.pdf#page=194" target="_blank" rel="noopener">Cash Box, 5 July 1980, Part III p.12, Löwen representatives</a> — Actual original manufacturer directory</li><li id="ref-14" value="14"><a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1981/CB-1981-Directory.pdf#page=130" target="_blank" rel="noopener">Cash Box, 4 July 1981, Part III p.16, Löwen representatives</a> — Actual original directory; alternate scan labeled June27 duplicates this July4 page</li><li id="ref-15" value="15"><a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1981/CB-1981-Directory.pdf#page=131" target="_blank" rel="noopener">Cash Box, 4 July 1981, Atari GET THE WINNERS distributor advertisement</a> — Actual original ad names Lewlesal and Plankomat</li><li id="ref-16" value="16"><a href="https://www.atarimania.com/documents/atari-distributors-1981.pdf#page=2" target="_blank" rel="noopener">Atari, October 1981 distributor directory, original two-sided sheet</a> — Actual original blue sheet, imprint 10-81; addresses and telephone</li><li id="ref-17" value="17"><a href="https://www.atarimania.com/documents/atari-distributors-1982.pdf#page=2" target="_blank" rel="noopener">Atari, May 1982 distributor directory, original two-sided sheet</a> — Actual original yellow sheet, imprint 5/82, four South African entries</li><li id="ref-18" value="18"><a href="https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/80s/1982/CB-1982-07-03.pdf#page=104" target="_blank" rel="noopener">Cash Box, 3 July 1982, continued Löwen representative list</a> — Actual original directory; Plankomat within German Löwen block, not Wurlitzer</li><li id="ref-19" value="19"><a href="https://retrocdn.net/images/a/ab/CashBox_US_1983-07-02.pdf#page=102" target="_blank" rel="noopener">Cash Box, 2 July 1983, Part III p.12, Löwen representatives</a> — Actual original manufacturer directory</li><li id="ref-20" value="20"><a href="https://archive.org/download/play-meter-volume-4-number-1-january-1978/page/33/mode/1up" target="_blank" rel="noopener">Play Meter, January 1978, p.33, Atari phonograph agreement</a> — Actual original image, US-specific Atari distribution and support relationship </li><li id="ref-21" value="21"><a href="https://www.loewen.de/gruppe/loewen-gruppe/" target="_blank" rel="noopener">Löwen group, official corporate history</a> — Actual official HTML; company history, NSM sister factory; context not local model evidence</li><li id="ref-22" value="22"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1986-04-01/PlayMeter-1986-04-01-104.pdf" target="_blank" rel="noopener">Play Meter, 1 April 1986, p.104, Foreign Manufacturers and Distributors</a> — Actual primary source Plankomat staff, equipment categories, Girovend, Schulte Schlagbaum</li><li id="ref-23" value="23"><a href="https://giroweb.org/giroweb-gv-news-nachrichten-informationen-archive/tradition-innovation-girovend-giroweb/" target="_blank" rel="noopener">GiroWeb, history of GiroVend and electronic catering payments</a> — Actual supplier history, retrospective; no local installations identified</li><li id="ref-24" value="24"><a href="https://www.sag1833.de/de/unternehmen/" target="_blank" rel="noopener">Schulte-Schlagbaum AG, corporate history</a> — Actual official retrospective; coin deposit locks and admission machines</li><li id="ref-25" value="25"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1989-01/PlayMeter-1989-01-075.pdf" target="_blank" rel="noopener">Play Meter, January 1989, p.75, foreign manufacturers (Lewlesal comparator)</a> — Actual original directory page; comparator not proof of Plankomat exit</li><li id="ref-26" value="26"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1991-01-01/PlayMeter-1991-01-01-226.pdf" target="_blank" rel="noopener">Play Meter, January 1991, p.226, Lewlesal</a> — Actual original directory page; comparator</li><li id="ref-27" value="27"><a href="https://elibrary.arcade-museum.com/magazines/pm/PlayMeter-1993-01-01/PlayMeter-1993-01-01-287.pdf" target="_blank" rel="noopener">Play Meter, January 1993, p.287, Lewlesal</a> — Actual original directory page; comparator</li><li id="ref-28" value="28"><a href="https://hdl.handle.net/10539/30709" target="_blank" rel="noopener">Andrea Hayes, The Damsel in Distress: Gendered Spaces, Power and Subversion in Video Games, Wits, 2020</a> — Actual dissertation PDF, printed p.49; retrospective recollection and research about South African arcades</li><li id="ref-29" value="29"><a href="https://www.mariangoodman.com/exhibitions/512-william-kentridge-selected-prints-and-posters/" target="_blank" rel="noopener">Marian Goodman Gallery, William Kentridge Selected Prints and Posters</a> — Gallery catalogue description of 1977 Carlton Centre Games Arcade; link only, no artwork reproduced</li><li id="ref-30" value="30"><a href="https://steidl.de/Books/Carlton-Centre-Games-Arcade-Set-0104495357.html" target="_blank" rel="noopener">Steidl, William Kentridge: Carlton Centre Games Arcade</a> — Publisher contextual account, link only</li><li id="ref-31" value="31"><a href="https://www.straussart.co.za/auctions/lot/6-nov-2023/68" target="_blank" rel="noopener">Strauss &amp; Co, William Kentridge Carlton Centre Games Arcade Series, 1978 signed print</a> — Auction catalogue confirms dated print; no artwork reproduced</li><li id="ref-32" value="32"><a href="https://www.gov.za/sites/default/files/gcis_document/201409/35863bn187.pdf#page=11" target="_blank" rel="noopener">South African Government Gazette 35863, 9 Nov 2012, p.13</a> — Actual public document names Plankomat Finance Corporation pension fund</li><li id="ref-33" value="33"><a href="https://www.gov.za/sites/default/files/gcis_document/201409/36238bn32.pdf#page=26" target="_blank" rel="noopener">South African Government Gazette 36238, 12 Mar 2013, p.28</a> — Actual public document names Plankomat Pty Ltd participating employer</li><li id="ref-34" value="34"><a href="https://www.gov.za/sites/default/files/gcis_document/201409/36756bn179.pdf#page=31" target="_blank" rel="noopener">South African Government Gazette 36756, 16 Aug 2013, p.33</a> — Actual public document names Plankomat Finance Corporation Pty Ltd; separate name</li><li id="ref-35" value="35"><a href="https://www.plankomat.co.za/en/contact-us/" target="_blank" rel="noopener">Plankomat Africa, contact and premises</a> — Actual official page; modern Northcliff address</li><li id="ref-36" value="36"><a href="https://www.plankomat.co.za/en/" target="_blank" rel="noopener">Plankomat Africa, current product and integration descriptions</a> — Actual official HTML; modern products, self-service, printing/payment technologies</li><li id="ref-37" value="37"><a href="https://www.papercut.com/discover/integrations-and-addons/integrations/" target="_blank" rel="noopener">PaperCut, official integrations directory: MultiPAY Plus</a> — Official indexed directory confirms Plankomat SA as developer of modern payment integration; direct raw response incomplete</li><li id="ref-38" value="38"><a href="https://www.itweb.co.za/article/datacentrix-recognised-with-100-trees-through-plankomats-papercut-grows-campaign/wbrpO7g2QVWvDLZn" target="_blank" rel="noopener">Datacentrix, 5 June 2026 release via ITWeb, PaperCut Grows</a> — Actual HTML; partner release corroborates current print management work</li><li id="ref-39" value="39"><a href="https://lv.kompass.com/c/plankomat-sa-pty-ltd/zan130493/" target="_blank" rel="noopener">Kompass, Plankomat SA, Peter Plank managing director listing</a> — Indexed business directory, not founder or kinship evidence</li><li id="ref-40" value="40"><a href="https://www.dnb.com/business-directory/company-profiles/plankomat-sa-%2528pty%2529-ltd.342d289387a5b9c40cacdd4e5ec7d7c3" target="_blank" rel="noopener">Dun &amp; Bradstreet, Plankomat SA (Pty) Ltd</a> — Indexed company directory names Marina Caroline Plank as key principal; not founder evidence</li><li id="ref-41" value="41"><a href="https://mcurrent.name/atarihistory/wci_games.html" target="_blank" rel="noopener">Michael Current, Atari corporate historical chronologies</a> — Actual secondary chronology, source discovery and crosscheck with actual primary scans</li><li id="ref-42" value="42"><a href="https://www.onlinedirectory.online/explore/johannesburg?L=P&amp;page=209" target="_blank" rel="noopener">Online Directory, Johannesburg, Plankomat Namco listing</a> — Directory lead only, no demonstrated connection to Japanese game maker</li><li id="ref-43" value="43"><a href="https://www.plankomat.co.za/en/assets/images/plankomat-crm-logo-180x60.png" target="_blank" rel="noopener">Plankomat SA official current logo, exact source</a> — Actual 1500×1000 original current graphic; not 1970s corporate logo</li><li id="ref-44" value="44"><a href="https://www.plankomat.co.za/en/terms-and-conditions/" target="_blank" rel="noopener">Plankomat SA, warranty terms and conditions</a> — Official indexed terms describe hardware workshop/dealer service; current context</li><li id="ref-45" value="45"><a href="https://plankomat.co.za/en/find-reseller/" target="_blank" rel="noopener">Plankomat Africa, current authorised reseller directory</a> — Official indexed directory; certified partners and technical support</li></ol></section><aside class="nic-related">Related histories: <a href="lewlesal.html">Lewlesal</a> · <a href="nsm-lowen.html">NSM–Löwen</a> · <a href="taito-do-brasil.html">Taito do Brasil</a> · <a href="florencia-sacoa.html">Florencia / SACOA</a> · <a href="new-way-sales.html">New-Way Sales</a> · <a href="lai.html">Leisure &amp; Allied Industries</a></aside></article></div><footer class="footer">
+<div class="footer-inner">
+<div><strong>Arcade Side B</strong> · The Overlooked Side of Arcade History · Plankomat · Company history</div>
+<div class="site-counter"><div>Site hits</div><img alt="Arcade Side B site hit counter" src="https://hitscounter.dev/api/hit?color=%23c9973a&amp;icon=123&amp;label=SITE%20HITS&amp;url=https%3A%2F%2Farcadesideb.com%2F"></div>
+</div>
+<p class="last-updated">Last updated January 1, 2027 · Open to new evidence</p></footer>
+<dialog id="photo-dialog"><button type="button" aria-label="Close enlarged image">Close ×</button><img alt=""><p></p></dialog>
+<script>
+const dialog=document.getElementById('photo-dialog'),photo=dialog.querySelector('img'),caption=dialog.querySelector('p');
+document.querySelectorAll('.image-enlarge').forEach(b=>b.addEventListener('click',()=>{const img=b.querySelector('img');photo.src=img.src;photo.alt=img.alt;caption.textContent=img.alt;dialog.showModal()}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const menu=document.getElementById('contents'),toggle=document.getElementById('toc-toggle'),mobile=matchMedia('(max-width:920px)');function adjust(){menu.hidden=mobile.matches;toggle.setAttribute('aria-expanded',String(!menu.hidden))}adjust();mobile.addEventListener('change',adjust);toggle.addEventListener('click',()=>{menu.hidden=!menu.hidden;toggle.setAttribute('aria-expanded',String(!menu.hidden))});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(mobile.matches){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}}));
+</script></body></html>
